@@ -2519,6 +2519,8 @@ html.paused .xk-ants,html.paused .xk-blink,html.paused .xk-spin{animation:none}
 .xct3a-rev{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
 .ct3[data-xi="5"] .xct3a-rev{opacity:1;transform:none}
 .ct3[data-xi="5"] .ct3-plan{opacity:0}
+.ct3-cone{transition:opacity .4s}
+.ct3[data-xi="5"] .ct3-cone{opacity:0}
 .xct3a-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;height:68px}
 .xct3a-strip button{position:relative;display:grid;align-content:end;justify-items:center;gap:1px;padding:4px 2px;border:1px solid var(--rule);border-radius:3px;background:var(--ink-2);cursor:pointer;font-family:var(--label);overflow:hidden}
 .xct3a-strip i{position:absolute;left:0;right:0;bottom:0;height:var(--h);background:rgba(63,214,200,.1);transition:background .3s}
