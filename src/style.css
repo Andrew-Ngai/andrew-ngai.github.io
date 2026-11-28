@@ -1405,21 +1405,22 @@ html.paused .gng-list li{animation:none!important}
 .xlc-fx{opacity:0;animation:xlc-fx 4.8s ease-out infinite}
 @keyframes xlc-fx{0%,41%{opacity:0;transform:translateX(0)}44%{opacity:1;transform:translateX(10px)}50%,100%{opacity:0;transform:translateX(22px)}}
 
-/* Escape artist: wriggles in its chains until the TPU key arrives, the CUDA lock pops, the chains drop, ta-da */
-.echo-escape .echo-all{animation:xes-body 4.6s ease-in-out infinite}
-@keyframes xes-body{0%,100%{transform:translateX(-1px) rotate(-3deg)}4%,12%,20%,28%,36%{transform:translateX(1.5px) rotate(3.5deg)}8%,16%,24%,32%{transform:translateX(-1.5px) rotate(-3.5deg)}40%,48%{transform:rotate(0)}52%{transform:translateY(2px) scale(1.05,.92)}58%{transform:translateY(-10px) scale(.97,1.05)}64%{transform:translateY(0) scale(1.04,.95)}68%,88%{transform:translateY(0)}94%{transform:translateX(1px) rotate(2deg)}}
-.echo-escape .echo-fin-l{animation:xes-l 4.6s ease-in-out infinite}
-.echo-escape .echo-fin-r{animation:xes-r 4.6s ease-in-out infinite}
-@keyframes xes-l{0%,48%,94%,100%{transform:rotate(-6deg)}58%,86%{transform:rotate(118deg)}64%{transform:rotate(104deg)}72%{transform:rotate(122deg)}}
-@keyframes xes-r{0%,48%,94%,100%{transform:rotate(6deg)}58%,86%{transform:rotate(-118deg)}64%{transform:rotate(-104deg)}72%{transform:rotate(-122deg)}}
-.xes-chains{transform-origin:50px 60px;animation:xes-chains 4.6s ease-in infinite}
-@keyframes xes-chains{0%,50%{opacity:1;transform:translateY(0)}54%{opacity:1;transform:translateY(5px)}64%{opacity:0;transform:translateY(46px) rotate(7deg)}90%{opacity:0;transform:translateY(0)}97%,100%{opacity:1;transform:translateY(0)}}
-.xes-shackle{animation:xes-shackle 4.6s ease-out infinite}
-@keyframes xes-shackle{0%,47%{transform:translateY(0)}50%,100%{transform:translateY(-5px)}}
-.xes-key{animation:xes-key 4.6s ease-in-out infinite}
-@keyframes xes-key{0%,28%{opacity:0;transform:translate(140px,8px) rotate(-40deg)}31%{opacity:1;transform:translate(126px,16px) rotate(-30deg)}44%{opacity:1;transform:translate(72px,67px) rotate(0)}47%{opacity:1;transform:translate(72px,67px) scaleY(.25)}50%{opacity:1;transform:translate(72px,67px) scaleY(1)}56%,100%{opacity:0;transform:translate(72px,90px)}}
-.xes-fx{opacity:0;animation:xes-fx 4.6s ease-out infinite}
-@keyframes xes-fx{0%,54%{opacity:0}60%,84%{opacity:1}90%,100%{opacity:0}}
+/* Keynote chef: steam off a pan of fresh GPUs, a little ta-da hop, and the cameras flash */
+.echo-keynote .echo-all{animation:xkn-body 5s ease-in-out infinite}
+@keyframes xkn-body{0%,100%{transform:translateY(0)}16%{transform:translateY(-1.8px)}32%{transform:translateY(0)}38%{transform:translateY(1.2px) scaleY(.97)}44%{transform:translateY(-5px) scaleY(1.02)}52%{transform:translateY(0) scaleY(1)}68%{transform:translateY(-1.8px)}84%{transform:translateY(0)}}
+.echo-keynote .echo-shadow{animation:xkn-shadow 5s ease-in-out infinite}
+.echo-keynote .echo-fin-l,.echo-keynote .echo-fin-r{fill:#1f1d25;stroke:#55505f;stroke-width:.8px}
+@keyframes xkn-shadow{0%,38%,52%,100%{transform:scale(1)}44%{transform:scale(.8)}}
+.xkn-st{opacity:0;animation:xkn-st 2.5s ease-out infinite}
+@keyframes xkn-st{0%{opacity:0;transform:translateY(3px) scaleY(.6)}30%{opacity:.55}100%{opacity:0;transform:translateY(-9px) scaleY(1.15)}}
+.xkn-led{animation:xkn-led 1.2s steps(1) infinite}
+@keyframes xkn-led{0%{opacity:1}50%{opacity:.2}}
+.xkn-f{opacity:0;animation:xkn-f 5s ease-out infinite}circle.xkn-f{animation-name:xkn-fc}.xkn-f2{animation-delay:.3s}.xkn-f3{animation-delay:.55s}
+@keyframes xkn-f{0%,40%{opacity:0;transform:scale(.3)}42%{opacity:1;transform:scale(1.15)}50%{opacity:0;transform:scale(.7)}100%{opacity:0;transform:scale(.7)}}
+@keyframes xkn-fc{0%,40%{opacity:0;transform:scale(.3)}42%{opacity:.4;transform:scale(1.2)}50%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
+.xkn-tw{opacity:0;animation:xkn-tw 5s ease-out infinite}.xkn-tw2{animation-delay:.2s}
+@keyframes xkn-tw{0%,44%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}60%{opacity:0;transform:scale(.4) rotate(90deg)}100%{opacity:0;transform:scale(.4)}}
+@media (prefers-reduced-motion:reduce){.xkn-f,.xkn-tw{animation:none}}
 
 /* Loop runner: runs in the wheel while coins ride the rim around, eyeing the EXIT sign */
 .echo-wheel .echo-all{animation:xlr-run .44s ease-in-out infinite}
@@ -2641,7 +2642,9 @@ html.paused .st-card{animation:none}
 .pt-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;align-items:center}
 .pt-main{display:grid;grid-template-columns:minmax(0,1fr) min(300px,30%);gap:24px;align-items:start}
 .pt-grid{display:grid;gap:8px}
-.pt-row{display:grid;grid-template-columns:min(112px,15%) repeat(7,minmax(0,1fr));gap:8px}
+/* a row's elements sit in their own seven-column grid, so a long row wraps under its first element, never under the label */
+.pt-row{display:grid;grid-template-columns:min(112px,15%) minmax(0,1fr);gap:8px}
+.pt-els{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-content:start}
 .pt-per{display:grid;align-content:center;gap:1px;padding-right:8px;border-right:2px solid var(--bc)}
 .pt-per b{font-family:var(--display);font-weight:900;font-size:28px;line-height:1;color:var(--bc)}
 .pt-per span{font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--bc)}
@@ -2657,7 +2660,6 @@ html.paused .st-card{animation:none}
 .pt-gap b{color:var(--faint)}
 .pt-gap.probe{--bin:var(--amber);border-color:var(--amber)}.pt-gap.probe b{color:var(--amber);animation:bd-pulse 1.6s ease-in-out infinite}
 .pt-xk{margin:14px 0 0 120px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.pt-row.x .pt-per+.pt-el{grid-column-start:3}
 .pt-card{position:sticky;top:12px;display:grid;gap:8px;justify-items:start;padding:16px 18px 18px;background:var(--ink-2);border:1px solid var(--rule);border-top:3px solid var(--bin);border-radius:3px}
 .pt-big{width:150px;aspect-ratio:1;display:grid;grid-template-rows:auto 1fr auto;padding:8px 10px;background:color-mix(in srgb,var(--bin) 16%,var(--ink));border:2px solid var(--bin);border-radius:4px}
 .pt-big i{font-style:normal;font-weight:700;font-size:15px;color:var(--dim)}
@@ -2718,8 +2720,8 @@ a.fd-row:hover,a.fd-row:focus-visible{background:#0c1624;outline:0}
 @media (max-width:980px){.pt-head,.fd-head{grid-template-columns:1fr}.pt-main{grid-template-columns:1fr}.pt-card{position:static}.fd-clock{justify-items:start}}
 @media (max-width:700px){
   .pt,.fd{padding:20px 12px}
-  .pt-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pt-per{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;border-right:0;border-bottom:2px solid var(--bc);padding:0 0 4px}.pt-per b{font-size:22px}
-  .pt-row.x .pt-per+.pt-el{grid-column-start:auto}.pt-xk{margin:10px 0 0}
+  .pt-row{grid-template-columns:minmax(0,1fr);gap:6px}.pt-els{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pt-per{display:flex;align-items:baseline;gap:8px;border-right:0;border-bottom:2px solid var(--bc);padding:0 0 4px}.pt-per b{font-size:22px}
+  .pt-xk{margin:10px 0 0}
   .pt-el{padding:4px 5px 5px}.pt-el b{font-size:min(28px,70cqi)}.pt-el i{font-size:min(11px,22cqi)}.pt-el span{font-size:min(10.5px,15cqi)}
   .pt-big{width:110px}.pt-big b{font-size:54px}
   .fd-board{padding:4px 8px}.fd-cols{display:none}.fd-row{grid-template-columns:40px minmax(0,1fr);gap:4px 10px;padding:8px 2px}.fd-st{grid-column:2}.fd-gate small{display:none}

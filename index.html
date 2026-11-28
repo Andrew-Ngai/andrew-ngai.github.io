@@ -1299,20 +1299,21 @@ html.paused .gng-list li{animation:none!important}
 @keyframes xlc-q{0%,55%{opacity:0;transform:translateY(calc(6*var(--u)))}60%,72%{opacity:1;transform:translateY(0)}78%,100%{opacity:0;transform:translateY(calc(-4*var(--u)))}}
 .xlc-fx{opacity:0;animation:xlc-fx 4.8s ease-out infinite}
 @keyframes xlc-fx{0%,41%{opacity:0;transform:translateX(0)}44%{opacity:1;transform:translateX(calc(10*var(--u)))}50%,100%{opacity:0;transform:translateX(calc(22*var(--u)))}}
-.echo-escape .echo-all{animation:xes-body 4.6s ease-in-out infinite}
-@keyframes xes-body{0%,100%{transform:translateX(calc(-1*var(--u))) rotate(-3deg)}4%,12%,20%,28%,36%{transform:translateX(calc(1.5*var(--u))) rotate(3.5deg)}8%,16%,24%,32%{transform:translateX(calc(-1.5*var(--u))) rotate(-3.5deg)}40%,48%{transform:rotate(0)}52%{transform:translateY(calc(2*var(--u))) scale(1.05,.92)}58%{transform:translateY(calc(-10*var(--u))) scale(.97,1.05)}64%{transform:translateY(0) scale(1.04,.95)}68%,88%{transform:translateY(0)}94%{transform:translateX(calc(1*var(--u))) rotate(2deg)}}
-.echo-escape .echo-fin-l{animation:xes-l 4.6s ease-in-out infinite}
-.echo-escape .echo-fin-r{animation:xes-r 4.6s ease-in-out infinite}
-@keyframes xes-l{0%,48%,94%,100%{transform:rotate(-6deg)}58%,86%{transform:rotate(118deg)}64%{transform:rotate(104deg)}72%{transform:rotate(122deg)}}
-@keyframes xes-r{0%,48%,94%,100%{transform:rotate(6deg)}58%,86%{transform:rotate(-118deg)}64%{transform:rotate(-104deg)}72%{transform:rotate(-122deg)}}
-.xes-chains{transform-origin:calc(50*var(--u)) calc(60*var(--u));animation:xes-chains 4.6s ease-in infinite}
-@keyframes xes-chains{0%,50%{opacity:1;transform:translateY(0)}54%{opacity:1;transform:translateY(calc(5*var(--u)))}64%{opacity:0;transform:translateY(calc(46*var(--u))) rotate(7deg)}90%{opacity:0;transform:translateY(0)}97%,100%{opacity:1;transform:translateY(0)}}
-.xes-shackle{animation:xes-shackle 4.6s ease-out infinite}
-@keyframes xes-shackle{0%,47%{transform:translateY(0)}50%,100%{transform:translateY(calc(-5*var(--u)))}}
-.xes-key{animation:xes-key 4.6s ease-in-out infinite}
-@keyframes xes-key{0%,28%{opacity:0;transform:translate(calc(140*var(--u)),calc(8*var(--u))) rotate(-40deg)}31%{opacity:1;transform:translate(calc(126*var(--u)),calc(16*var(--u))) rotate(-30deg)}44%{opacity:1;transform:translate(calc(72*var(--u)),calc(67*var(--u))) rotate(0)}47%{opacity:1;transform:translate(calc(72*var(--u)),calc(67*var(--u))) scaleY(.25)}50%{opacity:1;transform:translate(calc(72*var(--u)),calc(67*var(--u))) scaleY(1)}56%,100%{opacity:0;transform:translate(calc(72*var(--u)),calc(90*var(--u)))}}
-.xes-fx{opacity:0;animation:xes-fx 4.6s ease-out infinite}
-@keyframes xes-fx{0%,54%{opacity:0}60%,84%{opacity:1}90%,100%{opacity:0}}
+.echo-keynote .echo-all{animation:xkn-body 5s ease-in-out infinite}
+@keyframes xkn-body{0%,100%{transform:translateY(0)}16%{transform:translateY(calc(-1.8*var(--u)))}32%{transform:translateY(0)}38%{transform:translateY(calc(1.2*var(--u))) scaleY(.97)}44%{transform:translateY(calc(-5*var(--u))) scaleY(1.02)}52%{transform:translateY(0) scaleY(1)}68%{transform:translateY(calc(-1.8*var(--u)))}84%{transform:translateY(0)}}
+.echo-keynote .echo-shadow{animation:xkn-shadow 5s ease-in-out infinite}
+.echo-keynote .echo-fin-l,.echo-keynote .echo-fin-r{fill:#1f1d25;stroke:#55505f;stroke-width:calc(.8*var(--u))}
+@keyframes xkn-shadow{0%,38%,52%,100%{transform:scale(1)}44%{transform:scale(.8)}}
+.xkn-st{opacity:0;animation:xkn-st 2.5s ease-out infinite}
+@keyframes xkn-st{0%{opacity:0;transform:translateY(calc(3*var(--u))) scaleY(.6)}30%{opacity:.55}100%{opacity:0;transform:translateY(calc(-9*var(--u))) scaleY(1.15)}}
+.xkn-led{animation:xkn-led 1.2s steps(1) infinite}
+@keyframes xkn-led{0%{opacity:1}50%{opacity:.2}}
+.xkn-f{opacity:0;animation:xkn-f 5s ease-out infinite}circle.xkn-f{animation-name:xkn-fc}.xkn-f2{animation-delay:.3s}.xkn-f3{animation-delay:.55s}
+@keyframes xkn-f{0%,40%{opacity:0;transform:scale(.3)}42%{opacity:1;transform:scale(1.15)}50%{opacity:0;transform:scale(.7)}100%{opacity:0;transform:scale(.7)}}
+@keyframes xkn-fc{0%,40%{opacity:0;transform:scale(.3)}42%{opacity:.4;transform:scale(1.2)}50%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
+.xkn-tw{opacity:0;animation:xkn-tw 5s ease-out infinite}.xkn-tw2{animation-delay:.2s}
+@keyframes xkn-tw{0%,44%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}60%{opacity:0;transform:scale(.4) rotate(90deg)}100%{opacity:0;transform:scale(.4)}}
+@media (prefers-reduced-motion:reduce){.xkn-f,.xkn-tw{animation:none}}
 .echo-wheel .echo-all{animation:xlr-run .44s ease-in-out infinite}
 @keyframes xlr-run{0%,50%,100%{transform:rotate(7deg) translateY(0)}25%,75%{transform:rotate(7deg) translateY(calc(-3.4*var(--u)))}}
 .echo-wheel .echo-fin-l{animation:echo-run-l .44s ease-in-out infinite}
@@ -2430,7 +2431,8 @@ html.paused .st-card{animation:none}
 .pt-legend{display:flex;flex-wrap:wrap;gap:calc(8*var(--u)) calc(18*var(--u));margin:0 0 calc(16*var(--u));align-items:center}
 .pt-main{display:grid;grid-template-columns:minmax(0,1fr) min(calc(300*var(--u)),30%);gap:calc(24*var(--u));align-items:start}
 .pt-grid{display:grid;gap:calc(8*var(--u))}
-.pt-row{display:grid;grid-template-columns:min(calc(112*var(--u)),15%) repeat(7,minmax(0,1fr));gap:calc(8*var(--u))}
+.pt-row{display:grid;grid-template-columns:min(calc(112*var(--u)),15%) minmax(0,1fr);gap:calc(8*var(--u))}
+.pt-els{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(8*var(--u));align-content:start}
 .pt-per{display:grid;align-content:center;gap:calc(1*var(--u));padding-right:calc(8*var(--u));border-right:calc(2*var(--u)) solid var(--bc)}
 .pt-per b{font-family:var(--display);font-weight:900;font-size:calc(28*var(--u));line-height:1;color:var(--bc)}
 .pt-per span{font-weight:800;font-size:calc(14*var(--u));letter-spacing:.1em;text-transform:uppercase;color:var(--bc)}
@@ -2446,7 +2448,6 @@ html.paused .st-card{animation:none}
 .pt-gap b{color:var(--faint)}
 .pt-gap.probe{--bin:var(--amber);border-color:var(--amber)}.pt-gap.probe b{color:var(--amber);animation:bd-pulse 1.6s ease-in-out infinite}
 .pt-xk{margin:calc(14*var(--u)) 0 0 calc(120*var(--u));font-size:calc(12.5*var(--u));font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.pt-row.x .pt-per+.pt-el{grid-column-start:3}
 .pt-card{position:sticky;top:calc(12*var(--u));display:grid;gap:calc(8*var(--u));justify-items:start;padding:calc(16*var(--u)) calc(18*var(--u)) calc(18*var(--u));background:var(--ink-2);border:calc(1*var(--u)) solid var(--rule);border-top:calc(3*var(--u)) solid var(--bin);border-radius:calc(3*var(--u))}
 .pt-big{width:calc(150*var(--u));aspect-ratio:1;display:grid;grid-template-rows:auto 1fr auto;padding:calc(8*var(--u)) calc(10*var(--u));background:color-mix(in srgb,var(--bin) 16%,var(--ink));border:calc(2*var(--u)) solid var(--bin);border-radius:calc(4*var(--u))}
 .pt-big i{font-style:normal;font-weight:700;font-size:calc(15*var(--u));color:var(--dim)}
@@ -2504,8 +2505,8 @@ a.fd-row:hover,a.fd-row:focus-visible{background:#0c1624;outline:0}
 @media (max-width:980px){.pt-head,.fd-head{grid-template-columns:1fr}.pt-main{grid-template-columns:1fr}.pt-card{position:static}.fd-clock{justify-items:start}}
 @media (max-width:700px){
   .pt,.fd{padding:calc(20*var(--u)) calc(12*var(--u))}
-  .pt-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(6*var(--u))}.pt-per{grid-column:1/-1;display:flex;align-items:baseline;gap:calc(8*var(--u));border-right:0;border-bottom:calc(2*var(--u)) solid var(--bc);padding:0 0 calc(4*var(--u))}.pt-per b{font-size:calc(22*var(--u))}
-  .pt-row.x .pt-per+.pt-el{grid-column-start:auto}.pt-xk{margin:calc(10*var(--u)) 0 0}
+  .pt-row{grid-template-columns:minmax(0,1fr);gap:calc(6*var(--u))}.pt-els{grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(6*var(--u))}.pt-per{display:flex;align-items:baseline;gap:calc(8*var(--u));border-right:0;border-bottom:calc(2*var(--u)) solid var(--bc);padding:0 0 calc(4*var(--u))}.pt-per b{font-size:calc(22*var(--u))}
+  .pt-xk{margin:calc(10*var(--u)) 0 0}
   .pt-el{padding:calc(4*var(--u)) calc(5*var(--u)) calc(5*var(--u))}.pt-el b{font-size:min(calc(28*var(--u)),70cqi)}.pt-el i{font-size:min(calc(11*var(--u)),22cqi)}.pt-el span{font-size:min(calc(10.5*var(--u)),15cqi)}
   .pt-big{width:calc(110*var(--u))}.pt-big b{font-size:calc(54*var(--u))}
   .fd-board{padding:calc(4*var(--u)) calc(8*var(--u))}.fd-cols{display:none}.fd-row{grid-template-columns:calc(40*var(--u)) minmax(0,1fr);gap:calc(4*var(--u)) calc(10*var(--u));padding:calc(8*var(--u)) calc(2*var(--u))}.fd-st{grid-column:2}.fd-gate small{display:none}
@@ -6924,7 +6925,7 @@ const ALL_THESES = [
     wrong: "OpenAI’s AMD gigawatt slips, Meta’s TPUs stay a pilot, and the next frontier model trains only on Nvidia because nothing else keeps up. Then the moat held even at the top.",
     note: "Not investment advice. The 44% is The Information’s count from Nvidia’s filings; the switching cost on the slide is illustrative.",
     receipts: [["Leo Jiang, “Who’s Making Trillions Off the AI Boom?”", SRC.leoVid], ["The Information, via Herald Corp: Nvidia’s top three customers at 44% of sales", SRC.nvTop3], ["SemiAnalysis: TPUv7 and the Anthropic deal", SRC.tpuV7], ["VentureBeat: Gemini 3 and Claude Opus 4.5 trained on TPUs", SRC.vbTpu], ["SiliconANGLE: Meta to rent Google TPUs (Feb 2026)", SRC.metaTpu], ["Reuters, via Free Malaysia Today: Meta’s AMD and Google deals", SRC.metaAmd], ["OpenAI and AMD: 6 gigawatts, the first in 2H 2026", SRC.oaAmd], ["AIM: Jensen Huang on TPU growth", SRC.tpuAnt], ["AIM: Anthropic’s TPU and compiler engineers", SRC.tpuEng], ["AMD’s GEAK kernel agents", SRC.geak], ["MaxKernel: agentic kernel generation for TPUs", SRC.maxKernel], ["Wccftech: Claude Code ports a CUDA backend to ROCm", SRC.ccRocm]],
-    viz: "cuda", echo: { pose: "escape", acc: "escape", name: "Escape Artist" }
+    viz: "cuda", echo: { pose: "keynote", acc: "keynote", name: "Keynote Chef" }
   },
   {
     id: "circular", die: [-8, 3], stance: "push",
@@ -7469,13 +7470,29 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
     accExtra = `<g class="xlc-dot"><circle r="10" fill="#ff6b6b" opacity=".14"/><circle r="5.6" fill="#ff6b6b" opacity=".4"/><circle r="2.8" fill="#ffe1e1"/></g>` +
       `<text class="xlc-q" x="84" y="2" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="17" font-weight="900" fill="#d4e3f0">?</text>` +
       `<g class="xlc-fx" stroke="#d4e3f0" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"><path d="M-6 66 h10 M-10 78 h12 M-4 90 h8"/></g>`;
-  } else if (acc === "escape") {
-    const chain = d => `<path d="${d}" stroke="#4a5b6e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#b8c7d6" stroke-width="3.4" stroke-dasharray="4.2 2.2" fill="none"/>`;
-    accIn = `<path d="M32 4 V-15 H68 V4 Z" fill="#2b2142" stroke="#9b83ff" stroke-width="1.2"/><rect x="32" y="-4.5" width="36" height="5.5" fill="#3fd6c8"/><path d="M36 -12 V-6" stroke="#fff" stroke-opacity=".25" stroke-width="2.4" stroke-linecap="round"/><path d="M18 4 H82" stroke="#2b2142" stroke-width="4.4" stroke-linecap="round"/><path d="M18 4 H82" stroke="#9b83ff" stroke-width="1" stroke-linecap="round" stroke-opacity=".7"/>` +
-      `<g class="xes-chains">${chain("M-2 40 Q50 54 102 40")}${chain("M-2 74 Q50 88 102 74")}${chain("M8 30 L92 86")}` +
-      `<g class="xes-lock"><path class="xes-shackle" d="M44 60 V54 a6 6 0 0 1 12 0 V60" fill="none" stroke="#9fb3c4" stroke-width="3" stroke-linecap="round"/><rect x="40" y="59" width="20" height="16" rx="3" fill="#1b2d22" stroke="#76b900" stroke-width="1.2"/><text x="50" y="69.6" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="6.4" font-weight="900" fill="#76b900">CUDA</text><circle cx="50" cy="72" r="1.2" fill="#76b900"/></g></g>`;
-    accExtra = `<g class="xes-key"><circle cx="0" cy="0" r="6" fill="none" stroke="#6aa8ff" stroke-width="2.6"/><text x="0" y="2" text-anchor="middle" font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="4.4" font-weight="900" fill="#6aa8ff">TPU</text><path d="M-6 0 H-22 M-17 0 v4 M-13 0 v3" stroke="#6aa8ff" stroke-width="2.4" stroke-linecap="round"/></g>` +
-      `<g class="xes-fx">${spark(-6, 6, .8, "#8de8df", 0)}${spark(108, 10, .7, "#fff", .3)}${spark(104, 70, .55, "#6aa8ff", .6)}${spark(-8, 64, .5, "#fff", .9)}</g>`;
+  } else if (acc === "keynote") {
+    const X = (x, s) => +(s < 0 ? x : 100 - x).toFixed(2);
+    const half = s => `<path d="M${X(39.5, s)} 48.6 C${X(31, s)} 49.4 ${X(20, s)} 48 ${X(12, s)} 44.6 C${X(9, s)} 43.4 ${X(7, s)} 42.4 ${X(5.1, s)} 41.6 L${X(5.5, s)} 84.4 C${X(5.7, s)} 92.8 ${X(19, s)} 96.6 ${X(36.6, s)} 97.4 Z" fill="url(#${k}${s < 0 ? "jl" : "jr"})" stroke="#55505f" stroke-width=".8" stroke-linejoin="round"/>` +
+      `<path d="M${X(9.8, s)} 50 C${X(8.2, s)} 60 ${X(8.2, s)} 72 ${X(9.4, s)} 84" stroke="#fff" stroke-opacity=".14" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M${X(14, s)} 46.8 C${X(20, s)} 49.6 ${X(28, s)} 50.8 ${X(34, s)} 51" stroke="#fff" stroke-opacity=".22" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M${X(15.6, s)} 50 C${X(14.6, s)} 62 ${X(14.6, s)} 76 ${X(16, s)} 93" stroke="#0a090d" stroke-opacity=".6" stroke-width=".7" fill="none"/>` +
+      `<path d="M${X(39.6, s)} 48.5 L${X(24.6, s)} 47.6 L${X(28.4, s)} 52.4 L${X(26.4, s)} 53.6 L${X(37.9, s)} 66 Z" fill="#302d38" stroke="#0a090d" stroke-width=".7" stroke-linejoin="round"/><path d="M${X(26.8, s)} 54 L${X(37, s)} 64.8 M${X(25.6, s)} 48.4 L${X(38.4, s)} 49.2" stroke="#fff" stroke-opacity=".2" stroke-width=".8"/><circle cx="${X(29.6, s)}" cy="55.8" r=".85" fill="#cfd5de"/>`;
+    const sleeve = s => `<path d="M${X(3.4, s)} 46 C${X(1.6, s)} 56 ${X(1.4, s)} 66 ${X(2.6, s)} 74" stroke="#fff" stroke-opacity=".24" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+    const zip = d => `<path d="${d}" stroke="#c3cad5" stroke-width="1.1" stroke-dasharray=".8 .7" fill="none"/>`;
+    const om = (x, y, r) => `<g transform="rotate(${r} ${x} ${y})"><rect x="${x - 6}" y="${y - 7}" width="12" height="15" rx="5.6" fill="#76b900" stroke="#3d6200" stroke-width=".8"/><path d="M${x - 5.6} ${y - 1} h11.2 M${x - 5.6} ${y + 3.4} h11.2 M${x - 2} ${y - 6} v13 M${x + 2} ${y - 6} v13" stroke="#4f7f00" stroke-width=".55" stroke-dasharray="1 .9"/><rect x="${x - 6.6}" y="${y - 9.4}" width="13.2" height="4" rx="1.8" fill="#eef7dc" stroke="#3d6200" stroke-width=".6"/></g>`;
+    const stops = `<stop offset="0" stop-color="#100f14"/><stop offset=".2" stop-color="#232129"/><stop offset=".45" stop-color="#3b3845"/><stop offset=".7" stop-color="#25232c"/><stop offset="1" stop-color="#1b1a21"/>`;
+    accDefs = `<radialGradient id="${k}fl"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
+      `<linearGradient id="${k}jl" x1="0" y1="0" x2="1" y2="0">${stops}</linearGradient><linearGradient id="${k}jr" x1="1" y1="0" x2="0" y2="0">${stops}</linearGradient>`;
+    accIn = half(-1) + half(1) + zip("M39.1 67 L36.9 96") + `<rect x="37.7" y="65.6" width="2.4" height="4.4" rx=".8" fill="#e3e8ee"/>` + zip("M62 57.6 L73.6 55") +
+      [0, 1, 2].map(i => `<path class="xkn-st" style="transform-origin:${34 + i * 16}px 64px;animation-delay:${(-i * .83).toFixed(2)}s" d="M${34 + i * 16} 64 c-3 -4 3 -7 0 -11 c-3 -4 3 -7 0 -11" stroke="#a9b6c8" stroke-width="2" fill="none" stroke-linecap="round"/>`).join("") +
+      `<path d="M3 77.6 H97 L99.6 83 H.4 Z" fill="#cfd6df" stroke="#7f8b99" stroke-width=".8" stroke-linejoin="round"/><rect x=".4" y="83" width="99.2" height="2.6" rx="1" fill="#9aa6b4"/>` +
+      `<path d="M19 75.6 H81 L83 80.6 H17 Z" fill="#2a6b33" stroke="#0d2e14" stroke-width=".7" stroke-linejoin="round"/>` +
+      [22, 36, 50, 64].map(x => `<rect x="${x}" y="66" width="12" height="11.4" rx="1" fill="#c3cad5" stroke="#6f7b8a" stroke-width=".7"/><rect x="${x}" y="66" width="12" height="2.2" rx="1" fill="#eef2f6"/><path d="M${x + 2.4} 68.6 V76.6 M${x + 4.8} 68.6 V76.6 M${x + 7.2} 68.6 V76.6 M${x + 9.6} 68.6 V76.6" stroke="#8a95a4" stroke-width=".6"/>`).join("") +
+      `<circle class="xkn-led" cx="79.4" cy="78.6" r=".95" fill="#9be22d"/>` +
+      `<g class="echo-hand-l">${sleeve(-1)}${om(5, 80, 8)}</g><g class="echo-hand-r">${sleeve(1)}${om(95, 80, -8)}</g>`;
+    const star = (x, y, s, c) => `<path class="${c}" style="transform-origin:${x}px ${y}px" d="M${x} ${y - 5 * s} C${x + .7 * s} ${y - .7 * s} ${x + .7 * s} ${y - .7 * s} ${x + 5 * s} ${y} C${x + .7 * s} ${y + .7 * s} ${x + .7 * s} ${y + .7 * s} ${x} ${y + 5 * s} C${x - .7 * s} ${y + .7 * s} ${x - .7 * s} ${y + .7 * s} ${x - 5 * s} ${y} C${x - .7 * s} ${y - .7 * s} ${x - .7 * s} ${y - .7 * s} ${x} ${y - 5 * s} Z" fill="#fff"/>`;
+    accExtra = `<circle class="xkn-f xkn-f1" style="transform-origin:-6px 6px" cx="-6" cy="6" r="9.8" fill="url(#${k}fl)"/>${star(-6, 6, 1.5, "xkn-f xkn-f1")}` +
+      `<circle class="xkn-f xkn-f2" style="transform-origin:107px -6px" cx="107" cy="-6" r="8.4" fill="url(#${k}fl)"/>${star(107, -6, 1.3, "xkn-f xkn-f2")}` +
+      `<circle class="xkn-f xkn-f3" style="transform-origin:108px 40px" cx="108" cy="40" r="7" fill="url(#${k}fl)"/>${star(108, 40, 1.1, "xkn-f xkn-f3")}` +
+      star(18, 62, .7, "xkn-tw xkn-tw1") + star(84, 64, .6, "xkn-tw xkn-tw2");
   } else if (acc === "wheel") {
     const R = 61, cx = 50, cy = 51;
     const rungs = Array.from({ length: 24 }, (_, i) => { const a = i / 24 * Math.PI * 2; return `M${(cx + Math.cos(a) * (R - 5)).toFixed(1)} ${(cy + Math.sin(a) * (R - 5)).toFixed(1)} L${(cx + Math.cos(a) * R).toFixed(1)} ${(cy + Math.sin(a) * R).toFixed(1)}`; }).join(" ");
@@ -7607,7 +7624,7 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
       `<g class="echo-hand-l"><path d="M2 56 Q-10 50 -8 40" stroke="#c79a5b" stroke-width="1.2" fill="none" stroke-dasharray="1.6 1.2"/><circle cx="2" cy="68" r="10" fill="#f3ead2" stroke="#c79a5b" stroke-width="2"/><rect x="0" y="55" width="4" height="3.4" rx="1" fill="#c79a5b"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `<path d="M2 ${60.6} V${i % 3 ? 61.6 : 62.6}" transform="rotate(${i * 30} 2 68)" stroke="#9c7440" stroke-width=".8"/>`).join("")}<g class="xck-hand"><path d="M2 68 V61.2" stroke="#2b2142" stroke-width="1.3" stroke-linecap="round"/></g><path d="M2 68 L6 70" stroke="#2b2142" stroke-width="1.1" stroke-linecap="round"/><circle cx="2" cy="68" r="1" fill="#2b2142"/>${mitt(3, 80, 20)}</g>` +
       `<g class="echo-hand-r"><g class="xck-glass"><rect x="91" y="52" width="16" height="2.6" rx="1" fill="#c79a5b"/><rect x="91" y="76" width="16" height="2.6" rx="1" fill="#c79a5b"/><path d="M93 54.6 Q99 64 93 76 M105 54.6 Q99 64 105 76" stroke="#d4e3f0" stroke-width="1.2" fill="#a6e9ff" fill-opacity=".18"/><path d="M95 58 Q99 63 103 58 Z" fill="#ffc566"/><path d="M96 75.5 Q99 70 102 75.5 Z" fill="#ffc566"/></g>${mitt(95.5, 76)}</g>`;
   }
-  if (acc === "payday" || acc === "escape" || acc === "stamp" || acc === "hurdle" || acc === "assemble" || acc === "book") {
+  if (acc === "payday" || acc === "stamp" || acc === "hurdle" || acc === "assemble" || acc === "book") {
     accDefs += `<clipPath id="${k}cl"><rect x="-16" y="-22" width="132" height="138"/></clipPath>`;
     accExtra = `<g clip-path="url(#${k}cl)">${accExtra}</g>`;
   }
@@ -14029,7 +14046,7 @@ function boardTable() {
   const tile = t => { const b = BINS[t.stance] || BINS.original, n = THESES.indexOf(t) + 1;
     return `<button type="button" class="pt-el${t === newest ? " new" : ""}" data-id="${t.id}" data-s="${t.stance}" style="--bin:${b.css}" aria-label="No. ${n}, ${tdr(t)[0]}"><i>${n}</i><b>${S[t.id]}</b><span>${t.short}</span></button>`; };
   const gap = `<div class="pt-el pt-gap" aria-hidden="true"><i>${N + 1}+</i><b>?</b><span>not discovered yet</span></div>`;
-  const row = (L, x) => `<div class="pt-row${x ? " x" : ""}" style="--bc:${LAYC[L.k]}"><div class="pt-per"><b>${L.k === "S" || L.k === "F" ? "◆" : L.k}</b><span>${L.n}</span><small>${L.s}</small></div>${layerTs(L.k).map(tile).join("")}${gap}</div>`;
+  const row = (L, x) => `<div class="pt-row${x ? " x" : ""}" style="--bc:${LAYC[L.k]}"><div class="pt-per"><b>${L.k === "S" || L.k === "F" ? "◆" : L.k}</b><span>${L.n}</span><small>${L.s}</small></div><div class="pt-els">${layerTs(L.k).map(tile).join("")}${gap}</div></div>`;
   const inner = `<header class="pt-head">
       <div><p class="fp-k">TL;DR · the periodic table of my theses</p><h2 class="fp-title">The AI stack, bottom up</h2>
         <p class="fp-sub">Every thesis is an element, numbered in the order I published it. Each row is a layer of the stack, top to bottom: who uses AI, the brain, where it runs, what it runs on, what it eats. Pick an element.</p></div>

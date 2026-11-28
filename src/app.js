@@ -985,7 +985,7 @@ const ALL_THESES = [
     wrong: "OpenAI’s AMD gigawatt slips, Meta’s TPUs stay a pilot, and the next frontier model trains only on Nvidia because nothing else keeps up. Then the moat held even at the top.",
     note: "Not investment advice. The 44% is The Information’s count from Nvidia’s filings; the switching cost on the slide is illustrative.",
     receipts: [["Leo Jiang, “Who’s Making Trillions Off the AI Boom?”", SRC.leoVid], ["The Information, via Herald Corp: Nvidia’s top three customers at 44% of sales", SRC.nvTop3], ["SemiAnalysis: TPUv7 and the Anthropic deal", SRC.tpuV7], ["VentureBeat: Gemini 3 and Claude Opus 4.5 trained on TPUs", SRC.vbTpu], ["SiliconANGLE: Meta to rent Google TPUs (Feb 2026)", SRC.metaTpu], ["Reuters, via Free Malaysia Today: Meta’s AMD and Google deals", SRC.metaAmd], ["OpenAI and AMD: 6 gigawatts, the first in 2H 2026", SRC.oaAmd], ["AIM: Jensen Huang on TPU growth", SRC.tpuAnt], ["AIM: Anthropic’s TPU and compiler engineers", SRC.tpuEng], ["AMD’s GEAK kernel agents", SRC.geak], ["MaxKernel: agentic kernel generation for TPUs", SRC.maxKernel], ["Wccftech: Claude Code ports a CUDA backend to ROCm", SRC.ccRocm]],
-    viz: "cuda", echo: { pose: "escape", acc: "escape", name: "Escape Artist" }
+    viz: "cuda", echo: { pose: "keynote", acc: "keynote", name: "Keynote Chef" }
   },
   {
     id: "circular", die: [-8, 3], stance: "push",
@@ -1583,14 +1583,32 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
     accExtra = `<g class="xlc-dot"><circle r="10" fill="#ff6b6b" opacity=".14"/><circle r="5.6" fill="#ff6b6b" opacity=".4"/><circle r="2.8" fill="#ffe1e1"/></g>` +
       `<text class="xlc-q" x="84" y="2" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="17" font-weight="900" fill="#d4e3f0">?</text>` +
       `<g class="xlc-fx" stroke="#d4e3f0" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"><path d="M-6 66 h10 M-10 78 h12 M-4 90 h8"/></g>`;
-  } else if (acc === "escape") {
-    // Escape artist: chained up under a CUDA padlock; wriggles until a TPU key flies in, the chains drop, and it's ta-da
-    const chain = d => `<path d="${d}" stroke="#4a5b6e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#b8c7d6" stroke-width="3.4" stroke-dasharray="4.2 2.2" fill="none"/>`;
-    accIn = `<path d="M32 4 V-15 H68 V4 Z" fill="#2b2142" stroke="#9b83ff" stroke-width="1.2"/><rect x="32" y="-4.5" width="36" height="5.5" fill="#3fd6c8"/><path d="M36 -12 V-6" stroke="#fff" stroke-opacity=".25" stroke-width="2.4" stroke-linecap="round"/><path d="M18 4 H82" stroke="#2b2142" stroke-width="4.4" stroke-linecap="round"/><path d="M18 4 H82" stroke="#9b83ff" stroke-width="1" stroke-linecap="round" stroke-opacity=".7"/>` +
-      `<g class="xes-chains">${chain("M-2 40 Q50 54 102 40")}${chain("M-2 74 Q50 88 102 74")}${chain("M8 30 L92 86")}` +
-      `<g class="xes-lock"><path class="xes-shackle" d="M44 60 V54 a6 6 0 0 1 12 0 V60" fill="none" stroke="#9fb3c4" stroke-width="3" stroke-linecap="round"/><rect x="40" y="59" width="20" height="16" rx="3" fill="#1b2d22" stroke="#76b900" stroke-width="1.2"/><text x="50" y="69.6" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="6.4" font-weight="900" fill="#76b900">CUDA</text><circle cx="50" cy="72" r="1.2" fill="#76b900"/></g></g>`;
-    accExtra = `<g class="xes-key"><circle cx="0" cy="0" r="6" fill="none" stroke="#6aa8ff" stroke-width="2.6"/><text x="0" y="2" text-anchor="middle" font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="4.4" font-weight="900" fill="#6aa8ff">TPU</text><path d="M-6 0 H-22 M-17 0 v4 M-13 0 v3" stroke="#6aa8ff" stroke-width="2.4" stroke-linecap="round"/></g>` +
-      `<g class="xes-fx">${spark(-6, 6, .8, "#8de8df", 0)}${spark(108, 10, .7, "#fff", .3)}${spark(104, 70, .55, "#6aa8ff", .6)}${spark(-8, 64, .5, "#fff", .9)}</g>`;
+  } else if (acc === "keynote") {
+    // Keynote chef: a black leather jacket worn open, green oven mitts and a sheet pan of GPUs fresh out of the oven (the 2020
+    // teaser where a DGX A100 came out of a kitchen oven). Steam rises, cameras flash, and Echo does a little ta-da.
+    // The jacket follows Echo's outline and the fins are drawn as leather sleeves (see .echo-keynote in the CSS).
+    const X = (x, s) => +(s < 0 ? x : 100 - x).toFixed(2);
+    const half = s => `<path d="M${X(39.5, s)} 48.6 C${X(31, s)} 49.4 ${X(20, s)} 48 ${X(12, s)} 44.6 C${X(9, s)} 43.4 ${X(7, s)} 42.4 ${X(5.1, s)} 41.6 L${X(5.5, s)} 84.4 C${X(5.7, s)} 92.8 ${X(19, s)} 96.6 ${X(36.6, s)} 97.4 Z" fill="url(#${k}${s < 0 ? "jl" : "jr"})" stroke="#55505f" stroke-width=".8" stroke-linejoin="round"/>` +
+      `<path d="M${X(9.8, s)} 50 C${X(8.2, s)} 60 ${X(8.2, s)} 72 ${X(9.4, s)} 84" stroke="#fff" stroke-opacity=".14" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M${X(14, s)} 46.8 C${X(20, s)} 49.6 ${X(28, s)} 50.8 ${X(34, s)} 51" stroke="#fff" stroke-opacity=".22" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M${X(15.6, s)} 50 C${X(14.6, s)} 62 ${X(14.6, s)} 76 ${X(16, s)} 93" stroke="#0a090d" stroke-opacity=".6" stroke-width=".7" fill="none"/>` +
+      `<path d="M${X(39.6, s)} 48.5 L${X(24.6, s)} 47.6 L${X(28.4, s)} 52.4 L${X(26.4, s)} 53.6 L${X(37.9, s)} 66 Z" fill="#302d38" stroke="#0a090d" stroke-width=".7" stroke-linejoin="round"/><path d="M${X(26.8, s)} 54 L${X(37, s)} 64.8 M${X(25.6, s)} 48.4 L${X(38.4, s)} 49.2" stroke="#fff" stroke-opacity=".2" stroke-width=".8"/><circle cx="${X(29.6, s)}" cy="55.8" r=".85" fill="#cfd5de"/>`;
+    const sleeve = s => `<path d="M${X(3.4, s)} 46 C${X(1.6, s)} 56 ${X(1.4, s)} 66 ${X(2.6, s)} 74" stroke="#fff" stroke-opacity=".24" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+    const zip = d => `<path d="${d}" stroke="#c3cad5" stroke-width="1.1" stroke-dasharray=".8 .7" fill="none"/>`;
+    const om = (x, y, r) => `<g transform="rotate(${r} ${x} ${y})"><rect x="${x - 6}" y="${y - 7}" width="12" height="15" rx="5.6" fill="#76b900" stroke="#3d6200" stroke-width=".8"/><path d="M${x - 5.6} ${y - 1} h11.2 M${x - 5.6} ${y + 3.4} h11.2 M${x - 2} ${y - 6} v13 M${x + 2} ${y - 6} v13" stroke="#4f7f00" stroke-width=".55" stroke-dasharray="1 .9"/><rect x="${x - 6.6}" y="${y - 9.4}" width="13.2" height="4" rx="1.8" fill="#eef7dc" stroke="#3d6200" stroke-width=".6"/></g>`;
+    const stops = `<stop offset="0" stop-color="#100f14"/><stop offset=".2" stop-color="#232129"/><stop offset=".45" stop-color="#3b3845"/><stop offset=".7" stop-color="#25232c"/><stop offset="1" stop-color="#1b1a21"/>`;
+    accDefs = `<radialGradient id="${k}fl"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
+      `<linearGradient id="${k}jl" x1="0" y1="0" x2="1" y2="0">${stops}</linearGradient><linearGradient id="${k}jr" x1="1" y1="0" x2="0" y2="0">${stops}</linearGradient>`;
+    accIn = half(-1) + half(1) + zip("M39.1 67 L36.9 96") + `<rect x="37.7" y="65.6" width="2.4" height="4.4" rx=".8" fill="#e3e8ee"/>` + zip("M62 57.6 L73.6 55") +
+      [0, 1, 2].map(i => `<path class="xkn-st" style="transform-origin:${34 + i * 16}px 64px;animation-delay:${(-i * .83).toFixed(2)}s" d="M${34 + i * 16} 64 c-3 -4 3 -7 0 -11 c-3 -4 3 -7 0 -11" stroke="#a9b6c8" stroke-width="2" fill="none" stroke-linecap="round"/>`).join("") +
+      `<path d="M3 77.6 H97 L99.6 83 H.4 Z" fill="#cfd6df" stroke="#7f8b99" stroke-width=".8" stroke-linejoin="round"/><rect x=".4" y="83" width="99.2" height="2.6" rx="1" fill="#9aa6b4"/>` +
+      `<path d="M19 75.6 H81 L83 80.6 H17 Z" fill="#2a6b33" stroke="#0d2e14" stroke-width=".7" stroke-linejoin="round"/>` +
+      [22, 36, 50, 64].map(x => `<rect x="${x}" y="66" width="12" height="11.4" rx="1" fill="#c3cad5" stroke="#6f7b8a" stroke-width=".7"/><rect x="${x}" y="66" width="12" height="2.2" rx="1" fill="#eef2f6"/><path d="M${x + 2.4} 68.6 V76.6 M${x + 4.8} 68.6 V76.6 M${x + 7.2} 68.6 V76.6 M${x + 9.6} 68.6 V76.6" stroke="#8a95a4" stroke-width=".6"/>`).join("") +
+      `<circle class="xkn-led" cx="79.4" cy="78.6" r=".95" fill="#9be22d"/>` +
+      `<g class="echo-hand-l">${sleeve(-1)}${om(5, 80, 8)}</g><g class="echo-hand-r">${sleeve(1)}${om(95, 80, -8)}</g>`;
+    const star = (x, y, s, c) => `<path class="${c}" style="transform-origin:${x}px ${y}px" d="M${x} ${y - 5 * s} C${x + .7 * s} ${y - .7 * s} ${x + .7 * s} ${y - .7 * s} ${x + 5 * s} ${y} C${x + .7 * s} ${y + .7 * s} ${x + .7 * s} ${y + .7 * s} ${x} ${y + 5 * s} C${x - .7 * s} ${y + .7 * s} ${x - .7 * s} ${y + .7 * s} ${x - 5 * s} ${y} C${x - .7 * s} ${y - .7 * s} ${x - .7 * s} ${y - .7 * s} ${x} ${y - 5 * s} Z" fill="#fff"/>`;
+    accExtra = `<circle class="xkn-f xkn-f1" style="transform-origin:-6px 6px" cx="-6" cy="6" r="9.8" fill="url(#${k}fl)"/>${star(-6, 6, 1.5, "xkn-f xkn-f1")}` +
+      `<circle class="xkn-f xkn-f2" style="transform-origin:107px -6px" cx="107" cy="-6" r="8.4" fill="url(#${k}fl)"/>${star(107, -6, 1.3, "xkn-f xkn-f2")}` +
+      `<circle class="xkn-f xkn-f3" style="transform-origin:108px 40px" cx="108" cy="40" r="7" fill="url(#${k}fl)"/>${star(108, 40, 1.1, "xkn-f xkn-f3")}` +
+      star(18, 62, .7, "xkn-tw xkn-tw1") + star(84, 64, .6, "xkn-tw xkn-tw2");
   } else if (acc === "wheel") {
     // Loop runner: runs in a hamster wheel while coins ride the rim around and around, and keeps glancing at the EXIT sign
     const R = 61, cx = 50, cy = 51;
@@ -1740,7 +1758,7 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
       `<g class="echo-hand-r"><g class="xck-glass"><rect x="91" y="52" width="16" height="2.6" rx="1" fill="#c79a5b"/><rect x="91" y="76" width="16" height="2.6" rx="1" fill="#c79a5b"/><path d="M93 54.6 Q99 64 93 76 M105 54.6 Q99 64 105 76" stroke="#d4e3f0" stroke-width="1.2" fill="#a6e9ff" fill-opacity=".18"/><path d="M95 58 Q99 63 103 58 Z" fill="#ffc566"/><path d="M96 75.5 Q99 70 102 75.5 Z" fill="#ffc566"/></g>${mitt(95.5, 76)}</g>`;
   }
   // scenes that slide props in from past the edge keep them inside the drawing
-  if (acc === "payday" || acc === "escape" || acc === "stamp" || acc === "hurdle" || acc === "assemble" || acc === "book") {
+  if (acc === "payday" || acc === "stamp" || acc === "hurdle" || acc === "assemble" || acc === "book") {
     accDefs += `<clipPath id="${k}cl"><rect x="-16" y="-22" width="132" height="138"/></clipPath>`;
     accExtra = `<g clip-path="url(#${k}cl)">${accExtra}</g>`;
   }
@@ -5122,7 +5140,7 @@ function boardTable() {
   const tile = t => { const b = BINS[t.stance] || BINS.original, n = THESES.indexOf(t) + 1;
     return `<button type="button" class="pt-el${t === newest ? " new" : ""}" data-id="${t.id}" data-s="${t.stance}" style="--bin:${b.css}" aria-label="No. ${n}, ${tdr(t)[0]}"><i>${n}</i><b>${S[t.id]}</b><span>${t.short}</span></button>`; };
   const gap = `<div class="pt-el pt-gap" aria-hidden="true"><i>${N + 1}+</i><b>?</b><span>not discovered yet</span></div>`;
-  const row = (L, x) => `<div class="pt-row${x ? " x" : ""}" style="--bc:${LAYC[L.k]}"><div class="pt-per"><b>${L.k === "S" || L.k === "F" ? "◆" : L.k}</b><span>${L.n}</span><small>${L.s}</small></div>${layerTs(L.k).map(tile).join("")}${gap}</div>`;
+  const row = (L, x) => `<div class="pt-row${x ? " x" : ""}" style="--bc:${LAYC[L.k]}"><div class="pt-per"><b>${L.k === "S" || L.k === "F" ? "◆" : L.k}</b><span>${L.n}</span><small>${L.s}</small></div><div class="pt-els">${layerTs(L.k).map(tile).join("")}${gap}</div></div>`;
   const inner = `<header class="pt-head">
       <div><p class="fp-k">TL;DR · the periodic table of my theses</p><h2 class="fp-title">The AI stack, bottom up</h2>
         <p class="fp-sub">Every thesis is an element, numbered in the order I published it. Each row is a layer of the stack, top to bottom: who uses AI, the brain, where it runs, what it runs on, what it eats. Pick an element.</p></div>
