@@ -1307,7 +1307,7 @@ const doodleVB = id => DOODLE_VB[id] || "0 0 120 100";
 
 const byId = Object.fromEntries(THESES.map(t => [t.id, t]));
 // The order the theses list shows them in. A thesis not named here (a new one) goes on top.
-const LIST_ORDER = ["cuda", "circular", "light", "saas", "terafab", "droids", "robots", "memory", "gpulife", "tokens", "silicon", "physical", "asic", "health", "neocloud", "molecules", "bloom", "ooms", "backend", "fleet", "factory", "bias", "builders", "paycheck", "contracts", "screentime", "openclaw", "heat", "moat", "quantum", "chipnames", "agent", "weights", "automate", "race"];
+const LIST_ORDER = ["asic", "light", "quantum", "silicon", "circular", "health", "robots", "droids", "terafab", "cuda", "saas", "memory", "gpulife", "tokens", "physical", "neocloud", "molecules", "bloom", "ooms", "backend", "fleet", "factory", "bias", "builders", "paycheck", "contracts", "screentime", "openclaw", "heat", "moat", "chipnames", "agent", "weights", "automate", "race"];
 const LISTED = [...THESES.filter(t => !LIST_ORDER.includes(t.id)), ...LIST_ORDER.map(id => byId[id]).filter(Boolean)];
 // Wiring: each thesis's closest neighbours, strongest first. The end of a thesis offers the first three.
 const WIRES = {
