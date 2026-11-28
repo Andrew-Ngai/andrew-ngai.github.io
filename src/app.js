@@ -223,6 +223,8 @@ const SRC = {
   gmac: "https://wardsauto.com/finance-insurance/auto-financing-changed-industry-and-society",
   lucent: "https://tomtunguz.com/nvidia_nortel_vendor_financing_comparison/",
   winstar: "https://www.eweek.com/news/vendor-financing-backfires/",
+  andLatent: "https://www.latent.space/p/pmarca",
+  andCheeky: "https://cheekypint.substack.com/p/marc-andreessen-and-charlie-songhurst",
   jioEkn: "https://www.ekn.se/en/magazine/digitalisation/record-deal-behind-record-time-5g-rollout-in-india/",
   jioFinn: "https://finnvera.fi/eng/finnvera/newsroom/news/finnvera-guarantees-nokias-5g-deliveries-for-a-large-order-from-indias-leading-telecom-operator-the",
   oaSubs: "https://aimagazine.com/news/openais-billion-users-us-852bn-valuation-and-stargate",
@@ -998,13 +1000,13 @@ const ALL_THESES = [
       <p>Underneath, the meter kept running. A one-year rental of an H100, a 2022 chip, rose almost 40% between October 2025 and March 2026. Anthropic booked $33.2 billion of revenue in the first nine months of 2026, up from $2.5 billion a year earlier, and went public this week.</p>`,
     takes: [
       ["Not new, and not a trick.", "Early American railroads often paid British iron makers for rails partly in railroad bonds. In 1919, GM set up its own lender, GMAC, so dealers could stock its cars and buyers could finance them, and car loans became normal. A supplier funding its customer is betting that the customer’s customers will show up, and it’s often the best-placed lender: it knows the gear and sees the demand first. Even the Congressional Research Service’s worried report makes that point."],
-      ["Telecom shows how the loop works, and where it breaks.", "An equipment maker lends a carrier the money for its gear, the carrier builds the network, and subscribers’ bills repay the loan. Around 2000, Lucent committed about $8.1 billion this way, roughly a quarter of its revenue, and Nortel and Cisco did the same on a smaller scale. It broke where borrowers had no subscribers yet: Winstar, which one finance professor gave “absolutely no chance of survival,” went bankrupt in 2001 after drawing on a $2 billion credit line from Lucent. The tool never left. In 2023 and 2024, Ericsson’s and Nokia’s 5G gear for India’s Reliance Jio came with about $3.6 billion of credit backed by Sweden’s and Finland’s export agencies, part of what Sweden’s agency calls the fastest 5G rollout anywhere."],
-      ["This loop has an exit, and it’s tightening in public.", "The end of this loop pays. Anthropic’s revenue grew more than 13-fold in a year, OpenAI has reported over 50 million paying subscribers, and the oldest chips in the loop rent for more, not less. Whenever a number looked too big, it shrank before anything broke: Nvidia’s $100 billion OpenAI letter of intent became a $30 billion equity check, and its proposed guarantee for OpenAI’s 10-gigawatt data center project fell from $250 billion to under $120 billion within three weeks, once investors asked what it was worth. Then Anthropic’s IPO brought in about $68 billion from public investors who sell it nothing, alongside $26 billion from partners including Google and Nvidia."]
+      ["Telecom shows how the loop works, and where it breaks.", "An equipment maker lends a carrier the money for its gear, the carrier builds the network, and subscribers’ bills repay the loan. Around 2000, Lucent committed about $8.1 billion this way, roughly a quarter of its revenue, and Nortel and Cisco did the same on a smaller scale. It broke where borrowers had no subscribers yet: Winstar, which one finance professor gave “absolutely no chance of survival,” went bankrupt in 2001 after drawing on a $2 billion credit line from Lucent. Marc Andreessen calls 2000 a telecom crash, not an internet one: a crash that big needs a credit bubble, and the debt sat with the carriers, whose overbuilt fiber took 15 years to fill and is “all in use today.” The tool never left. In 2023 and 2024, Ericsson’s and Nokia’s 5G gear for India’s Reliance Jio came with about $3.6 billion of credit backed by Sweden’s and Finland’s export agencies, part of what Sweden’s agency calls the fastest 5G rollout anywhere."],
+      ["This loop has an exit, and it’s tightening in public.", "The end of this loop pays, which is Andreessen’s case for why this isn’t 2000: the spenders are “the bluest chip of companies,” and money spent on running GPUs turns into revenue right away. Anthropic’s revenue grew more than 13-fold in a year, OpenAI has reported over 50 million paying subscribers, and the oldest chips in the loop rent for more, not less. Whenever a number looked too big, it shrank before anything broke: Nvidia’s $100 billion OpenAI letter of intent became a $30 billion equity check, and its proposed guarantee for OpenAI’s 10-gigawatt data center project fell from $250 billion to under $120 billion within three weeks, once investors asked what it was worth. Then Anthropic’s IPO brought in about $68 billion from public investors who sell it nothing, alongside $26 billion from partners including Google and Nvidia."]
     ],
     bet: `Separate the loop from the leverage. Back the businesses where outside money enters: products that people and companies pay for out of their own budgets, and suppliers that fund customers out of cash flow. Be wary of the borrowed middle, like a neocloud or project company whose debt only works if one customer’s contract does. It’s the same line as <a href="#builders">Back the builders</a>: busts break leverage, not the network.`,
     wrong: "The exit narrows: Anthropic’s and OpenAI’s revenue goes flat for two quarters while their compute commitments keep climbing, and rents for older chips start to fall. Then the loop has no way out, and it’s Lucent with bigger numbers.",
     note: "Not investment advice. The IMF’s $1.4 trillion is future revenue promised in the deals, not money invested.",
-    receipts: [["Congressional Research Service: The Role of Circular Finance in Funding AI Investment (Nov 2026)", SRC.crsCirc], ["TNW on the IMF’s Global Financial Stability Report (Oct 2026)", SRC.imfCirc], ["Reuters, via The Star: the chip slide and Nvidia’s financing deals", SRC.semisDown], ["SemiAnalysis: H100 one-year rentals up almost 40%", SRC.h100Rent], ["Calcalist: Anthropic’s nine-month revenue", SRC.ant9m], ["Fortune: Anthropic prices its IPO (Nov 18, 2026)", SRC.antIpo], ["Business Standard on the FT: Nvidia’s $30B in place of $100B", SRC.nvOai30], ["TNW on the WSJ: Nvidia halves its OpenAI guarantee", SRC.nvBackstop], ["Onmanorama on Reuters: Colette Kress and the financing deals", SRC.kress], ["American rails: bonds paid for British iron", SRC.rails], ["Ward’s Auto: a century of GM’s car loans", SRC.gmac], ["Tomasz Tunguz: Lucent, Nortel and Cisco’s vendor loans", SRC.lucent], ["eWeek (2001): Vendor financing backfires", SRC.winstar], ["EKN: the export credit behind Jio’s 5G with Ericsson", SRC.jioEkn], ["Finnvera: $1.5B guarantee for Nokia’s 5G deliveries to Jio", SRC.jioFinn], ["AI Magazine: OpenAI’s paying subscribers", SRC.oaSubs]],
+    receipts: [["Congressional Research Service: The Role of Circular Finance in Funding AI Investment (Nov 2026)", SRC.crsCirc], ["TNW on the IMF’s Global Financial Stability Report (Oct 2026)", SRC.imfCirc], ["Reuters, via The Star: the chip slide and Nvidia’s financing deals", SRC.semisDown], ["SemiAnalysis: H100 one-year rentals up almost 40%", SRC.h100Rent], ["Calcalist: Anthropic’s nine-month revenue", SRC.ant9m], ["Fortune: Anthropic prices its IPO (Nov 18, 2026)", SRC.antIpo], ["Business Standard on the FT: Nvidia’s $30B in place of $100B", SRC.nvOai30], ["TNW on the WSJ: Nvidia halves its OpenAI guarantee", SRC.nvBackstop], ["Onmanorama on Reuters: Colette Kress and the financing deals", SRC.kress], ["American rails: bonds paid for British iron", SRC.rails], ["Ward’s Auto: a century of GM’s car loans", SRC.gmac], ["Tomasz Tunguz: Lucent, Nortel and Cisco’s vendor loans", SRC.lucent], ["eWeek (2001): Vendor financing backfires", SRC.winstar], ["Cheeky Pint: Marc Andreessen on 2000 as a telecom credit bubble (Oct 2025)", SRC.andCheeky], ["Latent Space: Marc Andreessen on the fiber overbuild and today’s spenders (Apr 2026)", SRC.andLatent], ["EKN: the export credit behind Jio’s 5G with Ericsson", SRC.jioEkn], ["Finnvera: $1.5B guarantee for Nokia’s 5G deliveries to Jio", SRC.jioFinn], ["AI Magazine: OpenAI’s paying subscribers", SRC.oaSubs]],
     viz: "circular", echo: { pose: "wheel", acc: "wheel", name: "Loop Runner" }
   },
   {
@@ -1249,12 +1251,12 @@ const PROBES = [
   ...ALL_THESES.filter(t => t.probe && !t.draft).map(t => ({ ...t, hook: t.probeHook || t.hook, note: "" }))
 ];
 
-// featured theses in the hero: one number each, drawn as chips fresh off the line
+// featured theses in the hero: one number each, drawn as chips fresh off the line (h and tight: break the title earlier where the card's mascot needs room)
 const RECEIPTS = [
   { v: "17–150×", t: "The spread between making a million tokens and selling them. GPU-hours earn 20–30%.", id: "tokens", fresh: 1 },
-  { v: "391.8K", t: "GitHub stars in under a year. About 12% of audited skills were malicious.", id: "openclaw" },
-  { v: "22 TB/s", t: "Memory bandwidth per Rubin GPU, nearly 3× B300’s. Read the memory, not the name.", id: "chipnames", fresh: 1 },
-  { v: "50%+", t: "Of TSMC’s 2026 CoWoS packaging, reserved by Nvidia. Still ~20% short.", id: "backend" }
+  { v: "22 TB/s", t: "Memory bandwidth per Rubin GPU, nearly 3× B300’s. Read the memory, not the name.", id: "chipnames" },
+  { v: "44%", t: "Of Nvidia’s sales go to its top three customers. Buyers that size already build bridges off CUDA.", id: "cuda", h: "The CUDA moat | is deepest where | the money isn’t.", tight: 1, fresh: 1 },
+  { v: "~30×", t: "A terawatt of compute a year in orbit needs about 30× the chips the world makes next year.", id: "terafab" }
 ];
 
 // Marker doodles for the TL;DR whiteboard, one per thesis, each drawn in a 120 x 100 box.
@@ -1304,6 +1306,9 @@ const DOODLE_VB = {"weights": "0 0 120 109.4", "quantum": "0 0 120.4 110.5", "si
 const doodleVB = id => DOODLE_VB[id] || "0 0 120 100";
 
 const byId = Object.fromEntries(THESES.map(t => [t.id, t]));
+// The order the theses list shows them in. A thesis not named here (a new one) goes on top.
+const LIST_ORDER = ["cuda", "circular", "light", "saas", "terafab", "droids", "robots", "memory", "gpulife", "tokens", "silicon", "physical", "asic", "health", "neocloud", "molecules", "bloom", "ooms", "backend", "fleet", "factory", "bias", "builders", "paycheck", "contracts", "screentime", "openclaw", "heat", "moat", "quantum", "chipnames", "agent", "weights", "automate", "race"];
+const LISTED = [...THESES.filter(t => !LIST_ORDER.includes(t.id)), ...LIST_ORDER.map(id => byId[id]).filter(Boolean)];
 // Wiring: each thesis's closest neighbours, strongest first. The end of a thesis offers the first three.
 const WIRES = {
   terafab: ["memory", "backend", "moat", "asic"],
@@ -3861,7 +3866,7 @@ function renderHome() {
       <span class="feat-top"><span>Die ${dieLabel(t.die)}</span><span class="bin" style="--bin:${b.css}">${b.label}</span>${r.fresh ? `<span class="feat-new">New</span>` : ""}</span>
       <b class="feat-v">${r.v}</b>
       <span class="feat-t">${r.t}</span>
-      <span class="feat-title">${sentences(t.h2 || t.title)}</span>
+      <span class="feat-title${r.tight ? " tight" : ""}">${sentences(r.h || t.h2 || t.title)}</span>
       <span class="feat-go">Open thesis <i>→</i></span>
       <span class="feat-echo" aria-hidden="true">${echo(t.echo)}</span>
     </a></li>`;
@@ -4002,7 +4007,7 @@ function renderHome() {
   let spanRaf = 0;
   addEventListener("resize", () => { cancelAnimationFrame(spanRaf); spanRaf = requestAnimationFrame(fitSpan); });
 
-  $("#tlist").innerHTML = THESES.map(t => {
+  $("#tlist").innerHTML = LISTED.map(t => {
     const b = BINS[t.stance];
     return `<li><a class="t-item" href="#${t.id}" data-id="${t.id}" style="--bin:${b.css}"><span class="t-die">Die ${dieLabel(t.die)}${lastUpd(t) ? `<span class="t-upd"><span class="t-upd-k">Updated </span>${lastUpd(t).tag}</span>` : ""}</span><span class="t-title">${sentences(t.h2 || t.title)}</span><span class="t-hook">${t.hook}</span><span class="bin">${b.label}</span></a></li>`;
   }).join("") + PROBES.map((p, i) => `<li><div class="t-item probe" data-id="probe${i}" tabindex="0"><span class="t-die">Die ${dieLabel(p.die)}</span><span class="t-title">${p.title}</span><span class="t-hook">${p.hook}</span>${p.note ? `<span class="t-hook t-note">${p.note}</span>` : ""}<span class="bin probe">In probe</span></div></li>`).join("");
@@ -4289,12 +4294,22 @@ function buildMap() {
     el.addEventListener("focus", () => activate(id, true, "focus"));
     el.addEventListener("blur", () => activate(id, false));
   });
+  // Phones get no hover preview: a tap that lights a die first can leave the last thesis lit, and Safari may treat
+  // the tap as a hover instead of a click. Each row opens exactly the thesis it names, even if the address still has it.
+  const canHover = matchMedia("(hover: hover)").matches;
   $$(".t-item").forEach(el => {
     const id = el.dataset.id;
-    el.addEventListener("mouseenter", () => activate(id, true, "list"));
-    el.addEventListener("mouseleave", () => activate(id, false));
+    if (canHover) {
+      el.addEventListener("mouseenter", () => activate(id, true, "list"));
+      el.addEventListener("mouseleave", () => activate(id, false));
+    }
     el.addEventListener("focus", () => activate(id, true, "list"));
     el.addEventListener("blur", () => activate(id, false));
+    if (el.tagName === "A") el.addEventListener("click", e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (location.hash.slice(1) === id) route(); else location.hash = id;
+    });
   });
   let raf = 0;
   const follow = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (active) { drawLine(); showTag(active); } }); };
@@ -4421,8 +4436,8 @@ const SHARE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v1
 function memoHTML(t) {
   const b = BINS[t.stance];
   const u = lastUpd(t);
-  const idx = THESES.indexOf(t);
-  const next = THESES[(idx + 1) % THESES.length];
+  const idx = LISTED.indexOf(t);
+  const next = LISTED[(idx + 1) % LISTED.length];
   const wired = wiresOf(t.id).length;
   return `<div class="memo-head" style="--bin:${b.css}">
       <button class="btn memo-close" id="memoClose" type="button">Close</button>
@@ -4711,7 +4726,9 @@ function closeMemo(updateUrl) {
   if (updateUrl) {
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
   }
-  if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  // hand focus back for keyboard readers; on a touch screen it would leave the last thesis lit and holding the tap
+  if (lastFocus && document.contains(lastFocus) && !matchMedia("(hover: none) and (pointer: coarse)").matches) lastFocus.focus({ preventScroll: true });
+  else if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
 }
 
 /* ---------------------------------------------------------------- TL;DR: every thesis on one whiteboard */
