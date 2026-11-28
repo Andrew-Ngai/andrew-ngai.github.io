@@ -5331,19 +5331,20 @@ function closeBoard(updateUrl) {
 // so the theater doubles as a map from a thesis to where it shows up on screen.
 const FILMS = [
   {
-    id: "field-trip", title: "Echo’s Field Trip", short: "Field Trip", kind: "The feature", len: "2:43",
+    id: "field-trip", title: "Echo’s Field Trip", short: "Field Trip", kind: "The feature", len: "3:57",
     src: "media/echo-field-trip.mp4", poster: "media/echo-field-trip.webp", preview: "media/echo-field-trip-preview.mp4",
     tag: "What is one second of AI made of? Echo rides one answer all the way down.",
     log: "You ask a chatbot something, and a second later there’s an answer. Echo dives into that second and rides it down, floor by floor, from the group chat to the gas well.",
     stops: [
       [0, "The question", "Up top"],
       [9.6, "molecules", "Ground floor · power"], [16, "bloom"],
-      [21.8, "moat", "Chips"], [28, "heat"], [33.8, "chipnames"], [39.6, "memory"], [45.4, "backend"],
-      [51.6, "ooms", "Infra"], [57.8, "fleet"], [63.8, "neocloud"], [69.6, "gpulife"], [75.2, "tokens"], [81.2, "factory"],
-      [87.4, "automate", "The lab"], [93.6, "race"],
-      [99.6, "weights", "The vault"], [105.6, "silicon"], [111.4, "quantum"],
-      [117, "agent", "Top floor · apps"], [123.4, "openclaw"], [129.4, "saas"],
-      [135.4, "builders", "Step back"], [142.6, "screentime", "The campsite"]
+      [21.8, "terafab", "Chips"], [28.2, "moat"], [34.4, "heat"], [40.2, "chipnames"], [46, "memory"], [51.8, "backend"], [58, "asic"], [64.2, "cuda"],
+      [70.4, "ooms", "Infra"], [76.6, "light"], [82.8, "fleet"], [88.8, "neocloud"], [94.6, "gpulife"], [100.2, "tokens"], [106.2, "factory"],
+      [112.4, "automate", "The lab"], [118.6, "race"], [124.6, "bias"], [130.8, "physical"], [137, "robots"],
+      [143.4, "weights", "The vault"], [149.4, "silicon"], [155.2, "quantum"],
+      [160.8, "agent", "Apps"], [167.2, "openclaw"], [173.2, "droids"], [179.4, "saas"], [185.4, "health"],
+      [191.4, "paycheck", "Top floor · money"], [197.6, "contracts"], [203.8, "circular"],
+      [210, "builders", "Step back"], [217.2, "screentime", "The campsite"]
     ]
   },
   {
