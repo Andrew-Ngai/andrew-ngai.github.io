@@ -3375,9 +3375,534 @@ A["terafab-3a"] = { html: () => `<div class="k-col tf3">
   } };
 })();
 
+// Shared helpers for the newer visuals: an SVG builder, tweens, drags and captions. K, the kit above, is ready by the time they render.
+window.KX = (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  // make an SVG element, optionally appended to a parent
+  const S = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  // pointer position in an SVG's own units
+  const pt = (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const m = svg.getScreenCTM(); return m ? p.matrixTransform(m.inverse()) : { x: 0, y: 0 }; };
+  // drag in SVG units: fn(x, y, e)
+  function dragSVG(el, svg, fn, { start, end } = {}) {
+    let on = false;
+    el.addEventListener("pointerdown", e => { on = true; el.setPointerCapture(e.pointerId); start && start(e); const p = pt(svg, e); fn(p.x, p.y, e); e.preventDefault(); });
+    el.addEventListener("pointermove", e => { if (!on) return; const p = pt(svg, e); fn(p.x, p.y, e); });
+    const stop = e => { if (on) { on = false; end && end(e); } };
+    el.addEventListener("pointerup", stop); el.addEventListener("pointercancel", stop);
+    el.style.touchAction = "none"; el.style.cursor = "grab";
+  }
+  const E = {
+    lin: t => t, out: t => 1 - (1 - t) ** 3, in: t => t * t * t,
+    io: t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2,
+    back: t => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2,
+    bounce: t => { const n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + .75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + .9375; return n * (t -= 2.625 / d) * t + .984375; }
+  };
+  // a tween; resolves at the end. alive() lets a newer run stop an older one
+  function tween(dur, fn, ease = E.out, alive = () => true) {
+    return new Promise(res => {
+      if (K.paused()) { fn(1, 1); return res(); }
+      const t0 = performance.now();
+      const st = now => { if (!alive()) return res(); const k = Math.max(0, Math.min(1, (now - t0) / dur)); fn(ease(k), k); if (k < 1) requestAnimationFrame(st); else res(); };
+      requestAnimationFrame(st);
+    });
+  }
+  const wait = (ms, alive = () => true) => new Promise(r => setTimeout(r, K.paused() || !alive() ? 0 : ms));
+  // run a scripted sequence each time the slide opens; a newer run cancels the older one. fn(alive)
+  function story(fr, fn) {
+    let gen = 0;
+    const run = () => { const my = ++gen; fn(() => my === gen && fr.isConnected && K.active(fr)); };
+    K.onEnter(fr, run);
+    return { run, stop: () => gen++ };
+  }
+  const ping = (el, cls = "xk-pg") => { if (!el) return; el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); };
+  const $ = (fr, s) => fr.querySelector(s), $$ = (fr, s) => [...fr.querySelectorAll(s)];
+  // tap or Enter/Space
+  const tap = (el, fn) => { el.addEventListener("click", fn); el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(e); } }); };
+  const usd = (v, d = 0) => "$" + v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  // a point along a path element at fraction t
+  const along = (path, t) => { const L = path.getTotalLength(), p = path.getPointAtLength(Math.max(0, Math.min(1, t)) * L); return [p.x, p.y]; };
+  const cap = t => `<p class="cap">${t}</p>`;
+  const capLS = (l, s) => `<p class="cap"><span class="cap-l">${l}</span><span class="cap-s">${s}</span></p>`;
+  return { NS, S, pt, dragSVG, E, tween, wait, story, ping, $, $$, tap, usd, along, cap, capLS };
+})();
+
+// Trades went free. Now the fight is for your paycheck.
+(() => {
+const A = window.AX, { S, $, $$, tween, wait, story, ping, tap, E, capLS, dragSVG, pt } = KX;
+const USD = [100, 70, 40, 20, 17.5, 8.5, 4.95, 0];
+A["paycheck-1d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["paycheck-1a"].init || (() => {}))(fr, root);
+    const v = $(fr, ".pc1"), svg = $(fr, ".pc1 svg"), r = $(fr, "#pc1R"), rc = $(fr, ".pc1-rcpt");
+    // price trail above the slider
+    const X = i => 12 + i * 436 / 7, Y = u => 30 - Math.sqrt(Math.min(u, 100) / 100) * 26;
+    const d = USD.map((u, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(u).toFixed(1)}`).join(" ");
+    r.insertAdjacentHTML("beforebegin", `<div class="xpc1a-bar"><button type="button" class="k-b go" id="xpc1aGo">▶ Replay 50 years</button>
+      <svg viewBox="0 0 460 36" class="xpc1a-sp" aria-hidden="true"><path d="${d} V36 H12 Z" class="xpc1a-area"/><path d="${d}" class="xpc1a-ln"/>
+      ${USD.map((u, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(u).toFixed(1)}" r="2" class="xpc1a-pt"/>`).join("")}<circle r="5" class="xpc1a-dot" id="xpc1aDot"/></svg></div>`);
+    // the interest dial that takes the coins' place at Today
+    const C = 2 * Math.PI * 30;
+    svg.insertAdjacentHTML("beforeend", `<g class="xpc1a-pie"><circle cx="242" cy="150" r="30" fill="none" stroke="var(--rule)" stroke-width="9"/>
+      <circle cx="242" cy="150" r="30" fill="none" stroke="var(--amber)" stroke-width="9" stroke-dasharray="${(C * .29).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 242 150)" class="xpc1a-arc" style="--c:${(C * .29).toFixed(1)}"/>
+      <text x="242" y="157" text-anchor="middle" class="xpc1a-pct">29%</text><text x="242" y="198" text-anchor="middle" font-size="11" class="t-strong">of revenue is interest</text><text x="242" y="211" text-anchor="middle" font-size="10">Robinhood, Q3 2026</text></g><g id="xpc1aFall"></g>`);
+    const fall = $(fr, "#xpc1aFall"), dot = $(fr, "#xpc1aDot");
+    let prev = +(v.dataset.e || 0);
+    const onEra = () => {
+      const e = +(v.dataset.e || 0); if (e === prev) return;
+      const n0 = Math.round(USD[prev] / 5), n1 = Math.round(USD[e] / 5);
+      for (let i = n1; i < n0; i++) {
+        const g = S("g", { class: "xpc1a-coin" }, fall), y = 226 - i * 6;
+        S("ellipse", { cx: 242, cy: y, rx: 26, ry: 6.5, fill: "#e0b25a", stroke: "#b8862f", "stroke-width": .8 }, g);
+        const dx = (Math.random() - .5) * 150, rot = (Math.random() - .5) * 140, dl = (i - n1) * 30;
+        setTimeout(() => tween(900, (k, raw) => { g.setAttribute("transform", `translate(${(dx * raw).toFixed(1)} ${(raw * raw * (250 - y) - Math.sin(raw * Math.PI) * 24).toFixed(1)}) rotate(${(rot * raw).toFixed(1)} 242 ${y})`); g.setAttribute("opacity", (1 - raw * raw).toFixed(2)); }, E.lin).then(() => g.remove()), dl);
+      }
+      ping(rc, "xpc1a-pr"); ping($(fr, "#pc1Odo"), "xpc1a-odo");
+      prev = e;
+    };
+    new MutationObserver(onEra).observe(v, { attributes: true, attributeFilter: ["data-e"] });
+    let cx = X(prev);
+    K.raf(fr, () => { cx += (X(+(v.dataset.e || 0)) - cx) * .14; const i = Math.min(6, Math.floor((cx - 12) / (436 / 7))), f = (cx - X(i)) / (436 / 7); dot.setAttribute("cx", cx.toFixed(1)); dot.setAttribute("cy", (Y(USD[i]) + (Y(USD[i + 1]) - Y(USD[i])) * f).toFixed(1)); });
+    let gen = 0;
+    $(fr, "#xpc1aGo").addEventListener("click", async () => {
+      const my = ++gen;
+      for (let i = 0; i < 8; i++) { if (my !== gen || !K.active(fr)) return; r.value = i; r.dispatchEvent(new Event("input")); await wait(i ? 1000 : 600); }
+    });
+    r.addEventListener("pointerdown", () => gen++);
+  } };
+{ const h = A["paycheck-1d"].html; A["paycheck-1d"].html = inner => h(A["paycheck-1a"].html(inner)); }
+// payday plinko with liquid buckets, splashes, an opening envelope and a paycheck-elsewhere switch
+A["paycheck-2d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["paycheck-2a"].init || (() => {}))(fr, root);
+    const top = $(fr, ".pc2-top"), svg = $(fr, ".pc2 svg"), go = $(fr, "#pc2Go"), say = $(fr, "#pc2Say"), env = $(fr, ".pc2-env"), pc2 = $(fr, ".pc2");
+    top.insertAdjacentHTML("beforeend", `<div class="k-seg xpc2a-seg"><button type="button" class="k-b xpc2a-t" data-v="here">Paycheck here</button><button type="button" class="k-b xpc2a-t" data-v="away">Paycheck elsewhere</button></div>`);
+    const fx = S("g", { class: "xpc2a-fx" }), ws = [];
+    svg.insertBefore(fx, $(fr, "#pc2Coins"));
+    for (let k = 0; k < 5; k++) { const w = S("path", { class: "xpc2a-wave", fill: ["var(--amber)", "var(--beat)", "var(--violet)", "#9fe7ff", "var(--coral)"][k] }, fx); ws.push({ w, lvl: 0, tgt: 0 }); }
+    svg.insertAdjacentHTML("beforeend", `<g class="xpc2a-rival"><rect x="380" y="8" width="72" height="44" rx="8" fill="var(--ink-2)" stroke="var(--coral)"/><text x="416" y="27" text-anchor="middle" font-size="10.5" class="tc">another app</text><text x="416" y="42" text-anchor="middle" font-size="9.5" class="tf">gets the paycheck</text></g>`);
+    let mode = "here", ph = 0;
+    const drops = [];
+    K.tabs(fr, ".xpc2a-t", m => { mode = m; pc2.dataset.x = m; if (m === "away") say.innerHTML = "<b>Paycheck elsewhere:</b> nothing new lands, so the card, retirement and savings have to be sold one by one. Once the paycheck lands, Vlad says, the money is Robinhood’s to lose."; else say.innerHTML = "<b>14</b> Robinhood business lines now pass $100 million a year. Each gets easier to sell once the paycheck lands in the same app."; });
+    go.addEventListener("click", () => { ping(env, "xpc2a-pour"); }, true);
+    K.onEnter(fr, () => { const b = $(fr, '.xpc2a-t[data-v="here"]'); b && b.click(); });
+    K.loop(fr, n => { if (mode === "here" && n % 7 === 0) go.click(); }, 1000);
+    K.raf(fr, dt => {
+      ph += dt / 300;
+      ws.forEach((o, k) => {
+        const f = $(fr, "#pc2F" + k), h = +(f.getAttribute("height") || 0);
+        const tgt = mode === "away" ? Math.max(0, o.tgt - dt / 400) : h;
+        if (mode === "away") o.tgt = tgt; else { if (h > o.tgt + .5) { for (let j = 0; j < 4; j++) drops.push({ x: 60 + k * 84, y: 256 - o.lvl, vx: (Math.random() - .5) * 60, vy: -60 - Math.random() * 50, c: S("circle", { r: 1.8, fill: "#e8eef3" }, fx) }); } o.tgt = h; }
+        o.lvl += (o.tgt - o.lvl) * Math.min(1, dt / 160);
+        f.style.opacity = 0;
+        const x0 = 22 + k * 84, y = 256 - o.lvl; let d = `M${x0} ${y.toFixed(1)}`;
+        for (let x = x0; x <= x0 + 76; x += 4) d += ` L${x} ${(y + Math.sin(ph + x / 9 + k) * (o.lvl > 1 ? 1.6 : 0)).toFixed(1)}`;
+        o.w.setAttribute("d", o.lvl > .3 ? d + ` V256 H${x0} Z` : "");
+      });
+      for (let i = drops.length - 1; i >= 0; i--) { const p = drops[i]; p.vy += 300 * dt / 1000; p.x += p.vx * dt / 1000; p.y += p.vy * dt / 1000; p.c.setAttribute("cx", p.x.toFixed(1)); p.c.setAttribute("cy", p.y.toFixed(1)); if (p.vy > 0 && p.y > 250) { p.c.remove(); drops.splice(i, 1); } }
+    });
+  } };
+{ const h = A["paycheck-2d"].html; A["paycheck-2d"].html = inner => h(A["paycheck-2a"].html(inner)); }
+})();
+
+// Every opinion is becoming a contract.
+(() => {
+const A = window.AX, { S, $, $$, tween, wait, ping, tap, E, capLS, dragSVG } = KX;
+const QV = [["Q2 ’25", 1.0, "~1B"], ["Q3 ’25", 2.3, "2.3B"], ["Q4 ’25", 8.5, "8.5B"], ["Q1 ’26", 8.8, "8.8B"], ["Q2 ’26", 13.6, "13.6B"], ["Q3 ’26", 16.4, "16.4B"]];
+// the scale, with a price trail, a flat poll line and breaking news
+A["contracts-2d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["contracts-2a"].init || (() => {}))(fr, root);
+    const row = $(fr, ".ct2-row"), px = $(fr, "#ct2Px");
+    row.insertAdjacentHTML("afterend", `<div class="xct2a-ch"><svg viewBox="0 0 460 70" class="xk-svg"><path d="M0 35 H460" stroke="var(--grid)"/><path id="xct2aPoll" class="xct2a-poll"/><path id="xct2aPx" class="xct2a-px"/><circle r="3.5" id="xct2aDot" class="xct2a-dot"/><text x="456" y="12" text-anchor="end" font-size="10" class="ta">price, every trade</text><text x="456" y="66" text-anchor="end" font-size="10" class="tf">poll, once a week</text></svg>
+      <button type="button" class="k-b xct2a-news" id="xct2aN">⚡ Breaking news</button></div><p class="xct2a-flash" id="xct2aF"></p>`);
+    const H = [], poll = [];
+    let pollV = 58, tick = 0;
+    const Y = v => 66 - (v - 30) / 50 * 62;
+    K.loop(fr, () => {
+      const v = parseInt(px.textContent) || 50; H.push(v); poll.push(pollV); if (H.length > 92) { H.shift(); poll.shift(); }
+      tick++; if (tick % 60 === 0) pollV = Math.round(H.slice(-30).reduce((a, b) => a + b, 0) / 30);
+      const d = H.map((h, i) => `${i ? "L" : "M"}${(i * 5).toFixed(1)} ${Y(h).toFixed(1)}`).join(" ");
+      $(fr, "#xct2aPx").setAttribute("d", d);
+      $(fr, "#xct2aPoll").setAttribute("d", poll.map((h, i) => `${i ? "L" : "M"}${(i * 5).toFixed(1)} ${Y(h).toFixed(1)}`).join(" "));
+      const dot = $(fr, "#xct2aDot"); dot.setAttribute("cx", (H.length - 1) * 5); dot.setAttribute("cy", Y(H[H.length - 1]));
+    }, 250);
+    const news = [["l", "Store traffic up 30%, says a data vendor"], ["r", "Supplier flags a weak quarter"]];
+    let ni = 0;
+    $(fr, "#xct2aN").addEventListener("click", async () => {
+      const [s, txt] = news[ni++ % 2], f = $(fr, "#xct2aF"); f.innerHTML = `<b>BREAKING:</b> ${txt}. <span>The price moves now. The poll waits for next week.</span>`; ping(f, "on");
+      for (let i = 0; i < 6; i++) { const b = $(fr, s === "l" ? ".ct2-y" : ".ct2-n"); b && b.click(); await wait(170); }
+    });
+  } };
+{ const h = A["contracts-2d"].html; A["contracts-2d"].html = inner => h(A["contracts-2a"].html(inner)); }
+// the plumbing, with a quarter strip you can tap, a turning valve and the revenue line
+A["contracts-3d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["contracts-3a"].init || (() => {}))(fr, root);
+    const r = $(fr, "#ct3R"), svg = $(fr, ".ct3 svg"), ct3 = $(fr, ".ct3");
+    svg.insertAdjacentHTML("beforeend", `<g class="xct3a-valve" transform="translate(150 128)"><circle r="9" fill="var(--ink-2)" stroke="var(--beat)" stroke-width="1.6"/><g class="xct3a-wh"><path d="M-7 0 H7 M0 -7 V7" stroke="var(--beat)" stroke-width="2"/></g></g>
+      <g class="xct3a-rev"><rect x="186" y="240" width="150" height="30" rx="5" fill="rgba(63,214,200,.12)" stroke="var(--amber)"/><text x="196" y="253" font-size="9.5" class="tk ta">Q3 ’26 REVENUE</text><text x="196" y="265" font-size="10.5" class="tp">$173M, more than crypto</text></g>`);
+    r.closest(".k-row").insertAdjacentHTML("beforebegin", `<div class="xct3a-strip">${QV.map(([q, v, l], i) => `<button type="button" data-i="${i}"><i style="--h:${(v / 16.4 * 100).toFixed(0)}%"></i><b>${l}</b><span>${q}</span></button>`).join("")}</div>`);
+    const bs = $$(fr, ".xct3a-strip button");
+    bs.forEach(b => b.addEventListener("click", () => { r.value = b.dataset.i; r.dispatchEvent(new Event("input")); }));
+    let last = -1;
+    K.raf(fr, () => { const i = +r.value; if (i === last) return; last = i; bs.forEach(b => b.classList.toggle("on", +b.dataset.i === i)); bs.forEach(b => b.classList.toggle("past", +b.dataset.i <= i)); ct3.dataset.xi = i; });
+  } };
+{ const h = A["contracts-3d"].html; A["contracts-3d"].html = inner => h(A["contracts-3a"].html(inner)); }
+})();
+
+// The CUDA moat is deepest where the money isn't.
+(() => {
+const A = window.AX, { S, $, $$, tween, wait, ping, tap, E, capLS, dragSVG, along } = KX;
+// the sonar, now draggable, with a bridge for the few
+A["cuda-1d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["cuda-1c"].init || (() => {}))(fr, root);
+    const svg = $(fr, ".son svg"), r = $(fr, "#sonR"), SX = [62, 146, 230, 314, 398];
+    svg.insertAdjacentHTML("beforeend", `<path class="xcu1a-wave" d="M26 108 ${Array.from({ length: 41 }, (_, i) => `L${26 + i * 10.2} ${(108 + Math.sin(i * .9) * 1.4).toFixed(1)}`).join(" ")}"/>
+      <g class="xcu1a-br"><path d="M26 106 Q230 96 434 106" class="xcu1a-arc"/>${Array.from({ length: 21 }, (_, i) => { const x = 26 + i * 20.4, y = 106 - Math.sin(i / 20 * Math.PI) * 5; return `<path d="M${x.toFixed(1)} ${y.toFixed(1)} V${(y + 6).toFixed(1)}" class="xcu1a-pl" style="--i:${i}"/>`; }).join("")}</g>
+      <g id="xcu1aTag" class="xcu1a-tag"><rect x="-28" y="-34" width="56" height="18" rx="9"/><text y="-21.5" text-anchor="middle" font-size="10" id="xcu1aT">50 yrs</text></g>
+      <rect x="22" y="104" width="420" height="140" fill="transparent" class="xcu1a-hit"/>`);
+    const tag = $(fr, "#xcu1aTag"), t = $(fr, "#xcu1aT"), son = $(fr, ".son");
+    const LBL = ["50 yrs deep", "5 yrs deep", "½ yr deep", "5%: a puddle", "1%: a puddle"];
+    let cx = 62;
+    const hit = $(fr, ".xcu1a-hit");
+    dragSVG(hit, svg, x => { let i = 0, b = 1e9; SX.forEach((s, k) => { if (Math.abs(s - x) < b) { b = Math.abs(s - x); i = k; } }); if (+r.value !== i) { r.value = i; r.dispatchEvent(new Event("input")); } });
+    K.raf(fr, () => { const i = +r.value; cx += (SX[i] - cx) * .12; tag.setAttribute("transform", `translate(${cx.toFixed(1)} 168)`); t.textContent = LBL[i]; son.classList.toggle("xcu1a-big", i >= 3); });
+  } };
+{ const h = A["cuda-1d"].html; A["cuda-1d"].html = inner => h(A["cuda-1c"].html(inner)); }
+})();
+
+// Every buildout runs in a circle. Look for the exit.
+(() => {
+const A = window.AX, { S, $, $$, tween, wait, ping, tap, E, capLS, dragSVG, along } = KX;
+const YEARS = [1850, 1919, 2000, 2024, 2026];
+A["circular-2d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["circular-2b"].init || (() => {}))(fr, root);
+    const trn = $(fr, ".trn"), svg = $(fr, ".trn svg"), tks = $$(fr, ".trn-tk"), loco = $(fr, ".trn-car.loco");
+    svg.insertAdjacentHTML("beforeend", `<g id="xci2aSm"></g>`);
+    $(fr, ".trn svg").insertAdjacentHTML("afterend", `<div class="xci2a-tl"><svg viewBox="0 0 460 40" class="xk-svg"><path d="M16 18 H444" stroke="var(--rule)" stroke-width="2"/>${YEARS.map((y, i) => { const x = 30 + i * 100; return `<g class="xci2a-y" data-i="${i}"><circle cx="${x.toFixed(1)}" cy="18" r="5"/><text x="${x.toFixed(1)}" y="36" text-anchor="middle" font-size="10">${y === 1850 ? "1850s" : y}</text></g>`; }).join("")}<g id="xci2aK"><path d="M0 4 L-6 -6 H6 Z" fill="var(--amber)"/></g></svg></div>`);
+    const sm = $(fr, "#xci2aSm"), K2 = $(fr, "#xci2aK"), tl = $(fr, ".xci2a-tl svg"), XS = YEARS.map((y, i) => 30 + i * 100);
+    let kx = XS[0];
+    dragSVG(tl, tl, x => { let i = 0, b = 1e9; XS.forEach((s, k) => { if (Math.abs(s - x) < b) { b = Math.abs(s - x); i = k; } }); tks[i].dispatchEvent(new PointerEvent("pointerdown")); tks[i].click(); });
+    K.loop(fr, () => { if (!loco) return; const r = loco.getBoundingClientRect(), m = svg.getScreenCTM(); if (!m || !r.width) return; const p = new DOMPoint(r.x + r.width / 2, r.y).matrixTransform(m.inverse()); const c = S("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 2.5, class: "xci2a-puff" }, sm); tween(1400, k => { c.setAttribute("cy", (p.y - k * 24).toFixed(1)); c.setAttribute("r", (2.5 + k * 6).toFixed(1)); c.setAttribute("opacity", (.6 * (1 - k)).toFixed(2)); }, E.out).then(() => c.remove()); }, 260);
+    K.raf(fr, () => { const i = tks.findIndex(b => b.classList.contains("on")); if (i < 0) return; kx += (XS[i] - kx) * .15; K2.setAttribute("transform", `translate(${kx.toFixed(1)} 6)`); $$(fr, ".xci2a-y").forEach((g, k) => g.classList.toggle("on", k === i)); trn.classList.toggle("xci2a-bad", trn.dataset.ok === "0"); });
+  } };
+{ const h = A["circular-2d"].html; A["circular-2d"].html = inner => h(A["circular-2b"].html(inner)); }
+})();
+
+// A humanoid is an EV with legs.
+(() => {
+const A = window.AX, { S, $, $$, tween, wait, ping, tap, E, capLS, dragSVG, along } = KX;
+// the morph, with spinning motors, a motor count and a price tag
+A["robots-1d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["robots-1a"].init || (() => {}))(fr, root);
+    const lg = $(fr, ".lg1"), svg = $(fr, ".lg1 svg");
+    svg.insertAdjacentHTML("beforeend", `<g class="xrb1a-c" transform="translate(372 40)"><text x="0" y="0" font-size="9.5" class="tk tf" text-anchor="middle">JOINT MOTORS</text><text y="28" text-anchor="middle" class="xrb1a-n" id="xrb1aN">2</text><text y="44" text-anchor="middle" font-size="9.5" class="tf" id="xrb1aS">drive motors</text></g>
+      <g class="xrb1a-tag" transform="translate(360 108) rotate(6)"><path d="M-36 -14 H30 L40 0 L30 14 H-36 Z" fill="#e0b25a"/><circle cx="28" cy="0" r="3" fill="#07101d"/><text x="-4" y="-2" text-anchor="middle" font-size="9" font-weight="900" style="fill:#07101d">UNITREE R1</text><text x="-4" y="10" text-anchor="middle" font-size="11" font-weight="900" style="fill:#07101d">from $5,900</text></g>`);
+    const N = $(fr, "#xrb1aN"), Sx = $(fr, "#xrb1aS");
+    const onM = () => { const r = lg.dataset.m === "r"; lg.classList.add("xrb1a-mv"); setTimeout(() => lg.classList.remove("xrb1a-mv"), 1500); K.count(N, r ? 28 : 2, { from: r ? 2 : 28, dur: 1300 }); Sx.textContent = r ? "about 30 in a humanoid" : "drive motors in an EV"; };
+    new MutationObserver(onM).observe(lg, { attributes: true, attributeFilter: ["data-m"] });
+  } };
+{ const h = A["robots-1d"].html; A["robots-1d"].html = inner => h(A["robots-1a"].html(inner)); }
+// the Waymo road, with a trail, a live ride counter and a car you can drag
+A["robots-3d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["robots-3a"].init || (() => {}))(fr, root);
+    const svg = $(fr, ".pb1 svg"), carG = $(fr, "#pb1Car"), road = $(fr, "#pb1Road"), r = $(fr, "#pb1R");
+    svg.insertAdjacentHTML("afterbegin", `<g id="xrb3aTr"></g>`);
+    svg.insertAdjacentHTML("beforeend", `<g class="xrb3a-sp" transform="translate(296 132)"><path d="M-30 0 A30 30 0 0 1 30 0" class="xrb3a-arc"/><path d="M-30 0 A30 30 0 0 1 30 0" class="xrb3a-arcv" id="xrb3aA" pathLength="100"/><text y="-6" text-anchor="middle" class="xrb3a-n" id="xrb3aN">0</text><text y="8" text-anchor="middle" font-size="8.5" class="tf">paid rides / week</text></g>`);
+    const tr = $(fr, "#xrb3aTr"), N = $(fr, "#xrb3aN"), Ar = $(fr, "#xrb3aA");
+    carG.classList.add("xk-grab");
+    let px = null;
+    const L = road.getTotalLength();
+    dragSVG(carG, svg, x => { let a = 0, b = L; for (let k = 0; k < 20; k++) { const m = (a + b) / 2; if (road.getPointAtLength(m).x < x) a = m; else b = m; } const p = road.getPointAtLength(a), q = road.getPointAtLength(Math.min(L, a + 1)); carG.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(p.y - 3).toFixed(1)}) rotate(${(Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI).toFixed(1)})`); });
+    K.raf(fr, () => {
+      const m = (carG.getAttribute("transform") || "").match(/translate\(([-\d.]+) ([-\d.]+)\)/); if (!m) return;
+      const x = +m[1], y = +m[2] + 3, rides = Math.max(0, Math.round((214 - y) / 150 * 500000 / 1000) * 1000);
+      N.textContent = rides >= 1000 ? Math.round(rides / 1000) + "K" : "0"; Ar.style.strokeDasharray = `${(rides / 500000 * 100).toFixed(1)} 100`;
+      if (px !== null && Math.abs(x - px) > .8) { const c = S("circle", { cx: x.toFixed(1), cy: (y - 2).toFixed(1), r: 3, class: "xrb3a-t" }, tr); tween(1200, k => { c.setAttribute("opacity", (.7 * (1 - k)).toFixed(2)); c.setAttribute("r", (3 + k * 2).toFixed(1)); }).then(() => c.remove()); }
+      px = x;
+    });
+  } };
+{ const h = A["robots-3d"].html; A["robots-3d"].html = inner => h(A["robots-3a"].html(inner)); }
+})();
+
+// There's no internet for hands.
+(() => {
+const A = window.AX, { S, $, $$, tween, wait, ping, tap, E, capLS, dragSVG, along } = KX;
+const PROF = { tele: [95, 20, 15], video: [25, 95, 60], fleet: [60, 55, 95] };
+A["physical-2d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["physical-2a"].init || (() => {}))(fr, root);
+    const hd = $(fr, ".hd2"), svg = $(fr, ".hd2 svg");
+    svg.insertAdjacentHTML("beforeend", `<rect x="406" y="${222}" width="36" height="0" class="xph2a-fill" id="xph2aF"/>`);
+    svg.insertAdjacentHTML("afterend", `<div class="xph2a-prof">${["Exact motions", "Variety", "Scale"].map((n, i) => `<p><span>${n}</span><i><b data-i="${i}"></b></i></p>`).join("")}</div>`);
+    const F = $(fr, "#xph2aF"); let lvl = 0;
+    const upd = () => { const p = PROF[hd.dataset.t] || PROF.tele; $$(fr, ".xph2a-prof b").forEach((b, i) => b.style.width = p[i] + "%"); };
+    new MutationObserver(upd).observe(hd, { attributes: true, attributeFilter: ["data-t"] });
+    K.loop(fr, () => { lvl = lvl >= 24 ? 4 : lvl + 1; F.setAttribute("height", lvl); F.setAttribute("y", 222 - lvl); }, 500);
+    upd();
+  } };
+{ const h = A["physical-2d"].html; A["physical-2d"].html = inner => h(A["physical-2a"].html(inner)); }
+})();
+
+// AI bias isn't only learned.
+(() => {
+const A = window.AX, { S, $, $$, tween, wait, ping, tap, E, capLS, dragSVG, along } = KX;
+const stars = (n, x, y, w, h, seed) => { let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; return Array.from({ length: n }, () => `<circle cx="${(x + r() * w).toFixed(1)}" cy="${(y + r() * h).toFixed(1)}" r="${(.5 + r() * 1.1).toFixed(1)}" class="xbi-star" style="animation-delay:${(-r() * 4).toFixed(1)}s"/>`).join(""); };
+// the word map, with an arrow you slide yourself
+A["bias-1d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    const svg = $(fr, ".b1 svg");
+    svg.insertAdjacentHTML("beforeend", `<defs><marker id="xbi1aH" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--amber)"/></marker></defs>
+      <g class="xbi1a-tw">${stars(26, 18, 46, 274, 182, 5)}</g>
+      <g id="xbi1aA" class="xk-grab"><path d="M0 -6 V-76" class="xbi1a-ar" marker-end="url(#xbi1aH)"/><circle r="9" class="xbi1a-h"/><text x="8" y="-40" font-size="9" class="ta">woman − man</text></g>
+      <rect x="14" y="160" width="282" height="72" fill="transparent" id="xbi1aHit" style="cursor:ew-resize"/>
+      <text x="155" y="240" text-anchor="middle" font-size="9.5" class="ta xbi1a-hint">← drag the arrow →</text>`);
+    $(fr, ".b1-st").style.display = "none";
+    const ar = $(fr, "#xbi1aA"), say = $(fr, ".b1 .cf1-say");
+    const Y = x => x <= 150 ? 196 : 196 - (x - 150) / 90 * 8;
+    let x = 60, held = 0, tgt = 60;
+    const T = [[60, "man", "woman", "<b>man → woman.</b> The arrow is a direction in the map: the difference between the two words."], [150, "king", "queen", "<b>king + the same arrow → queen.</b> The direction means something wherever you move it."], [240, "programmer", "homemaker", "<b>programmer + the same arrow → homemaker.</b> A 2016 study found this in a popular word map. The map learned the stereotype from its training text."]];
+    let last = -1;
+    const place = () => {
+      ar.setAttribute("transform", `translate(${x.toFixed(1)} ${Y(x).toFixed(1)})`);
+      let k = 0, b = 1e9; T.forEach((t, i) => { if (Math.abs(t[0] - x) < b) { b = Math.abs(t[0] - x); k = i; } });
+      if (b < 14 && k !== last) { last = k; say.innerHTML = T[k][3]; }
+    };
+    dragSVG($(fr, "#xbi1aHit"), svg, nx => { held = Date.now(); tgt = Math.max(60, Math.min(240, nx)); });
+    dragSVG(ar, svg, nx => { held = Date.now(); tgt = Math.max(60, Math.min(240, nx)); });
+    K.onEnter(fr, () => { held = 0; x = tgt = 60; last = -1; $$(fr, ".b1-big").forEach(t => { const v = parseInt(t.textContent); K.count(t, v, { dur: 1600, fmt: n => Math.round(n) + "%" }); }); });
+    let stop = 0; K.loop(fr, () => { if (Date.now() - held < 6000) return; stop = (stop + 1) % 3; tgt = T[stop][0]; }, 2600);
+    K.raf(fr, dt => { x += (tgt - x) * Math.min(1, dt / 220); place(); });
+  } };
+{ const h = A["bias-1d"].html; A["bias-1d"].html = inner => h(A["bias-1a"].html(inner)); }
+})();
+
+// AI sped up medicine's cheap half.
+(() => {
+const A = window.AX, { S, $, $$, tween, wait, ping, tap, E, capLS, dragSVG, along } = KX;
+// the strand, with a letter you pick and a disease bar per patient
+A["health-2d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    const svg = $(fr, ".h2 svg"), tops = $$(fr, ".h2-l:not(.lo):not(.good)"), bars = $$(fr, ".h2-bar"), say = $(fr, ".h2 .cf1-say");
+    svg.insertAdjacentHTML("beforeend", `<g id="xhe2aEd" class="xhe2a-ed"><rect x="-12" y="-14" width="24" height="56" rx="6"/><text y="54" text-anchor="middle" font-size="8.5" class="ta">base editor</text></g><g id="xhe2aFx"></g><text x="446" y="148" text-anchor="end" font-size="10" class="ta" id="xhe2aN">patients: 0</text>`);
+    const ed = $(fr, "#xhe2aEd"), fx = $(fr, "#xhe2aFx");
+    const FIX = { A: "G", G: "A", C: "T", T: "C" };
+    let ex = 70, n = 0, busy = 0, held = 0;
+    const lit = bars.filter(b => !b.classList.contains("ok"));
+    const fixAt = async i => {
+      if (busy) return; busy = 1; tops.forEach(t => t.classList.remove("bad", "xhe2a-good")); const t = tops[i]; t.classList.add("bad");
+      const x0 = ex, x1 = 70 + i * 22; await tween(700, k => { ex = x0 + (x1 - x0) * k; ed.setAttribute("transform", `translate(${ex.toFixed(1)} 96)`); }, E.io);
+      await wait(250); t.textContent = FIX[t.textContent] || "G"; t.classList.remove("bad"); t.classList.add("xhe2a-good");
+      for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, l = S("path", { d: "M0 0 L0 -6", stroke: "var(--amber)", "stroke-width": 2, "stroke-linecap": "round" }, fx); tween(500, e => { l.setAttribute("transform", `translate(${(x1 + Math.cos(a) * 14 * e).toFixed(1)} ${(92 + Math.sin(a) * 14 * e).toFixed(1)}) rotate(${(a * 57 + 90).toFixed(0)})`); l.setAttribute("opacity", 1 - e); }).then(() => l.remove()); }
+      n++; $(fr, "#xhe2aN").textContent = "patients: " + n; const b = lit[(n * 37) % lit.length]; b.classList.add("xhe2a-new"); ping(b, "xk-pg");
+      say.innerHTML = `<b>Patient ${n}:</b> a new guide to the letter at position ${i + 1}, the same shell and the same editor. KJ’s editor took about six months to build, and the FDA cleared it in about a week.`;
+      busy = 0;
+    };
+    tops.forEach((t, i) => { t.style.cursor = "pointer"; t.addEventListener("click", () => { held = Date.now(); fixAt(i); }); });
+    K.onEnter(fr, () => { held = 0; n = 0; lit.forEach(b => b.classList.remove("xhe2a-new")); ed.setAttribute("transform", `translate(${ex} 96)`); });
+    K.loop(fr, () => { if (Date.now() - held < 6000) return; fixAt(Math.floor(Math.random() * tops.length)); }, 2600);
+    ed.setAttribute("transform", `translate(${ex} 96)`);
+  } };
+{ const h = A["health-2d"].html; A["health-2d"].html = inner => h(A["health-2a"].html(inner)); }
+})();
+
+// SpaceX can launch the compute. Terafab has to make it.
+(() => {
+const A = window.AX, { S, $, $$, tween, wait, ping, tap, E, capLS, dragSVG, along } = KX;
+// the loop, with a satellite in orbit, launches, and chips printing at Terafab
+A["terafab-1d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["terafab-1a"].init || (() => {}))(fr, root);
+    const svg = $(fr, "#tf1Svg"), tf = $(fr, ".tf1"), CX = 230, CY = 146, R = 82;
+    const at = (d, r = R) => [CX + r * Math.cos(d * Math.PI / 180), CY + r * Math.sin(d * Math.PI / 180)];
+    let s = 9; const rr = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    svg.insertBefore(S("g", { class: "xtf1a-sky" }), svg.querySelector(".tf1-halo"));
+    const sky = $(fr, ".xtf1a-sky"); for (let i = 0; i < 60; i++) S("circle", { cx: (rr() * 460).toFixed(1), cy: (40 + rr() * 222).toFixed(1), r: (.4 + rr()).toFixed(1), class: "xtf1a-st", style: `animation-delay:${(-rr() * 4).toFixed(1)}s` }, sky);
+    svg.insertAdjacentHTML("beforeend", `<g id="xtf1aSat" class="xtf1a-sat"><rect x="-3" y="-3" width="6" height="6" rx="1"/><rect x="-14" y="-2.5" width="9" height="5" class="p"/><rect x="5" y="-2.5" width="9" height="5" class="p"/></g><g id="xtf1aFx"></g>`);
+    const sat = $(fr, "#xtf1aSat"), fx = $(fr, "#xtf1aFx");
+    let a = -120;
+    const launch = async () => { const [x0, y0] = at(198, R), g = S("g", { class: "xtf1a-rk" }, fx); S("path", { d: "M0 -7 C2 -4 2 2 1.6 4 H-1.6 C-2 2 -2 -4 0 -7 Z" }, g); const fl = S("path", { d: "M-1.2 4.5 Q0 10 1.2 4.5", class: "fl" }, g); await tween(1800, k => { const x = x0 - 30 * k - 40 * k * k, y = y0 - 120 * k; g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-20 - 25 * k).toFixed(0)})`); g.setAttribute("opacity", (1 - k * k).toFixed(2)); if (Math.random() < .5) { const p = S("circle", { cx: x.toFixed(1), cy: (y + 6).toFixed(1), r: 1.5, class: "xtf1a-sm" }, fx); tween(700, e => { p.setAttribute("r", (1.5 + e * 3).toFixed(1)); p.setAttribute("opacity", (.6 * (1 - e)).toFixed(2)); }).then(() => p.remove()); } }, E.in); g.remove(); };
+    const chip = async () => { const [x0, y0] = at(126, R), g = S("rect", { x: -3.5, y: -3.5, width: 7, height: 7, rx: 1, class: "xtf1a-chip" }, fx); await tween(600, k => g.setAttribute("transform", `translate(${(x0 + (CX - x0) * .2 * Math.sin(k * Math.PI)).toFixed(1)} ${(y0 - 10 * Math.sin(k * Math.PI)).toFixed(1)}) scale(${(k * 1.3).toFixed(2)})`), E.out); await tween(2400, k => { const [x, y] = at(126 + 72 * k); g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); }, E.lin); g.remove(); };
+    K.loop(fr, n => { if (n % 4 === 0) launch(); }, 1000);
+    K.loop(fr, () => { if (tf.querySelector('.k-b[data-v="next"].on')) chip(); }, 700);
+    K.raf(fr, dt => { a += dt / 1000 * 22; const [x, y] = at(a, R + 26); sat.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a + 90).toFixed(0)})`); });
+  } };
+{ const h = A["terafab-1d"].html; A["terafab-1d"].html = inner => h(A["terafab-1a"].html(inner)); }
+// the wafer of arguments, with ink marks and a probe you can drag
+A["terafab-2d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["terafab-2a"].init || (() => {}))(fr, root);
+    const svg = $(fr, ".tf2-svg"), ds = $$(fr, ".tf2-d"), pr = $(fr, "#tf2Pr");
+    svg.insertAdjacentHTML("beforeend", `<g id="xtf2aInk"></g><rect x="0" y="0" width="260" height="250" fill="transparent" id="xtf2aHit" style="cursor:crosshair"/>`);
+    $(fr, ".tf2-leg").insertAdjacentHTML("afterend", `<p class="xtf2a-t">probed: <b id="xtf2aN">0</b> of ${ds.length}</p>`);
+    const ink = $(fr, "#xtf2aInk"), seen = new Set();
+    const mark = d => { if (seen.has(d)) return; seen.add(d); const r = d.querySelector("rect"), x = +r.getAttribute("x") + 10, y = +r.getAttribute("y") + 10; if (d.classList.contains("b")) S("circle", { cx: x + 6, cy: y - 6, r: 2.6, class: "xtf2a-dot" }, ink); else S("path", { d: `M${x + 3} ${y - 9} l6 6 m0 -6 l-6 6`, class: "xtf2a-x" }, ink); $(fr, "#xtf2aN").textContent = seen.size; };
+    ds.forEach(d => new MutationObserver(() => d.classList.contains("on") && mark(d)).observe(d, { attributes: true, attributeFilter: ["class"] }));
+    dragSVG($(fr, "#xtf2aHit"), svg, (x, y) => { pr.style.transition = "none"; pr.style.transform = `translate(${x}px,${y}px)`; }, { end: e => { pr.style.transition = ""; const m = new DOMMatrix(getComputedStyle(pr).transform); let best = null, b = 1e9; ds.forEach(d => { const r = d.querySelector("rect"), cx = +r.getAttribute("x") + 10, cy = +r.getAttribute("y") + 10, dd = Math.hypot(cx - m.e, cy - m.f); if (dd < b) { b = dd; best = d; } }); best && best.dispatchEvent(new Event("click")); } });
+    K.onEnter(fr, () => { seen.clear(); ink.innerHTML = ""; $(fr, "#xtf2aN").textContent = 0; ds.filter(d => d.classList.contains("on")).forEach(mark); });
+  } };
+{ const h = A["terafab-2d"].html; A["terafab-2d"].html = inner => h(A["terafab-2a"].html(inner)); }
+// the poll console, with a live countdown and a scanning bar
+A["terafab-3d"] = {
+  html: inner => inner,
+  init: (fr, root) => {
+    (window.AX["terafab-3a"].init || (() => {}))(fr, root);
+    const con = $(fr, "#tf3Con");
+    $(fr, ".tf3-top").insertAdjacentHTML("afterend", `<div class="xtf3a-cd"><span>Volume target, Q3 2028</span><b id="xtf3aD">0</b><i>days</i><b id="xtf3aH">00</b><i>h</i><b id="xtf3aM">00</b><i>m</i><b id="xtf3aS">00</b><i>s</i></div>`);
+    con.insertAdjacentHTML("beforeend", `<i class="xtf3a-scan"></i>`);
+    const rows = $$(fr, ".tf3-rows li");
+    rows.forEach(r => { r.classList.add("xk-hot"); r.addEventListener("click", () => ping(r, "xtf3a-re")); });
+    const T = Date.UTC(2028, 6, 1);
+    K.raf(fr, () => { const s = Math.max(0, (T - Date.now()) / 1000); $(fr, "#xtf3aD").textContent = Math.floor(s / 86400); $(fr, "#xtf3aH").textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, "0"); $(fr, "#xtf3aM").textContent = String(Math.floor(s % 3600 / 60)).padStart(2, "0"); $(fr, "#xtf3aS").textContent = String(Math.floor(s % 60)).padStart(2, "0"); });
+  } };
+{ const h = A["terafab-3d"].html; A["terafab-3d"].html = inner => h(A["terafab-3a"].html(inner)); }
+})();
+
+// Software can be patched. Silicon has to be outlived.
+(() => {
+const A = window.AX, { S, $, $$, tween, wait, ping, E, capLS } = KX;
+// a decade-old hole, found in a week
+A["silicon-1d"] = {
+  html: () => `<div class="k-col xsi1c">
+      <p class="xk-hd"><b>Months by hand. A week with AI.</b><span>Two flaws, hidden in PHP for more than a decade.</span></p>
+      <svg viewBox="0 0 460 220" class="xk-svg" aria-label="A long file of code with two flaws hidden for more than a decade. A manual scan crawls through it over months. An AI-assisted scan sweeps it in about a week and finds both flaws, as researchers at Wiz and Calif did with PHP in 2026.">
+        <rect x="14" y="10" width="300" height="200" rx="6" fill="#060d18" stroke="var(--rule)"/>
+        <g id="xsi1cCode"></g>
+        <rect x="14" y="10" width="300" height="12" class="xsi1c-beam" id="xsi1cB"/>
+        <g transform="translate(332 22)"><text font-size="9.5" class="tk tf">TIME SPENT</text><text y="30" class="xsi1c-n" id="xsi1cT">0 days</text>
+          <text y="62" font-size="9.5" class="tk tf">FLAWS FOUND</text><text y="92" class="xsi1c-n c" id="xsi1cF">0 of 2</text>
+          <text y="124" font-size="9.5" class="tk tf">WHO</text><text y="142" font-size="12" class="tp" id="xsi1cW">—</text>
+          <text y="172" font-size="9.5" class="tk tf">HIDDEN FOR</text><text y="190" font-size="12" class="tp">10+ years</text></g>
+      </svg>
+      <div class="xk-ctl"><button type="button" class="k-b" id="xsi1cH">Scan by hand</button><button type="button" class="k-b go" id="xsi1cA">Scan with AI</button></div>
+      <p class="xk-say" id="xsi1cSay"></p>
+    </div>${capLS("Illustrative code and timing. Wiz Research on the PHP2Shell flaws (Oct 2026): one researcher with AI did in a week what used to take a world-class team months. Al Jazeera on the shutdowns after the Oct 21 fix.", "Illustrative. Wiz Research; Al Jazeera.")}`,
+  init: fr => {
+    const code = $(fr, "#xsi1cCode"), B = $(fr, "#xsi1cB"), say = $(fr, "#xsi1cSay");
+    const r = K.rng(12), BUG = [11, 27];
+    for (let i = 0; i < 32; i++) { const ind = i % 5 === 0 ? 0 : i % 5 < 3 ? 8 : 16, w = 50 + r() * 190; S("rect", { x: 40 + ind, y: (27 + i * 5.6).toFixed(1), width: Math.min(262 - ind, w).toFixed(1), height: 2.6, rx: 1, class: "xsi1c-l" + (BUG.includes(i) ? " bug" : ""), "data-i": i }, code); }
+    for (let i = 0; i < 32; i += 4) S("text", { x: 20, y: (30 + i * 5.6).toFixed(1), "font-size": 5, class: "xsi1c-ln" }, code).textContent = 1200 + i * 37;
+    let gen = 0;
+    const scan = async ai => {
+      const my = ++gen; let found = 0;
+      $$(fr, ".xsi1c-l.bug").forEach(b => b.classList.remove("hit")); $(fr, "#xsi1cF").textContent = "0 of 2";
+      $(fr, "#xsi1cH").classList.toggle("on", !ai); $(fr, "#xsi1cA").classList.toggle("on", !!ai);
+      const days = ai ? 7 : 120, dur = ai ? 1800 : 6500;
+      $(fr, "#xsi1cW").textContent = ai ? "one researcher + AI" : "a world-class team";
+      B.classList.toggle("ai", !!ai);
+      say.innerHTML = ai ? "Scanning with AI…" : "Reading by hand: line by line, for months…";
+      await tween(dur, k => {
+        if (my !== gen) return;
+        const y = 22 + k * 180; B.setAttribute("y", y.toFixed(1));
+        const d = Math.round(k * days); $(fr, "#xsi1cT").textContent = d >= 60 ? `${(d / 30).toFixed(1)} months` : `${d} days`;
+        BUG.forEach(b => { const el = $(fr, `.xsi1c-l[data-i="${b}"]`), by = 27 + b * 5.6; if (y > by && !el.classList.contains("hit") && (ai || b === 11)) { el.classList.add("hit"); found++; $(fr, "#xsi1cF").textContent = `${found} of 2`; } });
+      }, E.lin);
+      if (my !== gen) return;
+      say.innerHTML = ai ? "<b>A week, both flaws.</b> Wiz says one researcher with AI did in a week what used to take a world-class team months. When the fix shipped on October 21, governments and companies pulled sites offline worldwide." : "<b>Months, and one flaw still hiding.</b> The slow way leaves the window open. Now press <b>Scan with AI</b>.";
+    };
+    $(fr, "#xsi1cH").addEventListener("click", () => scan(0));
+    $(fr, "#xsi1cA").addEventListener("click", () => scan(1));
+    K.onEnter(fr, async () => { const my = gen; say.innerHTML = "Two flaws have hidden in this file for more than a decade."; await wait(700); if (my !== gen || !K.active(fr)) return; await scan(0); await wait(1000); if (K.active(fr) && gen === my + 1) scan(1); });
+  } };
+const LAY = [["Anywhere online", "billions of people", "PHP2Shell: an internet connection was enough. Fix: a patch, shipped Oct 21."],
+  ["Site fence", "anyone who reaches the gate", ""],
+  ["Building", "staff and contractors", "AI-written exploits for Siemens controllers need the building’s control network. Fix: isolate it, watch it."],
+  ["Data hall", "badge holders", ""], ["Cage", "a few technicians", ""], ["Rack", "whoever holds the key", ""],
+  ["Server and chip", "a tenant’s code, or a few hands", "GPUHammer: code on the same GPU; ECC costs 3–10%. TEE.fail: a probe under $1,000 on the memory bus."]];
+const L = (i, body) => { const s = Math.pow(.42, i); return `<g class="xsi3b-L" data-i="${i}" transform="translate(${(149 - 125 * s).toFixed(4)} ${(115 - 95 * s).toFixed(4)}) scale(${s.toFixed(6)})">${body}</g>`; };
+const pinB = (n, x, y, c, t, dx = 10) => `<g class="xsi3b-pin"><circle cx="${x}" cy="${y}" r="6.5" fill="${c}"/><text x="${x}" y="${y + 3.2}" text-anchor="middle" font-size="8" font-weight="900" style="fill:var(--ink)">${n}</text><text x="${x + dx}" y="${y + 3}" font-size="8" ${dx < 0 ? 'text-anchor="end"' : ""} style="fill:${c};font-weight:800">${t}</text></g>`;
+const LAYERS = () => {
+  const NODES = [[16, 20], [58, 10], [104, 26], [152, 8], [204, 28], [240, 56], [232, 112], [242, 168], [190, 180], [128, 170], [70, 182], [20, 152], [8, 96], [38, 60]];
+  const L0 = NODES.map(([x, y], i) => { const [x2, y2] = NODES[(i + 1) % NODES.length]; return `<path d="M${x} ${y} L${x2} ${y2}" class="xsi3b-net"/>`; }).join("") +
+    [[13, 72, 95], [3, 125, 55], [6, 178, 95], [9, 125, 135], [0, 72, 60], [4, 178, 60]].map(([i, x, y]) => `<path d="M${NODES[i][0]} ${NODES[i][1]} L${x} ${y}" class="xsi3b-net in"/>`).join("") +
+    NODES.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" class="xsi3b-nd"/>`).join("") + pinB(1, 204, 28, "var(--amber)", "PHP2Shell", -10);
+  const L1 = `<rect width="250" height="190" rx="6" class="o fence"/><rect x="-2" y="84" width="5" height="22" fill="#060d18"/><rect x="0" y="89" width="72" height="12" class="xsi3b-road"/><rect x="6" y="104" width="9" height="7" class="xsi3b-bx"/>
+    ${[0, 1, 2].map(r => [0, 1, 2, 3, 4].map(c => `<rect x="${14 + c * 10}" y="${150 + r * 11}" width="7" height="8" rx="1" class="xsi3b-car"/>`).join("")).join("")}
+    ${[[22, 22], [42, 34], [196, 24], [226, 40], [214, 156], [234, 136], [188, 172], [26, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" class="xsi3b-tree"/>`).join("")}<text x="8" y="14" font-size="8.5" class="xsi3b-lb">Site fence</text>`;
+  const L2 = `<rect width="250" height="190" rx="4" class="o bld"/>${[14, 44, 182, 212].map(x => `<rect x="${x}" y="12" width="24" height="24" rx="2" class="xsi3b-bx"/><circle cx="${x + 12}" cy="24" r="8" class="xsi3b-fan"/>`).join("")}
+    ${[60, 84, 108].map(y => `<rect x="198" y="${y}" width="40" height="18" rx="2" class="xsi3b-bx"/>`).join("")}<text x="218" y="140" text-anchor="middle" font-size="7" class="xsi3b-lb">generators</text>
+    <rect x="12" y="74" width="44" height="26" rx="2" class="xsi3b-plc"/><text x="34" y="90" text-anchor="middle" font-size="7.5" class="xsi3b-lb">controls</text><path d="M56 87 H72" class="xsi3b-wire"/>
+    ${pinB(2, 34, 62, "var(--beat)", "")}<text x="34" y="113" text-anchor="middle" font-size="8" style="fill:var(--beat);font-weight:800">PLC exploits</text><rect x="96" y="160" width="58" height="30" class="xsi3b-bx"/><text x="8" y="178" font-size="8.5" class="xsi3b-lb">Building</text>`;
+  const row = y => { let s = ""; for (let x = 14; x + 9 <= 238; x += 11) s += `<rect x="${x}" y="${y}" width="9" height="14" rx="1" class="xsi3b-rk"/>`; return s; };
+  const L3 = `<rect width="250" height="190" rx="3" class="o"/>${row(10)}${row(30)}${row(146)}${row(166)}
+    <rect x="8" y="58" width="18" height="74" rx="2" class="xsi3b-bx"/><rect x="224" y="58" width="18" height="74" rx="2" class="xsi3b-bx"/><text x="17" y="95" text-anchor="middle" font-size="6" class="xsi3b-lb" transform="rotate(-90 17 95)">cooling</text><text x="233" y="95" text-anchor="middle" font-size="6" class="xsi3b-lb" transform="rotate(-90 233 95)">cooling</text>`;
+  const L4 = `<rect width="250" height="190" rx="2" class="o cage"/><rect width="250" height="190" fill="url(#xsi3bMesh)" opacity=".7"/>${[14, 30, 46, 192, 208, 224].map(x => `<rect x="${x}" y="20" width="13" height="150" rx="1.5" class="xsi3b-rk"/>`).join("")}
+    <rect x="100" y="172" width="50" height="18" fill="#060d18" opacity=".85"/><text x="125" y="184" text-anchor="middle" font-size="7" class="xsi3b-lb">locked door</text>`;
+  const slab = y => `<rect x="12" y="${y}" width="226" height="9" rx="1.5" class="xsi3b-sv"/><circle cx="228" cy="${y + 4.5}" r="1.6" class="xsi3b-led xk-blink" style="animation-delay:${((y * 7) % 11) / 10}s"/>`;
+  const L5 = `<rect width="250" height="190" rx="2" class="o"/><rect x="2" y="2" width="6" height="186" class="xsi3b-rail"/><rect x="242" y="2" width="6" height="186" class="xsi3b-rail"/>${[6, 18, 30, 42, 140, 152, 164, 176].map(slab).join("")}
+    <rect x="12" y="58" width="56" height="74" rx="1.5" class="xsi3b-sv"/><rect x="182" y="58" width="56" height="74" rx="1.5" class="xsi3b-sv"/>`;
+  const L6 = `<rect width="250" height="190" rx="3" class="o board"/>${[30, 62, 94, 126, 158, 190, 222].map(x => `<circle cx="${x}" cy="20" r="11" class="xsi3b-fan2"/><path d="M${x - 7} 20 H${x + 7} M${x} 13 V27" class="xsi3b-bl xk-spin" style="--t:${(1.2 + (x % 3) * .3).toFixed(1)}s"/>`).join("")}
+    ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="16" y="${68 + i * 14}" width="50" height="7" rx="1" class="xsi3b-dimm"/>`).join("")}
+    <rect x="92" y="62" width="62" height="62" rx="4" class="xsi3b-gpu"/><rect x="105" y="75" width="36" height="36" rx="2" class="xsi3b-die"/><text x="123" y="96" text-anchor="middle" font-size="8" class="xsi3b-lb" style="fill:var(--paper)">GPU</text>
+    ${[62, 80, 98, 116].map(y => `<rect x="182" y="${y}" width="14" height="14" rx="1.5" class="xsi3b-mem"/><path d="M154 ${y + 7} H182" class="xsi3b-bus"/>`).join("")}<text x="189" y="142" text-anchor="middle" font-size="7" class="xsi3b-lb">memory</text>
+    <path d="M168 112 C168 150 200 156 214 166" class="xsi3b-cable"/><rect x="200" y="164" width="40" height="18" rx="2" class="xsi3b-probe"/><text x="220" y="176" text-anchor="middle" font-size="7" style="fill:var(--coral);font-weight:800">probe</text><rect x="164" y="100" width="8" height="12" rx="1.5" class="xsi3b-clip"/>
+    ${pinB(3, 98, 56, "var(--coral)", "GPUHammer", -10)}${pinB(4, 168, 90, "var(--coral)", "TEE.fail", 34)}`;
+  return [L0, L1, L2, L3, L4, L5, L6].map((b, i) => L(i, b)).join("");
+};
+A["silicon-3d"] = {
+  html: () => `<div class="k-col xsi3b">
+      <p class="xk-hd"><b>The trust boundary moves to the building.</b><span>Zoom in: every layer shortens the list of people who can reach the chip.</span></p>
+      <svg viewBox="0 0 460 236" class="xk-svg" aria-label="A zoom from anywhere online through the site fence, building, data hall, cage and rack down to the server, the GPU and its memory bus, with the attack that must stand at each layer: PHP2Shell from anywhere online, AI-written PLC exploits on the building's control network, GPUHammer as code on the same GPU, and TEE.fail with a probe on the memory bus.">
+        <defs><clipPath id="xsi3bC"><rect x="14" y="10" width="270" height="210" rx="8"/></clipPath><pattern id="xsi3bMesh" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0 L5 5 M5 0 L0 5" stroke="#2a3a4c" stroke-width=".35"/></pattern></defs>
+        <rect x="14" y="10" width="270" height="210" rx="8" fill="#060d18" stroke="var(--rule)"/>
+        <g clip-path="url(#xsi3bC)"><g id="xsi3bZ">${LAYERS()}</g></g>
+        <g transform="translate(300 20)"><text font-size="9.5" class="tk tf">LAYER</text><text y="22" font-size="15" class="tp" id="xsi3bL"></text>
+          <text y="50" font-size="9.5" class="tk tf">WHO CAN STAND HERE</text><text y="68" font-size="11.5" class="ta" id="xsi3bW1"></text><text y="82" font-size="11.5" class="ta" id="xsi3bW2"></text>
+          <text y="108" font-size="9.5" class="tk tf">ATTACK THAT NEEDS THIS SPOT</text>${[0, 1, 2, 3, 4].map(j => `<text y="${126 + j * 14}" font-size="10.5" class="tp" id="xsi3bA${j}"></text>`).join("")}
+          <g transform="translate(0 196)">${LAY.map((_, j) => `<rect x="${j * 21}" width="17" height="6" rx="3" class="xsi3b-dot"/>`).join("")}</g></g>
+      </svg>
+      <label class="k-row"><span>Zoom</span><input type="range" min="0" max="600" value="0" id="xsi3bR" aria-label="Zoom level"><b id="xsi3bRv">1 of 7</b></label>
+      <p class="xk-say">Intel and AMD say attacks that need physical access are outside their chips’ threat model. For a data center holding the most valuable model on Earth, physical access is the whole scope.</p>
+    </div>${capLS("Schematic, not to scale; who can stand where is illustrative. Wiz Research and Al Jazeera on PHP2Shell; the NSA, CISA, FBI, DOE and EPA advisory on Siemens S7 controllers; GPUHammer (2025); SecurityWeek on TEE.fail.", "Schematic. Wiz; NSA et al.; GPUHammer; SecurityWeek.")}`,
+  init: fr => {
+    const Z = $(fr, "#xsi3bZ"), r = $(fr, "#xsi3bR"), Ls = $$(fr, ".xsi3b-L"), dots = $$(fr, ".xsi3b-dot");
+    const wrap = (s, n) => { const o = [""]; s.split(" ").forEach(x => { const t = (o[o.length - 1] + " " + x).trim(); if (t.length > n && o[o.length - 1]) o.push(x); else o[o.length - 1] = t; }); return o; };
+    let v = 0, held = 0, last = -1, at = 0;
+    const PER = 2300, T = 6 * PER + 4200;
+    ["pointerdown", "keydown", "input"].forEach(ev => r.addEventListener(ev, () => { held = Date.now(); }));
+    K.onEnter(fr, () => { held = 0; at = 0; r.value = 0; v = 0; last = -1; });
+    K.raf(fr, dt => {
+      if (Date.now() - held > 6000) {
+        at = (at + dt) % T; let lv;
+        if (at < 6 * PER) { const i = Math.floor(at / PER), f = (at % PER) / PER; lv = i + (f < .5 ? 0 : E.io((f - .5) / .5)); }
+        else if (at < 6 * PER + 2600) lv = 6; else lv = 6 * (1 - E.io(Math.min(1, (at - 6 * PER - 2600) / 1600)));
+        r.value = Math.round(lv * 100);
+      }
+      v += (+r.value - v) * Math.min(1, dt / 140);
+      const lv = v / 100, s = Math.pow(1 / .42, lv);
+      Z.setAttribute("transform", `translate(149 115) scale(${s.toFixed(5)}) translate(-149 -115)`);
+      const i = Math.min(6, Math.round(lv));
+      if (i !== last) {
+        last = i; const [n, w, a] = LAY[i];
+        $(fr, "#xsi3bL").textContent = n; $(fr, "#xsi3bRv").textContent = `${i + 1} of 7`;
+        const ws = wrap(w, 26); $(fr, "#xsi3bW1").textContent = ws[0] || ""; $(fr, "#xsi3bW2").textContent = ws[1] || "";
+        const ls = wrap(a || "None. This layer’s job is to keep people out.", 28); [0, 1, 2, 3, 4].forEach(j => { const el = $(fr, "#xsi3bA" + j); el.textContent = ls[j] || ""; el.setAttribute("class", a ? "tp" : "tf"); });
+        Ls.forEach((g, k) => g.classList.toggle("on", k === i)); dots.forEach((d, k) => d.classList.toggle("on", k <= i));
+      }
+    });
+  } };
+})();
+
 // Swap the chosen visual into each slide. The original frame stays in the page, hidden, so its own wiring still finds what it expects.
 (function () {
-  const AX = window.AX, PICK = {"terafab":{"1":"terafab-1a","2":"terafab-2a","3":"terafab-3a"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1a","2":"health-2a","3":"health-3a"},"bias":{"1":"bias-1a","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1a","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1a","2":"robots-2a","3":"robots-3a"},"physical":{"1":"physical-1a","2":"physical-2a","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1c","2":"cuda-2a","3":"cuda-3b"},"circular":{"1":"circular-1a","2":"circular-2b","3":"circular-3c"},"paycheck":{"1":"paycheck-1a","2":"paycheck-2a","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2a","3":"contracts-3a"},"automate":{"1":"automate-1a","2":"automate-2a","3":"automate-3a"},"agent":{"1":"agent-1a","2":"agent-2a","3":"agent-3a"},"weights":{"2":"weights-2a","3":"weights-3a"},"ooms":{"1":"ooms-1a","2":"ooms-2b","3":"ooms-3b"},"molecules":{"1":"molecules-1a"},"bloom":{"1":"bloom-1a","2":"bloom-2a","3":"bloom-3a"},"fleet":{"1":"fleet-1a","2":"fleet-2a"},"gpulife":{"1":"gpulife-1a","2":"gpulife-2a","3":"gpulife-3a"},"saas":{"1":"saas-1a","2":"saas-2a","3":"saas-3a"},"neocloud":{"2":"neocloud-2a","3":"neocloud-3a"},"builders":{"1":"builders-1a"},"moat":{"1":"moat-1a","2":"moat-2b","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1a","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1a","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b"}};
+  const AX = window.AX, PICK = {"terafab":{"1":"terafab-1d","2":"terafab-2d","3":"terafab-3d"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1a","2":"health-2d","3":"health-3a"},"bias":{"1":"bias-1d","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1a","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1d","2":"robots-2a","3":"robots-3d"},"physical":{"1":"physical-1a","2":"physical-2d","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1d","2":"cuda-2a","3":"cuda-3b"},"circular":{"1":"circular-1a","2":"circular-2d","3":"circular-3c"},"paycheck":{"1":"paycheck-1d","2":"paycheck-2d","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2d","3":"contracts-3d"},"automate":{"1":"automate-1a","2":"automate-2a","3":"automate-3a"},"agent":{"1":"agent-1a","2":"agent-2a","3":"agent-3a"},"weights":{"2":"weights-2a","3":"weights-3a"},"ooms":{"1":"ooms-1a","2":"ooms-2b","3":"ooms-3b"},"molecules":{"1":"molecules-1a"},"bloom":{"1":"bloom-1a","2":"bloom-2a","3":"bloom-3a"},"fleet":{"1":"fleet-1a","2":"fleet-2a"},"gpulife":{"1":"gpulife-1a","2":"gpulife-2a","3":"gpulife-3a"},"saas":{"1":"saas-1a","2":"saas-2a","3":"saas-3a"},"neocloud":{"2":"neocloud-2a","3":"neocloud-3a"},"builders":{"1":"builders-1a"},"moat":{"1":"moat-1a","2":"moat-2b","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1a","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1a","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b"},"silicon":{"1":"silicon-1d","3":"silicon-3d"}};
   Object.keys(PICK).forEach(t => {
     const k = byId[t] && byId[t].viz; if (!k || !VIZ[k]) return;
     const base = VIZ[k], bi = VIZ_INIT[k], p = PICK[t];
