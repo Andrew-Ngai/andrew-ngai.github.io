@@ -3740,6 +3740,8 @@ function renderHome() {
     CONFIG.instagram && { tag: "ig", name: "Instagram", handle: "@andrew.ngai_", role: "The side channel. Life outside the theses.", href: CONFIG.instagram, ext: 1 },
     CONFIG.echotempoSite && { tag: "et", name: "EchoTempo", handle: "echotempo.github.io", role: "What I’m building.", href: CONFIG.echotempoSite, ext: 1 }
   ].filter(Boolean);
+  // the arrow: a tiny chip with an arrow on its lid
+  const CHIPKEY = `<svg class="chipkey" viewBox="0 0 26 22"><path d="M1.5 7H5M1.5 11H5M1.5 15H5M21 7h3.5M21 11h3.5M21 15h3.5"/><rect x="5" y="3" width="16" height="16" rx="2.5"/><path class="ar" d="M10 14l6-6M11.2 8H16v4.8"/></svg>`;
   $("#contactLinks").innerHTML = `
     <div class="pinout-head"><span>Pinout</span><span>AN-01 · ${pins.length} I/O<span class="po-extra"> · all pins open</span></span></div>
     <div class="pinout-body" style="--n:${pins.length}">
@@ -3756,7 +3758,7 @@ function renderHome() {
           <span class="pin-tag" aria-hidden="true">${p.tag}</span>
           <span class="pin-id"><b>${p.name}</b><span>${p.handle}</span></span>
           <span class="pin-role">${p.role}</span>
-          <span class="pin-go" aria-hidden="true">${p.ext ? "↗" : "→"}</span>
+          <span class="pin-go" aria-hidden="true">${CHIPKEY}</span>
         </a></li>`).join("")}
       </ol>
     </div>`;
