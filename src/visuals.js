@@ -1,4 +1,4 @@
-// Animation kit for the visual options: entrance and ambient motion live in kit.css;
+// Animation kit for the slide visuals: entrance and ambient motion live in visuals.css;
 // this file handles the moving parts that need JavaScript (count-ups, loops, sliders, toggles, drags).
 window.AX = window.AX || {};
 window.K = (() => {
@@ -1664,7 +1664,7 @@ A["openclaw-3a"] = { html: orig => `<div class="owd">${orig.replace(/<p class="c
 // 25 · America can’t afford second place in AI.
 (() => {
 const A = window.AX, cap = t => `<p class="cap">${t}</p>`, f1 = v => (+v).toFixed(1);
-const MET = { inv: ["Private AI investment, 2025", 285.9, 12.4, v => `$${v}B`, "China’s figure likely misses state guidance funds."], comp: ["Share of the world’s AI compute", 72.2, 9.6, v => `${v}%`, "Epoch AI, Q2 2026."], bots: ["Industrial robots installed last year", 34.2, 295, v => `${v}K`, "China leads where AI meets the factory floor."] };
+const MET = { inv: ["Private AI investment, 2025", 285.9, 12.4, v => `$${v}B`, "China’s figure likely misses state guidance funds."], comp: ["Share of the world’s AI compute", 72.2, 9.6, v => `${v}%`, "Epoch AI, Q2 2026."], bots: ["Industrial robots installed in 2025", 34.2, 295, v => `${v}K`, "China leads where AI meets the factory floor."] };
 
 // ---------------------------------------------------------- slide 1
 
@@ -2127,7 +2127,7 @@ A["light-3a"] = { html: () => {
         <path class="lt3-was" d="M${x0 + 12 * cw - 1.5} 206 V240"/><text x="${x0 + 12 * cw - 4}" y="${x0 ? 262 : 262}" text-anchor="end" font-size="10" class="lt3-wl">Apr: “through 2028”</text>
         <path class="lt3-now" d="M${x0 + 13 * cw - 1.5} 204 V242"/><text x="${x0 + 13 * cw + 2}" y="262" font-size="10" class="lt3-nl">Oct: “early 2029”</text>
       </svg>
-      <div class="lt3-stats"><p><b>~70%</b>of demand it can’t meet for some products next year</p><p><b>$2B</b>each from Nvidia into Lumentum and Coherent, March 2026</p><p><b>5</b>indium phosphide fabs at Lumentum, still short</p></div>
+      <div class="lt3-stats"><p><b>~70%</b>of demand it can’t meet for some products in 2027</p><p><b>$2B</b>each from Nvidia into Lumentum and Coherent, March 2026</p><p><b>5</b>indium phosphide fabs at Lumentum, still short</p></div>
     </div>${capLS("Schematic crystals. Silicon’s bandgap is indirect, so it can guide and switch light but not emit it. Sold-out dates and unmet demand from Lumentum’s CEO on Bloomberg TV, Oct 9, 2026; Nvidia’s stakes per TrendForce.", "Schematic. Lumentum’s CEO, Oct 2026; TrendForce.")}`; },
   init: fr => {
     const col = fr.querySelector(".lt3");
@@ -3288,7 +3288,7 @@ A["terafab-1a"] = { html: () => {
 // ---------------------------------------------------------- slide 2: the bull case and the skeptics, die by die
 // The site's own wafer: every lit die is one narrative. Teal for the bulls, coral for the skeptics. The probe reads one at a time.
 const N = [
-  ["own", "OWN", 1, -2, -3, "Own the bottleneck", "1 TW vs ~25 GW", "The world will make about 20 to 25 GW of AI chips this year. A terawatt is about 30 times next year’s output, more than any supplier can sell.", "Elon Musk, Baron Investment Conference (Nov 2026)"],
+  ["own", "OWN", 1, -2, -3, "Own the bottleneck", "1 TW vs ~25 GW", "The world will make about 20 to 25 GW of AI chips in 2026. A terawatt is about 30 times the 2027 output, more than any supplier can sell.", "Elon Musk, Baron Investment Conference (Nov 2026)"],
   ["pay", "PAY", 1, 1, -3, "Compute pays for itself", "< 1 year", "SpaceX says new compute pays back in under a year at today’s prices, so every gigawatt it can’t bring online is revenue it doesn’t book.", "SpaceX’s CFO, Q3 2026 earnings call"],
   ["spd", "×12", 1, -3, -1, "Iterate an order of magnitude faster", "1 year → 1 month", "Masks, wafers, memory and packaging under one roof could turn a chip cycle that takes a year into one that takes about a month.", "Musk on Terafab’s Austin research fab (Nov 2026)"],
   ["rad", "D3", 1, 0, -1, "A chip nobody else makes", "built for orbit", "A space chip has to run hot, to save radiator mass, and shrug off radiation. No big foundry builds that at volume.", "Musk (Mar 2026); Jon Peddie Research"],

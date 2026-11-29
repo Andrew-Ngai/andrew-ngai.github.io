@@ -1,6 +1,6 @@
 # andrew-ngai.github.io
 
-Source for [andrew-ngai.github.io](https://andrew-ngai.github.io/): short, sourced theses on AI's physical layer (power, chips and labs) a scorecard for Leopold Aschenbrenner's *Situational Awareness*, and a link to [EchoTempo](https://echotempo.github.io/), the app I'm building.
+Source for [andrew-ngai.github.io](https://andrew-ngai.github.io/): short, sourced theses on AI's physical layer (power, chips and labs), a scorecard for Leopold Aschenbrenner's *Situational Awareness*, and a link to [EchoTempo](https://echotempo.github.io/), the app I'm building.
 
 Each thesis opens as a three-slide memo and links its sources.
 
