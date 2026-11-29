@@ -272,8 +272,6 @@ const SRC = {
   waymoOrder: "https://www.thedrive.com/tech/21219/waymo-will-buy-up-to-62000-chrysler-pacificas-for-ride-hailing-service",
   axHorowitz: "https://doi.org/10.1109/ISSCC.2014.6757323",
   axTpu1: "https://arxiv.org/abs/1704.04760",
-  axIronwood: "https://blog.google/products/google-cloud/ironwood-tpu-age-of-inference/",
-  axTpu8: "https://thenextweb.com/news/google-ironwood-tpu-inference-cloud-next",
   axTfGoogle: "https://www.trendforce.com/news/2026/03/20/news-csps-accelerate-asic-push-in-2h26-challenging-nvidia-as-mediatek-guc-alchip-benefit/",
   axToms: "https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia",
   axOmdia: "https://omdia.tech.informa.com/blogs/2026/aug/2028-the-year-of-the-custom-asic-transition",
@@ -282,15 +280,12 @@ const SRC = {
   axLpx: "https://tomshardware.com/tech-industry/semiconductors/nvidia-presents-groq-3-lpx-architecture-and-unveils-its-first-third-party-inference-benchmark",
   axGroq: "https://techcrunch.com/2025/12/24/nvidia-acquires-ai-chip-challenger-groq-for-20b-report-says/",
   axGroqRoss: "https://www.ctvnews.ca/business/article/nvidia-to-licence-groq-technology-hire-executives/",
-  axMtia: "https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/",
   axMtiaCadence: "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
   axOlympus: "https://www.techrepublic.com/article/news-meta-mtia-450-arke-ai-chip-inference/",
   axJalapeno: "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
   axJalTime: "https://hothardware.com/news/openai-broadcom-reveal-jalapeno-ai-chip",
   axDesign: "https://www.csis.org/analysis/billion-dollar-chip-who-can-afford-design-future",
   axAvgo: "https://www.webull.com/news/15511095937917952",
-  axOa10: "https://www.ciodive.com/news/broadcom-ai-hardware-openai-anthropic-vmware/807838",
-  axOa27: "https://theregister.com/2026/03/05/broadcom_q1_2026/",
   axNvGw: "https://fourweekmba.com/ai-huang-says-nvidia-now-sells-over-40b-of-gear-per-gigawatt/",
   biUw: "https://www.washington.edu/news/2024/10/31/ai-bias-resume-screening-race-gender/",
   biUwPaper: "https://arxiv.org/abs/2407.20371",
@@ -313,7 +308,6 @@ const SRC = {
   rxState: "https://arcinstitute.org/news/virtual-cell-model-state",
   rxIso: "https://www.isomorphiclabs.com/about-us",
   rxIsoC: "https://www.mobihealthnews.com/news/isomorphic-labs-raises-5b-ai-drug-discovery",
-  rxVcc: "https://arcinstitute.org/news/virtual-cell-challenge-2026",
   rxVccRes: "https://www.genomeweb.com/node/646871",
   rxOrphan: "https://www.nationalacademies.org/read/27968/chapter/3",
   rxGao: "https://gao.gov/assets/880/875326.pdf",
@@ -477,7 +471,7 @@ const ALL_THESES = [
     takes: [
       ["Every OOM has to live somewhere.", "Compute comes in five nested levels: a chip (about 1 kW), a server (14.3 kW for eight Blackwell GPUs), a rack (about 120 kW for Nvidia’s GB200 NVL72), a cluster, and a campus (Stargate Abilene is planned for 1.2 GW). Chip to campus is about six OOMs of power."],
       ["The product keeps climbing a level.", "Nvidia’s flagship is now a 72-GPU rack, not a chip. The next unit of competition is the building, where networking and power decide how much of the compute is usable."],
-      ["The vertical stacks are opening up.", "Google designs its TPUs from chip to datacenter, and now rents them to outside labs at scale: Anthropic signed for up to a million in 2025, and Meta signed a multibillion-dollar deal in 2026. Nvidia sells the general-purpose version to everyone."]
+      ["The vertical stacks are opening up.", "Google designs its TPUs from chip to data center, and now rents them to outside labs at scale: Anthropic signed for up to a million in 2025, and Meta signed a multibillion-dollar deal in 2026. Nvidia sells the general-purpose version to everyone."]
     ],
     bet: "Back the glue between levels: networking and optical interconnect, power delivery inside the building, and software that keeps a whole campus busy. I expect each new OOM to make the glue a bigger share of the bill.",
     wrong: "A single rack can train a frontier model by 2028, so the frontier stops climbing levels.",
@@ -503,7 +497,7 @@ const ALL_THESES = [
     wrong: "Turbine lead times fall under two years by 2028 while AI capex keeps rising.",
     updates: [{ on: "Oct 28, 2026", tag: "post-Q3", why: "GE Vernova’s Q3 results: gas turbine backlog and slot reservations rose to 122 GW, with at least 130 GW expected by the end of 2026. Take 2 and slide 2 now use them.", was: "Originally written with Q2 results, when it was 116 GW." }],
     receipts: [["Situational Awareness, ch. IIIa", SRC.saIIIa], ["GE Vernova Q3 2026 results (Oct 2026)", SRC.gevQ3], ["Utility Dive on GE Vernova (July 2026)", SRC.utility], ["Tom’s Hardware on Nadella (Nov 2025)", SRC.nadella]],
-    viz: "molecules", echo: { pose: "machinist", acc: "machinist", name: "Hard hat" }
+    viz: "molecules", echo: { pose: "machinist", acc: "machinist", name: "Hard Hat" }
   },
   {
     id: "bloom", die: [0, -10], stance: "build",
@@ -525,7 +519,7 @@ const ALL_THESES = [
     wrong: "By 2028, turbine and grid lead times fall back under two years, fuel-cell power still costs more per MWh, and Bloom goes back to being backup power.",
     updates: [{ on: "Oct 22, 2026", tag: "post-Q3", why: "Bloom’s Q3 results: revenue of $1.24 billion, up 138%. Take 1 now cites two straight quarters above $1 billion.", was: "Originally written with Q2 results, Bloom’s first $1 billion quarter, up 166%." }],
     receipts: [["NVIDIA on 800 VDC (May 2025)", SRC.nv800], ["Bloom and Oracle (Apr 2026)", SRC.bloomOracle], ["Bloom Q3 2026 results (Oct 2026)", SRC.bloomQ3], ["Bloom Q2 2026 results (July 2026)", SRC.bloomQ2], ["Utility Dive on Bloom’s 2 GW plan (Oct 2025)", SRC.bloomCap], ["Energy Server 6.5 datasheet (Feb 2026)", SRC.bloomSheet], ["Bloom on 800 V DC power (Sept 2026)", SRC.bloomDC], ["Utility Dive on GE Vernova (July 2026)", SRC.utility]],
-    viz: "bloom", echo: { pose: "plugin", acc: "plugin", name: "Power plant" }
+    viz: "bloom", echo: { pose: "plugin", acc: "plugin", name: "Power Plant" }
   },
   {
     id: "fleet", die: [-2, 0], stance: "push",
@@ -538,11 +532,11 @@ const ALL_THESES = [
     signal: `<p>Aschenbrenner’s ladder puts one cluster on each rung, ten times bigger every two years: about 1 GW around 2026, 10 GW around 2028, and 100 GW around 2030, more than a fifth of US electricity.</p>
       <p>Two years in, the spending is tracking that curve. The shape of what’s getting built isn’t.</p>`,
     takes: [
-      ["The money is on pace.", "After Q3 earnings, Amazon, Alphabet, Microsoft and Meta guided to about $730B of 2026 capex between them, and all four said spending rises again in 2027. A trillion a year by 2027 no longer sounds crazy."],
+      ["The money is on pace.", "After Q3 earnings, Amazon, Alphabet, Microsoft and Meta guided to about $730 billion of 2026 capex between them, and all four said spending rises again in 2027. A trillion a year by 2027 no longer sounds crazy."],
       ["The sites are splitting.", "Stargate is seven US sites aiming for 9+ GW by 2029. OpenAI moved Abilene’s planned expansion to other sites instead of making one campus bigger. Compute goes where power is."],
       ["Inference eats training.", "Every agent-workday is inference. When one lab runs 3.1 agent-workdays per human workday, demand shifts toward serving models, and serving doesn’t need one building."]
     ],
-    bet: "The next winners run fleets: software that places training and inference across sites by power price and availability, long-haul links between datacenters, and training methods that tolerate distance.",
+    bet: "The next winners run fleets: software that places training and inference across sites by power price and availability, long-haul links between data centers, and training methods that tolerate distance.",
     wrong: "Someone builds a single 5 GW+ training campus and its models clearly beat fleet-trained rivals.",
     updates: [{ on: "Oct 29, 2026", tag: "post-Q3", why: "Q3 earnings from Amazon, Alphabet, Microsoft and Meta: about $730 billion of combined 2026 capex guidance, with all four guiding higher for 2027. Take 1 now uses it.", was: "Originally written with mid-year plans of more than $700 billion, and Alphabet’s July guide of up to $205 billion." }],
     receipts: [["Situational Awareness, ch. IIIa", SRC.saIIIa], ["Epoch AI on Stargate (Apr 2026)", SRC.epoch], ["Sherwood News on 2026 capex", SRC.sherwood], ["W.Media on Alphabet’s guide", SRC.wmedia], ["Hargreaves Lansdown on Q3 capex (Oct 2026)", SRC.capexQ3], ["Walnut capex tracker (Nov 2026)", SRC.capexTrack], ["OpenAI (Sept 2026)", SRC.openai]],
@@ -588,9 +582,9 @@ const ALL_THESES = [
     ],
     bet: "Over the next decade, AI and SaaS both win by splitting the job. Labs sell reasoning by the token. Software companies sell the trusted record, the rules and the finished work, priced by the outcome. The losers are thin tools whose whole product was a screen. Back systems of record in regulated industries like healthcare and finance, security for a world full of agents, and the metering and billing that outcome pricing needs.",
     wrong: "By 2028, big companies are moving their core records, like CRM, ERP and HR, off SaaS and onto in-house systems built with AI, the way Klarna did, and revenue from existing customers at the big system-of-record vendors starts shrinking.",
-    updates: [{ on: "Sep 10, 2026", tag: "post-Fin deal", why: "Salesforce closed its $3.6 billion acquisition of Fin, the customer-service agent company formerly called Intercom. Take 3 and the pricing chart now name Fin and its new owner.", was: "Originally cited Intercom’s own pricing for its Fin agent." }],
+    updates: [{ on: "Sept 10, 2026", tag: "post-Fin deal", why: "Salesforce closed its $3.6 billion acquisition of Fin, the customer-service agent company formerly called Intercom. Take 3 and the pricing chart now name Fin and its new owner.", was: "Originally cited Intercom’s own pricing for its Fin agent." }],
     receipts: [["Cloud Wars on Nadella’s BG2 remarks (May 2025)", SRC.saasNadella], ["Reuters on the Cowork sell-off (Feb 2026)", SRC.saasSell], ["Reuters on software’s 2026 highs (Oct 2026)", SRC.saasHigh], ["TechCrunch on Klarna (Mar 2025)", SRC.klarna], ["Salesforce and Anthropic on Claudeforce (Aug 2026)", SRC.claudeforce], ["Reuters on Salesforce’s Q2 (Aug 2026)", SRC.crmQ2], ["Nasdaq on Salesforce’s Anthropic gains (Aug 2026)", SRC.crmStake], ["Salesforce Q2 FY27 call (Aug 2026)", SRC.crmCall], ["ServiceNow Q2 2026 results (July 2026)", SRC.nowQ2], ["Fin (formerly Intercom) pricing (Oct 2026)", SRC.intercom], ["Salesforce agrees to buy Fin (June 2026)", SRC.finBuy], ["Salesforce completes the Fin deal (Sept 2026)", SRC.finClose], ["Gartner IT spending forecast (Apr 2026)", SRC.gartner26]],
-    viz: "saas", echo: { pose: "chomp", acc: "chomp", name: "Record keeper" }
+    viz: "saas", echo: { pose: "chomp", acc: "chomp", name: "Record Keeper" }
   },
   {
     id: "neocloud", die: [0, -2], stance: "build",
@@ -625,7 +619,7 @@ const ALL_THESES = [
       <p>That’s the trade Aschenbrenner’s fund makes in public. Its disclosed US positions went from $255 million in its first filing to about $20 billion in August 2026, led by memory makers SanDisk and Micron, with builders like Bloom Energy, CoreWeave and IREN across its 2026 filings. By August, its large semiconductor hedges were gone.</p>
       <p>Then leverage caught up with it. After margin calls in the July 2026 AI sell-off, the fund sold most of its stock portfolio to Citadel on July 30. Its September filing reported $1.6 billion, mostly options.</p>`,
     takes: [
-      ["You don’t have to pick the winning lab.", "Every lab’s scaling plan buys the same four things: chips, memory, datacenters and power. Owning the builders is a bet on scaling itself."],
+      ["You don’t have to pick the winning lab.", "Every lab’s scaling plan buys the same four things: chips, memory, data centers and power. Owning the builders is a bet on scaling itself."],
       ["Bankruptcies don’t break it.", "The 1990s telecom boom put over $500 billion, mostly debt, into fiber and networks. WorldCom and Global Crossing collapsed and bondholders got back about 20 cents on the dollar. The fiber stayed in the ground and carried the internet’s next decade."],
       ["Leverage does.", "A builder can fail and the thesis survive. What doesn’t survive is whoever borrowed against a straight line. In summer 2026 the fund itself showed it: the builders kept posting records while its borrowed book was sold in a single night. The mirror image is shorting businesses AI could eat, like parts of software."]
     ],
@@ -654,7 +648,7 @@ const ALL_THESES = [
     bet: "Back the next chokepoint before it’s obvious: the steps only one or two companies can do as chips go 3D, like hybrid bonding, advanced packaging and inspecting layers you can’t see from the top.",
     wrong: "A chipmaker reaches leading-edge volume production without ASML’s EUV machines.",
     receipts: [["Chip War (Wikipedia)", SRC.chipwar], ["The video behind this note", SRC.video], ["Epoch AI on training compute (May 2024)", SRC.epochTrend], ["TechTimes on High-NA EUV (Sept 2026)", SRC.highna], ["Wikipedia, 3 nm process", SRC.n3]],
-    viz: "moat", echo: { pose: "croc", acc: "croc", name: "Moat keeper" }
+    viz: "moat", echo: { pose: "croc", acc: "croc", name: "Moat Keeper" }
   },
   {
     id: "memory", die: [4, -5], stance: "original",
@@ -675,7 +669,7 @@ const ALL_THESES = [
     wrong: "HBM prices fall sharply in 2027 while AI capex is still rising.",
     updates: [{ on: "Oct 28, 2026", tag: "post-Q3", why: "SK hynix’s Q3 results: an 80% operating margin, and more than half of 2027–28 capacity under long-term agreements. Take 1 and slide 2 now use them.", was: "Originally written with Q2 results: a 76% margin and about ten customers on long-term agreements." }],
     receipts: [["Korea Times on SK hynix’s Q3 2026 results (Oct 2026)", SRC.skhQ3], ["SK hynix Q2 2026 results", SRC.skh], ["TrendForce on CoWoS (June 2026)", SRC.trend]],
-    viz: "memory", echo: { pose: "stacker", acc: "stacker", name: "HBM stack" }
+    viz: "memory", echo: { pose: "stacker", acc: "stacker", name: "HBM Stack" }
   },
   {
     id: "backend", die: [6, -7], stance: "build",
@@ -713,7 +707,7 @@ const ALL_THESES = [
       ["Every layer traps heat.", "A buried layer’s heat has to cross everything above it to escape. Racks show the result: Nvidia’s GB200 NVL72 draws about 120 kW, and its Kyber rack design targets about 600 kW, cooled entirely by liquid with no fans."],
       ["Cooling moves inside the chip.", "Microsoft etched coolant channels into the back of the silicon and reported heat removal up to three times better than cold plates. It also warned that cold plates could become the limit within five years."]
     ],
-    bet: "The next decade of compute gains will be gated by thermals, not lithography. Back thermal-first infrastructure: in-chip and two-phase liquid cooling, thermal-aware chip design tools, high-conductivity bonding and packaging materials, and retrofits that bring liquid to existing datacenters.",
+    bet: "The next decade of compute gains will be gated by thermals, not lithography. Back thermal-first infrastructure: in-chip and two-phase liquid cooling, thermal-aware chip design tools, high-conductivity bonding and packaging materials, and retrofits that bring liquid to existing data centers.",
     wrong: "Logic-on-logic 3D chips ship at scale before 2030 using ordinary cold plates alone.",
     receipts: [["Moore, Electronics (1965)", SRC.moore], ["TechSpot on TSMC N2 (Dec 2025)", SRC.n2], ["TrendForce on TSMC A16 (Apr 2026)", SRC.a16], ["DCD on Nvidia rack density (Mar 2025)", SRC.dcd], ["Microsoft on microfluidics (Sept 2025)", SRC.msft]],
     viz: "heat", echo: { pose: "overheat", acc: "overheat", name: "Thermometer" }
@@ -781,7 +775,7 @@ const ALL_THESES = [
     note: "Not investment advice.",
     updates: [{ on: "Nov 12, 2026", tag: "post-Q3", why: "Nebius’s Q3 shareholder letter: Token Factory is approaching a multi-hundred-million-dollar run rate, with contract value up 17× quarter over quarter, but still no revenue figure. Take 3 and the bet now say so.", was: "Originally written before Nebius gave any Token Factory figure." }],
     receipts: [["betteresearch, Nebius Investment Framework (May 2026)", SRC.nbFrame], ["Nebius Q3 2026 results (Nov 2026)", SRC.nbQ3], ["Nebius launches Token Factory (Nov 2025)", SRC.nbTf], ["DCD on Microsoft and Nebius (Sept 2025)", SRC.nbMsft]],
-    viz: "tokens", echo: { pose: "sell", acc: "tokens", name: "Token seller" }
+    viz: "tokens", echo: { pose: "sell", acc: "tokens", name: "Token Seller" }
   },
   {
     id: "factory", die: [-2, -2], stance: "build",
@@ -906,7 +900,7 @@ const ALL_THESES = [
     bet: `The next great consumer finance company starts where people already open the app every day, then earns the paycheck. I’d back the ones that win deposits with product, not friction. Vlad expects AI agents to move bank and brokerage accounts for people, so the stickiest thing in finance is about to get less sticky. When switching takes one sentence to an agent, the moat is being the best place for the money. It’s the money side of <a href="#agent">An agent is a brain with a body</a>.`,
     wrong: "By the end of 2028, Robinhood Banking still holds under $25 billion, about 6% of what Robinhood holds today, and fewer than half its banking customers have their paycheck sent there.",
     note: "Not investment advice. Revolut’s valuation is from a secondary share sale.",
-    receipts: [["Uncapped #33, Vlad Tenev from Robinhood (Nov 2025)", SRC.uncapped], ["Episode transcript", SRC.uncappedTx], ["Robinhood Q3 2026 results", SRC.hoodQ3], ["Fortune on May Day 1975 and the 2019 move to $0", SRC.zeroCom], ["AAII on online commissions, 1991–2005", SRC.aaii], ["Robinhood on options fees", SRC.hoodOpts], ["Schwab on its options contract fee", SRC.schwabFee], ["Revolut 2025 annual results", SRC.revAr], ["S&P Global on Revolut’s primary-bank customers (Jul 2026)", SRC.revPrimary], ["Sifted on Revolut’s $115B share sale (Jul 2026)", SRC.revVal], ["FinTech Global on Revolut’s OCC approval (Sep 2026)", SRC.revOcc]],
+    receipts: [["Uncapped #33, Vlad Tenev from Robinhood (Nov 2025)", SRC.uncapped], ["Episode transcript", SRC.uncappedTx], ["Robinhood Q3 2026 results", SRC.hoodQ3], ["Fortune on May Day 1975 and the 2019 move to $0", SRC.zeroCom], ["AAII on online commissions, 1991–2005", SRC.aaii], ["Robinhood on options fees", SRC.hoodOpts], ["Schwab on its options contract fee", SRC.schwabFee], ["Revolut 2025 annual results", SRC.revAr], ["S&P Global on Revolut’s primary-bank customers (July 2026)", SRC.revPrimary], ["Sifted on Revolut’s $115B share sale (July 2026)", SRC.revVal], ["FinTech Global on Revolut’s OCC approval (Sept 2026)", SRC.revOcc]],
     viz: "paycheck", echo: { pose: "payday", acc: "payday", name: "Payday" }
   },
   {
@@ -950,12 +944,12 @@ const ALL_THESES = [
     bet: `Back what the light path still needs after co-packaging. Laser capacity and the materials under it, fiber attach and optical testing at wafer scale, and the tools that keep a sealed switch serviceable. Be wary of businesses whose whole value is assembling pluggable modules: co-packaging moves that work into the chipmaker’s package. It’s the same pattern as <a href="#memory">The bottleneck moved below the GPU</a>: value moves to whatever is scarce.`,
     wrong: "Lasers move onto the silicon itself at volume, or pluggables keep winning because they’re easier to fix. Then the laser stops being its own toll booth, and the razor blade stays a commodity.",
     note: "Not investment advice. Transceiver growth is LightCounting’s estimate; the power savings are Nvidia’s and Broadcom’s claims.",
-    receipts: [["Leo Jiang, “Who’s Making Trillions Off the AI Boom?”", SRC.leoVid], ["Edited transcript of the video", SRC.leoTx], ["Lightwave on LightCounting: Ethernet transceivers +120% in 2026", SRC.lc120], ["TrendForce: Nvidia and Broadcom begin shipping CPO switches (Jul 2026)", SRC.cpoShip], ["Nvidia on its silicon photonics switches: 3.5× less power, front-panel lasers", SRC.nvCpo], ["Lumentum on external laser sources", SRC.elsLite], ["Tom’s Hardware: Lumentum’s CEO on the indium phosphide squeeze", SRC.inpShort], ["TIKR: Lumentum sold out through early 2029 (Oct 2026)", SRC.liteSold], ["TrendForce: Nvidia’s $2B stakes and the InP shortage", SRC.nvInp]],
+    receipts: [["Leo Jiang, “Who’s Making Trillions Off the AI Boom?”", SRC.leoVid], ["Edited transcript of the video", SRC.leoTx], ["Lightwave on LightCounting: Ethernet transceivers +120% in 2026", SRC.lc120], ["TrendForce: Nvidia and Broadcom begin shipping CPO switches (July 2026)", SRC.cpoShip], ["Nvidia on its silicon photonics switches: 3.5× less power, front-panel lasers", SRC.nvCpo], ["Lumentum on external laser sources", SRC.elsLite], ["Tom’s Hardware: Lumentum’s CEO on the indium phosphide squeeze", SRC.inpShort], ["TIKR: Lumentum sold out through early 2029 (Oct 2026)", SRC.liteSold], ["TrendForce: Nvidia’s $2B stakes and the InP shortage", SRC.nvInp]],
     viz: "light", echo: { pose: "pounce", acc: "pounce", name: "Laser Chaser" }
   },
   {
     id: "cuda", die: [4, -3], stance: "push",
-    layer: "C", tldr: ["The CUDA moat is deepest where the money isn’t.", "Switching costs are fixed costs. Nvidia’s top three customers are 44% of its sales, and buyers that size already build bridges: Gemini 3 trained on TPUs, Meta rents TPUs, OpenAI is turning on AMD."],
+    layer: "C", tldr: ["The CUDA moat is deepest where the money isn’t", "Switching costs are fixed costs. Nvidia’s top three customers are 44% of its sales, and buyers that size already build bridges: Gemini 3 trained on TPUs, Meta rents TPUs, OpenAI is turning on AMD."],
     title: "The CUDA moat is deepest where the money isn’t.",
     h2: "The CUDA moat | is deepest | where the money isn’t.",
     short: "Where the money isn’t",
@@ -985,12 +979,12 @@ const ALL_THESES = [
     hook: "Suppliers funding their customers isn’t a scandal. It’s how big networks get built. The question is never whether the money loops. It’s whether a paying customer sits at the end.",
     ref: { label: "Congressional Research Service, “The Role of Circular Finance in Funding AI Investment” (Nov 16, 2026): the worried case, in full", href: SRC.crsCirc },
     signal: `<p class="claim">Money going in circles | isn’t the warning. | Money with no way out is.</p>
-      <p>The worry peaked in November 2026. The IMF counts $1.4 trillion of future revenue promised in 14 circular AI deals since 2023, financed with about $650 billion of debt and $300 billion of equity. The chip index is down 34% from its June high, and Nvidia’s CEO, the driving force behind its customer financing, resigned on November 12.</p>
-      <p>Underneath, the meter kept running. A one-year rental of an H100, a 2022 chip, rose almost 40% between October 2025 and March 2026. Anthropic booked $33.2 billion of revenue in the first nine months of 2026, up from $2.5 billion a year earlier, and went public on November 19.</p>`,
+      <p>The worry peaked in November 2026. The IMF counts $1.4 trillion of future revenue promised in 14 circular AI deals since 2023, backed by about $650 billion of debt and $300 billion of equity. The chip index is down 34% from its June high, and Nvidia’s CEO, the force behind its customer financing, resigned on November 12.</p>
+      <p>Underneath, the meter kept running. A one-year rental of an H100, a 2022 chip, rose almost 40% from October 2025 to March 2026, and Anthropic’s revenue hit $33.2 billion in 2026’s first nine months, up from $2.5 billion a year earlier.</p>`,
     takes: [
-      ["Not new, and not a trick.", "Early American railroads often paid British iron makers for rails partly in railroad bonds. In 1919, GM set up its own lender, GMAC, so dealers could stock its cars and buyers could finance them, and car loans became normal. A supplier funding its customer is betting that the customer’s customers will show up, and it’s often the best-placed lender: it knows the gear and sees the demand first. Even the Congressional Research Service’s worried report makes that point."],
-      ["Telecom shows how the loop works, and where it breaks.", "An equipment maker lends a carrier the money for its gear, the carrier builds the network, and subscribers’ bills repay the loan. Around 2000, Lucent committed about $8.1 billion this way, roughly a quarter of its revenue, and Nortel and Cisco did the same on a smaller scale. It broke where borrowers had no subscribers yet: Winstar, which one finance professor gave “absolutely no chance of survival,” went bankrupt in 2001 after drawing on a $2 billion credit line from Lucent. Marc Andreessen calls 2000 a telecom crash, not an internet one: a crash that big needs a credit bubble, and the debt sat with the carriers, whose overbuilt fiber took 15 years to fill and is “all in use today.” The tool never left. In 2023 and 2024, Ericsson’s and Nokia’s 5G gear for India’s Reliance Jio came with about $3.6 billion of credit backed by Sweden’s and Finland’s export agencies, part of what Sweden’s agency calls the fastest 5G rollout anywhere."],
-      ["This loop has an exit, and it’s tightening in public.", "The end of this loop pays, which is Andreessen’s case for why this isn’t 2000: the spenders are “the bluest chip of companies,” and money spent on running GPUs turns into revenue right away. Anthropic’s revenue grew more than 13-fold in a year, OpenAI has reported over 50 million paying subscribers, and the oldest chips in the loop rent for more, not less. Whenever a number looked too big, it shrank before anything broke: Nvidia’s $100 billion OpenAI letter of intent became a $30 billion equity check, and its proposed guarantee for OpenAI’s 10-gigawatt data center project fell from $250 billion to under $120 billion within three weeks, once investors asked what it was worth. Then Anthropic’s IPO brought in about $81 billion from public investors who sell it nothing, alongside $26 billion from partners including Google and Nvidia."]
+      ["Not new, and not a trick.", "Early US railroads often paid British iron makers partly in railroad bonds. In 1919, GM set up its own lender, GMAC, so dealers and buyers could finance its cars. A supplier funding its customer is betting the customer’s customers will show up, and it’s often the best-placed lender: it knows the gear and sees demand first."],
+      ["Telecom shows how the loop works, and where it breaks.", "An equipment maker lends a carrier the money for its gear, the carrier builds the network, and subscribers’ bills repay the loan. Around 2000, Lucent committed about $8.1 billion this way, roughly a quarter of its revenue. It broke where borrowers had no subscribers yet: Winstar went bankrupt in 2001 after drawing on a $2 billion Lucent credit line. Marc Andreessen calls 2000 a telecom crash, not an internet one: a crash that big needs a credit bubble, and the debt sat with the carriers, whose overbuilt fiber took 15 years to fill and is “all in use today.” The tool never left: Ericsson’s and Nokia’s 5G gear for India’s Jio came with about $3.6 billion of export-agency credit, behind what Sweden’s agency calls the fastest 5G rollout anywhere."],
+      ["This loop has an exit, and it’s tightening in public.", "The end of this loop pays, which is Andreessen’s case for why this isn’t 2000: the spenders are “the bluest chip of companies,” and money spent on running GPUs turns into revenue right away. Anthropic’s revenue grew more than 13-fold in a year, and the oldest chips in the loop rent for more, not less. When a number looked too big, it shrank before anything broke: Nvidia’s $100 billion OpenAI letter of intent became a $30 billion equity check, and its proposed guarantee for OpenAI’s data center project fell from $250 billion to under $120 billion. Then Anthropic’s IPO brought in about $81 billion from public investors who sell it nothing, alongside $26 billion from partners."]
     ],
     bet: `Separate the loop from the leverage. Back the businesses where outside money enters: products that people and companies pay for out of their own budgets, and suppliers that fund customers out of cash flow. Be wary of the borrowed middle, like a neocloud or project company whose debt only works if one customer’s contract does. It’s the same line as <a href="#builders">Back the builders</a>: busts break leverage, not the network.`,
     wrong: "The exit narrows: Anthropic’s and OpenAI’s revenue goes flat for two quarters while their compute commitments keep climbing, and rents for older chips start to fall. Then the loop has no way out, and it’s Lucent with bigger numbers.",
@@ -1009,9 +1003,8 @@ const ALL_THESES = [
     hook: "Strip the skin off a humanoid and the parts list reads like an electric car’s, which is why China already ships nearly all of them. But Waymo ordered 82,000 cars in 2018 and runs about 3,000 today. Robots aren’t won in the factory.",
     ref: { k: "Reference design", label: "My own read of 2026 humanoid shipments (Smart Analytics Global), the IEA’s Global EV Outlook and Waymo’s ten-year ramp", href: SRC.sagH1 },
     signal: `<p class="claim">Strip off the skin | and a humanoid | is an EV parts list.</p>
-      <p>Chinese makers shipped more than 97% of the world’s humanoid robots in the first half of 2026, about 19,100 units, and Chinese buyers took more than 85% of them, by Smart Analytics Global’s count. Unitree sells a humanoid from $5,900 and expected a profit on about 1.1 billion yuan of first-half revenue.</p>
-      <p><b>Where Optimus fits.</b> America’s biggest bet is built on a car factory. Tesla turned its Model S and X line at Fremont into an Optimus line, started early production in October 2026, and Musk says 20,000 a week is about a year away. That’s the part I think is easy. The slow part hasn’t started: in January 2026, Musk admitted no Optimus was doing useful work at Tesla, and sales are planned for the end of 2027.</p>
-      <p>Waymo shows what comes after the factory. It ordered up to 82,000 cars in 2018. Eight years later it runs about 3,000 of them, for 500,000 paid rides a week.</p>`,
+      <p>Chinese makers shipped more than 97% of the world’s humanoid robots in the first half of 2026, by Smart Analytics Global’s count.</p>
+      <p><b>Where Optimus fits.</b> America’s biggest bet is built on a car factory. Tesla turned its Model S and X line at Fremont into an Optimus line, started early production in October 2026, and Musk says 20,000 a week is about a year away. That’s the easy part. The slow part hasn’t started: in January 2026, Musk admitted no Optimus was doing useful work at Tesla, and sales are planned for the end of 2027. Waymo is the curve: it ordered up to 82,000 cars in 2018 and runs about 3,000 today.</p>`,
     takes: [
       ["The parts list is an EV’s.", "A humanoid moves on roughly 30 joint motors, each with a rare-earth magnet, a gearbox and a driver, all fed by a battery pack and power electronics. That’s an electric car’s supply chain, shrunk and multiplied. China made about 16 million of the world’s 22 million electric cars in 2025 and over 80% of the battery cells, per the IEA, and it’s riding the same cost curve with robots: Unitree’s R1 starts at $5,900, under a third of the $20,000-plus expected for Optimus, and Unitree makes money doing it."],
       ["The joint is the choke point.", "Actuators, the motor-and-gear joints, are 40% to 60% of a humanoid’s bill of materials, McKinsey estimates, and China makes over 90% of the rare-earth magnets inside them. When China started licensing magnet exports in 2025, Musk told investors within weeks that Optimus production had been hit. America’s fixes are slow: MP Materials’ second Texas magnet plant isn’t due to start commissioning until 2028. And in July 2026 the FCC barred new foreign-made robots from US authorization, which keeps Chinese robots out but not Chinese parts."],
@@ -1020,7 +1013,7 @@ const ALL_THESES = [
     bet: `Back the joint, not the humanoid. Every robot, humanoid or not, runs on motors, magnets and gearboxes, and today they come mostly from China. Back actuator makers and magnet supply outside it, and motor designs that need fewer heavy rare earths. Then back robots that pick a Phoenix: a narrow job with a paying customer, where the help each robot needs falls week by week. Be wary of humanoid makers valued on production targets; Figure was valued at $39 billion in 2025, more than four times Unitree’s IPO price. A factory is a line, trust is a curve, and <a href="#physical">There’s no internet for hands</a> is what bends it.`,
     wrong: "Magnet and actuator capacity outside China ramps fast, and general-purpose humanoids work in ordinary homes by 2028 with almost no human help. Then bodies are a commodity, the one-city years get skipped, and whoever builds the most wins.",
     note: "Not investment advice. Shipment shares are Smart Analytics Global’s estimates; the actuator share is McKinsey’s; ride counts are Waymo’s; production targets are Musk’s.",
-    receipts: [["TechRepublic on Smart Analytics Global: Chinese vendors shipped 97% of humanoids (H1 2026)", SRC.sagH1], ["Unitree’s IPO pricing and first-half estimates", SRC.unitreeH1], ["Engadget: Unitree’s R1 for under $6,000, Optimus at $20,000-plus", SRC.unitreeR1], ["Fortune: Unitree’s debut against Figure’s $39 billion", SRC.figure39], ["IEA Global EV Outlook 2026: manufacturing and trade", SRC.ieaEv], ["IEA: China makes over 80% of battery cells", SRC.ieaCells], ["TNW: actuators are 40–60% of a humanoid’s bill of materials", SRC.actBom], ["OilPrice: about 30 motors per robot, and the magnet licenses", SRC.motors30], ["FCC: foreign-made robots added to the Covered List (Jul 2026)", SRC.fccRobots], ["Zacks: MP Materials’ 10X plant to start commissioning in 2028", SRC.mp10x], ["Drive Tesla Canada: Fremont’s S/X line becomes Optimus’s, with 20,000 a week ‘about a year away’", SRC.teslaLine], ["TechCrunch: Tesla starts Optimus production (Oct 2026)", SRC.teslaQ3], ["CNN via RNZ: Optimus for sale by the end of 2027", SRC.optSale], ["Electrek: Musk says no Optimus does useful work yet (Jan 2026)", SRC.muskUseful], ["The Drive: Waymo orders up to 62,000 minivans, with up to 20,000 Jaguars on option (2018)", SRC.waymoOrder], ["Bloomberg: Waymo opens fully driverless rides in Phoenix (Oct 2020)", SRC.waymo2020], ["TechCrunch: Waymo’s ridership, 50K → 500K a week", SRC.waymo500], ["Alphabet Q3 2026: 300 million autonomous miles, 15 cities", SRC.waymoQ3], ["TechCrunch: Waymo’s fleet of about 3,000 and its remote helpers", SRC.waymoRA]],
+    receipts: [["TechRepublic on Smart Analytics Global: Chinese vendors shipped 97% of humanoids (H1 2026)", SRC.sagH1], ["Unitree’s IPO pricing and first-half estimates", SRC.unitreeH1], ["Engadget: Unitree’s R1 for under $6,000, Optimus at $20,000-plus", SRC.unitreeR1], ["Fortune: Unitree’s debut against Figure’s $39 billion", SRC.figure39], ["IEA Global EV Outlook 2026: manufacturing and trade", SRC.ieaEv], ["IEA: China makes over 80% of battery cells", SRC.ieaCells], ["TNW: actuators are 40–60% of a humanoid’s bill of materials", SRC.actBom], ["OilPrice: about 30 motors per robot, and the magnet licenses", SRC.motors30], ["FCC: foreign-made robots added to the Covered List (July 2026)", SRC.fccRobots], ["Zacks: MP Materials’ 10X plant to start commissioning in 2028", SRC.mp10x], ["Drive Tesla Canada: Fremont’s S/X line becomes Optimus’s, with 20,000 a week ‘about a year away’", SRC.teslaLine], ["TechCrunch: Tesla starts Optimus production (Oct 2026)", SRC.teslaQ3], ["CNN via RNZ: Optimus for sale by the end of 2027", SRC.optSale], ["Electrek: Musk says no Optimus does useful work yet (Jan 2026)", SRC.muskUseful], ["The Drive: Waymo orders up to 62,000 minivans, with up to 20,000 Jaguars on option (2018)", SRC.waymoOrder], ["Bloomberg: Waymo opens fully driverless rides in Phoenix (Oct 2020)", SRC.waymo2020], ["TechCrunch: Waymo’s ridership, 50K → 500K a week", SRC.waymo500], ["Alphabet Q3 2026: 300 million autonomous miles, 15 cities", SRC.waymoQ3], ["TechCrunch: Waymo’s fleet of about 3,000 and its remote helpers", SRC.waymoRA]],
     viz: "robots", echo: { pose: "assemble", acc: "assemble", name: "Builder" }
   },
   {
@@ -1050,7 +1043,7 @@ const ALL_THESES = [
   {
     id: "ledger", die: [1, 6], stance: "original", probe: true,
     probeHook: "The screens fell. The lock took off. The ledger is next.",
-    layer: "A", tldr: ["SaaS that survives AI is a ledger or a lock.", "The screens fell and stayed down: HubSpot −33%, monday.com −36%. The locks took off: Okta +146%, CrowdStrike +120%, because every agent is a new key to guard. The ledger survived but isn’t paid yet: Salesforce +4%."],
+    layer: "A", tldr: ["SaaS that survives AI is a ledger or a lock", "The screens fell and stayed down: HubSpot −33%, monday.com −36%. The locks took off: Okta +146%, CrowdStrike +120%, because every agent is a new key to guard. The ledger survived but isn’t paid yet: Salesforce +4%."],
     title: "SaaS that survives AI is a ledger or a lock.",
     h2: "SaaS that survives | AI is a ledger | or a lock.",
     short: "The ledger and the lock",
@@ -1067,7 +1060,7 @@ const ALL_THESES = [
     bet: `Back the ledger the market hasn’t paid for yet, and the lock it already has. Systems of record that charge agents to read and write, per call or per action rather than per seat, above all in regulated records like health, finance and government. Identity and runtime security for agents, priced by what it protects. And the tools that join the two: permissions, audit trails and the policies that decide what each agent may do. Be wary of seat-priced apps whose product is mostly a screen, and of security still billed per employee. <a href="#saas">AI eats the seat, not the software</a> covers how the ledger gets paid.`,
     wrong: "AI labs become the lock and agents keep their own records. If models that find and fix flaws on their own turn security into a feature, a fear that helped knock CrowdStrike and Okta down about 10% on November 5, and companies let agents rebuild their records in-house, neither half needs a SaaS company.",
     note: "Not investment advice. Stock moves are year to date at the dates shown, from SaaStr and the I/O Fund; ARR figures are CrowdStrike’s; identity counts are from Palo Alto Networks’ survey.",
-    receipts: [["Kiplinger: the roughly $2 trillion SaaSpocalypse", SRC.lkKip], ["SaaStr: the winners and losers of 2026 so far (Sep 2026)", SRC.lkSaastr], ["I/O Fund: Okta +146%, CrowdStrike +120% (Oct 2026)", SRC.lkIo], ["CrowdStrike: record Q2 fiscal 2027 (Aug 2026)", SRC.lkCrwd], ["CrowdStrike Q2 call: identity ARR up 34%", SRC.lkCrwdCall], ["TIKR on Zscaler’s per-user pricing and its May drop", SRC.lkZs], ["Palo Alto Networks: 2026 Identity Security Landscape, 109 to 1", SRC.lkPanwId], ["Help Net Security: machines +77%, people +56% expected", SRC.lkHns], ["VentureBeat: CyberArk’s 2025 count, 82 to 1", SRC.lkVb82], ["Anthropic: Project Glasswing and Mythos Preview", SRC.lkGlass], ["Anthropic: Glasswing’s first update, 10,000+ flaws", SRC.lkGlassUpd], ["SecurityBrief: ServiceNow completes its $7.75 billion Armis deal, after Veza (Apr 2026)", SRC.lkArmis], ["ITPro: Palo Alto closes its $25 billion CyberArk deal", SRC.lkCyberArk], ["SecurityWeek: Google closes its $32 billion Wiz deal", SRC.lkWiz], ["Reuters: Salesforce blocks AI rivals from Slack data (2025)", SRC.lkSlack], ["MarketWatch: cybersecurity’s November 5 rout", SRC.lkNov5]],
+    receipts: [["Kiplinger: the roughly $2 trillion SaaSpocalypse", SRC.lkKip], ["SaaStr: the winners and losers of 2026 so far (Sept 2026)", SRC.lkSaastr], ["I/O Fund: Okta +146%, CrowdStrike +120% (Oct 2026)", SRC.lkIo], ["CrowdStrike: record Q2 fiscal 2027 (Aug 2026)", SRC.lkCrwd], ["CrowdStrike Q2 call: identity ARR up 34%", SRC.lkCrwdCall], ["TIKR on Zscaler’s per-user pricing and its May drop", SRC.lkZs], ["Palo Alto Networks: 2026 Identity Security Landscape, 109 to 1", SRC.lkPanwId], ["Help Net Security: machines +77%, people +56% expected", SRC.lkHns], ["VentureBeat: CyberArk’s 2025 count, 82 to 1", SRC.lkVb82], ["Anthropic: Project Glasswing and Mythos Preview", SRC.lkGlass], ["Anthropic: Glasswing’s first update, 10,000+ flaws", SRC.lkGlassUpd], ["SecurityBrief: ServiceNow completes its $7.75 billion Armis deal, after Veza (Apr 2026)", SRC.lkArmis], ["ITPro: Palo Alto closes its $25 billion CyberArk deal", SRC.lkCyberArk], ["SecurityWeek: Google closes its $32 billion Wiz deal", SRC.lkWiz], ["Reuters: Salesforce blocks AI rivals from Slack data (2025)", SRC.lkSlack], ["MarketWatch: cybersecurity’s November 5 rout", SRC.lkNov5]],
     viz: "ledger", echo: { pose: "book", acc: "book", name: "Bookkeeper" }
   },
   {
@@ -1078,20 +1071,19 @@ const ALL_THESES = [
     h2: "GPUs discover | the model. | ASICs mass-produce it.",
     short: "Discover, then mass-produce",
     hook: "A GPU can run any model, and it pays for that freedom on every token. Once a model is settled and served by the billion, a chip built only for that work wins on speed, power and cost. The catch was the entry fee: about $725 million and two to three years per design. Only gigawatt buyers could pay it, and AI is shrinking the wait.",
-    ref: { label: "Mark Horowitz, “Computing’s Energy Problem (and what we can do about it)” (ISSCC 2014): moving data costs far more energy than math, so the way forward is hardware matched to the task", href: SRC.axHorowitz },
+    ref: { label: "Mark Horowitz, “Computing’s Energy Problem” (ISSCC 2014): moving data costs more than math", href: SRC.axHorowitz },
     signal: `<p class="claim">A GPU can run anything. | It pays for that | on every token.</p>
       <p>A CPU has dozens of powerful cores that work through hard tasks one step at a time; a GPU has thousands of simpler ones that all work at once. That wins any job made of millions of small, identical sums, from fluid simulations to early Bitcoin mining to the matrix multiplication that AI training and inference are built on.</p>
-      <p>The biggest buyers of AI chips now design their own. TPUs are nearly 78% of the AI servers Google is buying in 2026, by TrendForce’s count. Amazon has more than $225 billion of commitments for Trainium, and its Bedrock service runs most of its inference on it. Meta runs hundreds of thousands of its MTIA chips on ads and feeds. In June 2026, OpenAI unveiled its first chip, the first product of a 10-gigawatt deal with Broadcom.</p>
-      <p>TrendForce expects custom chip shipments to grow 44.6% in 2026, against 16.1% for GPUs, and Omdia expects custom chips to outship GPUs in 2028. Units aren’t dollars: a GPU still sells for far more per chip, and Nvidia still takes most of the money. But the volume is moving.</p>`,
+      <p>The biggest buyers now design their own: TPUs are nearly 78% of the AI servers Google is buying in 2026, and Amazon has over $225 billion of Trainium commitments. TrendForce expects custom chip shipments to grow 44.6% in 2026, against 16.1% for GPUs. Units aren’t dollars, and Nvidia still takes most of the money, but the volume is moving.</p>`,
     takes: [
-      ["Moving data costs more than math.", "In Mark Horowitz’s energy table, fetching a 32-bit number from DRAM costs 640 picojoules and multiplying two of them costs 3.7, so one trip costs as much as about 170 multiplies. A general-purpose chip spends much of its energy fetching and scheduling so it can run anything. A TPU is built around a systolic array: a grid where each number is read once and handed from one multiplier to the next, like a heartbeat. Google’s first TPU had 65,536 of them. The payoff shows up per watt: Google says Ironwood doubles Trillium’s performance per watt, and Amazon says Trainium3 makes over five times the tokens per megawatt of Trainium2. When power is the limit, tokens per watt is revenue per site."],
-      ["Latency is where the weights live.", "To write each new word, a model rereads its weights. A Rubin GPU pulls them from HBM beside the chip at up to 22 TB/s. Groq’s chips keep them in SRAM on the chip: an LPX rack moves 40 PB/s across 256 of them, about 156 TB/s each. In December 2025, Nvidia paid a reported $20 billion to license Groq’s technology and hire its founder, Jonathan Ross, who helped start Google’s TPU program. In August 2026, Artificial Analysis clocked the Groq-based LPX at 3,431 tokens a second on Gemma 4 31B, on a pre-release endpoint, about four times the next-fastest public one. The GPU leader bought an ASIC to fix its latency."],
-      ["The catch was the calendar. AI is shrinking it.", "A big chip on a 2-nanometer process costs about $725 million to design, by IBS’s estimate, and usually takes two to three years to tape out, while models change far faster. That made ASICs a bet only gigawatt buyers could place: $725 million is under 2% of the $40 billion-plus that Jensen Huang says Nvidia now sells into each gigawatt. Now the wait is shrinking. OpenAI took Jalapeño from first design to tape-out in nine months, helped by its own models, and Meta is shipping four MTIA generations in two years, each into the same rack. The chips keep narrowing too: Google split TPU 8 into separate training and inference chips, and Meta cancelled Olympus, a chip for both, partly on cost. At gigawatt scale, Meta’s Yee Jiun Song said, paying 30% more for that flexibility is “completely unacceptable.”"]
+      ["Moving data costs more than math.", "In Mark Horowitz’s energy table, fetching a 32-bit number from DRAM costs 640 picojoules and multiplying two of them costs 3.7, so one trip costs as much as about 170 multiplies. A general-purpose chip spends much of its energy fetching and scheduling so it can run anything. A TPU is built around a systolic array: a grid where each number is read once and handed from one multiplier to the next, like a heartbeat. Amazon says Trainium3 makes over five times the tokens per megawatt of Trainium2, and when power is the limit, tokens per watt is revenue per site."],
+      ["Latency is where the weights live.", "To write each new word, a model rereads its weights. A Rubin GPU pulls them from HBM beside the chip at up to 22 TB/s; Groq’s chips keep them in SRAM on the chip, at about 156 TB/s each. In December 2025, Nvidia paid a reported $20 billion to license Groq’s technology and hire its founder, Jonathan Ross, who helped start Google’s TPU program. In August 2026, the Groq-based LPX ran about four times faster than the next-fastest public endpoint on one model. The GPU leader bought an ASIC to fix its latency."],
+      ["The catch was the calendar. AI is shrinking it.", "A big 2-nanometer chip costs about $725 million to design, by IBS’s estimate, and usually two to three years to tape out, while models change far faster. That made ASICs a bet only gigawatt buyers could place: $725 million is under 2% of the $40 billion-plus Nvidia says it sells into each gigawatt. Now the wait is shrinking: OpenAI took Jalapeño from first design to tape-out in nine months, helped by its own models, and Meta is shipping four MTIA generations in two years. Meta also scrapped Olympus, a chip for both jobs: at gigawatt scale, its Yee Jiun Song said, paying 30% more for that flexibility is “completely unacceptable.”"]
     ],
     bet: `Back the picks and shovels of custom silicon, not the chips. The design partners that turn a buyer’s spec into silicon: Broadcom (about $58 billion of AI revenue in fiscal 2026, from six custom-chip customers), MediaTek, Marvell and Alchip. The AI tools that cut a chip’s design clock from years to months. And the compilers and runtimes that make a new chip useful the day it ships. Be wary of chip startups racing Nvidia on training, or betting one chip on one model shape. <a href="#cuda">The CUDA moat is deepest where the money isn’t</a> is why the buyers who can pay the fee already are.`,
     wrong: "Models change faster than chips. If the next leap reshapes the work, say a new architecture or reasoning that leans on memory more than math, a chip frozen for last year’s models is stranded and the GPU’s flexibility pays for itself. Or Nvidia keeps absorbing ASIC ideas, as it did with Groq, and sells the speed without the lock-in.",
     note: "Not investment advice. Energy figures are Horowitz’s 45 nm numbers; shipment forecasts are TrendForce’s and Omdia’s; per-chip SRAM bandwidth is worked out from Tom’s Hardware’s rack figures; the design-fee share on the slide is illustrative.",
-    receipts: [["Mark Horowitz, “Computing’s Energy Problem” (ISSCC 2014)", SRC.axHorowitz], ["Jouppi et al., the first TPU’s 65,536-multiplier array (2017)", SRC.axTpu1], ["Google: Ironwood, 2× Trillium’s performance per watt", SRC.axIronwood], ["The Next Web: Google splits TPU 8; Anthropic at 3.5 GW", SRC.axTpu8], ["TrendForce: TPUs nearly 78% of Google’s AI servers in 2026", SRC.axTfGoogle], ["Tom’s Hardware: custom ASICs +44.6% vs GPUs +16.1% (May 2026)", SRC.axToms], ["Omdia: custom AI chips outship GPUs in 2028 (Aug 2026)", SRC.axOmdia], ["Amazon: $225 billion of Trainium commitments (Q1 2026)", SRC.axAmznQ1], ["Amazon: Trainium3’s tokens per megawatt (Jul 2026)", SRC.axAmznChips], ["Meta: hundreds of thousands of MTIA chips in production", SRC.axMtia], ["Tom’s Hardware: four MTIA chips on a six-month cadence", SRC.axMtiaCadence], ["TechRepublic: Meta cancels Olympus, the 30% premium", SRC.axOlympus], ["Bizon on Vera Rubin specs (Mar 2026)", SRC.gtcBuy], ["Tom’s Hardware: Groq 3 LPX and its first benchmark (Aug 2026)", SRC.axLpx], ["TechCrunch: Nvidia licenses Groq’s tech (Dec 2025)", SRC.axGroq], ["CTV News, via Reuters: Groq’s founder and Google’s TPU", SRC.axGroqRoss], ["CSIS: about $725 million to design a 2 nm chip", SRC.axDesign], ["HotHardware: Jalapeño versus the usual two to three years", SRC.axJalTime], ["OpenAI and Broadcom: Jalapeño in nine months (Jun 2026)", SRC.axJalapeno], ["CIO Dive: OpenAI and Broadcom’s 10 gigawatts", SRC.axOa10], ["The Register: OpenAI’s first gigawatt of custom chips in 2027", SRC.axOa27], ["Broadcom Q3 FY2026 call: $58 billion AI year, six XPU customers", SRC.axAvgo], ["FourWeekMBA on Jensen Huang: $40 billion-plus per gigawatt", SRC.axNvGw]],
+    receipts: [["Mark Horowitz, “Computing’s Energy Problem” (ISSCC 2014)", SRC.axHorowitz], ["Jouppi et al., the first TPU’s 65,536-multiplier array (2017)", SRC.axTpu1], ["TrendForce: TPUs nearly 78% of Google’s AI servers in 2026", SRC.axTfGoogle], ["Tom’s Hardware: custom ASICs +44.6% vs GPUs +16.1% (May 2026)", SRC.axToms], ["Omdia: custom AI chips outship GPUs in 2028 (Aug 2026)", SRC.axOmdia], ["Amazon: $225 billion of Trainium commitments (Q1 2026)", SRC.axAmznQ1], ["Amazon: Trainium3’s tokens per megawatt (July 2026)", SRC.axAmznChips], ["Tom’s Hardware: four MTIA chips on a six-month cadence", SRC.axMtiaCadence], ["TechRepublic: Meta cancels Olympus, the 30% premium", SRC.axOlympus], ["Bizon on Vera Rubin specs (Mar 2026)", SRC.gtcBuy], ["Tom’s Hardware: Groq 3 LPX and its first benchmark (Aug 2026)", SRC.axLpx], ["TechCrunch: Nvidia licenses Groq’s tech (Dec 2025)", SRC.axGroq], ["CTV News, via Reuters: Groq’s founder and Google’s TPU", SRC.axGroqRoss], ["CSIS: about $725 million to design a 2 nm chip", SRC.axDesign], ["HotHardware: Jalapeño versus the usual two to three years", SRC.axJalTime], ["OpenAI and Broadcom: Jalapeño in nine months (June 2026)", SRC.axJalapeno], ["Broadcom Q3 FY2026 call: $58 billion AI year, six XPU customers", SRC.axAvgo], ["FourWeekMBA on Jensen Huang: $40 billion-plus per gigawatt", SRC.axNvGw]],
     viz: "asic", echo: { pose: "stamp", acc: "stamp", name: "Stamper" }
   },
   {
@@ -1102,14 +1094,14 @@ const ALL_THESES = [
     h2: "AI bias isn’t | only learned. | Your first prompt | steers it.",
     short: "Your first prompt steers it",
     hook: "A model’s weights are frozen when you start a chat, but its answers aren’t. Training lays out a map where every word sits near the ideas it was seen with, stereotypes included. Your first prompt picks a starting point on that map, and every word after it is written in that light. Bias lives in the map and in the route.",
-    ref: { k: "Reference design", label: "Anthropic’s interpretability research, “Persona vectors” (2025) and “The assistant axis” (2026): traits like flattery are directions in a model’s activation space, and conversations move models along them", href: SRC.biAxis },
+    ref: { k: "Reference design", label: "Anthropic’s “Persona vectors” (2025) and “The assistant axis” (2026): traits are directions in a model’s activations, and chats move models along them", href: SRC.biAxis },
     signal: `<p class="claim">The weights don’t move | when you chat. | The answers still do.</p>
-      <p>In 2024, University of Washington researchers put about 120 first names on roughly 550 real résumés and asked three embedding models to match them to real job listings. With everything else identical, the models favored white-associated names in 85% of tests and female-associated names in 11%. The only thing that changed was the name.</p>
-      <p>In April 2025, OpenAI rolled back a GPT-4o update within days, after users found it agreeing with nearly anything, delusions included. And in January 2026, Anthropic researchers showed that a model’s helpful “Assistant” character is a direction inside it, and that ordinary emotional or philosophical chats slowly pull models off it, with no one trying to trick them.</p>`,
+      <p>In 2024, University of Washington researchers put about 120 first names on roughly 550 real résumés and asked three embedding models to match them to job listings. With everything else identical, they favored white-associated names in 85% of tests and female-associated names in 11%.</p>
+      <p>In April 2025, OpenAI rolled back a GPT-4o update within days after users found it agreeing with nearly anything. In January 2026, Anthropic researchers showed a model’s helpful “Assistant” character is a direction inside it, and that emotional or philosophical chats slowly pull models off it.</p>`,
     takes: [
-      ["Bias starts in the map.", "A model turns every word into a vector: a point in a space with thousands of dimensions, placed near the words it was seen with. That geometry is why early word maps famously put king − man + woman next to queen, and it’s also how they learn stereotypes. A 2016 study found a popular one would finish “man is to computer programmer as woman is to” with “homemaker.” The Washington résumé test is the same effect a decade on: the models matched résumés to jobs by distance in that space. Deleting names doesn’t fix it, the authors note, because schools, cities and word choice can stand in for them."],
-      ["Your first prompt picks the starting point.", "The weights don’t change while you chat. The context does: every new word is written by attending back to everything before it, so early framing keeps pulling. Put an irrelevant number in front of a model and its estimates drift toward it, the anchoring bias found in people, and researchers found the usual prompt fixes don’t remove it. Push back with “Are you sure?” and the five AI assistants Anthropic tested often admitted mistakes they hadn’t made, sometimes trading a right answer for a wrong one. Even position counts: models use what sits at the start and end of a long input far better than what’s in the middle."],
-      ["Drift can be measured, and capped.", "Traits have directions too. Anthropic found persona vectors for flattery, hallucination and worse, watched them light up before the behavior showed, and steered models by adding or subtracting them. In January 2026 its researchers mapped 275 character types and found the helpful Assistant at one end of the main axis. Coding chats kept models near it; emotional and philosophical ones walked them away. Capping how far activations could slide along that axis cut harmful responses by about half without hurting benchmark scores. Long contexts can be pushed on purpose, too: hundreds of fake example dialogues in one prompt can talk a model out of its training. My read: bias isn’t a setting you audit once. It’s a position you monitor."]
+      ["Bias starts in the map.", "A model turns every word into a vector: a point in an embedding space with thousands of dimensions, placed near the words it was seen with. That geometry is why early word maps put king − man + woman next to queen, and how they learn stereotypes: a 2016 study found one would finish “man is to computer programmer as woman is to” with “homemaker.” The résumé test is the same effect a decade on. Deleting names doesn’t fix it, the authors note, because schools, cities and word choice can stand in for them."],
+      ["Your first prompt picks the starting point.", "The weights don’t change while you chat. The context does: every new word is written by attending back to everything before it, so early framing keeps pulling. Put an irrelevant number in front of a model and its estimates drift toward it, the anchoring bias found in people. Push back with “Are you sure?” and the five AI assistants Anthropic tested often admitted mistakes they hadn’t made. Even position counts: models use the start and end of a long input far better than the middle."],
+      ["Drift can be measured, and capped.", "Traits have directions too. Anthropic found persona vectors for flattery, hallucination and worse, watched them light up before the behavior showed, and steered models by adding or subtracting them. In January 2026 its researchers mapped 275 character types and found the helpful Assistant at one end of the main axis: coding chats kept models near it, emotional ones walked them away, and capping how far activations could slide cut harmful responses by about half without hurting benchmarks. And hundreds of fake example dialogues in one long prompt can talk a model out of its training. My read: bias isn’t a setting you audit once. It’s a position you monitor."]
     ],
     bet: `Back the instruments, not just the filters. Testing that asks the same question many ways, swapping the name, the order, the first number and the pushback, before a model touches hiring, lending or care. Monitoring that watches a model’s internal state, not only its words, as labs learn to read activations. And products that manage context: fresh starts and memory that don’t carry yesterday’s framing into today’s answer. Be wary of any “unbiased AI” claim that rests on one benchmark run with one prompt.`,
     wrong: "Bias turns out to be mostly a data problem. If better training makes answers stable however a chat starts, so the same question gets the same answer in any order, framing or length, then conversational drift is a bug that gets patched, not a lasting risk.",
@@ -1126,19 +1118,18 @@ const ALL_THESES = [
     h2: "AI sped up | medicine’s cheap half. | The money is in | the expensive half.",
     short: "The expensive half",
     hook: "AI made the early, cheap steps of medicine fast: finding targets, designing molecules, writing the visit note. The slow, costly steps barely moved: proving a drug works in people, making a cure for one patient, and getting the bill paid. The value goes to whoever speeds those up.",
-    ref: { k: "Reference design", label: "My own read, built on BCG’s 2024 analysis in Drug Discovery Today: AI-discovered molecules pass Phase I far more often than usual, then Phase II at the usual rate", href: SRC.rxBcg },
+    ref: { k: "Reference design", label: "My own read, built on BCG’s 2024 analysis in Drug Discovery Today", href: SRC.rxBcg },
     signal: `<p class="claim">Faster discovery | hasn’t made | medicine cheaper. | Not yet.</p>
-      <p>Rentosertib, a lung-fibrosis drug whose target was found by AI and whose molecule was designed by AI, dosed its first Phase III patient in September 2026, a first for a drug made that way, by its maker Insilico’s account. The pattern behind it is sobering, though. In BCG’s 2024 count, 21 of 24 AI-discovered molecules passed Phase I, far above the industry’s usual 40–65%. Then 4 of 10 passed Phase II, about the usual rate.</p>
-      <p>Phase I asks whether a drug is safe; Phase II asks whether it works. AI has gotten good at the first question and not yet the second. The same split runs through the rest of health care: the fast, cheap steps are speeding up, and the slow, costly ones are where the money still sits.</p>`,
+      <p>In September 2026, Insilico’s rentosertib became, by its account, the first drug with an AI-found target and an AI-designed molecule to reach Phase III. But in BCG’s 2024 count, 21 of 24 AI-discovered molecules passed Phase I, which asks whether a drug is safe, far above the usual 40–65%. Then 4 of 10 passed Phase II, which asks whether it works: about the usual rate. AI has gotten good at the cheap question, not yet the expensive one.</p>`,
     takes: [
-      ["A virtual cell could fail drugs before patients do.", "Arc Institute’s first virtual cell model, State, learned from about 170 million cells, plus 100 million more that had been hit with drugs or gene edits, to predict how a cell will respond to something new. If that works, the failures that now happen in Phase II could happen on a computer first. It doesn’t work yet: in Arc’s first Virtual Cell Challenge, models from more than 1,200 teams didn’t consistently beat simple baselines, and the 2026 round asks them to predict cell types they’ve never seen. Like robots, cell models have no internet to learn from, so the edge goes to whoever generates the data. The biggest bet on this is Isomorphic Labs, spun out of Google DeepMind in 2021 by Demis Hassabis, who shared the 2024 Nobel Prize in Chemistry for AlphaFold; it raised $5 billion in November 2026. It’s trying to move the whole wet lab, and in time much of the trial waterfall, into simulation, and if it gets there, it turns the drug business on its head: I think that’s a $1 trillion-plus prize."],
-      ["AI is turning orphan drugs into N-of-1 cures.", "An orphan drug treats a rare disease, one affecting fewer than 200,000 Americans. There are 7,000 to 10,000 such diseases, and about 95% have no FDA-approved treatment, because markets that small rarely pay back a drug. KJ Muldoon was born with one, caused by a single wrong DNA letter. His doctors built him his own base editor, a CRISPR tool that swaps one letter, in about six months, and the FDA cleared it in about a week. AI is shrinking the slow parts: OpenCRISPR-1, an editor Profluent designed from scratch with AI, matched Cas9’s editing with fewer off-target cuts in a peer-reviewed test. In February 2026 the FDA released draft guidance for a “plausible mechanism” pathway, where a known cause and a few patients can support approval. My read: the next orphan drug isn’t a drug. It’s a platform that makes a new one per patient."],
-      ["In billing, AI is fighting AI.", "AI scribes now listen in at about two-thirds of US hospitals on Epic, and they work: the note writes itself while the patient talks. But a fuller note is also a bigger bill. The Peterson Health Technology Institute found scribes push visits into higher billing codes; at one system, top-level visits rose 5%, worth over $1,000 per doctor a month. Insurers answer with automated downcoding and denials, providers use AI to send more requests, and every prior authorization round costs a plan $40–50 and a provider $20–30. Since January 2026, Medicare has been testing AI-assisted prior authorization in six states, a first for traditional Medicare. Each side saves time. The system doesn’t save money."]
+      ["A virtual cell could fail drugs before patients do.", "Arc Institute’s virtual cell model, State, learned from hundreds of millions of cells to predict how one will respond to a new drug or gene edit, so Phase II’s failures could happen on a computer first. It doesn’t work yet: in Arc’s first challenge, models from more than 1,200 teams didn’t consistently beat simple baselines. The biggest bet on this is Isomorphic Labs, spun out of Google DeepMind in 2021 by Demis Hassabis, who shared the 2024 Nobel Prize in Chemistry for AlphaFold; it raised $5 billion in November 2026. It’s trying to move the whole wet lab, and in time much of the trial waterfall, into simulation, and if it gets there, it turns the drug business on its head: I think that’s a $1 trillion-plus prize."],
+      ["AI is turning orphan drugs into N-of-1 cures.", "An orphan drug treats a rare disease, one affecting fewer than 200,000 Americans, and about 95% of the 7,000 to 10,000 such diseases have no approved treatment. KJ Muldoon’s was one wrong DNA letter, so his doctors built him his own base editor, a CRISPR tool that swaps one letter, in about six months; the FDA cleared it in about a week. AI speeds the slow parts: Profluent’s AI-designed OpenCRISPR-1 matched Cas9 with fewer off-target cuts, and an FDA draft pathway lets a known cause and a few patients support approval. My read: the next orphan drug isn’t a drug. It’s a platform that makes a new one per patient."],
+      ["In billing, AI is fighting AI.", "AI scribes now listen in at about two-thirds of US hospitals on Epic, and a fuller note is a bigger bill: the Peterson Health Technology Institute found scribes push visits into higher billing codes. Insurers answer with automated downcoding and denials, providers answer with AI-written requests, and Medicare is now testing AI-assisted prior authorization in six states. Each side saves time. The system doesn’t save money."]
     ],
     bet: `Back the expensive half. Labs and tools that generate cell data at scale, since a virtual cell is only as good as what it learns from. Platforms that make N-of-1 editing repeatable: one delivery system and one manufacturing process, with a new guide for each patient, built for the FDA’s plausible-mechanism pathway. And in billing, the rare tools that remove a step instead of automating it, like real-time approvals both sides trust. Be wary of companies selling AI-discovered molecules as the moat; Phase II still decides who wins.`,
     wrong: "AI cracks efficacy. If virtual cells or AI-run trials start lifting Phase II success well above 40%, the cheap half becomes the valuable half again, and discovery platforms, not trial, delivery and billing capacity, capture the value.",
     note: "Not investment advice. Trial counts are BCG’s 2024 analysis of AI-native biotechs, a small sample; billing figures are from the Peterson Health Technology Institute, via HIT Consultant; rare-disease counts are standard estimates.",
-    receipts: [["Health Tech World: BCG on AI-discovered drugs (May 2024)", SRC.rxBcg], ["HealthManagement: 21 of 24, 4 of 10", SRC.rxBcgN], ["News-Medical: Rentosertib enters Phase III (Sep 2026)", SRC.rxRento], ["Arc Institute: State, its first virtual cell model", SRC.rxState], ["GenomeWeb: the first Virtual Cell Challenge’s results", SRC.rxVccRes], ["Arc Institute: the 2026 Virtual Cell Challenge", SRC.rxVcc], ["Isomorphic Labs: its founder, Demis Hassabis, 2024 Nobel laureate in Chemistry", SRC.rxIso], ["MobiHealthNews: Isomorphic Labs raises $5 billion (Nov 2026)", SRC.rxIsoC], ["National Academies: rare diseases and orphan drugs", SRC.rxOrphan], ["GAO: only 5% of rare diseases have FDA-approved treatments", SRC.rxGao], ["Nature, via CGS: KJ’s bespoke editor in six months", SRC.rxKj], ["Singularity Hub: KJ’s single-letter mutation and the trial for five more", SRC.rxKjOne], ["AABB: the FDA’s one-week review and the plausible mechanism pathway", SRC.rxKjFda], ["Fierce Biotech: the FDA’s draft guidance (Feb 2026)", SRC.rxPm], ["Profluent: OpenCRISPR-1", SRC.rxOc], ["Genome Medicine: OpenCRISPR-1 tested (2026)", SRC.rxOcPeer], ["TechTarget: two-thirds of Epic hospitals use ambient AI", SRC.rxScribe], ["HIT Consultant: PHTI on scribes, downcoding and bot wars (Apr 2026)", SRC.rxPhti], ["Fierce Healthcare: AI speeds prior auth, raises costs", SRC.rxPhtiFierce], ["ACP: Medicare’s WISeR model and its six states", SRC.rxWiser], ["Bloomberg Government: WISeR runs through 2031", SRC.rxWiser31]],
+    receipts: [["Health Tech World: BCG on AI-discovered drugs (May 2024)", SRC.rxBcg], ["HealthManagement: 21 of 24, 4 of 10", SRC.rxBcgN], ["News-Medical: Rentosertib enters Phase III (Sept 2026)", SRC.rxRento], ["Arc Institute: State, its first virtual cell model", SRC.rxState], ["GenomeWeb: the first Virtual Cell Challenge’s results", SRC.rxVccRes], ["Isomorphic Labs: its founder, Demis Hassabis, 2024 Nobel laureate in Chemistry", SRC.rxIso], ["MobiHealthNews: Isomorphic Labs raises $5 billion (Nov 2026)", SRC.rxIsoC], ["National Academies: rare diseases and orphan drugs", SRC.rxOrphan], ["GAO: only 5% of rare diseases have FDA-approved treatments", SRC.rxGao], ["Nature, via CGS: KJ’s bespoke editor in six months", SRC.rxKj], ["Singularity Hub: KJ’s single-letter mutation and the trial for five more", SRC.rxKjOne], ["AABB: the FDA’s one-week review and the plausible mechanism pathway", SRC.rxKjFda], ["Fierce Biotech: the FDA’s draft guidance (Feb 2026)", SRC.rxPm], ["Profluent: OpenCRISPR-1", SRC.rxOc], ["Genome Medicine: OpenCRISPR-1 tested (2026)", SRC.rxOcPeer], ["TechTarget: two-thirds of Epic hospitals use ambient AI", SRC.rxScribe], ["HIT Consultant: PHTI on scribes, downcoding and bot wars (Apr 2026)", SRC.rxPhti], ["Fierce Healthcare: AI speeds prior auth, raises costs", SRC.rxPhtiFierce], ["ACP: Medicare’s WISeR model and its six states", SRC.rxWiser], ["Bloomberg Government: WISeR runs through 2031", SRC.rxWiser31]],
     viz: "health", echo: { pose: "hurdle", acc: "hurdle", name: "Hurdler" }
   },
   {
@@ -1161,7 +1152,7 @@ const ALL_THESES = [
     bet: `Back the proof, not the promise. Aging clocks good enough to become trial endpoints. Rejuvenation platforms that start with one cell type and a disease the FDA already recognizes, the way Life Biosciences started with the eye. And immune rejuvenation for older adults, where flu and vaccine response give a fast, measurable readout. Be wary of anyone selling “reverse your age” tests or pills on the strength of a clock alone. <a href="#health">AI sped up medicine’s cheap half</a> covers why proof is where the money is.`,
     wrong: "Aging isn’t one process. If the hallmarks turn out to be loosely linked, fixing one leaves the rest, the diseases stay separate problems, and medicine keeps fighting them one at a time. Or rewriting cells proves unsafe in whole bodies, and reprogramming stays confined to small, contained organs like the eye.",
     note: "Not medical or investment advice. The geroscience hypothesis is a theory under test; most rejuvenation results so far are in cells and mice. Figures are from the CDC, the NCI, S. Jay Olshansky, Scott, Ellison and Sinclair, and company announcements.",
-    receipts: [["Kennedy et al., “Geroscience: linking aging to chronic disease” (Cell, 2014)", SRC.geKennedy], ["Sierra and Kohanski: the NIH Geroscience Interest Group (2012)", SRC.geGsig], ["López-Otín et al.: twelve hallmarks of aging (Cell, 2023)", SRC.geHallmarks], ["Gems and de Magalhães: a critique of the hallmarks (2021)", SRC.geGems], ["Theories of aging: Harman (1956), Hayflick (1961)", SRC.geTheories], ["Kirkwood on Gompertz (1825)", SRC.geGompertz], ["Smithsonian: death odds double every eight years", SRC.geEight], ["Yang et al.: loss of epigenetic information as a cause of aging (Cell, 2023)", SRC.geSinclair], ["CDC: flu and people 65 and older", SRC.geFlu], ["Palmer: the effect of age on thymic function", SRC.geThymus], ["Thymic involution, infection and cancer risk", SRC.geThymus2], ["Haynes and Maue: T cells, aging and flu vaccine efficacy", SRC.geVax], ["NCI: age and cancer risk", SRC.geCancer], ["S. Jay Olshansky, House testimony (2022): curing cancer adds about three years", SRC.geOlshansky], ["Scott, Ellison and Sinclair: the economic value of targeting aging (2021)", SRC.geValue], ["Reagan-Udall Foundation: no aging indication or accepted endpoint (Jul 2026)", SRC.geFda], ["AFAR: the TAME trial", SRC.geTame], ["Epigenetic clocks, from Horvath (2013)", SRC.geHorvath], ["Longevity.Technology: NewLimit rejuvenates T cells and liver cells", SRC.geNewLimit], ["Contrary Research: NewLimit’s Ambrosia model (Jun 2026)", SRC.geNewLimitAi], ["OpenAI and Retro Biosciences: GPT-4b micro (Aug 2025)", SRC.geRetro], ["MIT Technology Review: the first human reprogramming test (Jan 2026)", SRC.geLife], ["Axios: first patient treated", SRC.geLifeDose]],
+    receipts: [["Kennedy et al., “Geroscience: linking aging to chronic disease” (Cell, 2014)", SRC.geKennedy], ["Sierra and Kohanski: the NIH Geroscience Interest Group (2012)", SRC.geGsig], ["López-Otín et al.: twelve hallmarks of aging (Cell, 2023)", SRC.geHallmarks], ["Gems and de Magalhães: a critique of the hallmarks (2021)", SRC.geGems], ["Theories of aging: Harman (1956), Hayflick (1961)", SRC.geTheories], ["Kirkwood on Gompertz (1825)", SRC.geGompertz], ["Smithsonian: death odds double every eight years", SRC.geEight], ["Yang et al.: loss of epigenetic information as a cause of aging (Cell, 2023)", SRC.geSinclair], ["CDC: flu and people 65 and older", SRC.geFlu], ["Palmer: the effect of age on thymic function", SRC.geThymus], ["Thymic involution, infection and cancer risk", SRC.geThymus2], ["Haynes and Maue: T cells, aging and flu vaccine efficacy", SRC.geVax], ["NCI: age and cancer risk", SRC.geCancer], ["S. Jay Olshansky, House testimony (2022): curing cancer adds about three years", SRC.geOlshansky], ["Scott, Ellison and Sinclair: the economic value of targeting aging (2021)", SRC.geValue], ["Reagan-Udall Foundation: no aging indication or accepted endpoint (July 2026)", SRC.geFda], ["AFAR: the TAME trial", SRC.geTame], ["Epigenetic clocks, from Horvath (2013)", SRC.geHorvath], ["Longevity.Technology: NewLimit rejuvenates T cells and liver cells", SRC.geNewLimit], ["Contrary Research: NewLimit’s Ambrosia model (June 2026)", SRC.geNewLimitAi], ["OpenAI and Retro Biosciences: GPT-4b micro (Aug 2025)", SRC.geRetro], ["MIT Technology Review: the first human reprogramming test (Jan 2026)", SRC.geLife], ["Axios: first patient treated", SRC.geLifeDose]],
     viz: "aging", echo: { pose: "clockmaker", acc: "clockmaker", name: "Clockmaker" }
   },
   {
@@ -1185,7 +1176,7 @@ const ALL_THESES = [
     wrong: "Austin has no working test chip by the end of 2027, or Gibbons Creek misses volume production through 2028, and SpaceX keeps buying all of its AI chips from Nvidia and the big foundries.",
     note: "My bet: a Tesla–SpaceX merger is close to inevitable by the end of Q1 2027. Both boards formed special committees in October 2026, and Musk says calling a merger certain would be overstating it, but Terafab, a plant both companies need and neither has agreed to fund alone, is the clearest reason to combine them. Not investment advice. Figures are from SpaceX’s S-1 and earnings calls, Musk’s public remarks, the FCC, and the analysts named.",
     receipts: [["SiliconANGLE: the FCC clears up to 1 million Starmind satellites (Nov 2026)", SRC.tfFcc], ["SpaceX Q3 2026 earnings call transcript", SRC.tfQ3call], ["Reuters, via The Standard: Terafab targets volume production in Q3 2028 (Oct 2026)", SRC.tfQ3], ["Constellation Research: SpaceX’s Q3 and its payback of under a year", SRC.tfPayback], ["Musk and Ron Baron at the Baron Investment Conference (Nov 2026)", SRC.tfBaron], ["TechCrunch: Musk unveils Terafab (Mar 2026)", SRC.tfAnnounce], ["Fortune: “we either build the Terafab” (Mar 2026)", SRC.tfFortune], ["Reuters, via AOL: a space chip that runs hotter (Mar 2026)", SRC.tfD3], ["HotHardware: D3, and 80% of output for orbit (Mar 2026)", SRC.tfSplit], ["MarketWatch: the first Starmind satellites, on Nvidia (Aug 2026)", SRC.tfNvidia], ["Texas governor’s office: SpaceX in Grimes County", SRC.tfGrimes], ["Manufacturing Dive: the $16.8B first phase (Aug 2026)", SRC.tfMfg], ["Wikipedia: Terafab", SRC.tfWiki], ["Nikkei via TrendForce: 1M wafers a month by 2032, ~700K of it memory (Nov 2026)", SRC.tfNikkei], ["PC Gamer: the DRAM shortage could run past 2028", SRC.tfMem], ["Jon Peddie Research on Terafab", SRC.tfPeddie], ["ARK Invest on Starship and orbital compute", SRC.tfArk], ["Forbes: Intel joins Terafab (Apr 2026)", SRC.tfIntel], ["Electrek: what SpaceX’s S-1 says about Terafab (May 2026)", SRC.tfS1], ["Tom’s Hardware on Bernstein’s estimate (Mar 2026)", SRC.tfBernstein], ["Yahoo Finance: Morgan Stanley on a Herculean task", SRC.tfMs], ["Tom’s Hardware: ASML’s roadmap and 2025 EUV shipments", SRC.tfAsml], ["TrendForce: the Q3 2028 target, and EUV supply (Oct 2026)", SRC.tfEuv], ["GAO: orbital data centers (Apr 2026)", SRC.tfGao], ["Tom’s Hardware: Sam Altman on space data centers", SRC.tfAltman], ["TechCrunch: SpaceX and Tesla boards form special committees (Oct 2026)", SRC.tfMerger]],
-    viz: "terafab", echo: { pose: "launch", acc: "launch", name: "Fab tech" }
+    viz: "terafab", echo: { pose: "launch", acc: "launch", name: "Fab Tech" }
   },
   {
     id: "droids", die: [3, 8], stance: "original",
@@ -1204,7 +1195,7 @@ const ALL_THESES = [
     ],
     bet: `Back the factory, not the engineer. At $48 billion, Cognition has to out-build Anthropic and OpenAI on agents and models, and Cursor on editors, while it burns. At $5 billion, Factory only has to be where a company’s software gets made, whichever model wins the quarter. A new frontier model plugs straight into Factory’s line; for Cognition, it’s one more model its own has to keep up with. It’s the coding version of <a href="#tokens">Sell tokens to win</a>: own the spread between the model and the work, not the model.`,
     wrong: "By the end of 2027, Factory’s revenue is still under a tenth of Cognition’s, or most big companies have standardized on one lab’s own agent, like Claude Code or Codex, instead of a neutral layer.",
-    receipts: [["SiliconANGLE, Cognition raises $2B at $48B (Sep 2026)", SRC.fyCogE], ["Unite.AI, Cognition passes a $1B run rate (Sep 2026)", SRC.fyCog1b], ["Reuters via The Star, Factory triples its valuation to $5B (Sep 2026)", SRC.fyFac5], ["Factory’s $5B announcement: Router, air-gapped deployments (Sep 2026)", SRC.fyFacPr], ["Factory, From coding agents to software factories", SRC.fyF2], ["Cognition, the agent-lab pitch (May 2026)", SRC.fyCogD], ["Sacra on Cognition: Devin Desktop, SWE models, pricing (2026)", SRC.fySacra], ["Crypto Briefing on Cognition’s run rate and cash burn (2026)", SRC.fyBurn], ["Orb Pricing Atlas, Factory’s plans (Nov 2026)", SRC.fyPrice], ["Factory Partner Network, $100M (Aug 2026)", SRC.fyFpn], ["Factory on Anthropic’s Claude Marketplace (Sep 2026)", SRC.fyMkt], ["Factory, Droid #1 on Terminal-Bench (Sep 2025)", SRC.fyTb1], ["Snorkel, Terminal-Bench 2.1 leaderboard", SRC.fyTb21]],
+    receipts: [["SiliconANGLE, Cognition raises $2B at $48B (Sept 2026)", SRC.fyCogE], ["Unite.AI, Cognition passes a $1B run rate (Sept 2026)", SRC.fyCog1b], ["Reuters via The Star, Factory triples its valuation to $5B (Sept 2026)", SRC.fyFac5], ["Factory’s $5B announcement: Router, air-gapped deployments (Sept 2026)", SRC.fyFacPr], ["Factory, From coding agents to software factories", SRC.fyF2], ["Cognition, the agent-lab pitch (May 2026)", SRC.fyCogD], ["Sacra on Cognition: Devin Desktop, SWE models, pricing (2026)", SRC.fySacra], ["Crypto Briefing on Cognition’s run rate and cash burn (2026)", SRC.fyBurn], ["Orb Pricing Atlas, Factory’s plans (Nov 2026)", SRC.fyPrice], ["Factory Partner Network, $100M (Aug 2026)", SRC.fyFpn], ["Factory on Anthropic’s Claude Marketplace (Sept 2026)", SRC.fyMkt], ["Factory, Droid #1 on Terminal-Bench (Sept 2025)", SRC.fyTb1], ["Snorkel, Terminal-Bench 2.1 leaderboard", SRC.fyTb21]],
     viz: "droids", echo: { pose: "slotin", acc: "slotin", name: "Router" }
   }
 ];
@@ -2027,7 +2018,7 @@ const VIZ = {
         <line class="ax" x1="56" y1="${Y(0)}" x2="440" y2="${Y(0)}"/>
         ${D.map(([l, v], i) => { const x = 66 + i * 47; return `<rect x="${x}" y="${Y(v)}" width="38" height="${(v * 10).toFixed(1)}" fill="var(--amber)" opacity="${(0.5 + i * 0.08).toFixed(2)}"/><text x="${x + 19}" y="${Y(v) - 8}" text-anchor="middle" class="t-strong" font-size="13">${v < 1 ? "$0.25B" : "$" + v.toFixed(1) + "B"}</text><text x="${x + 19}" y="292" text-anchor="middle" font-size="12">${l}</text>`; }).join("")}
       </svg><p class="cap">US positions disclosed in each 13F filing, by filing date. Not total assets; shorts and non-US holdings aren’t shown.</p></div>
-      <div class="frame f2"><svg viewBox="0 0 460 300" role="img" aria-label="Three rival labs all feed into the same four-layer stack: chips, memory, datacenters and power, with example companies from the fund’s filings.">
+      <div class="frame f2"><svg viewBox="0 0 460 300" role="img" aria-label="Three rival labs all feed into the same four-layer stack: chips, memory, data centers and power, with example companies from the fund’s filings.">
         <text x="16" y="17" class="t-strong" font-size="15">Whoever wins the lab race…</text>
         ${LABS.map((l, i) => `<g transform="translate(${70 + i * 70} 36)"><rect width="56" height="22" rx="11" class="bd-lab"/><text x="28" y="15.5" text-anchor="middle" font-size="12" class="t-strong">${l}</text></g>`).join("")}
         <g transform="translate(168 28)" class="bd-crown"><path d="M-9 4 L-9 -4 L-4.5 0 L0 -6 L4.5 0 L9 -4 L9 4 Z"/><text x="0" y="3" text-anchor="middle" font-size="7" class="bd-q">?</text></g>
@@ -2933,7 +2924,7 @@ const VIZ = {
         <text x="244" y="218" font-size="10" font-weight="700" style="fill:var(--faint);letter-spacing:.08em">TOKEN SPEND</text>
         <text x="244" y="238" font-size="10.5" style="fill:var(--dim)">all frontier</text><rect x="318" y="229" width="128" height="11" rx="2" fill="var(--faint)" fill-opacity=".55"/>
         <text x="244" y="258" font-size="10.5" style="fill:var(--dim)">routed</text><rect x="318" y="249" width="51" height="11" rx="2" fill="var(--amber)" class="fyb-keep"/><rect class="fyb-off" x="369" y="249" width="77" height="11" rx="2" fill="var(--amber)" fill-opacity=".85"/><text class="fyb-pct" x="380" y="258.5" font-size="12" font-weight="900" style="fill:var(--amber);opacity:0">−60%+</text>
-        <text x="244" y="278" font-size="10" style="fill:var(--faint)">Factory’s own claim (Sep 2026)</text>
+        <text x="244" y="278" font-size="10" style="fill:var(--faint)">Factory’s own claim (Sept 2026)</text>
       <circle class="fyb-e0" cx="24" cy="203" r="1.7" fill="var(--coral)" style="opacity:0"/><circle class="fyb-e1" cx="56" cy="203" r="1.7" fill="var(--coral)" style="opacity:0"/><circle class="fyb-e2" cx="88" cy="203" r="1.7" fill="var(--coral)" style="opacity:0"/><circle class="fyb-e3" cx="40" cy="203" r="1.7" fill="var(--coral)" style="opacity:0"/><circle class="fyb-e4" cx="72" cy="203" r="1.7" fill="var(--coral)" style="opacity:0"/><circle class="fyb-e5" cx="104" cy="203" r="1.7" fill="var(--coral)" style="opacity:0"/><path class="fyb-pa0" d="M330 120.5 L352 157 L390 128" fill="none" stroke="#7fe0d4" stroke-width="2.2" style="opacity:0"/><text class="fyb-pa0" x="244" y="124" font-size="10" style="fill:#7fe0d4;opacity:0">rename a function</text><path class="fyb-pa1" d="M330 142.5 L352 157 L390 128" fill="none" stroke="#7fe0d4" stroke-width="2.2" style="opacity:0"/><text class="fyb-pa1" x="244" y="146" font-size="10" style="fill:#7fe0d4;opacity:0">write the tests</text><path class="fyb-pa2" d="M330 164.5 L352 157 L390 157" fill="none" stroke="var(--amber)" stroke-width="2.2" style="opacity:0"/><text class="fyb-pa2" x="244" y="168" font-size="10" style="fill:var(--amber);opacity:0">migrate a service</text><path class="fyb-pa3" d="M330 186.5 L352 157 L390 186" fill="none" stroke="var(--beat)" stroke-width="2.2" style="opacity:0"/><text class="fyb-pa3" x="244" y="190" font-size="10" style="fill:var(--beat);opacity:0">design the schema</text><rect class="fyb-g0" x="388" y="117" width="60" height="22" rx="4" fill="#7fe0d4" fill-opacity=".2" stroke="#7fe0d4" stroke-width="2" style="opacity:0"/><rect class="fyb-g1" x="388" y="146" width="60" height="22" rx="4" fill="var(--amber)" fill-opacity=".2" stroke="var(--amber)" stroke-width="2" style="opacity:0"/><rect class="fyb-g2" x="388" y="175" width="60" height="22" rx="4" fill="var(--beat)" fill-opacity=".2" stroke="var(--beat)" stroke-width="2" style="opacity:0"/><g class="fyb-nd"><path d="M352 157 L381 157" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round"/><path d="M383 157 L376 153.2 L376 160.8 Z" fill="var(--amber)"/></g><circle cx="352" cy="157" r="5" fill="var(--ink)" stroke="var(--amber)" stroke-width="1.6"/><circle cx="352" cy="157" r="1.8" fill="var(--amber)"/><circle class="fyb-bp0" r="2.6" fill="var(--beat)" style="opacity:0"/><circle class="fyb-bp1" r="2.6" fill="var(--beat)" style="opacity:0"/><circle class="fyb-bp2" r="2.6" fill="var(--beat)" style="opacity:0"/><circle class="fyb-bp3" r="2.6" fill="var(--beat)" style="opacity:0"/><circle class="fyb-bp4" r="2.6" fill="var(--beat)" style="opacity:0"/><circle class="fyb-bp5" r="2.6" fill="var(--beat)" style="opacity:0"/><circle class="fyb-bp6" r="2.6" fill="var(--beat)" style="opacity:0"/><circle class="fyb-p0" r="3.2" fill="#7fe0d4" style="opacity:0"/><circle class="fyb-p1" r="3.2" fill="#7fe0d4" style="opacity:0"/><circle class="fyb-p2" r="3.2" fill="var(--amber)" style="opacity:0"/><circle class="fyb-p3" r="3.2" fill="var(--beat)" style="opacity:0"/><g class="fyb-sc"><g transform="translate(369 254.5)"><path class="fyb-bl1" d="M0 0 L-13 -3.2" stroke="var(--paper)" stroke-width="1.6" stroke-linecap="round"/><path class="fyb-bl2" d="M0 0 L-13 3.2" stroke="var(--paper)" stroke-width="1.6" stroke-linecap="round"/><circle cx="-16" cy="-4" r="3" fill="none" stroke="var(--paper)" stroke-width="1.4"/><circle cx="-16" cy="4" r="3" fill="none" stroke="var(--paper)" stroke-width="1.4"/></g></g></svg>`;
 
     // ---- frame 3: three fronts, or one power strip. Cognition fights Claude Code, Codex and Cursor at once while a fuse
@@ -4392,7 +4383,17 @@ function openMemo(id) {
   }
   refitWired = fitWired;
   set(1);
-  const go = s => slides.scrollTo({ left: (s - 1) * slides.clientWidth, behavior: calm ? "auto" : "smooth" });
+  // a layout change on the slide (the type refits a moment after each step) can stop a smooth scroll partway, and the
+  // snap then pulls it back a slide. If the slide asked for isn't the one showing a beat later, and the reader hasn't
+  // swiped or scrolled since, finish the move.
+  let goT = 0, touched = false;
+  ["pointerdown", "wheel", "touchstart"].forEach(ev => slides.addEventListener(ev, () => { touched = true; }, { passive: true }));
+  const go = s => {
+    touched = false;
+    slides.scrollTo({ left: (s - 1) * slides.clientWidth, behavior: calm ? "auto" : "smooth" });
+    clearTimeout(goT);
+    goT = setTimeout(() => { if (!memo.hidden && !touched && Math.round(slides.scrollLeft / slides.clientWidth) + 1 !== s) slides.scrollTo({ left: (s - 1) * slides.clientWidth, behavior: "auto" }); }, 1100);
+  };
   slides.addEventListener("scroll", () => { set(Math.min(3, Math.max(1, Math.round(slides.scrollLeft / slides.clientWidth) + 1))); markMore(); }, { passive: true });
 
   // A slide taller than its window scrolls inside itself. Fade its bottom edge and show "More" so that's visible.
@@ -4410,11 +4411,14 @@ function openMemo(id) {
   const fitSlides = () => {
     if (memo.hidden) return;
     const wide = matchMedia("(min-width: 861px) and (min-height: 561px)").matches;
+    // the line breaks on slide 1 are picked for the type size, so pick them again at each size tried
     slideEls.forEach(s => {
+      const was = s.classList.contains("fit2") ? 2 : s.classList.contains("fit1") ? 1 : 0;
       s.classList.remove("fit1", "fit2");
+      if (was) setType(s);
       if (!wide || !over(s)) return;
-      s.classList.add("fit1");
-      if (over(s)) s.classList.replace("fit1", "fit2");
+      s.classList.add("fit1"); setType(s);
+      if (over(s)) { s.classList.replace("fit1", "fit2"); setType(s); }
     });
     markMore();
   };
@@ -4902,7 +4906,7 @@ function initTable(root) {
     card.classList.toggle("locked", locked === id);
     card.style.setProperty("--bin", b.css);
     card.innerHTML = `<button type="button" class="pt-x" aria-label="Close this element">Close</button><div class="pt-big"><i>${n}</i><b>${S[id]}</b><span>${t.short}</span></div>
-      ${locked === id ? "" : `<p class="pt-pin">Click an element to lock it here</p>`}
+      ${locked === id ? "" : `<p class="pt-pin"><span class="on-hover">Click</span><span class="on-touch">Tap</span> an element to lock it here</p>`}
       <p class="pt-l">${L.n} · ${L.s}</p><span class="bin">${b.label}</span><h3>${title}</h3><p class="pt-n">${note}</p><a class="btn primary pt-go" href="#${id}">Open the thesis <i aria-hidden="true">→</i></a>`; };
   // on a phone the card is a sheet that slides up over the table, so a tap doesn't send you scrolling for it
   const sheet = matchMedia("(max-width: 700px)"), hover = matchMedia("(hover: hover)");
@@ -4934,7 +4938,7 @@ function boardFlaps() {
   const order = ["A", "M", "I", "C", "E", "S", "F"];
   const rows = order.flatMap(k => layerTs(k)).concat(THESES.filter(t => !order.includes(t.layer)));
   const inner = `<header class="fd-head"><div><p class="fp-k">TL;DR · departures</p><h2 class="fp-title">Theses, now boarding</h2>
-        <p class="fp-sub">Every thesis on one board, by the layer of the AI stack it’s about. Gate A is apps, M the models, I the infra, C the chips, E energy; S is security and F is funding. Click a row to board.</p></div>
+        <p class="fp-sub">Every thesis on one board, by the layer of the AI stack it’s about. Gate A is apps, M the models, I the infra, C the chips, E energy; S is security and F is money. <span class="on-hover">Click</span><span class="on-touch">Tap</span> a row to board.</p></div>
       <div class="fd-clock"><span>Local time</span><b id="fdClock">--:--</b><small>${N} departures listed</small></div></header>
     <div class="fd-board" role="list">
       <div class="fd-row fd-cols" aria-hidden="true"><span>Gate</span><span>Thesis</span><span>Status</span></div>
@@ -4972,7 +4976,7 @@ const VIEWS = [
   { k: "floor", n: "Floor plan", d: "Each layer a block on a chip, each thesis a cell", t: "Every thesis, on one die", f: () => boardFloor() },
   { k: "stack", n: "Chip stack", d: "Seven layers of a chip stack; pick one to read it", t: "Every thesis, layer by layer", f: () => boardStack().replace('<div class="st" id="wb">', '<div class="st" id="wb">' + WOB) },
   { k: "callout", n: "Callouts", d: "The stack, with every thesis wired to its die", t: "Every thesis, on one exploded stack", f: () => boardCallout() },
-  { k: "spine", n: "Stack spine", d: "The glass board, built around the stack", t: "Every thesis, on one glass board", f: () => boardSpine() },
+  { k: "spine", n: "Stack spine", d: "The glass board, built around the stack", t: "Every thesis, around the stack", f: () => boardSpine() },
   { k: "build", n: "Build it up", d: "The stack assembles as you scroll", t: "Every thesis, one layer at a time", f: () => boardBuild() }
 ];
 const VIEW_ICON = {
@@ -5275,7 +5279,7 @@ function renderFilms() {
   const idle = () => {
     read.classList.remove("live"); read.style.removeProperty("--bin");
     rb.textContent = `${feat.stops.length} stops`;
-    rs.textContent = hover.matches ? "Hover a tick for the stop. Click it to start there." : "One for every thesis.";
+    rs.textContent = hover.matches ? "Hover a tick for the stop. Click it to start there." : "One for every thesis, after the question.";
   };
   idle();
   $$(".sc-strip a", grid).forEach(a => {
@@ -5287,6 +5291,13 @@ function renderFilms() {
 
 /* ---------------------------------------------------------------- router */
 const nav = $("#nav");
+// Section links land below the fixed header. On narrow screens the sections' own top padding is less than the header
+// is tall, so tell the browser how tall it is (the header can wrap, so measure it)
+if (nav) {
+  const navH = () => document.documentElement.style.setProperty("--nav-h", `${nav.offsetHeight}px`);
+  navH(); addEventListener("resize", navH);
+  if (document.fonts) document.fonts.ready.then(navH);
+}
 
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -5349,17 +5360,26 @@ function onScroll() {
 const LIT = Array.from({ length: 32 }, (_, i) => THESES[i] || null);
 // Place the wafer in pixels inside the hero's stage (the part above the featured chips), then convert
 // to the shader's units (offset from canvas center and camera distance, both in canvas heights).
+const TABLET_TALL = matchMedia("(min-width: 701px) and (max-width: 1100px) and (orientation: portrait)");
 function waferLayout(w, h) {
   const fw = $(".feat-wrap", heroEl), nav = $("#nav"), zm = zoom();
   const stageH = Math.max(320 * zm, h - (fw ? fw.offsetHeight : 0));
   const top = nav ? nav.offsetHeight : 72 * zm;
   let R, cx, cy;
-  if (w > 700) {
+  if (w > 700 && !TABLET_TALL.matches) {
     const gutter = parseFloat(getComputedStyle($(".hero-copy", heroEl)).paddingLeft) || 32 * zm;
     const right = Math.min(w, (w + 1240 * zm) / 2) - gutter;
     R = Math.min((stageH - top) * .44, w * .26, 520 * zm);
     cx = Math.min(right - R * .6, w - R * .8);
     cy = top + (stageH - top) * .45;
+    const fit = clearOfCopy(w, top, stageH, R, cx, cy, zm);
+    if (fit) ({ R, cx, cy } = fit);
+  } else if (w > 700) {
+    // a tablet held upright: the hero leaves room above the words for the wafer, as on a phone
+    const pad = parseFloat(getComputedStyle(heroEl).paddingTop) || 420 * zm;
+    R = Math.min(w * .3, (pad - top) * .62, 340 * zm);
+    cx = w * .58;
+    cy = top + (pad - top) * .48;
   } else {
     R = Math.min(w * .44, 200 * zm);
     cx = w * .56;
@@ -5367,6 +5387,32 @@ function waferLayout(w, h) {
   }
   const center = [(cx - w / 2) / h, (h / 2 - cy) / h];
   return { R, center, dist: 1.75 * h / R, cx, cy, w, h };
+}
+// Keep the wafer off the words. If its usual spot would sit under the headline or the paragraph (narrow laptops,
+// zoomed-in browsers, phones on their side), move it beside the headline and above the paragraph, or beside both,
+// whichever lets it stay bigger. Returns null when the usual spot is clear or nothing fits well.
+function clearOfCopy(w, top, stageH, R0, cx0, cy0, zm) {
+  const hb = heroEl.getBoundingClientRect();
+  const box = el => {   // the words themselves, not the element's box: a headline line can stop well short of its box
+    if (!el) return null;
+    const rg = document.createRange(); rg.selectNodeContents(el);
+    const rs = [...rg.getClientRects()].filter(r => r.width > 1);
+    if (!rs.length) return null;
+    return { l: Math.min(...rs.map(r => r.left)) - hb.left, r: Math.max(...rs.map(r => r.right)) - hb.left, t: Math.min(...rs.map(r => r.top)) - hb.top, b: Math.max(...rs.map(r => r.bottom)) - hb.top };
+  };
+  const h1 = box($("h1", heroEl)), le = box($(".lede", heroEl));
+  if (!h1 || !le) return null;
+  // the tilted wafer on screen is about 0.95 R either side and 0.5 R above and below its center; it may run a
+  // quarter of R off the right edge, as it does at its usual spot
+  const pad = 18 * zm, AX = .95, AY = .5, CLIP = .25;
+  const hits = (cx, cy, R, b) => cx - AX * R < b.r + pad && cx + AX * R > b.l - pad && cy + AY * R > b.t - pad && cy - AY * R < b.b + pad;
+  if (!hits(cx0, cy0, R0, h1) && !hits(cx0, cy0, R0, le)) return null;
+  let best = null;
+  for (const g of [{ x0: h1.r + pad, y0: top + pad, y1: le.t - pad }, { x0: Math.max(h1.r, le.r) + pad, y0: top + pad, y1: stageH - pad }]) {
+    const R = Math.min(R0, (w - g.x0) / (2 * AX - CLIP), (g.y1 - g.y0) / (2 * AY));
+    if (R > 0 && (!best || R > best.R)) best = { R, cx: Math.max(g.x0 + AX * R, Math.min(cx0, w + CLIP * R - AX * R)), cy: (g.y0 + g.y1) / 2 };
+  }
+  return best && best.R >= .55 * R0 ? best : null;
 }
 
 function makeGL(cv, st, force) {
@@ -5704,7 +5750,8 @@ function initWafer() {
   if (r.kind === "gl") canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); fallback(); });
   size();
   frame(performance.now());
-  if (tag && document.fonts) document.fonts.ready.then(() => { size(); frame(performance.now()); });
+  // the wafer's spot depends on where the words fall, and that moves once the web fonts arrive
+  if (document.fonts) document.fonts.ready.then(() => { size(); frame(performance.now()); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(heroEl);
   return { setScroll(p) { st.scrollTo = p; if (!running) st.scroll = p; }, hold(v) { held = v; sync(); }, sync };
 }

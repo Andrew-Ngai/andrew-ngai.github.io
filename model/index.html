@@ -146,6 +146,7 @@ button{font:inherit;color:inherit}
 .coach{position:absolute;right:var(--gutter);bottom:76px;z-index:3;display:flex;gap:6px;margin:0;padding:0;list-style:none;font-family:var(--label);font-weight:700;font-size:13.5px;color:var(--dim);transition:opacity .6s,right .45s var(--ease);pointer-events:none}
 .coach li{display:inline-flex;align-items:center;gap:7px;padding:6px 10px 7px;border:1px solid rgba(52,92,128,.45);border-radius:999px;background:rgba(7,16,29,.55)}
 .coach svg{width:16px;height:16px;fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.coach .tc{display:none}@media (hover:none){.coach .hv{display:none}.coach .tc{display:inline}}
 .coach kbd{font:inherit;padding:0 4px;border:1px solid var(--rule);border-radius:3px;color:var(--paper)}
 .stage.touched~.coach{opacity:0}
 
@@ -322,7 +323,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   <ul class="coach" aria-hidden="true">
     <li><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 0 1 10 0M11 5.5 13 8l2.2-2.2M5 10.5 3 8 .8 10.2"/></svg>Drag to orbit</li>
     <li><svg viewBox="0 0 16 16"><rect x="5" y="1.5" width="6" height="10" rx="3"/><path d="M8 4v2M8 13.5v1.5"/></svg>Scroll to zoom</li>
-    <li><svg viewBox="0 0 16 16"><path d="M6 9V3.5a1.2 1.2 0 0 1 2.4 0V8l3.4.8a1.6 1.6 0 0 1 1.2 1.8L12.4 14H6.6L4 10.6a1.2 1.2 0 0 1 1.8-1.6z"/></svg>Tap Echo or a building</li>
+    <li><svg viewBox="0 0 16 16"><path d="M6 9V3.5a1.2 1.2 0 0 1 2.4 0V8l3.4.8a1.6 1.6 0 0 1 1.2 1.8L12.4 14H6.6L4 10.6a1.2 1.2 0 0 1 1.8-1.6z"/></svg><span class="hv">Click</span><span class="tc">Tap</span>&nbsp;Echo or a building</li>
     <li><kbd>←</kbd><kbd>→</kbd>to step</li>
   </ul>
   <aside class="console" id="console" aria-label="Inputs and the math">

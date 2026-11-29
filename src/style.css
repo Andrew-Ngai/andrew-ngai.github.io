@@ -79,6 +79,7 @@ h2.big{font-family:var(--display);font-weight:800;font-size:clamp(46px,6.4vw,92p
 .bin.probe::before{background:transparent;border:1.5px dashed var(--faint);box-shadow:none}
 
 /* ---------------------------------------------------------------- nav */
+@media (max-width:860px){html{scroll-padding-top:calc(var(--nav-h,60px) + 6px)}}
 .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--gutter) 14px;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .nav.solid{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--rule)}
 /* On touch screens a blur over the live wafer is redrawn every frame while scrolling; a denser fill reads the same. */
@@ -110,6 +111,8 @@ h2.big{font-family:var(--display);font-weight:800;font-size:clamp(46px,6.4vw,92p
 .hero-copy{width:100%;display:grid;gap:clamp(16px,3.3svh,26px);padding-bottom:44px}
 .hero .lede,.hero .who{text-shadow:0 1px 14px rgba(7,16,29,.95),0 0 2px rgba(7,16,29,.8)}
 @media (max-width:700px){.hero{padding-top:min(86vw,340px);min-height:0}.hero-copy{gap:20px;padding-bottom:36px}}
+/* a tablet held upright: room above the words for the wafer, as on a phone */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){.hero{padding-top:min(56vw,480px)}}
 .hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(40px,min(11vw,25.5svh - 72px),132px);line-height:.86;letter-spacing:-.008em;max-width:13ch;text-shadow:0 4px 40px rgba(7,16,29,.55)}
 .hero .who{font-family:var(--label);font-weight:600;font-size:20px;color:var(--dim);letter-spacing:.02em}
 .hero .who b{color:var(--paper);font-weight:800}
@@ -333,6 +336,7 @@ html.paused .die-echo.land{animation:none}
 /* "business card" is a literal card: polite, generic, a little crooked. "thesis" is lit in all four bin colors and ends on a die. */
 .send-h{line-height:.98}
 .send-h .nw{white-space:nowrap}
+@media (max-width:299px){.send-h .nw{white-space:normal}} /* phones zoomed to 150%: let "business card" wrap rather than run off the edge */
 .bcard{display:inline-block;position:relative;vertical-align:.2em;margin:0 .08em 0 .04em;padding:.42em .9em .8em;font-family:var(--serif);font-style:italic;font-weight:500;font-size:.36em;line-height:1;letter-spacing:.01em;color:#1c2633;background:linear-gradient(160deg,#fdfbf6 0%,#f1ece0 100%);border-radius:3px;box-shadow:0 14px 26px -8px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.25),inset 0 0 0 1px rgba(120,104,80,.18);transform:rotate(-5deg);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .bcard::before{content:"";position:absolute;left:.9em;right:2.3em;bottom:.42em;height:.1em;border-radius:1px;background:#cfc6b2;box-shadow:0 -.24em 0 #ddd5c3}
 .bcard::after{content:"";position:absolute;right:.7em;bottom:.34em;width:1.1em;height:.5em;border-radius:1px;background:repeating-linear-gradient(90deg,#d8cfbb 0 .08em,transparent .08em .16em)}
@@ -515,7 +519,7 @@ html.paused .die-echo.land{animation:none}
 /* A laptop window that is short for its width: let the memo go a little below its designed size, so the three
    slides still fit one screen instead of scrolling. Phones and sideways phones keep their own sizes. */
 @media (min-width:861px) and (min-height:561px){
-  .memo{--um:clamp(.86px,min(100vw / 960,100svh / 860),var(--u-max))}
+  .memo{--um:clamp(.8px,min(100vw / 960,100svh / 860),var(--u-max))}
   /* a slide that still runs a little long steps its own type down, at most twice, before it falls back to "More" */
   .slide.fit1{--u:calc(var(--um) * .95)}
   .slide.fit2{--u:calc(var(--um) * .9)}
@@ -2783,6 +2787,8 @@ a.fd-row:hover,a.fd-row:focus-visible{background:#0c1624;outline:0}
 .bd-vbtn[aria-expanded="true"] .bd-chev{transform:translateY(2px) rotate(225deg)}
 .bd-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:5;width:min(580px,calc(100vw - 2 * var(--gutter)));padding:14px 14px 12px;background:var(--ink-2);border:1px solid var(--rule);border-top:2px solid var(--amber);border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.65);animation:bd-drop .22s var(--ease)}
 .bd-menu[hidden]{display:none}
+/* never taller than the window: on a sideways phone the last views would sit below the screen */
+.bd-menu{max-height:calc(100svh - 120px);overflow-y:auto;overscroll-behavior:contain}
 @keyframes bd-drop{from{opacity:0;transform:translateY(-6px)}}
 .bd-mk{margin:0 0 10px;font-family:var(--label);font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
 .bd-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -2804,7 +2810,8 @@ html.paused .bd-opt,html.paused .bd-body.swap .bd-scroll>*{animation:none!import
   .bd-t{display:none}
   .bd-wip{order:5;flex-basis:100%;justify-content:center;padding:3px 8px 4px;font-size:13px}.bd-wip .bd-wip-l{display:inline}
   .bd-vbtn{gap:7px;padding:4px 9px 4px 4px}.bd-vi{width:28px;height:28px}.bd-vt b{font-size:15px}
-  .bd-menu{width:calc(100vw - 24px);padding:12px 10px 10px}
+  /* the view button can wrap anywhere in the bar, so on a phone the menu opens as a sheet along the bottom edge */
+  .bd-menu{position:fixed;left:12px;right:12px;top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-height:calc(100svh - 24px);padding:12px 10px 10px}
   .bd-opts{gap:6px}.bd-opt{grid-template-columns:30px minmax(0,1fr);padding:7px 8px;column-gap:8px}.bd-opt .bd-oi{width:30px;height:30px}.bd-oi svg{width:18px;height:18px}.bd-opt b{font-size:14.5px}.bd-opt small{display:none}.bd-opt .bd-oi{grid-row:auto}
   .pt-card{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:8;align-content:start;max-height:72svh;overflow:auto;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:10px 10px 0 0;border:1px solid var(--rule);border-top:3px solid var(--bin);box-shadow:0 -18px 40px rgba(0,0,0,.6);transform:translateY(105%);transition:transform .35s var(--ease),visibility 0s .35s;visibility:hidden}
   .pt-card.open{transform:none;visibility:visible;transition:transform .35s var(--ease)}
@@ -3077,7 +3084,7 @@ html.paused .btn-tour::before,html.paused .bt-p::after{animation:none}
   .sc-head{font-size:12px;letter-spacing:.1em}
   .sc-play{width:64px;height:64px;margin:-32px 0 0 -32px}
   .sc-play::after{left:23.5px;top:18.5px;border-left-width:20px;border-top-width:12px;border-bottom-width:12px}
-  .sc-read{font-size:14px}
+  .sc-read{font-size:14px;white-space:normal}
   .sc-cap{grid-template-columns:minmax(0,1fr)}
   .sc-cap span{font-size:16px}
   .sc-go{grid-column:1;grid-row:auto;margin-top:6px}
@@ -3459,7 +3466,7 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
   .nav-links > a:not(.pad):not([data-href="echotempoSite"]){display:none}
   .nav-links{gap:12px;align-items:center}
   .pads{margin-left:0;padding-left:12px}
-  .dock{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:46;padding:6px 4px 5px;background:rgba(12,26,43,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.5);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .dock{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:46;padding:6px 4px 5px;background:rgba(12,26,43,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.5);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
   .dock.up{transform:none;visibility:visible;transition:transform .4s var(--ease)}
   .dock a,.dock button{display:grid;justify-items:center;gap:2px;padding:6px 0 4px;background:none;border:0;color:var(--faint);text-decoration:none;font-family:var(--label);font-weight:700;font-size:12.5px;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -3469,6 +3476,10 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
   .dk-probe{position:absolute;left:0;top:-1px;width:6px;height:3px;border-radius:2px;background:var(--amber);box-shadow:0 0 10px var(--amber);opacity:0;transition:transform .35s var(--ease),opacity .25s}
   .foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
 }
+/* very narrow (a phone zoomed to 150%): icons only; the labels stay for screen readers */
+@media (max-width:389px){.dock a,.dock button{font-size:10.5px;letter-spacing:0}}
+@media (max-width:339px){.dock{left:6px;right:6px;padding-inline:2px}.dock a,.dock button{font-size:10.5px}}
+@media (max-width:299px){.dock{left:6px;right:6px}.dock span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media (max-width:760px) and (hover:none) and (pointer:coarse){.dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,26,43,.97)}}
 
 /* ---------------------------------------------------------------- Echo the router */
