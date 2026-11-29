@@ -23,3 +23,10 @@ html,body.shc-body{margin:0;width:1200px;height:630px;overflow:hidden;background
 .shc-wrong{color:var(--coral)}
 .shc-echo{position:absolute;width:92px}
 .shc-echo .echo{width:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 16px rgba(2,6,13,.7))}
+/* cards hold every Echo still; the Conjurer's cubes would vanish, so they wait on their arc instead */
+.shc .xcj-aura{opacity:0}
+.shc .xcj-c0{opacity:1;transform:translate(-5.51px,51.67px)}
+.shc .xcj-c1{opacity:1;transform:translate(7.86px,5.8px)}
+.shc .xcj-c2{opacity:1;transform:translate(50px,-14px)}
+.shc .xcj-c3{opacity:1;transform:translate(92.14px,5.8px)}
+.shc .xcj-c4{opacity:1;transform:translate(105.51px,51.67px)}

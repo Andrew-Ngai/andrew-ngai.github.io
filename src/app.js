@@ -823,7 +823,7 @@ const ALL_THESES = [
     bet: "Ignore the name on the box and read three numbers: memory per chip, memory bandwidth, and how many chips act as one machine, 72 in an NVL72 rack or 9,216 in an Ironwood pod. That’s where the generations really differ. Back what wins whichever name is on the box: HBM suppliers, the interconnect that makes thousands of chips act as one, and software that moves models between GPUs and TPUs without a rewrite.",
     wrong: "By 2028, a chip with less memory and a smaller scale-up domain than its rivals wins the frontier on raw compute alone.",
     receipts: [["Wikipedia, eponyms of Nvidia GPU architectures", SRC.nvNames], ["Baseten, GPU architecture generations", SRC.gpuGens], ["Bizon on GTC 2026 and Vera Rubin specs (Mar 2026)", SRC.gtcBuy], ["Tom’s Hardware, Nvidia’s data-center roadmap", SRC.nvRoad], ["NVIDIA on Vera Rubin (July 2026)", SRC.rubin], ["NVIDIA, T4 specs", SRC.nvT4], ["NVIDIA, A100 specs", SRC.nvA100], ["NVIDIA, L40S specs", SRC.nvL40s], ["Meta on its H100 clusters for Llama 3 (Mar 2024)", SRC.metaH100], ["Tom’s Hardware on B200 vs H100 (Mar 2024)", SRC.b200Toms], ["NVIDIA, GB200 NVL72 specs", SRC.gb200], ["Tom’s Hardware on B300 (Mar 2025)", SRC.b300Toms], ["HotHardware on the Vera Rubin superchip (Oct 2025)", SRC.vrSuper], ["Wikipedia, Tensor Processing Unit", SRC.tpuWiki], ["Google Cloud, TPU7x (Ironwood) docs", SRC.tpu7], ["Google Cloud, TPU v4 docs", SRC.tpuV4], ["Google Cloud, TPU v5p docs", SRC.tpuV5p], ["Google Cloud, TPU v6e (Trillium) docs", SRC.tpuV6e], ["DCD on TPU 8t and 8i (Apr 2026)", SRC.tpu8], ["Tom’s Hardware on Anthropic’s TPUs (Oct 2025)", SRC.anthTpu]],
-    viz: "chipnames", echo: { pose: "introduce", acc: "nametag", name: "Name tag" }
+    viz: "chipnames", echo: { pose: "conjure", acc: "cubes", name: "Conjurer" }
   },
   {
     id: "openclaw", die: [1, 8], stance: "build",
@@ -1502,11 +1502,29 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
       `<path d="M3 31 C2 46 12 51 22 50" stroke="#1f86b0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M3 31 C2 46 12 51 22 50" stroke="#4fd2ff" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse class="echo-mic" cx="24.5" cy="50" rx="3.8" ry="3.2" fill="#ffd23f" stroke="#d98a12" stroke-width=".8"/>` +
       `<g class="echo-hand-r"><g transform="rotate(8 99 68)"><rect x="88" y="54" width="22" height="28" rx="2" fill="#c79a5b" stroke="#9c7440"/><rect x="90.5" y="58" width="17" height="21.5" rx="1" fill="#fbfaff"/><rect x="94" y="52" width="10" height="5" rx="1.5" fill="#cfd6e4" stroke="#8a93a8" stroke-width=".7"/><text x="99" y="63.6" text-anchor="middle" font-size="4.6" font-weight="900" fill="#211a32" textLength="13" lengthAdjust="spacingAndGlyphs">TOKENS</text>${[0, 1, 2].map(i => `<path class="echo-chk echo-chk${i + 1}" d="M92.4 ${(67.4 + i * 4.2).toFixed(1)} l1.6 1.6 l3 -3" stroke="#2fb87a" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M98.6 ${(68.3 + i * 4.2).toFixed(1)} H105.4" stroke="#cfc6f5" stroke-width="1.1"/>`).join("")}</g>${mitt(95, 83)}</g>`;
     accExtra = `<g class="echo-radio">${[0, 1, 2].map(i => `<path style="animation-delay:${(i * .09).toFixed(2)}s" d="M${-6 - i * 4} ${16 - i * 2} Q${-10 - i * 5} 24 ${-6 - i * 4} ${32 + i * 2}" stroke="#4fd2ff" stroke-width="1.6" fill="none" stroke-linecap="round"/>`).join("")}</g>`;
-  } else if (acc === "nametag") {
-    // Name tag: the sticker flips through the names (T4, A100, H100, B200), and Echo does a ta-da for each one
-    accIn = `<g class="echo-tag"><g transform="translate(50 70) rotate(-6)"><rect x="-21" y="-12" width="42" height="25" rx="3" fill="#fff" stroke="#ff6b80" stroke-width="1"/><path d="M-21 -9 A3 3 0 0 1 -18 -12 H18 A3 3 0 0 1 21 -9 V-3 H-21 Z" fill="#ff6b80"/><text x="0" y="-5.2" text-anchor="middle" font-size="4.4" font-weight="900" fill="#fff" textLength="33" lengthAdjust="spacingAndGlyphs">HELLO MY NAME IS</text>` +
-      ["T4", "A100", "H100", "B200"].map((n, i) => `<text class="echo-nm" style="animation-delay:${[0, -4.5, -3, -1.5][i]}s" x="0" y="9" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="12.5" font-weight="900" fill="#211a32">${n}</text>`).join("") + `</g></g>`;
-    accExtra = spark(104, 28, .62, "#ffd98a", 0) + spark(-8, 38, .5, "#4fd2ff", .5) + spark(110, 66, .42, "#ff6b80", .9);
+  } else if (acc === "cubes") {
+    // Conjurer: passes the namesakes from fin to fin by telekinesis. Each neon cube appears at the right fin, floats up
+    // and over Echo's head and settles into the left fin, oldest first: Turing, Ampere, Hopper, Blackwell, Rubin.
+    // each cube: initial, year, neon color, and the bright core its label glows with
+    const CUBES = [["T", "2018", "#3ee69a", "#c4f8dd"], ["A", "2020", "#74b4ff", "#d6e8ff"], ["H", "2022", "#4fe6d8", "#c8f8f3"], ["B", "2024", "#a48dff", "#e1daff"], ["R", "2026", "#ff9a7e", "#ffd9cd"]];
+    const LB = `font-family="Big Shoulders Text, Arial Narrow, sans-serif"`, LD = `font-family="Big Shoulders Display, Arial Narrow, sans-serif"`;
+    // a see-through cube: tinted glass faces, the hidden edges faint behind, neon edges in front
+    const FRONT = "M-7.5 -7.5 H7.5 V7.5 H-7.5 Z", TOP = "M-7.5 -7.5 L-3.5 -11.5 H11.5 L7.5 -7.5 Z", SIDE = "M7.5 -7.5 L11.5 -11.5 V3.5 L7.5 7.5 Z";
+    const EDGES = "M-7.5 -7.5 H7.5 V7.5 H-7.5 Z M-7.5 -7.5 L-3.5 -11.5 H11.5 V3.5 L7.5 7.5 M7.5 -7.5 L11.5 -11.5";
+    const cube = (L, yr, c) => `<path d="M-3.5 -11.5 V3.5 H11.5 M-3.5 3.5 L-7.5 7.5" fill="none" stroke="${c}" stroke-opacity=".35" stroke-width=".6" stroke-dasharray="1.2 1"/>` +
+      `<path d="${SIDE}" fill="${c}" fill-opacity=".08"/><path d="${TOP}" fill="${c}" fill-opacity=".16"/><path d="${FRONT}" fill="${c}" fill-opacity=".08"/>` +
+      `<path d="${EDGES}" fill="none" stroke="${c}" stroke-opacity=".35" stroke-width="2.6" stroke-linejoin="round"/><path d="${EDGES}" fill="none" stroke="${c}" stroke-width="1" stroke-linejoin="round"/>` +
+      "";
+    // the label stays crisp outside the glow filter, with a soft halo of its own
+    const label = (L, yr, c, core) => `<text y="2.8" text-anchor="middle" ${LD} font-size="10.5" font-weight="900" fill="${core}" stroke="${c}" stroke-opacity=".55" stroke-width="2" paint-order="stroke">${L}</text><text y="6.5" text-anchor="middle" ${LB} font-size="3.2" font-weight="800" fill="${core}" stroke="${c}" stroke-opacity=".4" stroke-width=".8" paint-order="stroke">${yr}</text>`;
+    accDefs = `<radialGradient id="${k}mg"><stop offset="0" stop-color="#bff7f1" stop-opacity=".95"/><stop offset=".45" stop-color="#3fd6c8" stop-opacity=".45"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>` +
+      CUBES.map(([, , c], i) => `<radialGradient id="${k}g${i}"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join("");
+    // both fins glow: the right one conjures each cube, the left one catches it
+    accIn = `<g class="echo-hand-r"><circle class="xcj-tip" cx="95" cy="84" r="9" fill="url(#${k}mg)"/></g><g class="echo-hand-l"><circle class="xcj-tip xcj-tip-l" cx="5" cy="84" r="9" fill="url(#${k}mg)"/></g>`;
+    accExtra = `<g class="xcj-ring"><ellipse cx="101" cy="74" rx="9" ry="9" fill="none" stroke="#3fd6c8" stroke-width="1"/></g>` +
+      CUBES.map(([L, yr, c, core], i) => `<g class="xcj-c xcj-c${i}"><g transform="scale(.86)"><circle class="xcj-aura" cx="2" cy="-2" r="15" fill="url(#${k}g${i})"/><g class="xcj-neon" style="--c:${c}">${cube(L, yr, c)}</g>${label(L, yr, c, core)}</g></g>` +
+        [0, 1].map(j => `<g class="xcj-t xcj-t${i}-${j}"><circle r="${1.3 - j * .4}" fill="${c}"/></g>`).join("")).join("") +
+      `<g class="xcj-catch">${spark(-4, 70, .5, "#bff7f1", 0)}${spark(4, 64, .36, "#fff", .2)}${spark(-10, 78, .3, "#a48dff", .4)}</g>`;
   } else if (acc === "claw") {
     // Claw: the whole right arm is a lobster claw; crab-shuffles, raises the claw, and snaps twice; antennae twitch while the agent types
     hideFinR = true;
@@ -3735,10 +3753,10 @@ function renderHome() {
   // contact
   // a datasheet pinout: each way to reach me is an I/O pin on the package
   const pins = [
-    CONFIG.email && { tag: "@", name: "Email", handle: CONFIG.email, role: "Tell me where I’m wrong.", href: `mailto:${CONFIG.email}` },
     CONFIG.linkedin && { tag: "in", name: "LinkedIn", handle: "in/andrewrngai", role: "Work and intros.", href: CONFIG.linkedin, ext: 1 },
     CONFIG.instagram && { tag: "ig", name: "Instagram", handle: "@andrew.ngai_", role: "The side channel. Life outside the theses.", href: CONFIG.instagram, ext: 1 },
-    CONFIG.echotempoSite && { tag: "et", name: "EchoTempo", handle: "echotempo.github.io", role: "What I’m building.", href: CONFIG.echotempoSite, ext: 1 }
+    CONFIG.echotempoSite && { tag: "et", name: "EchoTempo", handle: "echotempo.github.io", role: "What I’m building.", href: CONFIG.echotempoSite, ext: 1 },
+    CONFIG.email && { tag: "@", name: "Email", handle: CONFIG.email, role: "Tell me where I’m wrong.", href: `mailto:${CONFIG.email}` }
   ].filter(Boolean);
   // the arrow: a tiny chip with an arrow on its lid
   const CHIPKEY = `<svg class="chipkey" viewBox="0 0 26 22"><path d="M1.5 7H5M1.5 11H5M1.5 15H5M21 7h3.5M21 11h3.5M21 15h3.5"/><rect x="5" y="3" width="16" height="16" rx="2.5"/><path class="ar" d="M10 14l6-6M11.2 8H16v4.8"/></svg>`;
