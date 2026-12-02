@@ -85,7 +85,8 @@ h2.big{font-family:var(--display);font-weight:800;font-size:clamp(calc(46*var(--
 .mark{display:inline-flex;align-items:center;gap:calc(10*var(--u));text-decoration:none;white-space:nowrap;font-family:var(--label);font-weight:800;font-size:calc(21*var(--u));letter-spacing:.02em}
 .mark svg{width:calc(26*var(--u));height:calc(26*var(--u))}
 .nav-links{display:flex;gap:clamp(calc(14*var(--u)),2.4vw,calc(30*var(--u)));font-family:var(--label);font-weight:600;font-size:calc(18*var(--u))}
-.nav-links a{text-decoration:none;color:var(--dim);transition:color .2s}
+.nav-links a{text-decoration:none;color:var(--dim);transition:color .2s;white-space:nowrap}
+@media (min-width:601px) and (max-width:980px){.nav-links{gap:clamp(calc(10*var(--u)),1.5vw,calc(16*var(--u)));font-size:calc(17*var(--u))}}
 .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--paper)}
 @media (max-width:600px){.nav-links .wide{display:none}}
 .pads{display:inline-flex;align-items:center;gap:calc(8*var(--u));margin-left:clamp(0px,1vw,calc(8*var(--u)));padding-left:clamp(calc(12*var(--u)),2vw,calc(22*var(--u)));border-left:calc(1*var(--u)) solid var(--rule)}
@@ -5601,6 +5602,7 @@ html.paused .xk-ants,html.paused .xk-blink,html.paused .xk-spin{animation:none}
     <a href="#films" class="nav-watch">Watch</a>
     <a data-href="echotempoSite" target="_blank" rel="noopener">EchoTempo</a>
     <a href="model/" class="wide">Model</a>
+    <a href="map/" class="wide">Heat map</a>
     <a href="#scorecard" class="wide">Scorecard</a>
     <a href="#contact" class="wide">Contact</a>
     <span class="pads">

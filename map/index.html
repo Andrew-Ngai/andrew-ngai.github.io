@@ -398,7 +398,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
 .book h3{margin:0 0 4px;font:700 26px var(--hand);color:var(--paper)}
 .book .sub{font:400 15px/34px var(--hand);color:var(--faint)}
 .book h3{line-height:34px}
-.entry{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 14px;padding:0;font:400 18px/34px var(--hand);color:#dde6ee}
+.entry{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 14px;padding:0 82px 0 0;font:400 18px/34px var(--hand);color:#dde6ee}
 .entry .w{color:var(--faint)}
 .entry b{font-weight:700}
 .entry .mv{display:inline-flex;gap:6px;align-items:center;margin-left:4px}
@@ -406,7 +406,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
 .entry button{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left}
 .stampx{position:absolute;right:0;top:4px;transform:rotate(-8deg);padding:1px 7px;border:2px solid rgba(63,214,200,.7);border-radius:3px;font:900 12px var(--display);letter-spacing:.14em;color:rgba(63,214,200,.85)}
 .entry .stampx{pointer-events:none}
-@media(max-width:620px){.book{padding:16px 14px 26px 40px}.book::before{left:8px}.entry{grid-template-columns:minmax(0,1fr)}.entry .w{line-height:34px}}
+@media(max-width:620px){.book{padding:16px 14px 26px 40px}.book::before{left:8px}.entry{grid-template-columns:minmax(0,1fr);padding-right:0}.entry .stampx{top:2px}.entry .w{line-height:34px}}
 .sig{margin-top:0;line-height:34px;font:700 22px var(--hand);color:#8de8df;transform:rotate(-2deg);display:inline-block}
 .meth ol{margin:0;padding-left:20px;display:grid;gap:9px;font-size:16px;line-height:1.45;color:#c9d6e1}
 .meth li::marker{font:800 15px var(--label);color:var(--teal)}
@@ -467,7 +467,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
 <header class="nav">
  <a class="brand" href="https://andrew-ngai.github.io/#top"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aa8ff"/><stop offset=".5" stop-color="#d4e3f0"/><stop offset="1" stop-color="#3fd6c8"/></linearGradient><mask id="mkn"><rect width="32" height="32" fill="#fff"/><circle cx="16" cy="30" r="2.4" fill="#000"/></mask></defs><g mask="url(#mkn)"><circle cx="16" cy="16" r="14" fill="url(#mk)"/><path d="M8 9.5h16M6.5 13.5h19M6 17.5h20M6.6 21.5h18.8M9 25.5h14M10 6v20M14 4.5v23M18 4.5v23M22 6v20" stroke="#07101d" stroke-width="1.1" opacity=".55"/></g></svg><span>Andrew Ngai</span></a>
  <nav class="links" aria-label="Sections">
-  <a href="https://andrew-ngai.github.io/#theses">Theses</a><a class="opt" href="https://andrew-ngai.github.io/#tldr">TL;DR</a><a class="opt" href="https://andrew-ngai.github.io/#films">Watch</a><a class="opt" href="https://echotempo.github.io/">EchoTempo</a><a class="opt" href="https://andrew-ngai.github.io/model/">Model</a><a href="#scan" aria-current="page">Heat map</a><a class="opt" href="https://andrew-ngai.github.io/#scorecard">Scorecard</a>
+  <a href="https://andrew-ngai.github.io/#theses">Theses</a><a class="opt" href="https://andrew-ngai.github.io/#tldr">TL;DR</a><a class="opt" href="https://andrew-ngai.github.io/#films">Watch</a><a class="opt" href="https://echotempo.github.io/">EchoTempo</a><a class="opt" href="https://andrew-ngai.github.io/model/">Model</a><a href="#scan" aria-current="page">Heat map</a><a class="opt" href="https://andrew-ngai.github.io/#scorecard">Scorecard</a><a class="opt" href="https://andrew-ngai.github.io/#contact">Contact</a>
   <a class="pad" href="https://www.linkedin.com/in/andrewrngai/" aria-label="LinkedIn">in</a><a class="pad" href="https://www.instagram.com/andrew.ngai_/" aria-label="Instagram">ig</a>
  </nav>
 </header>
@@ -580,7 +580,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
    <div class="gaps">
     <div class="card"><h3 style="color:var(--teal)">Where I’m early</h3><ul class="gl" id="early"></ul></div>
     <div class="card"><h3 style="color:var(--coral)">Where I fade the room</h3><ul class="gl" id="fade"></ul></div>
-    <p class="note" style="margin:0">Room heat is my read of the consensus today, from funding, multiples and headlines. Each one gets a source before it ships.</p>
+    <p class="note" style="margin:0">Room heat is my read of the consensus today, from funding, multiples and headlines. It’s a judgment, not a measurement.</p>
    </div>
   </div>
  </section>
@@ -599,7 +599,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
  <section class="view" id="v-log" role="tabpanel" aria-labelledby="k-log" hidden>
   <div class="vh"><div><h2>Logbook &amp; method</h2><p>Every score moves only with a dated note naming what moved it, the same rule as the “Updated” tags on the theses.</p></div><div class="vecho" aria-hidden="true"><svg class="echo echo-idle" viewBox="-16 -22 132 138" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><radialGradient id="pq8b" cx="35%" cy="18%" r="85%"><stop offset="0" stop-color="#b7a6ff"/><stop offset=".5" stop-color="#8f76ff"/><stop offset="1" stop-color="#6c4ff2"/></radialGradient><radialGradient id="pq8w" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#f7f4ff"/><stop offset="1" stop-color="#e6dfff"/></radialGradient><linearGradient id="pq8f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efeaff"/><stop offset="1" stop-color="#d6c9ff"/></linearGradient><radialGradient id="pq8n" cx="30%" cy="30%" r="90%"><stop offset="0" stop-color="#9d86ff"/><stop offset="1" stop-color="#6547ec"/></radialGradient></defs><ellipse class="echo-shadow" cx="50" cy="110.5" rx="36" ry="3.2" fill="#000" opacity=".22"/><g class="echo-all"><path class="echo-fin-l" d="M11 33 C4 37 -0.5 52 0 66 C0.5 79 4 87.5 9 88.5 C14 89.5 16 84 16 72 C16 56 16.5 40 11 33 Z" fill="url(#pq8n)"/><path class="echo-fin-r" d="M89 33 C96 37 100.5 52 100 66 C99.5 79 96 87.5 91 88.5 C86 89.5 84 84 84 72 C84 56 83.5 40 89 33 Z" fill="url(#pq8n)"/><path d="M6 34 C6 12 26 0.5 50 0.5 C74 0.5 94 12 94 34 L93.5 84 C93.5 92 80 95 50 95 C20 95 6.5 92 6.5 84 Z" fill="url(#pq8b)"/><path d="M7.6 40.5 H10.4 M7.6 43.6 H10.4 M89.6 40.5 H92.4 M89.6 43.6 H92.4" stroke="#4f33c8" stroke-width=".9" stroke-linecap="round" opacity=".7"/><ellipse class="echo-foot-l" cx="29.5" cy="98" rx="20.5" ry="12.5" fill="url(#pq8f)"/><ellipse class="echo-foot-r" cx="70.5" cy="98" rx="20.5" ry="12.5" fill="url(#pq8f)"/><path d="M12.5 34 C12 14 24 3.2 50 3.2 C76 3.2 88 14 87.5 34 L87.5 80 C84 94 64 102.5 50 102.5 C36 102.5 16 94 12.5 80 Z" fill="url(#pq8w)"/><path d="M12.5 80 C16 94 36 102.5 50 102.5 C64 102.5 84 94 87.5 80" stroke="#ddd3fb" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="40.5" cy="6.6" rx="1.2" ry=".85" fill="#d5cbf7"/><ellipse cx="59.5" cy="6.6" rx="1.2" ry=".85" fill="#d5cbf7"/><path d="M34 10.8 Q50 8.51 66 10.8 C78.16 11.21 82 17.95 82 28.25 C82 37.84 78.16 46 66 46 L34 46 C21.84 46 18 37.84 18 28.25 C18 17.95 21.84 11.21 34 10.8 Z" fill="#261c3d"/><g class="echo-beat"><path d="M28.88 28.04 H40.53 L42.96 24.84 L46.16 31.23 L49.62 23.42 L52.56 30.03 L54.61 28.04 H71.12" stroke="#4fd2ff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".2"/><path d="M28.88 28.04 H40.53 L42.96 24.84 L46.16 31.23 L49.62 23.42 L52.56 30.03 L54.61 28.04 H71.12" stroke="#4fd2ff" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M26.96 15.47 C26.96 13.28 28.96 12.25 31.96 12.1 Q50 10.89 68.04 12.1 C71.04 12.25 73.04 13.28 73.04 15.47 C73.04 18.35 70.74 19.3 67.28 19.3 C63.82 19.3 62.32 18.74 61.52 17.03 C60.72 18.74 59.22 19.3 55.76 19.3 C52.3 19.3 50.8 18.74 50 17.03 C49.2 18.74 47.7 19.3 44.24 19.3 C40.78 19.3 39.28 18.74 38.48 17.03 C37.68 18.74 36.18 19.3 32.72 19.3 C29.26 19.3 26.96 18.35 26.96 15.47 Z" fill="#fff"/><path d="M26.96 41.03 C26.96 43.22 28.96 44.25 31.96 44.4 Q50 45.61 68.04 44.4 C71.04 44.25 73.04 43.22 73.04 41.03 C73.04 38.15 70.74 37.2 67.28 37.2 C63.82 37.2 62.32 37.76 61.52 39.47 C60.72 37.76 59.22 37.2 55.76 37.2 C52.3 37.2 50.8 37.76 50 39.47 C49.2 37.76 47.7 37.2 44.24 37.2 C40.78 37.2 39.28 37.76 38.48 39.47 C37.68 37.76 36.18 37.2 32.72 37.2 C29.26 37.2 26.96 38.15 26.96 41.03 Z" fill="#fff"/><g class="echo-eyes"><circle cx="11.6" cy="18.5" r="2.6" fill="#1b1530"/><circle cx="12.3" cy="17.7" r=".85" fill="#fff"/><circle cx="88.4" cy="18.5" r="2.6" fill="#1b1530"/><circle cx="89.1" cy="17.7" r=".85" fill="#fff"/></g><path d="M14 49 C19 46 28 45 36 47 L34 95 C26 95 19 92 15 87 Z" fill="#f4f7fd" stroke="#b8c4da" stroke-width=".9"/><path d="M86 49 C81 46 72 45 64 47 L66 95 C74 95 81 92 85 87 Z" fill="#f4f7fd" stroke="#b8c4da" stroke-width=".9"/><path d="M36 47 L44 60 M64 47 L56 60" stroke="#b8c4da" stroke-width="1.3" stroke-linecap="round"/><rect x="69" y="63" width="11" height="9" rx="1.5" fill="#e6ecf6" stroke="#b8c4da" stroke-width=".8"/><rect x="71" y="57.5" width="2.2" height="7" rx="1" fill="#ffb23f"/><rect x="74.6" y="58.5" width="2.2" height="6" rx="1" fill="#4fd2ff"/><circle cx="33.5" cy="74" r="1.3" fill="#b8c4da"/><circle cx="33.5" cy="83" r="1.3" fill="#b8c4da"/><g class="echo-hand-l"><ellipse cx="4.5" cy="62" rx="3.6" ry="4.4" fill="#ff8a9a"/><rect x="3" y="65.5" width="3" height="27" rx="1.2" fill="#f2fbff" stroke="#bfe9ff" stroke-width=".7"/><path d="M3 92.5 L4.5 97.5 L6 92.5 Z" fill="#bfe9ff"/><ellipse cx="5" cy="79" rx="5" ry="5.6" transform="rotate(20 5 79)" fill="url(#pq8n)"/></g></g><rect x="-16" y="101" width="26" height="4" rx="1.5" fill="#cfc6f5"/><rect x="-16" y="91.5" width="26" height="2.4" rx="1" fill="#cfc6f5" opacity=".7"/><rect x="-13.4" y="84" width="4.8" height="18" rx="2.4" fill="#f2fbff" fill-opacity=".22" stroke="#bfe9ff" stroke-width=".8"/><rect class="xfb-fill xfb-1" x="-12.6" y="90" width="3.2" height="11.4" rx="1.6" fill="#4fd2ff"/><rect x="-6.4" y="84" width="4.8" height="18" rx="2.4" fill="#f2fbff" fill-opacity=".22" stroke="#bfe9ff" stroke-width=".8"/><rect class="xfb-fill xfb-2" x="-5.6" y="90" width="3.2" height="11.4" rx="1.6" fill="#4fd2ff"/><rect x="0.6000000000000001" y="84" width="4.8" height="18" rx="2.4" fill="#f2fbff" fill-opacity=".22" stroke="#bfe9ff" stroke-width=".8"/><rect class="xfb-fill xfb-3" x="1.4" y="90" width="3.2" height="11.4" rx="1.6" fill="#4fd2ff"/></svg></div></div>
   <div class="log">
-   <div class="book"><h3>Operator log · heat map</h3><div class="sub">Sample entries. The real log fills from each thesis’s update note.</div><div id="entries"></div><span class="sig">— A.N.</span></div>
+   <div class="book"><h3>Operator log · heat map</h3><div class="sub">Every move, dated, with what moved it.</div><div id="entries"></div><span class="sig">— A.N.</span></div>
    <div>
     <div class="card meth"><h3>How it’s scored</h3>
      <ol>
@@ -607,7 +607,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
       <li><b>Three horizons.</b> Now is 2026–27, Next is 2028–30, Later is 2031 and on. The scan blends between them so you can watch a call drift.</li>
       <li><b>A heat budget.</b> At most five +3s and five −3s per horizon. A map where everything is hot says nothing.</li>
       <li><b>Every score has a breaker.</b> It’s the “how I’d be wrong” line from the thesis behind it. If it trips, the score resets and the log says why.</li>
-      <li><b>The room is sourced.</b> Consensus heat comes from funding, multiples and headlines, and is marked as my read, not a measurement.</li>
+      <li><b>The room is my read.</b> Consensus heat comes from funding, multiples and headlines. It’s a judgment, not a measurement.</li>
      </ol>
     </div>
     <div class="card calcard"><div class="calbig"><b>CALIBRATED</b>DEC 1, 2026<br>BY · A. NGAI<br>DUE · AFTER Q4 PRINTS<i></i></div><p style="margin:0;font-size:15.5px;line-height:1.45;color:#c9d6e1">Like any instrument, the map is recalibrated on a schedule: after each earnings season, every score is checked against what printed. Scores that didn’t move still get re-signed.</p></div>
@@ -628,7 +628,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
    s: my conviction [Now 2026–27, Next 2028–30, Later 2031+], −3 short … +3 long.
    room: my read of the consensus today, same scale.
    Rule: at most five ±3 calls per horizon (the heat budget). */
-const DRAFT = true; // flip to false once the scores are final
+const DRAFT = false; // set to true to show the "Draft scores" tag
 const SITE = "https://andrew-ngai.github.io/";
 const ANCHORS = [2026.5, 2029, 2032];
 const HZ = [
@@ -739,7 +739,7 @@ const SEG = [
     th: { a: "agent", t: "An agent is a brain with a body.", d: "(−1, 8)", b: "build" },
     why: "The model is the brain. The value is in the body: tools, memory and permission to act.",
     trip: "By 2028, most people still won’t let an agent check out for them, even with a confirm button." },
-  { id: "a-med", L: "A", name: "Medicine’s expensive half", short: "Medicine’s expensive half", s: [1, 3, 2], room: 0,
+  { id: "a-med", L: "A", name: "Medicine’s expensive half", short: "Medicine’s expensive half", s: [1, 2, 2], room: 0,
     th: { a: "health", t: "AI sped up medicine’s cheap half. The money is in the expensive half.", d: "(−3, 6)", b: "original" },
     why: "Trials, one-patient cures and getting the bill paid barely moved. That’s where the value is.",
     trip: "Virtual cells or AI-run trials lift Phase II success well above 40%.", moved: "post-Isomorphic raise" },
@@ -764,7 +764,7 @@ const SEG = [
     th: { a: "weights", t: "Weights are the new crown jewels.", d: "(−6, −5)", b: "agree" },
     why: "One file can be worth a lab’s whole budget, and the chip it runs on has to be outlived.",
     trip: "By 2028, open or distilled models match the frontier within months without any stolen weights." },
-  { id: "s-pqc", L: "S", name: "Post-quantum migration", short: "Post-quantum", s: [1, 2, 1], room: 0,
+  { id: "s-pqc", L: "S", name: "Post-quantum migration", short: "Post-quantum", s: [2, 3, 2], room: 0,
     th: { a: "quantum", t: "Quantum’s first big job is breaking keys, not training models.", d: "(−8, −5)", b: "build" },
     why: "Data stolen today can be decrypted later, so the switch has to start before the machine exists.",
     trip: "A quantum computer serves a frontier model faster than GPUs before any quantum computer breaks a 256-bit key." },
@@ -783,14 +783,11 @@ const SEG = [
     trip: "AI capex falls two years in a row and the most levered builders come through without a restructuring.", moved: "post-IPO pricing" }
 ];
 
-/* Sample log entries: each real entry comes from a thesis's dated update note. */
+/* The log: every score move, dated, with what moved it. moves are [horizon index, from, to]. */
 const LOG = [
-  { when: "Nov 2026", id: "i-old", h: 1, from: 1, to: 2, why: "post-Nov index, with the update to “Old GPUs don’t die”" },
-  { when: "Nov 2026", id: "a-rec", h: 2, from: 2, to: 3, why: "post-Fin deal, with the update to “AI eats the seat”" },
-  { when: "Nov 2026", id: "m-rbd", h: 0, from: 1, to: 2, why: "post-Mercor round, with the update to “No internet for hands”" },
-  { when: "Nov 2026", id: "c-gpu", h: 1, from: 1, to: 0, why: "post-AMD Q3, with the update to the CUDA thesis" },
-  { when: "Oct 2026", id: "a-med", h: 1, from: 2, to: 3, why: "post-Isomorphic raise, with the update to the medicine thesis" },
-  { when: "Oct 2026", id: "f-lev", h: 0, from: -1, to: -2, why: "post-IPO pricing, with the update to “Look for the exit”" }
+  { when: "Dec 1, 2026", id: "s-pqc", moves: [[0, 1, 2], [1, 2, 3], [2, 1, 2]], why: "data stolen today raises the urgency" },
+  { when: "Dec 1, 2026", id: "a-med", moves: [[1, 3, 2]], why: "makes room for post-quantum under the heat budget" },
+  { when: "Dec 1, 2026", note: "First calibration. All 31 parts reviewed against their theses: 29 held, 2 moved." }
 ];
 
 {
@@ -987,7 +984,7 @@ function buildDie() {
   die.innerHTML = Object.entries(AREAS).map(([a, L]) => `<div class="blk" data-a="${a}" data-l="${L}" style="grid-area:${a};border-color:${LAYERS[L].color}44">
     <div class="blk-h" style="color:${LAYERS[L].color}">${LAYERS[L].name}<em>${LAYERS[L].block}</em></div>
     <div class="tiles">${SEG.filter(s => s.L === L).map(s => `<button class="tile" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="t-code">${CODE(s)}</span><span class="t-name">${esc(s.short)}</span><span class="t-low"><span class="t-v"></span><span class="t-tr"><i></i><i></i><i></i></span></span></button>`).join("")}</div></div>`).join("")
-    + `<span class="mark">AN-26 · STACK SoC · REV C · 31 BLOCKS</span><span class="chipart" title="Chip art. Real dies hide doodles too.">${art}</span>`;
+    + `<span class="mark">AN-26 · STACK SoC · REV A · 31 BLOCKS</span><span class="chipart" title="Chip art. Real dies hide doodles too.">${art}</span>`;
   $$(".tile", die).forEach(el => {
     el.addEventListener("click", () => { if (S.sel === el.dataset.id) openSheet(el.dataset.id); else { S.sel = el.dataset.id; renderScan(); } });
     el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); openSheet(el.dataset.id); } });
@@ -1303,8 +1300,11 @@ new ResizeObserver(() => { if (S.tab === "drift") renderDrift(); }).observe(pape
 
 /* ================================================================ LOG */
 function renderLog() {
-  $("#entries").innerHTML = LOG.filter(e => match(BY[e.id])).map(e => { const s = BY[e.id], c1 = col(e.from, "dual"), c2 = col(e.to, "dual");
-    return `<div class="entry"><span class="w">${e.when}</span><button data-id="${e.id}"><b>${CODE(s)}</b> ${esc(s.short)}, ${HZ[e.h].label}: <span class="mv"><span class="hc" style="background:${c1};color:${ink(c1)}">${fi(e.from)}</span>→<span class="hc" style="background:${c2};color:${ink(c2)}">${fi(e.to)}</span></span><br>${esc(e.why)}.</button><span class="stampx">Moved</span></div>`; }).join("") || `<p class="note">No entries in this filter.</p>`;
+  const hc = v => { const c = col(v, "dual"); return `<span class="hc" style="background:${c};color:${ink(c)}">${fi(v)}</span>`; };
+  $("#entries").innerHTML = LOG.filter(e => !e.id || match(BY[e.id])).map(e => {
+    if (!e.id) return `<div class="entry"><span class="w">${esc(e.when)}</span><span>${esc(e.note)}</span><span class="stampx">Signed</span></div>`;
+    const s = BY[e.id];
+    return `<div class="entry"><span class="w">${esc(e.when)}</span><button data-id="${e.id}"><b>${CODE(s)}</b> ${esc(s.short)}: ${e.moves.map(([h, f, t]) => `${HZ[h].label} <span class="mv">${hc(f)}→${hc(t)}</span>`).join(", ")}<br>${esc(e.why[0].toUpperCase() + e.why.slice(1))}.</button><span class="stampx">Moved</span></div>`; }).join("") || `<p class="note">No entries in this filter.</p>`;
   $$("#entries button").forEach(b => b.addEventListener("click", () => openSheet(b.dataset.id)));
 }
 
@@ -1317,7 +1317,7 @@ function openSheet(id) {
   if (!sheet.classList.contains("open")) lastFocus = document.activeElement;
   const v = me(s), h = hIdx(), cell = (x, t = x) => { const c = col(clamp(x, -3, 3), "dual"); return `<span class="hc" style="background:${c};color:${ink(c)}">${fv(t)}</span>`; };
   ds.innerHTML = `<div class="ds-top"><span>AN-26 stack series · datasheet</span><span class="ctl"><button id="dsP" aria-label="Previous part">‹</button><button id="dsN" aria-label="Next part">›</button><button id="dsX" aria-label="Close datasheet">✕</button></span></div>
-   <div class="ds-pn"><b>${CODE(s)}</b><span>Rev C · Dec 2026<br>${LAYERS[s.L].name} · ${LAYERS[s.L].block}</span></div>
+   <div class="ds-pn"><b>${CODE(s)}</b><span>Rev A · Dec 2026<br>${LAYERS[s.L].name} · ${LAYERS[s.L].block}</span></div>
    <p class="title">${esc(s.name)}</p>
    <h4>Features</h4><ul><li>${esc(s.why)}</li><li>Currently <b>${SIDE[sideOf(v)].toLowerCase()}</b> at ${fv(v)} (${S.t.toFixed(1)}, ${HZ[h].label}).</li><li>The room sits at ${fi(s.room)}, a gap of ${fv(v - s.room)}.</li></ul>
    <h4>Characteristics</h4><table><thead><tr><th>Parameter</th><th>Sym</th>${HZ.map(z => `<th class="num">${z.label}</th>`).join("")}</tr></thead><tbody>
@@ -1328,7 +1328,7 @@ function openSheet(id) {
    <h4>Absolute maximum ratings</h4><div class="amr">${WARN}<div><b style="font-weight:600">Trips if:</b> ${esc(s.trip)}<small>Conditions beyond this rating may cause permanent damage to the thesis.</small></div></div>
    <h4>Typical application</h4><div class="app"><span class="bin" style="color:${BINC[s.th.b]}"><i style="background:${BINC[s.th.b]}"></i>${BINS[s.th.b]} · Die ${s.th.d}</span><p>${esc(s.th.t)}</p><a class="btn pri" href="${thesisURL(s)}">Read the thesis ↗</a></div>
    <h4>Package</h4><div class="pkg">${miniDie(x => x.id === s.id ? col(v) : "#14283f", s.id)}<p>Sits in the ${LAYERS[s.L].block.toLowerCase()} of the stack SoC, next to ${SEG.filter(x => x.L === s.L && x.id !== s.id).slice(0, 2).map(x => esc(x.short)).join(" and ") || "nothing else"}.</p></div>
-   <h4>Revision history</h4><table><tbody><tr><td>Rev C</td><td>Dec 2026</td><td>${s.moved ? "Updated " + esc(s.moved) : "Initial release"}</td></tr><tr><td>Rev B</td><td>Nov 2026</td><td>Scored against the thesis</td></tr></tbody></table>
+   <h4>Revision history</h4><table><tbody>${LOG.filter(e => e.id === s.id).map(e => `<tr><td>Moved</td><td>${esc(e.when)}</td><td>${e.moves.map(([h2, f, t]) => `${HZ[h2].label} ${fi(f)} → ${fi(t)}`).join(", ")}</td></tr>`).join("")}<tr><td>Rev A</td><td>Dec 2026</td><td>First calibration</td></tr>${s.moved ? `<tr><td>Thesis</td><td>—</td><td>Updated ${esc(s.moved)}</td></tr>` : ""}</tbody></table>
    <p class="foot">${DRAFT ? "Draft scores. " : ""}Not investment advice.</p>`;
   sheet.classList.add("open"); scrim.classList.add("open"); sheet.setAttribute("aria-hidden", "false");
   $("#dsX").addEventListener("click", closeSheet);
@@ -1370,7 +1370,7 @@ async function snapshot() {
     segs.forEach((s, i) => { const ww = a === "npu" && i === segs.length - 1 ? bw : tw; cells.push({ s, x: bx + (i % nc) * (tw + 5), y: by + Math.floor(i / nc) * (th + 5), w: ww, h: th, v: val(s) }); }); });
   cells.forEach(({ x, y, w, h, v }) => { const cc = col(v), m = Math.abs(v) / 3; if (m < .15) return; const gl = g.createRadialGradient(x + w / 2, y + h / 2, 0, x + w / 2, y + h / 2, Math.max(w, h)); gl.addColorStop(0, cc + Math.round(110 * m).toString(16).padStart(2, "0")); gl.addColorStop(1, cc + "00"); g.fillStyle = gl; g.fillRect(x - w / 2, y - h / 2, w * 2, h * 2); });
   cells.forEach(({ s, x, y, w, h, v }) => { const cc = col(v); g.fillStyle = cc; g.fillRect(x, y, w, h); g.fillStyle = ink(cc); g.font = '800 11px "Big Shoulders Text"'; g.fillText(CODE(s), x + 6, y + 15); g.font = '800 ' + Math.min(26, h * .42) + 'px "Big Shoulders Display"'; g.fillText(fv(v), x + 6, y + h - 8); });
-  g.fillStyle = "#4d6680"; g.font = '800 10px "Big Shoulders Text"'; g.letterSpacing = "3px"; g.fillText("AN-26 · STACK SoC · REV C", X0, Y0 + H + 30); g.letterSpacing = "0px";
+  g.fillStyle = "#4d6680"; g.font = '800 10px "Big Shoulders Text"'; g.letterSpacing = "3px"; g.fillText("AN-26 · STACK SoC · REV A", X0, Y0 + H + 30); g.letterSpacing = "0px";
   const url = c.toDataURL("image/png"); $("#snapImg").src = url; $("#snapDl").href = url; let framed = true; try { framed = window.top !== window.self; } catch (e) {} $("#snapDl").hidden = framed; $("#modal").hidden = false; $("#snapX").focus();
 }
 $("#snap").addEventListener("click", snapshot);

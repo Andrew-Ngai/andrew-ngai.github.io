@@ -87,7 +87,8 @@ h2.big{font-family:var(--display);font-weight:800;font-size:clamp(46px,6.4vw,92p
 .mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;font-family:var(--label);font-weight:800;font-size:21px;letter-spacing:.02em}
 .mark svg{width:26px;height:26px}
 .nav-links{display:flex;gap:clamp(14px,2.4vw,30px);font-family:var(--label);font-weight:600;font-size:18px}
-.nav-links a{text-decoration:none;color:var(--dim);transition:color .2s}
+.nav-links a{text-decoration:none;color:var(--dim);transition:color .2s;white-space:nowrap}
+@media (min-width:601px) and (max-width:980px){.nav-links{gap:clamp(10px,1.5vw,16px);font-size:17px}}
 .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--paper)}
 @media (max-width:600px){.nav-links .wide{display:none}}
 /* bond pads: LinkedIn and Instagram as gold pads on the edge of the nav */
