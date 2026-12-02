@@ -206,49 +206,51 @@ h1 .hot{background:linear-gradient(90deg,#8de8df 0%,#3fd6c8 32%,#7aa7b4 55%,#e28
 .mdie i{display:block;height:calc(9*var(--u));border-radius:calc(1*var(--u))}
 
 
-.temps{margin-top:calc(18*var(--u));padding:calc(12*var(--u)) calc(16*var(--u)) calc(14*var(--u));border:calc(1*var(--u)) solid var(--rule);border-radius:calc(10*var(--u));background:linear-gradient(180deg,rgba(15,31,51,.94),rgba(9,20,34,.94))}
-.temps-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:calc(2*var(--u)) calc(24*var(--u));margin-bottom:calc(10*var(--u))}
+.temps{margin-top:calc(22*var(--u));padding:calc(18*var(--u)) calc(20*var(--u)) calc(20*var(--u));border:calc(1*var(--u)) solid var(--rule);border-radius:calc(10*var(--u));background:linear-gradient(180deg,rgba(15,31,51,.94),rgba(9,20,34,.94))}
+.temps-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:calc(4*var(--u)) calc(24*var(--u));margin-bottom:calc(16*var(--u))}
 .temps-h h3{margin:0;font:800 calc(14*var(--u)) var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
-.temps-h p{margin:0;font-size:calc(14.5*var(--u));color:var(--dim)}
+.temps-h p{margin:0;font-size:calc(15*var(--u));color:var(--dim)}
 .temps-h b{font-weight:500;color:var(--paper)}
-.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:0 calc(6*var(--u))}
-.tc{position:relative;grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:calc(8*var(--u));padding:calc(12*var(--u)) calc(10*var(--u)) calc(8*var(--u));border-radius:calc(5*var(--u));
- background:linear-gradient(180deg,color-mix(in oklab,var(--c) 18%,#0b1828),#0a1626 80%);box-shadow:inset 0 0 0 calc(1*var(--u)) rgba(159,179,196,.12);transition:box-shadow .2s}
-.tc::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(4*var(--u));border-radius:calc(5*var(--u)) calc(5*var(--u)) 0 0;background:var(--c);box-shadow:0 0 calc(14*var(--u)) color-mix(in oklab,var(--c) 65%,transparent)}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:0 calc(6*var(--u))}
+.tc{position:relative;grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:calc(12*var(--u));padding:calc(18*var(--u)) calc(12*var(--u)) calc(12*var(--u));border-radius:calc(5*var(--u));overflow:visible;
+ background:linear-gradient(180deg,color-mix(in oklab,var(--c) 20%,#0b1828),#0a1626 72%);box-shadow:inset 0 0 0 calc(1*var(--u)) rgba(159,179,196,.12);transition:box-shadow .2s}
+.tc::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(6*var(--u));border-radius:calc(5*var(--u)) calc(5*var(--u)) 0 0;background:var(--c);box-shadow:0 0 calc(16*var(--u)) color-mix(in oklab,var(--c) 65%,transparent)}
 .tc:hover{box-shadow:inset 0 0 0 calc(1*var(--u)) rgba(238,244,248,.55)}
-.tc-top{display:flex;align-items:center;justify-content:space-between;gap:calc(8*var(--u));min-width:0}
-.tc-h{display:flex;flex-direction:column;min-width:0}
-.tc-h b{font:800 calc(14*var(--u))/1.1 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--lc)}
-.tc-h span{display:none;font:700 calc(11*var(--u))/1.15 var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
-.tc-v{flex:none;display:grid;place-items:center;width:calc(50*var(--u));height:calc(28*var(--u));border-radius:calc(4*var(--u));font:800 calc(18*var(--u)) var(--display);font-variant-numeric:tabular-nums}
-.tc-pips{display:grid;grid-template-columns:repeat(var(--slots,7),calc(13*var(--u)));gap:calc(3*var(--u));align-self:center}
-.tc-pips button,.tc-pips i{position:relative;display:block;width:calc(13*var(--u));height:calc(13*var(--u));padding:0;border:0;border-radius:calc(2*var(--u))}
+.tc-h{display:flex;flex-direction:column;gap:calc(2*var(--u));min-width:0}
+.tc-h b{font:800 calc(14*var(--u))/1.1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--lc)}
+.tc-h span{font:700 calc(12*var(--u))/1.15 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.tc-row{display:flex;align-items:center;gap:calc(10*var(--u));min-width:0}
+.tc-v{flex:none;display:grid;place-items:center;width:calc(58*var(--u));height:calc(36*var(--u));border-radius:calc(4*var(--u));font:800 calc(21*var(--u)) var(--display);font-variant-numeric:tabular-nums}
+.tc-n{display:flex;flex-direction:column;font:700 calc(12*var(--u))/1.3 var(--label);letter-spacing:.04em;color:var(--dim);white-space:nowrap}
+.tc-n b{font-weight:800;color:var(--paper)}.tc-n b.l{color:var(--teal)}.tc-n b.s{color:var(--coral)}
+.tc-pips{display:grid;grid-template-columns:repeat(var(--slots,7),minmax(0,1fr));gap:calc(3*var(--u));align-self:start}
+.tc-pips button,.tc-pips i{position:relative;display:block;aspect-ratio:1;width:100%;padding:0;border:0;border-radius:calc(2*var(--u))}
 .tc-pips button{box-shadow:inset 0 0 0 calc(1*var(--u)) rgba(255,255,255,.14)}
 .tc-pips i{box-shadow:inset 0 0 0 calc(1*var(--u)) rgba(98,121,141,.28)}
 .tc-pips button:hover,.tc-pips button:focus-visible{outline:calc(2*var(--u)) solid var(--paper);outline-offset:calc(1*var(--u));z-index:3}
 .tc-pips button span{position:absolute;bottom:calc(100% + calc(6*var(--u)));left:50%;transform:translateX(-50%);padding:calc(3*var(--u)) calc(7*var(--u));border:calc(1*var(--u)) solid rgba(238,244,248,.4);border-radius:calc(3*var(--u));background:#050b15;font:700 calc(12*var(--u)) var(--label);white-space:nowrap;color:var(--paper);opacity:0;pointer-events:none;transition:opacity .15s}
 .tc-pips button:hover span,.tc-pips button:focus-visible span{opacity:1}
-.tc-trw{position:relative;height:calc(24*var(--u));margin:0 calc(5*var(--u))}
+.tc-t{align-self:end}
+.tc-trw{position:relative;height:calc(30*var(--u));margin:0 calc(6*var(--u))}
 .tc-trw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tc-trw i{position:absolute;width:calc(8*var(--u));height:calc(8*var(--u));margin:calc(-4*var(--u)) 0 0 calc(-4*var(--u));border-radius:50%;box-shadow:0 0 0 calc(2*var(--u)) #07101d}
+.tc-trw i{position:absolute;width:calc(10*var(--u));height:calc(10*var(--u));margin:calc(-5*var(--u)) 0 0 calc(-5*var(--u));border-radius:50%;box-shadow:0 0 0 calc(2*var(--u)) #07101d}
+.tc-ax{display:flex;justify-content:space-between;margin-top:calc(4*var(--u));font:700 calc(11*var(--u)) var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
 
 @media(max-width:1240px){
- .strip{grid-template-columns:minmax(calc(130*var(--u)),.7fr) auto auto minmax(0,1fr);grid-template-rows:none;gap:calc(4*var(--u)) 0}
- .tc{grid-column:1/-1;grid-row:auto;grid-template-columns:subgrid;grid-template-rows:none;align-items:center;column-gap:calc(20*var(--u));padding:calc(7*var(--u)) calc(14*var(--u)) calc(7*var(--u)) calc(18*var(--u))}
- .tc::before{right:auto;bottom:0;width:calc(4*var(--u));height:auto;border-radius:calc(5*var(--u)) 0 0 calc(5*var(--u))}
- .tc-top{display:contents}
- .tc-h{flex-direction:row;align-items:baseline;gap:calc(8*var(--u))}
- .tc-h span{display:block}
- .tc-trw{max-width:calc(260*var(--u))}
+ .strip{grid-template-columns:minmax(calc(140*var(--u)),.8fr) auto minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:none;gap:calc(6*var(--u)) 0}
+ .tc{grid-column:1/-1;grid-row:auto;grid-template-columns:subgrid;grid-template-rows:none;align-items:center;column-gap:calc(20*var(--u));padding:calc(12*var(--u)) calc(16*var(--u)) calc(12*var(--u)) calc(20*var(--u))}
+ .tc::before{right:auto;bottom:0;width:calc(6*var(--u));height:auto;border-radius:calc(5*var(--u)) 0 0 calc(5*var(--u))}
+ .tc-pips{align-self:center;max-width:calc(220*var(--u))}
+ .tc-t{align-self:center}
 }
 @media(max-width:620px){
- .temps{padding:calc(12*var(--u)) calc(10*var(--u))}
+ .temps{padding:calc(14*var(--u)) calc(12*var(--u))}
  .strip{grid-template-columns:minmax(0,1fr) auto}
- .tc{grid-template-rows:auto auto;row-gap:calc(6*var(--u));column-gap:calc(10*var(--u));padding:calc(9*var(--u)) calc(10*var(--u)) calc(8*var(--u)) calc(14*var(--u))}
- .tc-h{grid-column:1;grid-row:1;flex-direction:column;gap:0}
- .tc-v{grid-column:2;grid-row:1}
- .tc-pips{grid-column:1;grid-row:2}
- .tc-trw{grid-column:2;grid-row:2;width:calc(84*var(--u))}
+ .tc{grid-template-rows:auto auto auto;row-gap:calc(10*var(--u));column-gap:calc(12*var(--u));padding:calc(14*var(--u)) calc(12*var(--u)) calc(10*var(--u)) calc(18*var(--u))}
+ .tc-h{grid-column:1;grid-row:1}
+ .tc-row{grid-column:2;grid-row:1}
+ .tc-pips{grid-column:1/-1;grid-row:2;max-width:calc(260*var(--u))}
+ .tc-t{grid-column:1/-1;grid-row:3}
 }
 
 
@@ -410,7 +412,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
 
  </section>
  <section class="temps" aria-labelledby="tempsH">
-  <div class="temps-h"><h3 id="tempsH">Layer temperatures</h3><p>Average conviction by layer, <b id="tempsHz">now, 2026–27</b>. Each square is one call; each line runs now → next → later. Hover a layer to find it on the chip.</p></div>
+  <div class="temps-h"><h3 id="tempsH">Layer temperatures</h3><p>Average conviction for each layer of the stack, <b id="tempsHz">Now · 2026–27</b>. Each pip is one call. Hover a layer to find it on the chip.</p></div>
   <div class="strip" id="strip"></div>
  </section>
 
@@ -782,12 +784,13 @@ function paintTemps() {
   strip.innerHTML = LAYER_ORDER.map(L => {
     const parts = SEG.filter(s => s.L === L), v = avg(parts.map(me)), c = col(v), tr = [0, 1, 2].map(i => avg(parts.map(s => s.s[i])));
     const nL = parts.filter(s => me(s) >= .5).length, nS = parts.filter(s => me(s) <= -.5).length;
-    const W = 120, H = 24, x = i => 6 + i * (W - 12) / 2, y = t => H / 2 - t / 3 * (H / 2 - 4), cx = x(clamp(pos(S.t), 0, 2));
+    const W = 120, H = 30, x = i => 6 + i * (W - 12) / 2, y = t => H / 2 - t / 3 * (H / 2 - 5), cx = x(clamp(pos(S.t), 0, 2));
     const pips = parts.map(s => { const pv = me(s); return `<button data-id="${s.id}" style="background:${col(pv)}" aria-label="${esc(s.short)}, ${fv(pv)}"><span>${esc(s.short)} ${fv(pv)}</span></button>`; }).join("") + "<i></i>".repeat(SLOTS - parts.length);
     return `<div class="tc" data-l="${L}" style="--c:${c};--lc:${LAYERS[L].color}">
-     <div class="tc-top"><div class="tc-h"><b>${LAYERS[L].name}</b><span>${LAYERS[L].block}</span></div><span class="tc-v" style="background:${c};color:${ink(c)}" title="${nL} long · ${nS} short">${f1(v)}</span></div>
+     <div class="tc-h"><b>${LAYERS[L].name}</b><span>${LAYERS[L].block}</span></div>
+     <div class="tc-row"><span class="tc-v" style="background:${c};color:${ink(c)}">${f1(v)}</span><span class="tc-n"><span><b class="l">${nL}</b> long</span><span><b class="s">${nS}</b> short</span></span></div>
      <div class="tc-pips">${pips}</div>
-     <div class="tc-trw"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Average now ${f1(tr[0])}, next ${f1(tr[1])}, later ${f1(tr[2])}"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="#2f4f70" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><polyline points="${tr.map((t, i) => `${x(i)},${y(t).toFixed(1)}`).join(" ")}" fill="none" stroke="#62798d" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="${cx}" x2="${cx}" y1="0" y2="${H}" stroke="#eef4f8" stroke-opacity=".55" vector-effect="non-scaling-stroke"/></svg>${tr.map((t, i) => `<i style="left:${(x(i) / W * 100).toFixed(2)}%;top:${(y(t) / H * 100).toFixed(2)}%;background:${col(t)}" title="${HZ[i].label} ${f1(t)}"></i>`).join("")}</div>
+     <div class="tc-t"><div class="tc-trw"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Average now ${f1(tr[0])}, next ${f1(tr[1])}, later ${f1(tr[2])}"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="#2f4f70" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><polyline points="${tr.map((t, i) => `${x(i)},${y(t).toFixed(1)}`).join(" ")}" fill="none" stroke="#62798d" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="${cx}" x2="${cx}" y1="0" y2="${H}" stroke="#eef4f8" stroke-opacity=".55" vector-effect="non-scaling-stroke"/></svg>${tr.map((t, i) => `<i style="left:${(x(i) / W * 100).toFixed(2)}%;top:${(y(t) / H * 100).toFixed(2)}%;background:${col(t)}"></i>`).join("")}</div><div class="tc-ax"><span>Now</span><span>Next</span><span>Later</span></div></div>
     </div>`;
   }).join("");
   $$(".tc-pips button", strip).forEach(b => b.addEventListener("click", () => openSheet(b.dataset.id)));
