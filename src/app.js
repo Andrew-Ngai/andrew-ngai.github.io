@@ -6811,7 +6811,7 @@ function buildDock() {
   d.className = "dock";
   d.setAttribute("aria-label", "Sections");
   const link = ([h, l, ic, k]) => h ? `<a href="${h}" data-k="${k}">${ic}<span>${l}</span></a>` : `<button type="button" data-search>${ic}<span>${l}</span></button>`;
-  const VIS = [["#films", "Watch", ICON.play, "Field trips with Echo"], ["model/", "Model", ICON.model, "Tokens to turbines"], ["map/", "Scorecard", ICON.score, "Hot to cold"]];
+  const VIS = [["#films", "Watch", ICON.play, "Field trips with Echo"], ["model/", "Model", ICON.model, "Turbines and chips"], ["map/", "Scorecard", ICON.score, "Hot to cold"]];
   d.innerHTML = [["#theses", "Theses", ICON.wafer, "theses"], ["#tldr", "TL;DR", ICON.grid, ""], ["", "Search", ICON.search, ""]].map(link).join("")
     + `<button type="button" class="dk-vis" data-k="films" aria-expanded="false" aria-controls="dkPop">${ICON.fan}<span>Visuals</span></button>`
     + link(["#contact", "Contact", ICON.pin, "contact"])

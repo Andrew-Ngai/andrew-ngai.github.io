@@ -1,0 +1,346 @@
+// Chips, exploded: every AI chip in the theses, pulled apart layer by layer.
+// Bundled with three.js into model/chips.js (see src/model/build-chips.sh).
+import {
+  Scene, PerspectiveCamera, WebGLRenderer, Color, HemisphereLight, DirectionalLight, PointLight, Group, Mesh, Vector2, Vector3, Box3,
+  Raycaster, PlaneGeometry, ShaderMaterial, CapsuleGeometry, SphereGeometry, PMREMGenerator, ACESFilmicToneMapping, SRGBColorSpace, MeshBasicMaterial
+} from "three";
+import { OrbitControls } from "three-addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three-addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three-addons/geometries/RoundedBoxGeometry.js";
+import { EffectComposer } from "three-addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three-addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three-addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three-addons/postprocessing/OutputPass.js";
+import { CHIPS, FAMILIES, SRC, byId } from "./data.js";
+import { buildView } from "./build.js";
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt = n => n.toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const LIST = CHIPS.filter(c => !c.hidden);
+const ORDER = FAMILIES.flatMap(f => LIST.filter(c => c.fam === f.k).sort((a, b) => a.year - b.year));
+
+/* ================================================================ the scene */
+const stage = $("#stage"), cv = $("#cv"), labelsEl = $("#labels");
+let renderer;
+try { renderer = new WebGLRenderer({ canvas: cv, antialias: true, powerPreference: "high-performance" }); }
+catch (e) { document.body.classList.add("no-gl"); }
+const scene = new Scene();
+const camera = new PerspectiveCamera(32, 1, 1, 40000);
+let controls, composer, bloom;
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = .95; renderer.outputColorSpace = SRGBColorSpace;
+  renderer.setClearColor(0x040a13, 1);
+  const pm = new PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  scene.add(new HemisphereLight(0xbcd2e6, 0x07101d, .55));
+  const key = new DirectionalLight(0xffffff, 1.6); key.position.set(1, 2.2, 1.4); scene.add(key);
+  const rim = new PointLight(0x3fd6c8, 0, 0, 0); rim.intensity = 3; scene.add(rim); scene.userData.rim = rim;
+  controls = new OrbitControls(camera, cv);
+  controls.enableDamping = true; controls.dampingFactor = .08; controls.enablePan = false;
+  controls.autoRotateSpeed = .55;
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  bloom = new UnrealBloomPass(new Vector2(256, 256), .32, .4, .9);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+}
+
+// the bench: a grid that fades out at the edges, sized to whatever is on it
+const floorMat = new ShaderMaterial({
+  transparent: true, depthWrite: false,
+  uniforms: { step: { value: 10 }, big: { value: 50 }, fade: { value: 300 } },
+  vertexShader: `varying vec2 vP; void main(){ vec4 w = modelMatrix * vec4(position,1.); vP = w.xz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `varying vec2 vP; uniform float step; uniform float big; uniform float fade;
+    float ln(vec2 p, float s){ vec2 g = abs(fract(p / s - .5) - .5) / fwidth(p / s); return 1. - min(min(g.x, g.y), 1.); }
+    void main(){ float a = ln(vP, step) * .16 + ln(vP, big) * .3; float r = length(vP) / fade; a *= smoothstep(1., .2, r);
+      gl_FragColor = vec4(vec3(.42,.62,.78), a); }`
+});
+const floor = new Mesh(new PlaneGeometry(1, 1), floorMat); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+
+// things for scale: a credit card on the bench, or a person beside a rack
+const refMat = new MeshBasicMaterial({ color: 0x9fb3c4, transparent: true, opacity: .22, depthWrite: false });
+const cardRef = new Mesh(new RoundedBoxGeometry(85.6, .76, 53.98, 2, 3), refMat);
+const person = new Group();
+person.add(new Mesh(new CapsuleGeometry(170, 1120, 6, 16), refMat).translateY(730));
+person.add(new Mesh(new SphereGeometry(120, 16, 12), refMat).translateY(1580));
+scene.add(cardRef, person);
+
+/* ================================================================ state */
+const S = { chip: null, level: null, view: null, e: 0, target: 1, focus: null, pin: null, last: performance.now(), idle: 0, labels: [] };
+const ex = $("#ex"), exBtn = $("#exBtn");
+
+/* ================================================================ loading a chip */
+function show(id, level, keepCam) {
+  const chip = byId(id) || LIST[0];
+  if (S.view) { scene.remove(S.view.root); S.view.root.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+  S.chip = chip; S.level = level || (chip.ladder ? chip.ladder[0] : null);
+  const v = buildView(chip, S.level);
+  S.view = v; scene.add(v.root);
+  // every material gets its own resting opacity, so layers can fade and isolate
+  v.root.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.transparent = true; m.userData.o = m.opacity; }); });
+  // where each layer's label hangs: the right edge of the layer, measured with it at rest
+  v.layers.forEach(l => {
+    l.group.position.set(0, 0, 0); if (l.tick) l.tick(1);
+    const b = new Box3().setFromObject(l.group);
+    l.anchor = new Vector3(b.max.x, (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2);
+    if (l.tick) l.tick(0);
+  });
+  fit(keepCam);
+  S.e = calm ? 1 : 0; S.target = 1; ex.value = 100;
+  buildLabels(); renderSpec(); markRail();
+  const name = chip.name + (S.level && S.level !== "rack" ? ` · ${S.level === "super" ? "superchip" : "GPU"}` : "");
+  cv.setAttribute("aria-label", `A 3D model of ${name}, pulled apart into ${v.layers.length} layers. Drag to turn it.`);
+  document.title = `${chip.name} · Chips, exploded · Andrew Ngai`;
+  history.replaceState(null, "", `#${chip.id}${S.level && chip.ladder && S.level !== chip.ladder[0] ? "-" + S.level : ""}`);
+}
+
+// frame the drawing as it looks fully pulled apart, and lay the bench and the scale object beside it
+const cam = { from: null, to: null, t0: 0, tFrom: new Vector3(), tTo: new Vector3() };
+function fit(keep) {
+  const v = S.view;
+  v.layers.forEach(l => { l.group.position.copy(l.off); if (l.tick) l.tick(1); });
+  const b = new Box3().setFromObject(v.root);
+  v.layers.forEach(l => { l.group.position.set(0, 0, 0); if (l.tick) l.tick(0); });
+  const c = b.getCenter(new Vector3()), sz = b.getSize(new Vector3());
+  const rack = v.level === "rack";
+  // the bench sits just under the lowest part
+  floor.position.set(c.x, b.min.y - (rack ? 2 : 1.5), c.z);
+  const span = Math.max(sz.x, sz.z) * 2.6 + (rack ? 3000 : 200);
+  floor.scale.set(span, span, 1);
+  floorMat.uniforms.step.value = rack ? 100 : sz.x > 250 ? 20 : 10;
+  floorMat.uniforms.big.value = rack ? 500 : sz.x > 250 ? 100 : 50;
+  floorMat.uniforms.fade.value = span * .42;
+  cardRef.visible = !rack; person.visible = rack;
+  if (!rack) cardRef.position.set(b.max.x + 60, b.min.y - 1, b.max.z - 30);
+  else person.position.set(b.max.x + 520, b.min.y, b.max.z - 150);
+  if (scene.userData.rim) scene.userData.rim.position.set(c.x - sz.x, c.y + sz.y, c.z - sz.z * 1.4);
+  // camera: three-quarters from the front, a little above, framed in the space the panels leave free
+  const dir = rack ? new Vector3(1, .42, 1.3).normalize() : new Vector3(.62, .78, 1).normalize();
+  const r = sz.length() / 2;
+  const W = Math.max(1, cv.clientWidth), Hh = Math.max(1, cv.clientHeight), fr = freeRect(W, Hh);
+  camera.setViewOffset(W, Hh, W / 2 - (fr.x0 + fr.x1) / 2, Hh / 2 - (fr.y0 + fr.y1) / 2, W, Hh);
+  const t = Math.tan(camera.fov * Math.PI / 360);
+  const fovV = 2 * Math.atan(t * (fr.y1 - fr.y0) / Hh), fovH = 2 * Math.atan(t * (fr.x1 - fr.x0) / Hh);
+  const dist = r / Math.sin(Math.min(fovV, fovH) / 2) * .98;
+  const target = c.clone();
+  const pos = target.clone().addScaledVector(dir, dist);
+  camera.near = dist / 50; camera.far = dist * 20; camera.updateProjectionMatrix();
+  if (!controls) { camera.position.copy(pos); camera.lookAt(target); return; }
+  controls.minDistance = dist * .35; controls.maxDistance = dist * 2.4;
+  if (keep || calm || !cam.to) { camera.position.copy(pos); controls.target.copy(target); cam.to = pos; return; }
+  cam.from = camera.position.clone(); cam.to = pos; cam.tFrom.copy(controls.target); cam.tTo.copy(target); cam.t0 = performance.now();
+}
+
+// the part of the stage not covered by the title, the panel or the dock
+function freeRect(W, H) {
+  const st = stage.getBoundingClientRect(), spec = $("#spec").getBoundingClientRect(), dock = $("#dock").getBoundingClientRect(), ti = $(".title").getBoundingClientRect();
+  if (innerWidth <= 860) return { x0: 8, y0: Math.min(H * .45, ti.bottom - st.top + 6), x1: W - 8, y1: H - 8 };
+  return { x0: Math.min(W * .3, (ti.right - st.left) * .45), y0: Math.max(0, ti.top - st.top), x1: spec.left - st.left - 14, y1: dock.top - st.top - 12 };
+}
+
+/* ================================================================ the labels: a tag on each layer, with a leader to its edge */
+function buildLabels() {
+  labelsEl.innerHTML = "";
+  const ref = document.createElement("div"); ref.className = "cl ref";
+  ref.innerHTML = S.view.ref === "person" ? "<b>A person, 1.75 m</b>" : "<b>A credit card, for scale</b>";
+  labelsEl.appendChild(ref); S.refEl = ref;
+  S.labels = S.view.layers.map(l => {
+    const el = document.createElement("div");
+    el.className = "cl"; el.dataset.k = l.key;
+    el.innerHTML = `<b>${esc(l.title)}</b><span>${esc(l.detail)}</span>`;
+    labelsEl.appendChild(el);
+    return { l, el, x: 0, y: 0 };
+  });
+}
+const tmp = new Vector3();
+function placeLabels() {
+  const w = cv.clientWidth, h = cv.clientHeight, list = [];
+  S.labels.forEach(L => {
+    const f = L.l.f || 0;
+    tmp.copy(L.l.anchor).add(L.l.group.position).project(camera);
+    const x = (tmp.x * .5 + .5) * w, y = (-tmp.y * .5 + .5) * h;
+    const on = f > .6 && tmp.z < 1 && x > -40 && x < w + 40;
+    L.show = on; L.x = x; L.y = y;
+    if (on) list.push(L);
+  });
+  // stack them so they never overlap: sort by height, then push each one clear of the one above
+  list.sort((a, b) => a.y - b.y);
+  let prev = -1e9;
+  list.forEach(L => { L.ty = Math.max(L.y, prev); prev = L.ty + L.el.offsetHeight + 5; });
+  const fr = freeRect(w, h);
+  if (S.refEl) {
+    const o = S.view.ref === "person" ? person : cardRef;
+    tmp.copy(o.position); if (o === person) tmp.y += 1900; else tmp.y += 4;
+    tmp.project(camera);
+    const x = (tmp.x * .5 + .5) * w, y = (-tmp.y * .5 + .5) * h, ok = tmp.z < 1 && x > 0 && x < fr.x1 && y > fr.y0 && y < fr.y1;
+    S.refEl.style.opacity = ok ? .8 : 0;
+    S.refEl.style.transform = `translate(${(x - S.refEl.offsetWidth / 2).toFixed(1)}px, ${(y - 30).toFixed(1)}px)`;
+  }
+  S.labels.forEach(L => {
+    const s = L.el.style;
+    if (!L.show) { s.opacity = 0; return; }
+    const lw = L.el.offsetWidth, flip = L.x + 18 + lw > fr.x1 + 30;
+    L.el.classList.toggle("flip", flip);
+    const lx = flip ? Math.max(4, L.x - 18 - lw) : L.x + 18;
+    s.opacity = S.focus && S.focus !== L.l.key ? .25 : 1;
+    s.transform = `translate(${lx.toFixed(1)}px, ${(L.ty - 9).toFixed(1)}px)`;
+    s.setProperty("--lead", `${Math.max(0, L.ty - L.y).toFixed(1)}px`);
+    L.el.classList.toggle("on", S.focus === L.l.key);
+  });
+}
+
+/* ================================================================ pulling apart */
+function applyExplode() {
+  const ls = S.view.layers, n = ls.length, st = .07, span = 1 + st * (n - 1);
+  // the top of the stack lifts first, the way you'd take it apart by hand
+  ls.forEach((l, i) => {
+    const rank = n - 1 - i;
+    const f = ease(clamp((S.e * span - st * rank), 0, 1));
+    l.f = f;
+    l.group.position.copy(l.off).multiplyScalar(f);
+    if (l.tick) l.tick(f);
+    const fadeTo = l.fade ? 1 - .7 * f : 1;
+    const dim = S.focus && S.focus !== l.key ? .12 : 1;
+    l.group.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.opacity = (m.userData.o ?? 1) * fadeTo * dim; m.depthWrite = m.opacity > .9; }); });
+  });
+}
+
+/* ================================================================ hovering and picking a layer */
+const ray = new Raycaster(), ptr = new Vector2(); let hoverQ = null;
+cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); hoverQ = true; });
+cv.addEventListener("pointerleave", () => { hoverQ = null; setFocus(S.pin); });
+let down = null;
+cv.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; S.idle = 0; });
+cv.addEventListener("pointerup", e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const k = pick();
+  S.pin = k && S.pin !== k ? k : null; setFocus(S.pin);
+});
+function pick() {
+  if (!S.view) return null;
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObject(S.view.root, true).find(h => { const m = [].concat(h.object.material)[0]; return m && m.opacity > .3; });
+  return hit ? hit.object.userData.layer : null;
+}
+function setFocus(k) {
+  S.focus = k || null;
+  $$(".cx-layer").forEach(r => r.classList.toggle("on", r.dataset.k === S.focus));
+  cv.style.cursor = k ? "pointer" : "";
+}
+
+/* ================================================================ the side panel */
+function bar(v, lo, hi, log) {
+  if (v == null) return 0;
+  return clamp(log ? (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) : v / hi, .02, 1) * 100;
+}
+function renderSpec() {
+  const c = S.chip, v = S.view, N = c.num;
+  const COLORS = ["var(--beat)", "var(--teal)", "var(--coral)"];
+  const paint = full => { let at = 0, out = ""; for (const [[p], i] of c.parts.map((x, i) => [x, i])) { const j = full.indexOf(p, at); if (j < 0) return null; out += esc(full.slice(at, j)) + `<span style="--c:${COLORS[i % 3]}">${esc(p)}</span>`; at = j + p.length; } return out + esc(full.slice(at)); };
+  const name = paint(c.name) || (c.sub && paint(`${c.sub} ${c.name}`)) || c.parts.map(([s], i) => `<span style="--c:${COLORS[i % 3]}">${esc(s)}</span>`).join(" ");
+  const ladder = c.ladder ? `<div class="cx-ladder" role="group" aria-label="Zoom level">${c.ladder.map(l => `<button type="button" data-l="${l}" aria-pressed="${l === S.level}">${{ rack: "The rack", super: "A superchip", gpu: "One GPU" }[l]}</button>`).join("")}</div>` : "";
+  const rows = [...v.layers].reverse().map(l => `<li class="cx-layer" data-k="${l.key}"><button type="button"><b>${esc(l.title)}</b><span>${esc(l.detail)}</span></button>${l.link ? `<a href="../../#${l.link[0]}" class="cx-th">${esc(l.link[1])}</a>` : ""}</li>`).join("");
+  const memTxt = N.mem ? (N.mem[0] < 1 ? `${N.mem[0] * 1000} MB` : `${fmt(N.mem[0])} GB`) : "Not disclosed";
+  const bwTxt = N.bw == null ? "Not disclosed" : N.bw >= 1000 ? `${fmt(N.bw / 1000)} PB/s` : `${N.bw < .1 ? N.bw.toFixed(3) : N.bw < 1 ? N.bw.toFixed(2) : fmt(N.bw)} TB/s`;
+  const facts = [N.tr && (N.tr >= 1000 ? `${fmt(N.tr / 1000)} trillion transistors` : `${fmt(N.tr)}B transistors`), N.node, N.pw && `${fmt(N.pw)} W`, N.rack].filter(Boolean);
+  $("#spec").innerHTML = `
+    <p class="cx-k">${esc(c.maker)} · ${c.year}${c.sub ? ` · ${esc(c.sub)}` : ""}</p>
+    <h2 class="cx-name">${name}</h2>
+    <p class="cx-role">${esc(c.role)}</p>
+    ${ladder}
+    <p class="cx-take">${esc(c.take)}</p>
+    <dl class="cx-nums">
+      <div><dt>Memory</dt><dd><i style="--w:${bar(N.mem && N.mem[0], 0, 432)}%"></i><b>${memTxt}</b><small>${N.mem ? esc(N.mem[1]) : ""}</small></dd></div>
+      <div><dt>Bandwidth</dt><dd><i class="log" style="--w:${bar(N.bw, .03, 50000, true)}%"></i><b>${bwTxt}</b><small>${N.bw ? "log scale" : ""}</small></dd></div>
+      <div><dt>Act as one</dt><dd><i class="log" style="--w:${N.one ? bar(N.one[0], 1, 10000, true) : 0}%"></i><b>${N.one ? fmt(N.one[0]) : "—"}</b><small>${N.one ? esc(N.one[1]) : "not published"}</small></dd></div>
+    </dl>
+    ${facts.length ? `<p class="cx-facts">${facts.map(esc).join(" · ")}</p>` : ""}
+    <h3 class="cx-h">What you’re looking at <span>top to bottom</span></h3>
+    <ol class="cx-layers">${rows}</ol>
+    ${c.drawn ? `<p class="cx-drawn">${esc(c.drawn)}</p>` : ""}
+    <p class="cx-src">Sources: ${c.src.map(k => SRC[k]).filter(Boolean).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("; ")}</p>`;
+  $$(".cx-ladder button").forEach(b => b.addEventListener("click", () => show(c.id, b.dataset.l)));
+  $$(".cx-layer").forEach(r => {
+    r.addEventListener("pointerenter", () => setFocus(r.dataset.k));
+    r.addEventListener("pointerleave", () => setFocus(S.pin));
+    $("button", r).addEventListener("click", () => { S.pin = S.pin === r.dataset.k ? null : r.dataset.k; setFocus(S.pin); if (S.e < .5) setTarget(1); });
+  });
+  $("#spec").scrollTop = 0;
+}
+
+/* ================================================================ the family rail */
+function buildRail() {
+  $("#rail").innerHTML = FAMILIES.map(f => `<div class="cx-lane" data-f="${f.k}"><p class="cx-lk"><b>${f.n}</b><span>${f.d}</span></p><div class="cx-pills">${LIST.filter(c => c.fam === f.k).sort((a, b) => a.year - b.year).map(c => `<button type="button" class="cx-pill" data-id="${c.id}"><b>${esc(c.name)}</b><small>${c.year}</small></button>`).join("")}</div></div>`).join("");
+  $$(".cx-pill").forEach(b => b.addEventListener("click", () => show(b.dataset.id)));
+}
+function markRail() {
+  // bring the chosen pill into view by scrolling its lane sideways only, never the page
+  $$(".cx-pill").forEach(b => {
+    const on = b.dataset.id === S.chip.id; b.setAttribute("aria-pressed", on);
+    if (on) { const lane = b.parentElement; lane.scrollTo({ left: b.offsetLeft - lane.offsetLeft - (lane.clientWidth - b.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" }); }
+  });
+}
+
+/* ================================================================ controls */
+function setTarget(t) { S.target = t; ex.value = Math.round(t * 100); exBtn.textContent = t > .5 ? "Put it back together" : "Pull it apart"; exBtn.setAttribute("aria-pressed", t > .5); }
+ex.addEventListener("input", () => { S.target = ex.value / 100; S.e = S.target; exBtn.textContent = S.target > .5 ? "Put it back together" : "Pull it apart"; });
+exBtn.addEventListener("click", () => setTarget(S.target > .5 ? 0 : 1));
+const step = d => { const i = ORDER.findIndex(c => c.id === S.chip.id); show(ORDER[(i + d + ORDER.length) % ORDER.length].id); };
+$("#prevChip").addEventListener("click", () => step(-1));
+$("#nextChip").addEventListener("click", () => step(1));
+addEventListener("keydown", e => {
+  if (e.target.closest("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowRight") { step(1); e.preventDefault(); }
+  else if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
+  else if (e.key === "e" || e.key === "E") setTarget(S.target > .5 ? 0 : 1);
+  else if (e.key === "Escape") { S.pin = null; setFocus(null); }
+});
+
+/* ================================================================ size and loop */
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!renderer || !w || !h) return;
+  renderer.setSize(w, h, false); composer.setSize(w, h);
+  document.documentElement.style.setProperty("--dockh", $("#dock").offsetHeight + "px");
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(() => { resize(); if (S.view) fit(true); }).observe(stage);
+let visible = true;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - S.last) / 1000); S.last = now;
+  if (!renderer || !visible || document.hidden || !S.view) return;
+  // ease the explode toward its target
+  const sp = calm ? 1 : dt * 1.5;
+  S.e += clamp(S.target - S.e, -sp, sp);
+  applyExplode();
+  // glide the camera to a new chip
+  if (cam.from) {
+    const t = clamp((now - cam.t0) / 900, 0, 1), k = ease(t);
+    camera.position.lerpVectors(cam.from, cam.to, k); controls.target.lerpVectors(cam.tFrom, cam.tTo, k);
+    if (t >= 1) cam.from = null;
+  }
+  // turn slowly once no one's touched it for a while
+  S.idle += dt;
+  controls.autoRotate = !calm && S.idle > 5 && !cam.from;
+  controls.update();
+  if (hoverQ) { hoverQ = null; const k = pick(); setFocus(k || S.pin); }
+  composer.render();
+  placeLabels();
+}
+controls && controls.addEventListener("start", () => { S.idle = 0; cam.from = null; });
+
+/* ================================================================ boot */
+buildRail();
+resize();
+const h = location.hash.slice(1).split("-"), start = byId(h[0]) && !byId(h[0]).hidden ? h[0] : "h100";
+show(start, ["rack", "super", "gpu"].includes(h[1]) ? h[1] : null);
+requestAnimationFrame(frame);
+const navEl = $("#nav"); const solid = () => navEl.classList.toggle("solid", scrollY > 40); addEventListener("scroll", solid, { passive: true }); solid();
+if (DEBUG) window.__c = { S, show, camera, controls };

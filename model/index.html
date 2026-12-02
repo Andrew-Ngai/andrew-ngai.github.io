@@ -272,6 +272,17 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 @media (max-width:420px){.ctl.two{grid-template-columns:1fr}.seg button{font-size:13px}.card-txt{font-size:13.5px}}
 @media (max-height:700px) and (min-width:761px){.card-txt{display:none}.card-big{font-size:42px}}
 @media (prefers-reduced-motion:reduce){.console,.dock,.coach,.card-big,.card-txt,.scalebar i{transition:none}.bom li.flash b{animation:none}}
+
+/* ---------------------------------------------------------------- the view switch, shared with the chips page */
+.views{display:inline-flex;gap:2px;margin:0 0 14px;padding:3px;border:1px solid var(--edge);border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:auto;font-family:var(--label);font-weight:700;font-size:14px;letter-spacing:.02em}
+.views a{display:inline-flex;align-items:center;gap:7px;padding:5px 13px 6px;border-radius:999px;color:var(--dim);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.views a:hover{color:var(--paper)}
+.views a[aria-current]{background:var(--teal);color:var(--ink)}
+.views svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.views a:not([aria-current]) b{position:relative;top:-1px;margin-left:2px;padding:1px 5px;border-radius:3px;background:rgba(63,214,200,.18);font-size:11px;letter-spacing:.08em;color:var(--teal-hi)}
+@media (max-width:480px){.views a{padding:5px 10px 6px;font-size:13px}}
+@media (max-width:360px){.views a b{display:none}}
+@media (max-width:330px){.views svg{display:none}.views a{padding:5px 8px 6px;font-size:12.5px}}
 </style>
 </head>
 <body class="intro">
@@ -301,6 +312,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <div class="shade" aria-hidden="true"></div>
   </div>
   <div class="title">
+    <nav class="views" aria-label="Model views">
+      <a href="./" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13h12M4 13V8l3-2v7M9 13V5l3-2v10"/></svg>Tokens → turbines</a>
+      <a href="chips/"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 1.5v2.5M10 1.5v2.5M6 12v2.5M10 12v2.5M1.5 6H4M1.5 10H4M12 6h2.5M12 10h2.5"/></svg>Chips, exploded<b>New</b></a>
+    </nav>
     <p class="kicker">The model <span>· tokens to turbines</span></p>
     <h1>How many turbines does a token need?</h1>
     <p class="ans" aria-live="polite"><span id="aBig"></span><span id="aWhat"></span></p>
