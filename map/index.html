@@ -213,6 +213,7 @@ h1 .hot{background:linear-gradient(90deg,#8de8df 0%,#3fd6c8 32%,#7aa7b4 55%,#e28
 .btns{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin-top:calc(12*var(--u))}
 .btn{display:inline-flex;align-items:center;gap:calc(6*var(--u));min-height:calc(40*var(--u));padding:0 calc(14*var(--u));border:calc(1*var(--u)) solid rgba(238,244,248,.3);border-radius:calc(3*var(--u));background:none;font:700 calc(15*var(--u)) var(--label);color:var(--paper);text-decoration:none}
 .btn.pri{border-color:transparent;background:var(--teal);color:#07101d}
+.btn.probe{border:calc(1*var(--u)) dashed rgba(159,179,196,.45);background:none;color:var(--dim);cursor:default}
 .lh{display:grid;grid-template-columns:calc(76*var(--u)) minmax(0,1fr) calc(38*var(--u));gap:calc(8*var(--u));align-items:center;padding:calc(5*var(--u)) 0;font:800 calc(12.5*var(--u)) var(--label);letter-spacing:.12em;text-transform:uppercase}
 .lh .trk{position:relative;height:calc(12*var(--u));border-radius:calc(2*var(--u));background:#0b1828}
 .lh .trk::before{content:"";position:absolute;left:50%;top:calc(-3*var(--u));bottom:calc(-3*var(--u));width:calc(1*var(--u));background:#3a5672}
@@ -600,7 +601,7 @@ const sideOf = v => v >= .5 ? "L" : v <= -.5 ? "S" : "F";
 const SIDE = { L: "Long", S: "Short", F: "No edge" };
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
-const thesisURL = s => SITE + "#" + s.th.a;
+const thesisBtn = (t, cls = "btn") => t.b === "probe" ? `<span class="${cls} probe" title="Not published yet">Still in probe</span>` : `<a class="${cls}" href="${SITE}#${t.a}">Read the thesis ↗</a>`;
 
 /* ================================================================ colour (OKLab) */
 const toLin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
@@ -764,7 +765,7 @@ function paintRail() {
    ${spark(s)}
    <p class="sp-why">${esc(s.why)}</p>
    <div class="sp-th"><small>Backed by · ${BINS[s.th.b]}</small>${esc(s.th.t)}</div>
-   <div class="btns"><button class="btn pri" id="spDs">Datasheet</button><a class="btn" href="${thesisURL(s)}">Read the thesis ↗</a></div>`;
+   <div class="btns"><button class="btn pri" id="spDs">Datasheet</button>${thesisBtn(s.th)}</div>`;
   $("#spDs").addEventListener("click", () => openSheet(s.id));
   $("#lheat").innerHTML = LAYER_ORDER.map(L => { const a = avg(SEG.filter(x => x.L === L).map(me)); return `<div class="lh" style="color:${LAYERS[L].color}"><span>${LAYERS[L].name}</span><span class="trk">${vbar(a)}</span><b>${fv(a)}</b></div>`; }).join("");
 }
@@ -829,7 +830,7 @@ function openSheet(id) {
    <h4>Conviction over time</h4><table><thead><tr>${HZ.map(z => `<th class="num">${z.label} · ${z.span}</th>`).join("")}</tr></thead><tbody><tr>${s.s.map(x => `<td class="num">${chip(x)}</td>`).join("")}</tr></tbody></table>
    ${spark(s, 480, 90)}
    <h4>Absolute maximum rating</h4><div class="amr">${WARN}<div><b style="font-weight:600">I’m wrong if:</b> ${esc(s.trip)}<small>Conditions beyond this rating may cause permanent damage to the thesis.</small></div></div>
-   <h4>${s.th2 ? "The theses behind it" : "The thesis behind it"}</h4>${[s.th, s.th2].filter(Boolean).map(t => `<div class="app"><span class="bin" style="color:${BINC[t.b]}"><i style="background:${BINC[t.b]}"></i>${BINS[t.b]} · Die ${t.d}</span><p>${esc(t.t)}</p><a class="btn pri" href="${SITE}#${t.a}">Read the thesis ↗</a></div>`).join("")}
+   <h4>${s.th2 ? "The theses behind it" : "The thesis behind it"}</h4>${[s.th, s.th2].filter(Boolean).map(t => `<div class="app"><span class="bin" style="color:${BINC[t.b]}"><i style="background:${BINC[t.b]}"></i>${BINS[t.b]} · Die ${t.d}</span><p>${esc(t.t)}</p>${thesisBtn(t, "btn pri")}</div>`).join("")}
    <h4>Where it sits</h4><div class="pkg">${miniDie(x => x.id === s.id ? col(v) : "#14283f", s.id)}<p>In the ${LAYERS[s.L].block.toLowerCase()} of the stack, next to ${SEG.filter(x => x.L === s.L && x.id !== s.id).slice(0, 2).map(x => esc(x.short)).join(" and ") || "nothing else"}.</p></div>
    <h4>Revision history</h4><table class="rev"><tbody>${LOG.filter(e => e.id === s.id).map(e => `<tr><td>Moved</td><td>${qtr(e.when)}</td><td>${e.moves.map(([h2, f, t]) => `${HZ[h2].label} ${fi(f)} → ${fi(t)}`).join(", ")}: ${esc(e.why)}</td></tr>`).join("")}<tr><td>Rev A</td><td>${revA(s)}</td><td>${revA(s) === "Q3 2026" ? "First calibration, on Q3 2026 results" : "First calibration"}</td></tr>${s.moved ? `<tr><td>Thesis</td><td>—</td><td>Updated ${esc(s.moved)}</td></tr>` : ""}</tbody></table>
    <p class="foot">${DRAFT ? "Draft scores. " : ""}Not investment advice.</p>`;
