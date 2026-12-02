@@ -561,6 +561,17 @@ blockquote.pull .qc{color:var(--bin)}
 .takes li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 14px;font-size:18px;color:var(--dim)}
 .takes li::before{counter-increment:t;content:counter(t);font-family:var(--display);font-weight:900;font-size:42px;line-height:.85;color:var(--bin);grid-row:span 2}
 .takes b{font-family:var(--label);font-weight:800;font-size:22px;line-height:1.15;color:var(--paper)}
+/* a line of math inside a take: each term labelled underneath */
+.takes .eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:4px 12px;margin:14px 0 16px;padding:14px 10px 12px;border:1px solid var(--rule);border-radius:6px;background:linear-gradient(180deg,rgba(63,214,200,.06),rgba(63,214,200,0));font:italic 400 30px/1 var(--serif);color:var(--paper)}
+.takes .eq-v{display:inline-grid;justify-items:center;gap:6px}
+.takes .eq-v b{font:inherit;font-style:normal;font-size:.8em;line-height:1.15}
+.takes .eq-v i{font-style:italic;line-height:1.15}
+.takes .eq-v small{font:700 11px/1 var(--label);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.takes .eq-v.w i{color:var(--amber);font-weight:600;text-shadow:0 0 14px rgba(63,214,200,.45)}
+.takes .eq-v.w small{color:var(--amber)}
+.takes .eq-s{line-height:1.15;color:var(--dim);font-style:normal}
+@media (max-width:560px){.takes .eq{font-size:21px;gap:4px 7px;padding:12px 6px 10px}.takes .eq-v small{font-size:9.5px;letter-spacing:.1em}}
+@media (max-width:340px){.takes .eq{font-size:17px;gap:3px 5px}.takes .eq-v small{font-size:8.5px;letter-spacing:.06em}}
 .bet{font-size:clamp(21px,2vw,26px);line-height:1.38;max-width:34rem}
 /* a long bet steps down a size so the bet, how I'd be wrong and Echo still fit one slide */
 .bet.long{font-size:clamp(19px,1.65vw,22px);line-height:1.4;max-width:36rem}
@@ -663,6 +674,7 @@ blockquote.pull .qc{color:var(--bin)}
   .takes li{grid-template-columns:28px minmax(0,1fr);gap:2px 10px}
   .takes li::before{font-size:30px}
   .takes b{font-size:17px}
+  .takes .eq{font-size:20px;gap:4px 7px;padding:12px 6px 10px}.takes .eq-v small{font-size:9.5px;letter-spacing:.1em}
   .bet{font-size:17px}
   .ref{padding:8px 12px 10px}
   .ref a,.ref span.ref-src{font-size:15px}
@@ -3467,7 +3479,7 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
   .nav-links > a:not(.pad):not([data-href="echotempoSite"]){display:none}
   .nav-links{gap:12px;align-items:center}
   .pads{margin-left:0;padding-left:12px}
-  .dock{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:46;padding:6px 4px 5px;background:rgba(12,26,43,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.5);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:46;padding:6px 4px 5px;background:rgba(12,26,43,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.5);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
   .dock.up{transform:none;visibility:visible;transition:transform .4s var(--ease)}
   .dock a,.dock button{display:grid;justify-items:center;gap:2px;padding:6px 0 4px;background:none;border:0;color:var(--faint);text-decoration:none;font-family:var(--label);font-weight:700;font-size:12.5px;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -3476,7 +3488,33 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
   .dock a.on svg{stroke:var(--amber);filter:drop-shadow(0 0 6px rgba(63,214,200,.6))}
   .dk-probe{position:absolute;left:0;top:-1px;width:6px;height:3px;border-radius:2px;background:var(--amber);box-shadow:0 0 10px var(--amber);opacity:0;transition:transform .35s var(--ease),opacity .25s}
   .foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+  /* Visuals: one button for Watch, Model and Scorecard. Its three cards fan open, and the choices are dealt above the dock */
+  .dk-vis svg rect{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s var(--ease)}
+  .dk-vis .fl{transform:rotate(-14deg)}.dk-vis .fr{transform:rotate(14deg)}
+  .dk-vis .fc{fill:var(--ink-2)}.dk-vis .fc-f{fill:currentColor;stroke:none;transition:transform .35s var(--ease);transform-box:fill-box;transform-origin:50% 50%}
+  .dk-vis[aria-expanded="true"]{color:var(--paper)}
+  .dk-vis[aria-expanded="true"] svg{stroke:var(--amber)}
+  .dk-vis[aria-expanded="true"] .fl{transform:rotate(-30deg) translateX(-1px)}
+  .dk-vis[aria-expanded="true"] .fr{transform:rotate(30deg) translateX(1px)}
+  .dk-vis[aria-expanded="true"] .fc{transform:translateY(-2px)}
+  .dk-vis[aria-expanded="true"] .fc-f{transform:translateY(-2px) scale(1.15)}
+  .dk-vis.on{color:var(--paper)}
+  .dk-vis.on svg{stroke:var(--amber);filter:drop-shadow(0 0 6px rgba(63,214,200,.6))}
+  .dk-pop{position:absolute;left:0;right:0;bottom:calc(100% + 12px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;background:rgba(12,26,43,.97);border:1px solid var(--rule);border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.6);visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .3s var(--ease),visibility 0s .3s;pointer-events:none}
+  .dk-pop.open{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .2s,transform .3s var(--ease)}
+  .dk-pop.measure .dk-c{transform:none;transition:none}
+  .dock .dk-pop .dk-c{position:relative;display:grid;justify-items:start;align-content:start;gap:4px;min-height:96px;padding:11px 10px 12px;border:1px solid rgba(63,214,200,.22);border-radius:10px;background:linear-gradient(160deg,rgba(63,214,200,.12),rgba(63,214,200,.02) 70%);color:var(--paper);text-align:left;font:700 16px/1 var(--label);letter-spacing:.03em;overflow:hidden;opacity:0;transform:translate(var(--dx,0px),26px) scale(.55) rotate(calc((var(--i) - 1) * 9deg));transition:transform .45s cubic-bezier(.2,.9,.25,1.15) calc(var(--i) * 60ms),opacity .2s calc(var(--i) * 60ms),border-color .2s}
+  .dk-pop.open .dk-c{opacity:1;transform:none}
+  .dock .dk-pop .dk-c svg{width:24px;height:24px;margin-bottom:4px;stroke:var(--amber)}
+  .dock .dk-pop .dk-c small{font:400 12.5px/1.25 var(--serif);letter-spacing:0;color:var(--dim)}
+  .dock .dk-pop .dk-c.on{border-color:var(--amber)}
+  .dock .dk-pop .dk-c:active{transform:scale(.97)}
+  .dock .dk-pop .dk-c.heat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#c4f7f0,#2fc4b6 35%,#1d2c3e 55%,#e2806a 80%,#ffd6c8)}
+  .dk-notch{position:absolute;bottom:-7px;left:var(--nx,50%);width:12px;height:12px;margin-left:-6px;background:#0c1a2b;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transform:rotate(45deg)}
 }
+@media (max-width:359px){.dock .dk-pop .dk-c small{display:none}.dock .dk-pop .dk-c{min-height:0;font-size:14px}}
+@media (max-width:299px){.dk-pop{gap:5px;padding:6px}.dock .dk-pop .dk-c{padding:9px 6px 10px;font-size:12px;letter-spacing:0}.dock .dk-pop .dk-c svg{width:20px;height:20px}}
+@media (prefers-reduced-motion:reduce){.dk-pop,.dock .dk-pop .dk-c,.dk-vis svg rect{transition:none}}
 /* very narrow (a phone zoomed to 150%): icons only; the labels stay for screen readers */
 @media (max-width:389px){.dock a,.dock button{font-size:10.5px;letter-spacing:0}}
 @media (max-width:339px){.dock{left:6px;right:6px;padding-inline:2px}.dock a,.dock button{font-size:10.5px}}

@@ -325,7 +325,7 @@ A["weights-2a"] = { html: () => {
     const bars = yr.map((y, i) => { const h = 6 + Math.pow(2.4, i) / Math.pow(2.4, 7) * 122; return `<rect class="k-grow-y" x="${24 + i * 22}" y="${186 - h}" width="15" height="${h}" fill="var(--amber)" opacity="${(.35 + i * .09).toFixed(2)}" style="--d:${(.15 + i * .14).toFixed(2)}s"/>`; }).join("");
     const grid = Array.from({ length: 48 }, (_, i) => `<rect class="wa-c" x="${336 + (i % 8) * 11}" y="${84 + Math.floor(i / 8) * 11}" width="9" height="9" rx="1" fill="var(--violet)" style="--o:${(.25 + ((i * 37) % 11) / 14).toFixed(2)};animation-delay:${(-((i * 53) % 17) / 6).toFixed(2)}s"/>`).join("");
     const EX = [["Copy the file", "theft or a leak", "var(--coral)", "copy"], ["Distill it", "16M+ exchanges", "var(--amber)", "dist"], ["Walk it out", "an insider", "var(--violet)", "walk"]];
-    return `<div class="k-col wa"><svg viewBox="0 0 460 318" class="k-svg" aria-label="Frontier training costs grow about 2.4 times a year, reaching about a billion dollars per run by 2027. The output is one file of about 2 terabytes. Capability can leave three ways.">
+    return `<div class="k-col wa"><svg viewBox="0 0 460 318" class="k-svg" aria-label="Frontier training costs grow about 2.4 times a year, reaching about a billion dollars per run by 2027. The output is one file of about 2 terabytes: the W in out equals W times x plus b. Capability can leave three ways.">
         <text x="20" y="22" class="t-strong" font-size="15">Training bill per frontier run</text>
         <text x="20" y="40" font-size="12">~2.4× a year (Epoch AI)</text>
         ${bars}
@@ -338,6 +338,7 @@ A["weights-2a"] = { html: () => {
         <text x="262" y="106" text-anchor="middle" font-size="12">compressed into</text>
         <path d="M328 72 H408 L428 92 V160 H328 Z" fill="var(--ink-2)" stroke="var(--violet)" stroke-width="1.5" class="wa-file"/><path d="M408 72 V92 H428" fill="none" stroke="var(--violet)" stroke-width="1.5"/>
         ${grid}
+        <text x="378" y="60" text-anchor="middle" class="k-pop" font-size="16" font-style="italic" style="font-family:var(--serif);fill:var(--paper);--d:2.4s">out = <tspan style="fill:var(--amber)" font-weight="700">W</tspan> · x + b</text>
         <text x="378" y="182" text-anchor="middle" class="t-strong" font-size="14">weights.bin ≈ <tspan data-to="2" data-dur="1800" style="fill:var(--amber)">0</tspan> TB</text>
         <text x="378" y="198" text-anchor="middle" font-size="11">1 trillion weights × 2 bytes</text>
         <line class="ax" x1="20" y1="222" x2="440" y2="222"/>

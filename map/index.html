@@ -58,6 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:760px){.nav-links > a:not(.pad):not(.nav-et):not([aria-current]){display:none}.nav-links{gap:calc(12*var(--u))}.pads{margin-left:0;padding-left:calc(12*var(--u))}}
 @media (max-width:480px){.nav{gap:calc(10*var(--u))}.nav-links{gap:calc(10*var(--u));font-size:calc(16*var(--u))}.pads{padding-left:calc(8*var(--u));gap:calc(5*var(--u))}.nav-links a.pad{width:calc(25*var(--u));height:calc(23*var(--u));font-size:calc(14*var(--u))}.mark{font-size:calc(17*var(--u));gap:calc(7*var(--u))}.mark svg{width:calc(22*var(--u));height:calc(22*var(--u))}}
 @media (max-width:380px){.nav-links .nav-et{display:none}}
+@media (max-width:300px){.nav-links a[aria-current]{display:none}.hero,.temps{overflow-x:clip}}
 main.wrap{padding-top:calc(env(safe-area-inset-top,0px) + calc(54*var(--u)))}
 
 
@@ -153,7 +154,7 @@ h1 .hot{background:linear-gradient(90deg,#8de8df 0%,#3fd6c8 32%,#7aa7b4 55%,#e28
 .blk{position:relative;display:flex;flex-direction:column;gap:calc(6*var(--u));padding:calc(6*var(--u));border:calc(1*var(--u)) dashed rgba(159,179,196,.22);border-radius:calc(3*var(--u));transition:opacity .25s,border-color .25s}
 .die.focus .blk:not(.on){opacity:.28}
 .die.focus .blk.on{border-color:var(--paper)}
-.blk-h{display:flex;align-items:baseline;gap:calc(8*var(--u));padding:0 calc(2*var(--u));font:800 calc(11.5*var(--u)) var(--label);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.blk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:calc(1*var(--u)) calc(8*var(--u));padding:0 calc(2*var(--u));font:800 calc(11.5*var(--u)) var(--label);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
 .blk-h em{font-style:normal;color:var(--faint);letter-spacing:.14em}
 .tiles{display:grid;gap:calc(6*var(--u));flex:1}
 .blk[data-a=io] .tiles{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -206,7 +207,21 @@ h1 .hot{background:linear-gradient(90deg,#8de8df 0%,#3fd6c8 32%,#7aa7b4 55%,#e28
  .tile{min-height:calc(74*var(--u))}
  .t-name{font-size:calc(13.5*var(--u))}.t-v{font-size:calc(23*var(--u))}
  .scale{right:calc(9*var(--u));width:calc(10*var(--u))}.scale span{display:none}
+ .diemark .dm-x{display:none}
+ .cal{bottom:calc(22*var(--u))}
 }
+
+@media(max-width:340px){
+ .screen{padding-right:calc(8*var(--u))}.scale{display:none}
+ .t-name{overflow-wrap:anywhere;hyphens:auto}
+ .die{grid-template-areas:"io io" "core core" "npu npu" "ctl ctl" "enc enc" "fab fab" "pwr pwr"}
+ .blk[data-a=ctl] .tiles,.blk[data-a=enc] .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ds{padding:0 calc(16*var(--u)) calc(26*var(--u))}.ds-top{margin:0 calc(-16*var(--u));padding:calc(10*var(--u)) calc(16*var(--u));letter-spacing:.14em}.ds-top button{width:calc(36*var(--u));height:calc(36*var(--u))}.ds-pn b{font-size:calc(40*var(--u))}
+}
+@media(max-width:260px){.ds-top>span:first-child{display:none}.ds-top{justify-content:flex-end}.ds-pn{flex-wrap:wrap}.ds-pn span{text-align:left}}
+
+.tch{display:none}
+@media(hover:none){.ptr{display:none}.tch{display:inline}.tc-pips button span{display:none}}
 .spark{display:block;width:100%;height:calc(84*var(--u));margin:calc(10*var(--u)) 0 calc(6*var(--u))}
 .btns{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin-top:calc(12*var(--u))}
 .btn{display:inline-flex;align-items:center;gap:calc(6*var(--u));min-height:calc(40*var(--u));padding:0 calc(14*var(--u));border:calc(1*var(--u)) solid rgba(238,244,248,.3);border-radius:calc(3*var(--u));background:none;font:700 calc(15*var(--u)) var(--label);color:var(--paper);text-decoration:none}
@@ -326,6 +341,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
 .ds th,.ds td{padding:calc(6*var(--u)) calc(6*var(--u));border-bottom:calc(1*var(--u)) solid rgba(47,79,112,.6);text-align:left}
 .ds th{font:800 calc(11.5*var(--u)) var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .ds td.num,.ds th.num{text-align:right}
+.ds th small{display:block;margin-top:calc(2*var(--u));font-size:calc(10.5*var(--u));letter-spacing:.1em;opacity:.8}
 .ds .rev td:nth-child(-n+2){white-space:nowrap;vertical-align:top}
 .amr{display:grid;grid-template-columns:calc(34*var(--u)) minmax(0,1fr);gap:calc(12*var(--u));align-items:start;padding:calc(12*var(--u)) calc(14*var(--u));border:calc(1*var(--u)) solid rgba(244,151,122,.5);border-radius:calc(4*var(--u));background:rgba(244,151,122,.06);font-size:calc(16*var(--u));line-height:1.42}
 .amr svg{width:calc(30*var(--u));height:calc(30*var(--u))}
@@ -423,7 +439,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
 
  </section>
  <section class="temps" aria-labelledby="tempsH">
-  <div class="temps-h"><h3 id="tempsH">Layer temperatures</h3><p>Average conviction for each layer of the stack, <b id="tempsHz">Now · 2026–27</b>. Each pip is one call. Hover a layer to find it on the chip.</p></div>
+  <div class="temps-h"><h3 id="tempsH">Layer temperatures</h3><p>Average conviction for each layer of the stack, <b id="tempsHz">Now · 2026–27</b>. Each pip is one call. <span class="ptr">Hover a layer to find it on the chip.</span><span class="tch">Tap a pip for its datasheet.</span></p></div>
   <div class="strip" id="strip"></div>
  </section>
 
@@ -740,7 +756,7 @@ function buildDie() {
   die.innerHTML = Object.entries(AREAS).map(([a, L]) => `<div class="blk" data-a="${a}" data-l="${L}" style="grid-area:${a};border-color:${LAYERS[L].color}44">
     <div class="blk-h" style="color:${LAYERS[L].color}">${LAYERS[L].name}<em>${LAYERS[L].block}</em></div>
     <div class="tiles">${SEG.filter(s => s.L === L).map(s => `<button class="tile" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="t-code">${CODE(s)}</span><span class="t-name">${esc(s.short)}</span><span class="t-low"><span class="t-v"></span><span class="t-tr"><i></i><i></i><i></i></span></span></button>`).join("")}</div></div>`).join("")
-    + `<span class="diemark">AN-26 · STACK SoC · REV A · 31 BLOCKS</span>`;
+    + `<span class="diemark">AN-26<span class="dm-x"> · STACK SoC</span> · REV A<span class="dm-x"> · 31 BLOCKS</span></span>`;
   $$(".tile", die).forEach(el => {
     el.addEventListener("click", () => openSheet(el.dataset.id));
     el.addEventListener("focus", () => { S.sel = el.dataset.id; paintScale(); });
@@ -792,7 +808,7 @@ function paintScale() {
 function paintInfo() {
   let up = 0, dn = 0; SEG.forEach(s => { const d = me(s) - s.s[0]; if (d > .25) up++; else if (d < -.25) dn++; });
   const L = SEG.filter(s => me(s) >= .5).length, Sh = SEG.filter(s => me(s) <= -.5).length;
-  $("#camInfo").innerHTML = `<span><b style="color:var(--teal)">${L}</b> long · <b style="color:var(--coral)">${Sh}</b> short · <b style="color:var(--paper)">${SEG.length - L - Sh}</b> no edge</span>${S.t <= ANCHORS[0] + .01 ? `<span>Press play to watch the calls change</span>` : `<span>Since now · <b style="color:var(--teal)">▲ ${up}</b> heated · <b style="color:var(--coral)">▼ ${dn}</b> cooled</span>`}<span class="hint">Hover a tile for its score. Tap it for the datasheet.</span>`;
+  $("#camInfo").innerHTML = `<span><b style="color:var(--teal)">${L}</b> long · <b style="color:var(--coral)">${Sh}</b> short · <b style="color:var(--paper)">${SEG.length - L - Sh}</b> no edge</span>${S.t <= ANCHORS[0] + .01 ? `<span>Press play to watch the calls change</span>` : `<span>Since now · <b style="color:var(--teal)">▲ ${up}</b> heated · <b style="color:var(--coral)">▼ ${dn}</b> cooled</span>`}<span class="hint"><span class="ptr">Hover a tile for its score. Click it for the datasheet.</span><span class="tch">Tap a tile for its datasheet.</span></span>`;
 }
 function paintTemps() {
   const h = hIdx(), strip = $("#strip"), SLOTS = Math.max(...LAYER_ORDER.map(L => SEG.filter(s => s.L === L).length));
@@ -866,7 +882,7 @@ function openSheet(id) {
    <div class="ds-pn"><b>${CODE(s)}</b><span>Rev A · ${revA(s)}<br>${LAYERS[s.L].name} · ${LAYERS[s.L].block}</span></div>
    <p class="title">${esc(s.name)}</p>
    <h4>The call</h4><ul><li>${esc(s.why)}</li><li>${SIDE[sideOf(v)]} at ${fv(v)} for ${HZ[h].label.toLowerCase()} (${HZ[h].span}): ${LABEL[Math.round(v)].toLowerCase()}.</li></ul>
-   <h4>Conviction over time</h4><table><thead><tr>${HZ.map(z => `<th class="num">${z.label} · ${z.span}</th>`).join("")}</tr></thead><tbody><tr>${s.s.map(x => `<td class="num">${chip(x)}</td>`).join("")}</tr></tbody></table>
+   <h4>Conviction over time</h4><table><thead><tr>${HZ.map(z => `<th class="num">${z.label}<small>${z.span}</small></th>`).join("")}</tr></thead><tbody><tr>${s.s.map(x => `<td class="num">${chip(x)}</td>`).join("")}</tr></tbody></table>
    ${spark(s, 480, 90)}
    <h4>Absolute maximum rating</h4><div class="amr">${WARN}<div><b style="font-weight:600">I’m wrong if:</b> ${esc(s.trip)}<small>Conditions beyond this rating may cause permanent damage to the thesis.</small></div></div>
    <h4>${s.th2 ? "The theses behind it" : "The thesis behind it"}</h4>${[s.th, s.th2].filter(Boolean).map(t => `<div class="app"><span class="bin" style="color:${BINC[t.b]}"><i style="background:${BINC[t.b]}"></i>${BINS[t.b]} · Die ${t.d}</span><p>${esc(t.t)}</p>${thesisBtn(t, "btn pri")}</div>`).join("")}

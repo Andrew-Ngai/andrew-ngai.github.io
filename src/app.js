@@ -35,6 +35,7 @@ const SRC = {
   awsCut: "https://aws.amazon.com/blogs/aws/announcing-up-to-45-price-reduction-for-amazon-ec2-nvidia-gpu-accelerated-instances/",
   h100idx: "https://www.silicondata.com/products/silicon-index/h100",
   rand: "https://www.rand.org/pubs/research_briefs/RBA2849-1.html",
+  matmul99: "https://arxiv.org/abs/2007.00072",
   epochCost: "https://arxiv.org/abs/2405.21015",
   attention: "https://arxiv.org/abs/1706.03762",
   llamaLeak: "https://www.deeplearning.ai/the-batch/how-metas-llama-nlp-model-leaked",
@@ -449,13 +450,13 @@ const ALL_THESES = [
       <p>RAND ranks the security of model weights in five levels. Level 5 is the one that stops “top-priority operations conducted by the world’s most capable nation-states.” AI labs told RAND that reaching it would take at least five years and the support of the national security community.</p>
       <p>The most valuable file in tech can’t yet be defended against the people most likely to want it.</p>`,
     takes: [
-      ["Training turns compute into one file.", "A model is billions of numbers called weights. Training nudges them, over trillions of words, until the model gets better at one job: predicting the next token. The cost of the biggest runs has grown about 2.4× a year, on track to reach about $1 billion per run by 2027. What comes out is a file. A trillion weights at 16 bits each is about 2 TB, small enough for a pocket drive."],
+      ["The math is public. The weights are the secret.", "Each layer of a model takes its input, X, multiplies it by a grid of learned numbers, W, and adds a bias, B:<span class='eq' role='math' aria-label='Output equals W times X plus B'><span class='eq-v'><b>Output</b><small>next word</small></span><span class='eq-s'>=</span><span class='eq-v w'><i>W</i><small>weights</small></span><span class='eq-s'>·</span><span class='eq-v'><i>X</i><small>input</small></span><span class='eq-s'>+</span><span class='eq-v'><i>B</i><small>bias</small></span></span>Chain thousands of these, with a small bend between each so the model can learn curves rather than straight lines, and you have a model. Those multiplications are over 99% of a transformer’s math. The equation is in every textbook. What the money buys is W and B: billions of numbers called weights, nudged over trillions of words until the model gets good at predicting the next token. The biggest training runs cost about 2.4× more each year, on track for about $1 billion per run by 2027. What comes out is one file. A trillion weights at 16 bits each is about 2 TB, small enough for a pocket drive."],
       ["The typing effect is the model working.", "Chatbots stream text because that’s literally how they generate it. The model predicts one token, adds it to everything written so far, and predicts the next one from the whole sequence again. Servers cache the earlier math instead of redoing it, but every word still depends on all the words before it. That loop is all inference is, so whoever holds the weights and enough GPUs holds the capability."],
       ["The race is already working around the vault.", "Meta’s first LLaMA weights leaked online about a week after release in 2023. In February 2026, Anthropic said DeepSeek, Moonshot and MiniMax used more than 24,000 fake accounts and 16 million exchanges to distill Claude’s skills, and by September it had named seven China-based labs. In June, Washington ordered Anthropic to keep foreign nationals, even its own staff, off its two most powerful models, citing national security, then lifted the order weeks later once Anthropic agreed to security conditions."]
     ],
     bet: "Frontier weights get treated like fissile material: a national asset with government-grade protection. Expect SL4 and SL5 data centers built with the national security community, confidential computing down to the GPU, insider-risk programs, and anti-distillation detection as a standard product. Back the companies that make weights hard to steal and capabilities hard to copy.",
     wrong: "By 2028, open or distilled models match the frontier within months without any stolen weights, so locking down one file stops mattering.",
-    receipts: [["RAND, Securing AI Model Weights (2024)", SRC.rand], ["Epoch AI on training costs (Cottier et al.)", SRC.epochCost], ["Vaswani et al., Attention Is All You Need (2017)", SRC.attention], ["The Batch on the LLaMA leak (2023)", SRC.llamaLeak], ["TechCrunch on distillation (Feb 2026)", SRC.distill], ["The Hacker News on seven labs (Sept 2026)", SRC.distill7], ["Al Jazeera on the export controls (July 2026)", SRC.exportCtl]],
+    receipts: [["RAND, Securing AI Model Weights (2024)", SRC.rand], ["Epoch AI on training costs (Cottier et al.)", SRC.epochCost], ["Vaswani et al., Attention Is All You Need (2017)", SRC.attention], ["Ivanov et al., Data Movement Is All You Need (2021): matrix multiplies are over 99% of a transformer layer’s math", SRC.matmul99], ["The Batch on the LLaMA leak (2023)", SRC.llamaLeak], ["TechCrunch on distillation (Feb 2026)", SRC.distill], ["The Hacker News on seven labs (Sept 2026)", SRC.distill7], ["Al Jazeera on the export controls (July 2026)", SRC.exportCtl]],
     viz: "weights", echo: { pose: "guard", acc: "guard", name: "Keeper" }
   },
   {
@@ -2298,7 +2299,7 @@ const VIZ = {
     const yr = [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027];
     const bars = yr.map((y, i) => { const h = 6 + Math.pow(2.4, i) / Math.pow(2.4, 7) * 128; return `<rect class="g-bar grow v" x="${24 + i * 22}" y="${190 - h}" width="15" height="${h}" fill="var(--amber)" opacity="${(.35 + i * .09).toFixed(2)}"/>`; }).join("");
     const grid = Array.from({ length: 48 }, (_, i) => `<rect x="${336 + (i % 8) * 11}" y="${84 + Math.floor(i / 8) * 11}" width="9" height="9" rx="1" fill="var(--violet)" opacity="${(.25 + ((i * 37) % 11) / 14).toFixed(2)}"/>`).join("");
-    const F2 = `<svg viewBox="0 0 460 320" role="img" aria-label="Frontier training costs grow about 2.4 times a year, reaching about a billion dollars per run by 2027. The output is one file: a trillion weights at 16 bits is about 2 terabytes. Capability can leave by theft of the file, by distillation through the API, or through an insider.">
+    const F2 = `<svg viewBox="0 0 460 320" role="img" aria-label="Frontier training costs grow about 2.4 times a year, reaching about a billion dollars per run by 2027. The output is one file holding the W in out equals W times x plus b: a trillion weights at 16 bits is about 2 terabytes. Capability can leave by theft of the file, by distillation through the API, or through an insider.">
         <text x="20" y="22" class="t-strong" font-size="15">Training bill per frontier run</text>
         <text x="20" y="40" font-size="12">~2.4× a year (Epoch AI)</text>
         ${bars}
@@ -2310,6 +2311,7 @@ const VIZ = {
         <text x="262" y="108" text-anchor="middle" font-size="12">compressed into</text>
         <path d="M328 72 H408 L428 92 V160 H328 Z" fill="var(--ink-2)" stroke="var(--violet)" stroke-width="1.5"/><path d="M408 72 V92 H428" fill="none" stroke="var(--violet)" stroke-width="1.5"/>
         ${grid}
+        <text x="378" y="60" text-anchor="middle" class="t-strong" font-size="14" font-style="italic" font-family="var(--serif)">out = <tspan style="fill:var(--amber)" font-weight="800">W</tspan> · x + b</text>
         <text x="378" y="182" text-anchor="middle" class="t-strong" font-size="14">weights.bin ≈ 2 TB</text>
         <text x="378" y="198" text-anchor="middle" font-size="11">1 trillion weights × 2 bytes</text>
         <line class="ax" x1="20" y1="226" x2="440" y2="226"/>
@@ -6271,7 +6273,8 @@ const ICON = {
   play: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="f" d="M10 8.5v7l6-3.5z"/></svg>`,
   pin: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 8h3M4 12h3M4 16h3M17 8h3M17 12h3M17 16h3"/></svg>`,
   model: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>`,
-  score: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10l1.5 1.5 2.5-3M14 10h2M8.5 16l1.5 1.5 2.5-3M14 16h2"/></svg>`
+  score: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10l1.5 1.5 2.5-3M14 10h2M8.5 16l1.5 1.5 2.5-3M14 16h2"/></svg>`,
+  fan: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="fl" x="4" y="7" width="8.5" height="12.5" rx="1.6"/><rect class="fr" x="11.5" y="7" width="8.5" height="12.5" rx="1.6"/><rect class="fc" x="7.75" y="5" width="8.5" height="13.5" rx="1.6"/><path class="fc-f" d="M10.6 9.4v4.2l3.6-2.1z"/></svg>`
 };
 const words = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\|/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&[a-z#0-9]+;/gi, " ").replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
 const escHTML = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -6802,13 +6805,40 @@ function buildProbeSearch() {
 
 /* ---------------------------------------------------------------- a thumb dock on phones */
 // On a phone the top bar keeps only the name, EchoTempo and the pads; the sections move to a dock under the thumb.
+// Watch, Model and Scorecard share one Visuals button: tap it and the three are dealt out above the dock.
 function buildDock() {
   const d = document.createElement("nav");
   d.className = "dock";
   d.setAttribute("aria-label", "Sections");
-  d.innerHTML = [["#theses", "Theses", ICON.wafer, "theses"], ["#tldr", "TL;DR", ICON.grid, ""], ["", "Search", ICON.search, ""], ["#films", "Watch", ICON.play, "films"], ["model/", "Model", ICON.model, ""], ["map/", "Scorecard", ICON.score, ""], ["#contact", "Contact", ICON.pin, "contact"]]
-    .map(([h, l, ic, k]) => h ? `<a href="${h}" data-k="${k}">${ic}<span>${l}</span></a>` : `<button type="button" data-search>${ic}<span>${l}</span></button>`).join("") + `<i class="dk-probe" aria-hidden="true"></i>`;
+  const link = ([h, l, ic, k]) => h ? `<a href="${h}" data-k="${k}">${ic}<span>${l}</span></a>` : `<button type="button" data-search>${ic}<span>${l}</span></button>`;
+  const VIS = [["#films", "Watch", ICON.play, "Field trips with Echo"], ["model/", "Model", ICON.model, "Tokens to turbines"], ["map/", "Scorecard", ICON.score, "Hot to cold"]];
+  d.innerHTML = [["#theses", "Theses", ICON.wafer, "theses"], ["#tldr", "TL;DR", ICON.grid, ""], ["", "Search", ICON.search, ""]].map(link).join("")
+    + `<button type="button" class="dk-vis" data-k="films" aria-expanded="false" aria-controls="dkPop">${ICON.fan}<span>Visuals</span></button>`
+    + link(["#contact", "Contact", ICON.pin, "contact"])
+    + `<div class="dk-pop" id="dkPop" role="group" aria-label="Visuals">${VIS.map(([h, l, ic, sub], i) => `<a href="${h}" class="dk-c${h === "map/" ? " heat" : ""}" style="--i:${i}" tabindex="-1">${ic}<b>${l}</b><small>${sub}</small></a>`).join("")}<i class="dk-notch"></i></div>`
+    + `<i class="dk-probe" aria-hidden="true"></i>`;
   document.body.appendChild(d);
+  const vis = $(".dk-vis", d), pop = $(".dk-pop", d), cards = $$(".dk-c", pop);
+  // dealing: each card starts on the Visuals button and flies to its slot
+  let openY = 0;
+  const setVis = open => {
+    if (open === (vis.getAttribute("aria-expanded") === "true")) return;
+    if (open) {
+      const b = vis.getBoundingClientRect(), p = d.getBoundingClientRect(), bx = b.left + b.width / 2;
+      pop.style.setProperty("--nx", `${bx - p.left}px`);
+      cards.forEach(c => { pop.classList.add("measure"); const r = c.getBoundingClientRect(); c.style.setProperty("--dx", `${bx - (r.left + r.width / 2)}px`); });
+      pop.classList.remove("measure");
+      openY = scrollY;
+    }
+    vis.setAttribute("aria-expanded", open);
+    pop.classList.toggle("open", open);
+    cards.forEach(c => (c.tabIndex = open ? 0 : -1));
+  };
+  vis.addEventListener("click", () => setVis(vis.getAttribute("aria-expanded") !== "true"));
+  cards.forEach(c => c.addEventListener("click", () => setVis(false)));
+  document.addEventListener("click", e => { if (!e.target.closest(".dk-vis, .dk-pop")) setVis(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && vis.getAttribute("aria-expanded") === "true") { setVis(false); vis.focus(); } });
+  addEventListener("scroll", () => { if (Math.abs(scrollY - openY) > 80) setVis(false); }, { passive: true });
   // a small probe light slides under whichever section is on screen
   const secs = ["theses", "films", "contact"].map(id => document.getElementById(id)).filter(Boolean), pr = $(".dk-probe", d);
   let raf = 0;
@@ -6817,17 +6847,18 @@ function buildDock() {
     if (getComputedStyle(d).display === "none") return;
     let on = null;
     secs.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < innerHeight * .5 && r.bottom > innerHeight * .3) on = s.id; });
-    $$("a", d).forEach(a => { const hit = a.dataset.k === on; a.classList.toggle("on", hit); if (hit) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
-    const el = $("a.on", d);
+    $$("[data-k]", d).forEach(a => { const hit = a.dataset.k === on; a.classList.toggle("on", hit); if (hit && a.tagName === "A") a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+    cards[0].classList.toggle("on", on === "films");
+    const el = $("[data-k].on", d);
     pr.style.opacity = el ? 1 : 0;
     if (el) pr.style.transform = `translateX(${el.offsetLeft + el.offsetWidth / 2 - 3}px)`;
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true });
-  addEventListener("resize", mark);
+  addEventListener("resize", () => { mark(); setVis(false); });
   mark();
   // the hero has its own buttons, so the dock rises only once they have scrolled away
   const ctas = $(".hero .ctas");
-  if (ctas && window.IntersectionObserver) new IntersectionObserver(([e]) => d.classList.toggle("up", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(ctas);
+  if (ctas && window.IntersectionObserver) new IntersectionObserver(([e]) => { const up = !e.isIntersecting && e.boundingClientRect.top < 0; d.classList.toggle("up", up); if (!up) setVis(false); }).observe(ctas);
   else d.classList.add("up");
 }
 
