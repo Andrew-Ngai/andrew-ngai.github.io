@@ -5768,7 +5768,7 @@ const ECHO_CLASSICS = [
 ];
 const ECHO_CREW = [
   { pose: "idle", acc: "wafer", n: "Wafer", d: "Hosting the theses map", go: "#theses", goText: "See the wafer map" },
-  { pose: "idle", acc: "memo", n: "Analyst", d: "Grading the scorecard", go: "#scorecard", goText: "See the scorecard" },
+  { pose: "idle", acc: "memo", n: "Analyst", d: "Grading Situational Awareness", go: "#scorecard", goText: "See the grades" },
   { pose: "spacewalk", acc: "spacewalk", n: "Astronaut", d: "For thinking big" }
 ];
 
@@ -6806,11 +6806,11 @@ function buildDock() {
   const d = document.createElement("nav");
   d.className = "dock";
   d.setAttribute("aria-label", "Sections");
-  d.innerHTML = [["#theses", "Theses", ICON.wafer, "theses"], ["#tldr", "TL;DR", ICON.grid, ""], ["", "Search", ICON.search, ""], ["#films", "Watch", ICON.play, "films"], ["model/", "Model", ICON.model, ""], ["#scorecard", "Scorecard", ICON.score, "scorecard"], ["#contact", "Contact", ICON.pin, "contact"]]
+  d.innerHTML = [["#theses", "Theses", ICON.wafer, "theses"], ["#tldr", "TL;DR", ICON.grid, ""], ["", "Search", ICON.search, ""], ["#films", "Watch", ICON.play, "films"], ["model/", "Model", ICON.model, ""], ["map/", "Scorecard", ICON.score, ""], ["#contact", "Contact", ICON.pin, "contact"]]
     .map(([h, l, ic, k]) => h ? `<a href="${h}" data-k="${k}">${ic}<span>${l}</span></a>` : `<button type="button" data-search>${ic}<span>${l}</span></button>`).join("") + `<i class="dk-probe" aria-hidden="true"></i>`;
   document.body.appendChild(d);
   // a small probe light slides under whichever section is on screen
-  const secs = ["theses", "scorecard", "films", "contact"].map(id => document.getElementById(id)).filter(Boolean), pr = $(".dk-probe", d);
+  const secs = ["theses", "films", "contact"].map(id => document.getElementById(id)).filter(Boolean), pr = $(".dk-probe", d);
   let raf = 0;
   const mark = () => {
     raf = 0;
