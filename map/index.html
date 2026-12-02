@@ -61,14 +61,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 main.wrap{padding-top:calc(env(safe-area-inset-top,0px) + calc(54*var(--u)))}
 
 
-.hero{display:grid;grid-template-columns:minmax(0,1fr) calc(170*var(--u));gap:calc(28*var(--u));align-items:end;padding:calc(30*var(--u)) 0 calc(22*var(--u))}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(calc(300*var(--u)),calc(440*var(--u)));gap:calc(12*var(--u)) calc(28*var(--u));align-items:center;padding:calc(30*var(--u)) 0 calc(22*var(--u))}
 .kicker{display:flex;align-items:center;gap:calc(12*var(--u));margin:0;font-family:var(--label);font-weight:800;font-size:calc(15*var(--u));letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
 .draft{padding:calc(2*var(--u)) calc(8*var(--u)) calc(1*var(--u));border:calc(1*var(--u)) dashed rgba(244,151,122,.7);border-radius:calc(3*var(--u));color:var(--coral);font-size:calc(11.5*var(--u));letter-spacing:.14em}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(calc(54*var(--u)),6.8vw,calc(100*var(--u)));line-height:.88;margin:calc(10*var(--u)) 0 calc(14*var(--u));letter-spacing:-.005em;text-wrap:balance}
 h1 .hot{background:linear-gradient(90deg,#8de8df 0%,#3fd6c8 32%,#7aa7b4 55%,#e2806a 78%,#f4977a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 calc(20*var(--u)) rgba(63,214,200,.25))}
 .lede{font-size:clamp(calc(18*var(--u)),1.6vw,calc(21*var(--u)));line-height:1.5;color:#c9d6e1;max-width:64ch;margin:0}
-.hero-echo svg{width:100%;height:auto;filter:drop-shadow(0 calc(12*var(--u)) calc(16*var(--u)) rgba(2,7,15,.6))}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr) calc(84*var(--u));gap:calc(14*var(--u));padding-top:calc(24*var(--u))}.hero-echo{align-self:start;margin-top:calc(34*var(--u))}}
+
+.space{position:relative;width:100%;aspect-ratio:440/320;margin:calc(-14*var(--u)) 0 0}
+.space svg{display:block;width:100%;height:100%;overflow:visible}
+.sx-tw{animation:sxtw 3s ease-in-out infinite alternate}
+@keyframes sxtw{from{opacity:.12}to{opacity:.95}}
+.sx-rays{transform-box:fill-box;transform-origin:center;animation:sxspin 70s linear infinite}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+.sx-lbl{font:800 calc(8.5*var(--u)) var(--label);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+#sxChip text{font:800 calc(11.5*var(--u)) var(--display);font-variant-numeric:tabular-nums}
+.space .echo-flame{transform-box:fill-box;transform-origin:50% 0;animation:sxflame .24s ease-in-out infinite alternate}
+@keyframes sxflame{from{transform:scaleY(.72)}to{transform:scaleY(1.08)}}
+.space .echo-beat{transform-box:fill-box;transform-origin:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:calc(24*var(--u))}.space{max-width:calc(400*var(--u));justify-self:center;margin:calc(-4*var(--u)) 0 calc(-10*var(--u))}}
 
 
 .glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(14*var(--u))}
@@ -355,9 +366,9 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
     <a href="../#theses">Theses</a>
     <a href="../#tldr" class="nav-tldr" aria-label="TL;DR: every thesis on one page, a work in progress">TL;DR</a>
     <a href="../#films">Watch</a>
-    <a href="https://echotempo.github.io/" class="nav-et" target="_blank" rel="noopener">EchoTempo</a>
-    <a href="../model/">Model</a>
     <a href="./" aria-current="page">Scorecard</a>
+    <a href="../model/">Model</a>
+    <a href="https://echotempo.github.io/" class="nav-et" target="_blank" rel="noopener">EchoTempo</a>
     <a href="../#contact">Contact</a>
     <span class="pads">
       <a class="pad" href="https://www.linkedin.com/in/andrewrngai/" target="_blank" rel="noopener" aria-label="LinkedIn: andrewrngai">in</a>
@@ -373,7 +384,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
    <h1>The AI stack, scored <span class="hot">hot to cold.</span></h1>
    <p class="lede">31 bets across the AI stack, from power plants to apps. Each one is scored from −3 to +3 for three stretches of time: now, 2028–30 and the 2030s. Teal means I’d back it, coral means I’d stay away.</p>
   </div>
-  <div class="hero-echo" aria-hidden="true"><svg class="echo echo-idle" viewBox="-16 -22 132 138" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><radialGradient id="pq1b" cx="35%" cy="18%" r="85%"><stop offset="0" stop-color="#b7a6ff"/><stop offset=".5" stop-color="#8f76ff"/><stop offset="1" stop-color="#6c4ff2"/></radialGradient><radialGradient id="pq1w" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#f7f4ff"/><stop offset="1" stop-color="#e6dfff"/></radialGradient><linearGradient id="pq1f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efeaff"/><stop offset="1" stop-color="#d6c9ff"/></linearGradient><radialGradient id="pq1n" cx="30%" cy="30%" r="90%"><stop offset="0" stop-color="#9d86ff"/><stop offset="1" stop-color="#6547ec"/></radialGradient></defs><ellipse class="echo-shadow" cx="50" cy="110.5" rx="36" ry="3.2" fill="#000" opacity=".22"/><g class="echo-all"><path class="echo-fin-l" d="M11 33 C4 37 -0.5 52 0 66 C0.5 79 4 87.5 9 88.5 C14 89.5 16 84 16 72 C16 56 16.5 40 11 33 Z" fill="url(#pq1n)"/><path class="echo-fin-r" d="M89 33 C96 37 100.5 52 100 66 C99.5 79 96 87.5 91 88.5 C86 89.5 84 84 84 72 C84 56 83.5 40 89 33 Z" fill="url(#pq1n)"/><path d="M6 34 C6 12 26 0.5 50 0.5 C74 0.5 94 12 94 34 L93.5 84 C93.5 92 80 95 50 95 C20 95 6.5 92 6.5 84 Z" fill="url(#pq1b)"/><path d="M7.6 40.5 H10.4 M7.6 43.6 H10.4 M89.6 40.5 H92.4 M89.6 43.6 H92.4" stroke="#4f33c8" stroke-width=".9" stroke-linecap="round" opacity=".7"/><ellipse class="echo-foot-l" cx="29.5" cy="98" rx="20.5" ry="12.5" fill="url(#pq1f)"/><ellipse class="echo-foot-r" cx="70.5" cy="98" rx="20.5" ry="12.5" fill="url(#pq1f)"/><path d="M12.5 34 C12 14 24 3.2 50 3.2 C76 3.2 88 14 87.5 34 L87.5 80 C84 94 64 102.5 50 102.5 C36 102.5 16 94 12.5 80 Z" fill="url(#pq1w)"/><path d="M12.5 80 C16 94 36 102.5 50 102.5 C64 102.5 84 94 87.5 80" stroke="#ddd3fb" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="40.5" cy="6.6" rx="1.2" ry=".85" fill="#d5cbf7"/><ellipse cx="59.5" cy="6.6" rx="1.2" ry=".85" fill="#d5cbf7"/><path d="M34 10.8 Q50 8.51 66 10.8 C78.16 11.21 82 17.95 82 28.25 C82 37.84 78.16 46 66 46 L34 46 C21.84 46 18 37.84 18 28.25 C18 17.95 21.84 11.21 34 10.8 Z" fill="#261c3d"/><g class="echo-beat"><path d="M28.88 28.04 H40.53 L42.96 24.84 L46.16 31.23 L49.62 23.42 L52.56 30.03 L54.61 28.04 H71.12" stroke="#4fd2ff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".2"/><path d="M28.88 28.04 H40.53 L42.96 24.84 L46.16 31.23 L49.62 23.42 L52.56 30.03 L54.61 28.04 H71.12" stroke="#4fd2ff" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M26.96 15.47 C26.96 13.28 28.96 12.25 31.96 12.1 Q50 10.89 68.04 12.1 C71.04 12.25 73.04 13.28 73.04 15.47 C73.04 18.35 70.74 19.3 67.28 19.3 C63.82 19.3 62.32 18.74 61.52 17.03 C60.72 18.74 59.22 19.3 55.76 19.3 C52.3 19.3 50.8 18.74 50 17.03 C49.2 18.74 47.7 19.3 44.24 19.3 C40.78 19.3 39.28 18.74 38.48 17.03 C37.68 18.74 36.18 19.3 32.72 19.3 C29.26 19.3 26.96 18.35 26.96 15.47 Z" fill="#fff"/><path d="M26.96 41.03 C26.96 43.22 28.96 44.25 31.96 44.4 Q50 45.61 68.04 44.4 C71.04 44.25 73.04 43.22 73.04 41.03 C73.04 38.15 70.74 37.2 67.28 37.2 C63.82 37.2 62.32 37.76 61.52 39.47 C60.72 37.76 59.22 37.2 55.76 37.2 C52.3 37.2 50.8 37.76 50 39.47 C49.2 37.76 47.7 37.2 44.24 37.2 C40.78 37.2 39.28 37.76 38.48 39.47 C37.68 37.76 36.18 37.2 32.72 37.2 C29.26 37.2 26.96 38.15 26.96 41.03 Z" fill="#fff"/><g class="echo-eyes"><circle cx="11.6" cy="18.5" r="2.6" fill="#1b1530"/><circle cx="12.3" cy="17.7" r=".85" fill="#fff"/><circle cx="88.4" cy="18.5" r="2.6" fill="#1b1530"/><circle cx="89.1" cy="17.7" r=".85" fill="#fff"/></g><path d="M7 20 C9 -1 91 -1 93 20" stroke="#2b2142" stroke-width="3" fill="none"/><circle cx="11.6" cy="18.5" r="7.4" fill="#a6e9ff" fill-opacity=".3" stroke="#ffb23f" stroke-width="2.6"/><circle cx="11.6" cy="18.5" r="7.4" fill="none" stroke="#d98a12" stroke-width=".7"/><path d="M7.2 15.6 A5.2 5.2 0 0 1 11.0 13.3" stroke="#fff" stroke-width="1.3" fill="none" opacity=".85"/><circle cx="88.4" cy="18.5" r="7.4" fill="#a6e9ff" fill-opacity=".3" stroke="#ffb23f" stroke-width="2.6"/><circle cx="88.4" cy="18.5" r="7.4" fill="none" stroke="#d98a12" stroke-width=".7"/><path d="M84.0 15.6 A5.2 5.2 0 0 1 87.8 13.3" stroke="#fff" stroke-width="1.3" fill="none" opacity=".85"/><g class="echo-loupe"><path d="M95.5 12 L92.6 14.9" stroke="#ffb23f" stroke-width="2.4" stroke-linecap="round"/><circle cx="88.4" cy="18.5" r="6.2" fill="#bfe9ff" fill-opacity=".55" stroke="#d98a12" stroke-width="2.2"/><circle cx="86.5" cy="16.6" r="1.5" fill="#fff"/><circle cx="95.5" cy="12" r="2" fill="#d98a12"/></g><g class="echo-hand-r"><path d="M93 82 L104.2 62.4 M93 82 L107.6 64.4" stroke="#dfe5f0" stroke-width="1.9" stroke-linecap="round"/><g transform="translate(108.2 59.6) rotate(-30)"><rect x="-5.2" y="-5.2" width="10.4" height="10.4" rx="1.2" fill="#211a32" stroke="#4fd2ff" stroke-width="1.1"/><rect class="echo-die-led" x="-2.5" y="-2.5" width="5" height="5" fill="#4fd2ff"/></g><g class="echo-ok"><circle cx="108" cy="45" r="5" fill="#2fb87a" stroke="#fff" stroke-width="1"/><path d="M105.6 45 L107.4 46.8 L110.6 43.4" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="95.5" cy="82" rx="5" ry="5.6" transform="rotate(-20 95.5 82)" fill="url(#pq1n)"/></g></g></svg></div>
+  <div class="space" id="space" aria-hidden="true"></div>
  </section>
 
  <section class="glance" aria-label="At a glance" id="glance"></section>
@@ -424,6 +435,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
  <footer class="foot-band"><span>Scores change only with a dated note naming what moved them. Not investment advice.</span><span><a href="https://andrew-ngai.github.io/#theses">Back to the theses</a></span></footer>
 </main>
 
+<template id="jetEcho"><svg class="echo echo-float" viewBox="-16 -22 132 138" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><radialGradient id="jxb" cx="35%" cy="18%" r="85%"><stop offset="0" stop-color="#b7a6ff"/><stop offset=".5" stop-color="#8f76ff"/><stop offset="1" stop-color="#6c4ff2"/></radialGradient><radialGradient id="jxw" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#f7f4ff"/><stop offset="1" stop-color="#e6dfff"/></radialGradient><linearGradient id="jxf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efeaff"/><stop offset="1" stop-color="#d6c9ff"/></linearGradient><radialGradient id="jxn" cx="30%" cy="30%" r="90%"><stop offset="0" stop-color="#9d86ff"/><stop offset="1" stop-color="#6547ec"/></radialGradient></defs><g class="echo-all"><path class="echo-flame" d="M-4.5 70 Q.5 106 5.5 70 Z" fill="#ffb23f"/><path class="echo-flame" style="animation-delay:.12s" d="M94.5 70 Q99.5 106 104.5 70 Z" fill="#ffb23f"/><path class="echo-flame" d="M-2 70 Q.5 94 3 70 Z" fill="#fff4d6"/><path class="echo-flame" style="animation-delay:.12s" d="M97 70 Q99.5 94 102 70 Z" fill="#fff4d6"/><rect x="-6" y="40" width="13" height="34" rx="5" fill="#cfc6f5" stroke="#9b83ff"/><rect x="93" y="40" width="13" height="34" rx="5" fill="#cfc6f5" stroke="#9b83ff"/><path class="echo-fin-l" d="M11 33 C4 37 -0.5 52 0 66 C0.5 79 4 87.5 9 88.5 C14 89.5 16 84 16 72 C16 56 16.5 40 11 33 Z" fill="url(#jxn)"/><path class="echo-fin-r" d="M89 33 C96 37 100.5 52 100 66 C99.5 79 96 87.5 91 88.5 C86 89.5 84 84 84 72 C84 56 83.5 40 89 33 Z" fill="url(#jxn)"/><path d="M6 34 C6 12 26 0.5 50 0.5 C74 0.5 94 12 94 34 L93.5 84 C93.5 92 80 95 50 95 C20 95 6.5 92 6.5 84 Z" fill="url(#jxb)"/><path d="M7.6 40.5 H10.4 M7.6 43.6 H10.4 M89.6 40.5 H92.4 M89.6 43.6 H92.4" stroke="#4f33c8" stroke-width=".9" stroke-linecap="round" opacity=".7"/><ellipse class="echo-foot-l" cx="29.5" cy="98" rx="20.5" ry="12.5" fill="url(#jxf)"/><ellipse class="echo-foot-r" cx="70.5" cy="98" rx="20.5" ry="12.5" fill="url(#jxf)"/><path d="M12.5 34 C12 14 24 3.2 50 3.2 C76 3.2 88 14 87.5 34 L87.5 80 C84 94 64 102.5 50 102.5 C36 102.5 16 94 12.5 80 Z" fill="url(#jxw)"/><path d="M12.5 80 C16 94 36 102.5 50 102.5 C64 102.5 84 94 87.5 80" stroke="#ddd3fb" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="40.5" cy="6.6" rx="1.2" ry=".85" fill="#d5cbf7"/><ellipse cx="59.5" cy="6.6" rx="1.2" ry=".85" fill="#d5cbf7"/><path d="M34 10.8 Q50 8.51 66 10.8 C78.16 11.21 82 17.95 82 28.25 C82 37.84 78.16 46 66 46 L34 46 C21.84 46 18 37.84 18 28.25 C18 17.95 21.84 11.21 34 10.8 Z" fill="#261c3d"/><g class="echo-beat"><path d="M28.88 28.04 H40.53 L42.96 24.84 L46.16 31.23 L49.62 23.42 L52.56 30.03 L54.61 28.04 H71.12" stroke="#4fd2ff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".2"/><path d="M28.88 28.04 H40.53 L42.96 24.84 L46.16 31.23 L49.62 23.42 L52.56 30.03 L54.61 28.04 H71.12" stroke="#4fd2ff" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M26.96 15.47 C26.96 13.28 28.96 12.25 31.96 12.1 Q50 10.89 68.04 12.1 C71.04 12.25 73.04 13.28 73.04 15.47 C73.04 18.35 70.74 19.3 67.28 19.3 C63.82 19.3 62.32 18.74 61.52 17.03 C60.72 18.74 59.22 19.3 55.76 19.3 C52.3 19.3 50.8 18.74 50 17.03 C49.2 18.74 47.7 19.3 44.24 19.3 C40.78 19.3 39.28 18.74 38.48 17.03 C37.68 18.74 36.18 19.3 32.72 19.3 C29.26 19.3 26.96 18.35 26.96 15.47 Z" fill="#fff"/><path d="M26.96 41.03 C26.96 43.22 28.96 44.25 31.96 44.4 Q50 45.61 68.04 44.4 C71.04 44.25 73.04 43.22 73.04 41.03 C73.04 38.15 70.74 37.2 67.28 37.2 C63.82 37.2 62.32 37.76 61.52 39.47 C60.72 37.76 59.22 37.2 55.76 37.2 C52.3 37.2 50.8 37.76 50 39.47 C49.2 37.76 47.7 37.2 44.24 37.2 C40.78 37.2 39.28 37.76 38.48 39.47 C37.68 37.76 36.18 37.2 32.72 37.2 C29.26 37.2 26.96 38.15 26.96 41.03 Z" fill="#fff"/><g class="echo-eyes"><circle cx="11.6" cy="18.5" r="2.6" fill="#1b1530"/><circle cx="12.3" cy="17.7" r=".85" fill="#fff"/><circle cx="88.4" cy="18.5" r="2.6" fill="#1b1530"/><circle cx="89.1" cy="17.7" r=".85" fill="#fff"/></g></g></svg></template>
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="sheet" aria-label="Datasheet" aria-hidden="true"><div class="ds" id="ds"></div></aside>
 <div class="modal" id="modal" hidden><div class="modal-in" role="dialog" aria-label="Snapshot"><img id="snapImg" alt="Snapshot of the scorecard"><div class="btns"><p>Right-click or long-press the image to save it.</p><span style="display:flex;gap:8px"><a class="btn pri" id="snapDl" download="scorecard.png" href="#">Download</a><button class="btn" id="snapX">Close</button></span></div></div></div>
@@ -905,6 +917,134 @@ $("#snap").addEventListener("click", snapshot);
 $("#snapX").addEventListener("click", () => { $("#modal").hidden = true; $("#snap").focus(); });
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal") $("#modal").hidden = true; });
 
+/* ================================================================ the hero: Echo on a jetpack, between a hot star and a frost world.
+   Its temperature is read on the page's own scale: near the hot star it climbs to +3 (teal), out by the frost world
+   it falls to −3 (coral). It warms and freezes with a little lag, the way a body does. */
+function space() {
+  const host = $("#space"), tpl = $("#jetEcho");
+  if (!host || !tpl) return;
+  const W = 440, H = 320, HOT = [372, 66], COLD = [64, 250], C = [214, 166], RX = 152, RY = 92, TILT = -.42;
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const stars = Array.from({ length: 74 }, () => {
+    const x = rnd() * W, y = rnd() * H, big = rnd() < .1, r = big ? 1.25 : .35 + rnd() * .55, k = rnd();
+    return `<circle class="sx-tw" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${k < .16 ? "#c4f7f0" : k < .26 ? "#ffd6c8" : "#eef4f8"}" style="animation-duration:${(2.2 + rnd() * 3.2).toFixed(2)}s;animation-delay:${(-rnd() * 5).toFixed(2)}s"/>`;
+  }).join("");
+  const spark = (x, y, s, c, d) => `<path class="sx-tw" style="animation-delay:${d}s" d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z" fill="${c}"/>`;
+  const flake = (x, y, s, cls = "") => `<g class="${cls}" transform="translate(${x} ${y})"><path d="M0 ${-s}V${s}M${-s * .87} ${-s / 2}L${s * .87} ${s / 2}M${-s * .87} ${s / 2}L${s * .87} ${-s / 2}" stroke="#e9fbff" stroke-width="${(s * .28).toFixed(2)}" stroke-linecap="round"/></g>`;
+  const rays = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, l = i % 2 ? 44 : 58; return `<path d="M${(Math.cos(a) * 22).toFixed(1)} ${(Math.sin(a) * 22).toFixed(1)}L${(Math.cos(a + .05) * l).toFixed(1)} ${(Math.sin(a + .05) * l).toFixed(1)}L${(Math.cos(a - .05) * l).toFixed(1)} ${(Math.sin(a - .05) * l).toFixed(1)}Z"/>`; }).join("");
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" overflow="visible">
+   <defs>
+    <radialGradient id="sxFade"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="sxMask"><rect x="-40" y="-40" width="${W + 80}" height="${H + 80}" fill="url(#sxFade)"/></mask>
+    <radialGradient id="sxNebT"><stop offset="0" stop-color="#2fc4b6" stop-opacity=".22"/><stop offset="1" stop-color="#2fc4b6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sxNebC"><stop offset="0" stop-color="#e2806a" stop-opacity=".16"/><stop offset="1" stop-color="#e2806a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sxHotG"><stop offset="0" stop-color="#e9fffc" stop-opacity=".9"/><stop offset=".3" stop-color="#8de8df" stop-opacity=".45"/><stop offset=".62" stop-color="#2fc4b6" stop-opacity=".14"/><stop offset="1" stop-color="#2fc4b6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sxHotC" cx="42%" cy="40%"><stop offset="0" stop-color="#fbfffe"/><stop offset=".6" stop-color="#c4f7f0"/><stop offset="1" stop-color="#5fdcd0"/></radialGradient>
+    <radialGradient id="sxColdB" cx="34%" cy="30%"><stop offset="0" stop-color="#f1a58f"/><stop offset=".45" stop-color="#b85d4f"/><stop offset=".8" stop-color="#5c2f37"/><stop offset="1" stop-color="#2a1d33"/></radialGradient>
+    <radialGradient id="sxColdH"><stop offset=".55" stop-color="#ffd6c8" stop-opacity=".16"/><stop offset="1" stop-color="#ffd6c8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sxRingB" cx="35%" cy="30%"><stop offset="0" stop-color="#d4e3f0"/><stop offset="1" stop-color="#4d6680"/></radialGradient>
+    <clipPath id="sxColdClip"><circle cx="${COLD[0]}" cy="${COLD[1]}" r="30"/></clipPath>
+    <filter id="sxSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+   </defs>
+   <g mask="url(#sxMask)">
+    <ellipse cx="${HOT[0] - 40}" cy="${HOT[1] + 40}" rx="150" ry="100" fill="url(#sxNebT)"/>
+    <ellipse cx="${COLD[0] + 40}" cy="${COLD[1] - 30}" rx="140" ry="90" fill="url(#sxNebC)"/>
+    ${stars}
+    ${spark(150, 40, 4, "#eef4f8", -.4)}${spark(260, 286, 3.4, "#c4f7f0", -1.6)}${spark(24, 120, 3, "#ffd6c8", -2.4)}${spark(420, 200, 3.2, "#eef4f8", -3.1)}
+   </g>
+   <path id="sxShoot" d="M0 0 L46 14" stroke="url(#sxNebT)" stroke-width="0"/>
+   <line id="sxStreak" x1="0" y1="0" x2="0" y2="0" stroke="#eef4f8" stroke-width="1.2" stroke-linecap="round" opacity="0"/>
+   <g transform="translate(232 54)"><ellipse rx="25" ry="6" fill="none" stroke="#9fb3c4" stroke-opacity=".35" stroke-width="2.2" transform="rotate(-14)"/><circle r="11" fill="url(#sxRingB)"/><path d="M-25 0 A25 6 0 0 0 25 0" transform="rotate(-14)" fill="none" stroke="#b8c8d6" stroke-opacity=".7" stroke-width="2.2"/></g>
+   <g transform="translate(${HOT[0]} ${HOT[1]})">
+    <circle r="96" fill="url(#sxHotG)"/>
+    <g class="sx-rays" fill="#c4f7f0" opacity=".28">${rays}</g>
+    <circle r="21" fill="url(#sxHotC)"/>
+    <circle r="21" fill="none" stroke="#eafffd" stroke-opacity=".6" stroke-width="1"/>
+   </g>
+   <text class="sx-lbl" x="${HOT[0]}" y="${HOT[1] + 40}" text-anchor="middle" fill="#8de8df">Hot star · +3</text>
+   <g>
+    <circle cx="${COLD[0]}" cy="${COLD[1]}" r="50" fill="url(#sxColdH)"/>
+    <circle cx="${COLD[0]}" cy="${COLD[1]}" r="30" fill="url(#sxColdB)"/>
+    <g clip-path="url(#sxColdClip)">
+     <path d="M${COLD[0] - 32} ${COLD[1] - 22} Q${COLD[0] - 10} ${COLD[1] - 12} ${COLD[0] + 8} ${COLD[1] - 20} T${COLD[0] + 34} ${COLD[1] - 18} V${COLD[1] - 34} H${COLD[0] - 32} Z" fill="#fbf3f0" opacity=".92"/>
+     <path d="M${COLD[0] - 30} ${COLD[1] + 22} Q${COLD[0]} ${COLD[1] + 16} ${COLD[0] + 30} ${COLD[1] + 24} V${COLD[1] + 32} H${COLD[0] - 30} Z" fill="#fbf3f0" opacity=".55"/>
+     <path d="M${COLD[0] - 14} ${COLD[1] - 2} l9 4 l6 -6 l8 5 M${COLD[0] - 4} ${COLD[1] + 8} l7 3 l5 -4" stroke="#ffd6c8" stroke-opacity=".45" stroke-width=".9" fill="none"/>
+    </g>
+    ${flake(COLD[0] + 40, COLD[1] - 34, 3.2, "sx-tw")}${flake(COLD[0] + 18, COLD[1] - 46, 2.2, "sx-tw")}${flake(COLD[0] + 46, COLD[1] - 8, 2.4, "sx-tw")}
+   </g>
+   <text class="sx-lbl" x="${COLD[0] + 2}" y="${COLD[1] + 44}" text-anchor="middle" fill="#f4977a">Frost world · −3</text>
+   <g id="sxTrail"></g>
+   <g id="sxEcho"><g id="sxAura"><circle r="48" fill="#2fc4b6" filter="url(#sxSoft)"/></g><g id="sxBody" transform="translate(-50 -50)"></g></g>
+   <g id="sxChip"><rect x="-21" y="-10" width="42" height="18" rx="4"/><text y="4" text-anchor="middle">+0.0</text></g>
+  </svg>`;
+
+  /* Echo itself: the jetpack Echo from the theses header, without the share certificate */
+  const body = $("#sxBody", host), src = document.importNode(tpl.content.querySelector("svg"), true);
+  [...src.childNodes].forEach(n => body.appendChild(n));
+  const all = $(".echo-all", body), flames = $$(".echo-flame", all);
+  const fl = document.createElementNS("http://www.w3.org/2000/svg", "g"); fl.id = "sxFl";
+  all.insertBefore(fl, flames[0]); flames.forEach(f => fl.appendChild(f));
+  fl.insertAdjacentHTML("beforebegin", `<g id="sxBoost">${[0.5, 99.5].map((x, i) => `<path class="echo-flame" style="animation-delay:${i * .12}s" d="M${x - 7} 70 Q${x} 150 ${x + 7} 70 Z" fill="#8de8df" opacity=".85"/><path class="echo-flame" style="animation-delay:${i * .12}s" d="M${x - 3.2} 70 Q${x} 124 ${x + 3.2} 70 Z" fill="#f4fffd"/>`).join("")}</g>`);
+  const belly = [...all.querySelectorAll("path")].find(p => (p.getAttribute("d") || "").startsWith("M12.5 34"));
+  belly.insertAdjacentHTML("afterend", `<path id="sxTint" d="${belly.getAttribute("d")}" fill="#2fc4b6" opacity="0"/>`);
+  all.insertAdjacentHTML("beforeend", `
+   <g id="sxHeat" opacity="0">
+    <g id="sxSteam" fill="none" stroke="#c4f7f0" stroke-width="3.4" stroke-linecap="round"><path d="M30 -2q-6 -7 0 -14t0 -14"/><path d="M50 -8q-6 -7 0 -14t0 -14"/><path d="M70 -2q-6 -7 0 -14t0 -14"/></g>
+    <g id="sxSweat" fill="#c4f7f0" stroke="#2fc4b6" stroke-width=".8"><path d="M96 24 q-5 8 0 11.5 q5 -3.5 0 -11.5Z"/><path d="M4 30 q-4.4 7 0 10 q4.4 -3 0 -10Z"/></g>
+   </g>
+   <g id="sxFrost" opacity="0">
+    <path d="M6.5 34 C6.5 12.5 26 1 50 1 C74 1 93.5 12.5 93.5 34" fill="none" stroke="#eafbff" stroke-width="5" stroke-dasharray="7 2 3 2.5" stroke-linecap="round"/><path d="M12 92 C30 99 70 99 88 92" fill="none" stroke="#eafbff" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round" opacity=".8"/>
+    ${[[18, 8, 4.6], [38, 2, 3.4], [63, 2, 4], [83, 8, 3.4], [2, 46, 4], [98, 50, 4.2], [1, 68, 3], [99, 72, 3.2], [-12, 22, 3], [112, 30, 3.4]].map(([x, y, s]) => flake(x, y, s)).join("")}
+    <g fill="#eafbff">${[-4, .5, 5].map((x, i) => `<path d="M${x - 2.2} 74 L${x} ${84 + i % 2 * 7} L${x + 2.2} 74Z"/>`).join("")}${[95, 99.5, 104].map((x, i) => `<path d="M${x - 2.2} 74 L${x} ${91 - i % 2 * 7} L${x + 2.2} 74Z"/>`).join("")}</g>
+   </g>`);
+  const $e = id => $("#" + id, host);
+  const echoG = $e("sxEcho"), aura = $e("sxAura"), tint = $e("sxTint"), heat = $e("sxHeat"), frost = $e("sxFrost"), boost = $e("sxBoost"), steam = $e("sxSteam"), sweat = $e("sxSweat");
+  const beat = $(".echo-beat", body), chip = $e("sxChip"), chipR = $("rect", chip), chipT = $("text", chip), trailG = $e("sxTrail"), streak = $e("sxStreak");
+  trailG.innerHTML = Array.from({ length: 30 }, () => `<circle r="1.6" opacity="0"/>`).join("");
+  const dots = $$("circle", trailG), hist = [];
+
+  const pos = th => { const c = Math.cos(th) * RX, s = Math.sin(th) * RY; return [C[0] + c * Math.cos(TILT) - s * Math.sin(TILT), C[1] + c * Math.sin(TILT) + s * Math.cos(TILT)]; };
+  const tempAt = ([x, y]) => { const h = Math.exp(-((x - HOT[0]) ** 2 + (y - HOT[1]) ** 2) / 120 ** 2), c = Math.exp(-((x - COLD[0]) ** 2 + (y - COLD[1]) ** 2) / 130 ** 2); return clamp(3.6 * (h - c), -3, 3); };
+  let T = 0, th = .9, last = 0, frame = 0, running = false, raf2 = 0, shootAt = 3;
+  function draw(t, dt) {
+    th += dt * (.46 - .2 * Math.cos(th) ** 2);           // slower out at the two ends, by the star and by the frost world
+    const p = pos(th), q = pos(th + .02), target = tempAt(p);
+    T += (target - T) * Math.min(1, dt * 1.6);             // thermal lag: it takes a moment to warm up or freeze
+    const hot = Math.max(0, T) / 3, cold = Math.max(0, -T) / 3;
+    const depth = (p[1] - C[1]) / RY, sc = .66 + .12 * depth;
+    const shiver = cold > .35 ? Math.sin(t * 95) * 1.4 * cold : 0;
+    const rot = clamp(Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI, -120, 120) * .08 + Math.sin(t * 1.6) * 4;
+    echoG.setAttribute("transform", `translate(${(p[0] + shiver).toFixed(2)} ${p[1].toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(3)})`);
+    const c = col(T);
+    aura.setAttribute("opacity", (.12 + .5 * Math.max(hot, cold)).toFixed(3)); $("circle", aura).setAttribute("fill", c);
+    tint.setAttribute("fill", c); tint.setAttribute("opacity", (.32 * Math.max(hot, cold)).toFixed(3));
+    heat.setAttribute("opacity", clamp((hot - .25) * 1.6, 0, 1).toFixed(3));
+    frost.setAttribute("opacity", clamp((cold - .2) * 1.5, 0, 1).toFixed(3));
+    boost.setAttribute("opacity", clamp(hot * 1.3 - .15, 0, 1).toFixed(3));
+    fl.setAttribute("opacity", (1 - .7 * cold + (cold > .5 ? .25 * Math.sin(t * 23) : 0)).toFixed(3));
+    const rise = (t * 14) % 12; steam.setAttribute("transform", `translate(0 ${(-rise).toFixed(2)})`); steam.setAttribute("opacity", (1 - rise / 12).toFixed(2));
+    sweat.setAttribute("transform", `translate(0 ${((t * 9) % 9).toFixed(2)})`);
+    const bf = 1.2 + 3.4 * (T + 3) / 6, amp = .4 + .6 * (T + 3) / 6;
+    beat.style.transform = `scaleY(${(amp * (1 + .22 * Math.sin(t * bf * Math.PI * 2))).toFixed(3)})`;
+    chip.setAttribute("transform", `translate(${(p[0] - 62 * sc).toFixed(1)} ${(p[1] - 50 * sc).toFixed(1)})`);
+    chipR.setAttribute("fill", c); chipT.setAttribute("fill", ink(c)); chipT.textContent = f1(T);
+    if (frame++ % 3 === 0) { hist.unshift([p[0], p[1] + 30 * sc, T]); hist.length = Math.min(hist.length, dots.length); }
+    dots.forEach((d, i) => { const h = hist[i]; if (!h) return; d.setAttribute("cx", h[0].toFixed(1)); d.setAttribute("cy", h[1].toFixed(1)); d.setAttribute("fill", col(h[2])); d.setAttribute("opacity", ((1 - i / dots.length) * .7).toFixed(2)); d.setAttribute("r", (1.9 - i / dots.length).toFixed(2)); });
+    // now and then a shooting star
+    const k = t - shootAt;
+    if (k > 0 && k < .9) { const x = 40 + k * 260, y = 20 + k * 70; streak.setAttribute("x1", x - 36); streak.setAttribute("y1", y - 10); streak.setAttribute("x2", x); streak.setAttribute("y2", y); streak.setAttribute("opacity", (Math.sin(k / .9 * Math.PI) * .8).toFixed(2)); }
+    else { streak.setAttribute("opacity", 0); if (k > 0) shootAt = t + 6 + rnd() * 7; }
+  }
+  const loop = now => { const t = now / 1000, dt = last ? Math.min(.05, t - last) : 0; last = t; draw(t, dt); if (running) raf2 = requestAnimationFrame(loop); };
+  const go = on => { if (on === running) return; running = on; last = 0; if (on) raf2 = requestAnimationFrame(loop); else cancelAnimationFrame(raf2); };
+  if (reduce) { th = .25; T = tempAt(pos(th)); draw(0, 0); return; }
+  draw(0, 0);
+  let seen = true;
+  if (window.IntersectionObserver) new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(seen && !document.hidden); }).observe(host);
+  document.addEventListener("visibilitychange", () => go(seen && !document.hidden));
+  go(true);
+}
+
 /* ================================================================ boot */
 function render() { renderScan(); renderList(); }
 function route() { const h = location.hash.slice(1); if (h.startsWith("part-") && BY[h.slice(5)]) openSheet(h.slice(5)); else if (sheetId) closeSheet(); }
@@ -921,7 +1061,7 @@ if (!DRAFT) $("#draftTag").remove();
 const navEl = $("#nav"), navSolid = () => navEl.classList.toggle("solid", scrollY > 40);
 addEventListener("scroll", navSolid, { passive: true }); navSolid();
 playBtn.innerHTML = ICON_PLAY;
-glance(); keyBar(); buildDie(); drawTime(); render(); route();
+glance(); keyBar(); buildDie(); drawTime(); render(); route(); space();
 addEventListener("resize", () => renderScan());
 }
 

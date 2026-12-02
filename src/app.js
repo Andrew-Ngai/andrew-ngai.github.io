@@ -6806,7 +6806,7 @@ function buildDock() {
   const d = document.createElement("nav");
   d.className = "dock";
   d.setAttribute("aria-label", "Sections");
-  d.innerHTML = [["#theses", "Theses", ICON.wafer, "theses"], ["#tldr", "TL;DR", ICON.grid, ""], ["", "Search", ICON.search, ""], ["#films", "Watch", ICON.play, "films"], ["model/", "Model", ICON.model, ""], ["map/", "Scorecard", ICON.score, ""], ["#contact", "Contact", ICON.pin, "contact"]]
+  d.innerHTML = [["#theses", "Theses", ICON.wafer, "theses"], ["#tldr", "TL;DR", ICON.grid, ""], ["", "Search", ICON.search, ""], ["#films", "Watch", ICON.play, "films"], ["map/", "Scorecard", ICON.score, ""], ["model/", "Model", ICON.model, ""], ["#contact", "Contact", ICON.pin, "contact"]]
     .map(([h, l, ic, k]) => h ? `<a href="${h}" data-k="${k}">${ic}<span>${l}</span></a>` : `<button type="button" data-search>${ic}<span>${l}</span></button>`).join("") + `<i class="dk-probe" aria-hidden="true"></i>`;
   document.body.appendChild(d);
   // a small probe light slides under whichever section is on screen

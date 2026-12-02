@@ -5600,9 +5600,9 @@ html.paused .xk-ants,html.paused .xk-blink,html.paused .xk-spin{animation:none}
     <a href="#theses">Theses</a>
     <a href="#tldr" class="nav-tldr" aria-label="TL;DR: every thesis on one page, a work in progress">TL;DR</a>
     <a href="#films" class="nav-watch">Watch</a>
-    <a data-href="echotempoSite" target="_blank" rel="noopener">EchoTempo</a>
-    <a href="model/" class="wide">Model</a>
     <a href="map/" class="wide">Scorecard</a>
+    <a href="model/" class="wide">Model</a>
+    <a data-href="echotempoSite" target="_blank" rel="noopener">EchoTempo</a>
     <a href="#contact" class="wide">Contact</a>
     <span class="pads">
       <a class="pad" data-href="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn: andrewrngai" data-tip="in/andrewrngai">in</a>
@@ -15399,7 +15399,7 @@ function buildDock() {
   const d = document.createElement("nav");
   d.className = "dock";
   d.setAttribute("aria-label", "Sections");
-  d.innerHTML = [["#theses", "Theses", ICON.wafer, "theses"], ["#tldr", "TL;DR", ICON.grid, ""], ["", "Search", ICON.search, ""], ["#films", "Watch", ICON.play, "films"], ["model/", "Model", ICON.model, ""], ["map/", "Scorecard", ICON.score, ""], ["#contact", "Contact", ICON.pin, "contact"]]
+  d.innerHTML = [["#theses", "Theses", ICON.wafer, "theses"], ["#tldr", "TL;DR", ICON.grid, ""], ["", "Search", ICON.search, ""], ["#films", "Watch", ICON.play, "films"], ["map/", "Scorecard", ICON.score, ""], ["model/", "Model", ICON.model, ""], ["#contact", "Contact", ICON.pin, "contact"]]
     .map(([h, l, ic, k]) => h ? `<a href="${h}" data-k="${k}">${ic}<span>${l}</span></a>` : `<button type="button" data-search>${ic}<span>${l}</span></button>`).join("") + `<i class="dk-probe" aria-hidden="true"></i>`;
   document.body.appendChild(d);
   const secs = ["theses", "films", "contact"].map(id => document.getElementById(id)).filter(Boolean), pr = $(".dk-probe", d);
