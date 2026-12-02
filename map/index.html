@@ -286,6 +286,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
 .amr svg{width:30px;height:30px}
 .amr small{display:block;margin-top:6px;font:italic 13.5px var(--serif);color:var(--faint)}
 .app{padding:12px 14px;border-radius:4px;background:rgba(12,26,43,.8);border:1px solid var(--rule)}
+.app+.app{margin-top:8px}
 .app .bin{display:inline-flex;align-items:center;gap:6px;font:800 12px var(--label);letter-spacing:.12em;text-transform:uppercase}
 .app .bin i{width:9px;height:9px;border-radius:2px}
 .app p{margin:6px 0 10px;font:800 22px/1.05 var(--display)}
@@ -409,11 +410,11 @@ const BINC = { agree: "#6aa8ff", build: "#3fd6c8", push: "#f4977a", original: "#
 
 const SEG = [
   // ENERGY · power rail
-  { id: "e-ons", L: "E", name: "Onsite & modular power", short: "Onsite power", s: [3, 2, 1],
+  { id: "e-ons", L: "E", name: "Onsite & modular power", short: "Onsite power", s: [3, 2, 2],
     th: { a: "bloom", t: "The power plant that ships like a server.", d: "(0, −10)", b: "build" },
-    why: "Skips the turbine queue and the interconnection line. The edge shrinks as those queues clear.",
+    why: "Skips the turbine queue and the interconnection line, then stays because campuses get designed around it.",
     trip: "By 2028, turbine and grid lead times fall back under two years and fuel-cell power still costs more per MWh.", moved: "post-Q3" },
-  { id: "e-trb", L: "E", name: "Turbines, transformers & switchgear", short: "Turbines & transformers", s: [3, 2, 0],
+  { id: "e-trb", L: "E", name: "Turbines, transformers & switchgear", short: "Turbines & transformers", s: [2, 2, 1],
     th: { a: "molecules", t: "Molecules are easy. Machines are hard.", d: "(0, −8)", b: "build" },
     why: "Delivery slots are the scarce asset until the factories catch up.",
     trip: "Turbine lead times fall under two years by 2028 while AI capex keeps rising.", moved: "post-Q3" },
@@ -426,7 +427,7 @@ const SEG = [
     th: { a: "memory", t: "The bottleneck moved below the GPU.", d: "(4, −5)", b: "original" },
     why: "The GPU is the brand. Memory sets how many tokens it can serve.",
     trip: "HBM prices fall sharply in 2027 while AI capex is still rising.", moved: "post-Q3" },
-  { id: "c-pkg", L: "C", name: "Advanced packaging & hybrid bonding", short: "Advanced packaging", s: [3, 3, 2],
+  { id: "c-pkg", L: "C", name: "Advanced packaging & hybrid bonding", short: "Advanced packaging", s: [3, 2, 2],
     th: { a: "backend", t: "Packaging was the first job we sent offshore. Now it’s the bottleneck.", d: "(6, −7)", b: "build" },
     why: "A finished wafer isn’t a chip yet. The steps after the fab decide how many ship.",
     trip: "By 2028, CoWoS, substrates and test all keep up with demand while AI chip shipments keep growing." },
@@ -447,22 +448,23 @@ const SEG = [
     why: "The few buyers who pay the most are already building bridges off CUDA.",
     trip: "OpenAI’s AMD gigawatt slips and the next frontier model trains only on Nvidia.", moved: "post-AMD Q3" },
   // INFRA · fabric
-  { id: "i-tok", L: "I", name: "Token sellers", short: "Token sellers", s: [2, 2, 2],
+  { id: "i-tok", L: "I", name: "Token sellers", short: "Token sellers", s: [3, 3, 2],
     th: { a: "tokens", t: "Rent GPUs to survive. Sell tokens to win.", d: "(0, 2)", b: "agree" },
+    th2: { a: "factory", t: "A token factory is a country of experts on a meter.", d: "(−2, −2)", b: "build" },
     why: "The spread is in selling what comes out of the data center, not the hours.",
     trip: "By the end of 2027, Nebius earns no more revenue per megawatt than CoreWeave.", moved: "post-Q3" },
   { id: "i-flt", L: "I", name: "Multi-site fleet software & long-haul links", short: "Fleet software", s: [2, 2, 2],
     th: { a: "fleet", t: "A fleet, not a cluster.", d: "(−2, 0)", b: "push" },
     why: "The trillion-dollar scale is on schedule. It arrives spread across sites.",
     trip: "A single 5 GW+ campus trains models that clearly beat fleet-trained rivals.", moved: "post-Q3" },
-  { id: "i-old", L: "I", name: "Older GPUs, resold down the menu", short: "Older GPUs", s: [1, 2, 1],
+  { id: "i-old", L: "I", name: "Older GPUs, resold down the menu", short: "Older GPUs", s: [2, 2, 1],
     th: { a: "gpulife", t: "Old GPUs don’t die. They move down the menu.", d: "(2, 0)", b: "push" },
     why: "The cash doesn’t stop when a GPU leaves the frontier.",
     trip: "H100 rents fall below $1 an hour by 2028 while the newest chips are still sold out.", moved: "post-Nov index" },
-  { id: "i-rnt", L: "I", name: "Bare GPU-hour rental", short: "Bare GPU rental", s: [1, -1, -2],
+  { id: "i-rnt", L: "I", name: "Bare GPU-hour rental", short: "Bare GPU rental", s: [2, 1, 0],
     th: { a: "neocloud", t: "The clouds are renting from the neoclouds.", d: "(0, −2)", b: "build" },
-    why: "Once the shortage ends, landlords earn landlord returns.",
-    trip: "Rental margins hold up after the shortage ends.", moved: "post-Nov index" },
+    why: "Renting GPU-hours is the floor, not the upside: contracted cash from the biggest buyers while the shortage lasts.",
+    trip: "When the shortage ends, hyperscalers stop renewing and GPU-hour prices fall below what neocloud debt needs.", moved: "post-Nov index" },
   { id: "i-mga", L: "I", name: "One giant training cluster", short: "One giant cluster", s: [-1, -2, -2],
     th: { a: "fleet", t: "A fleet, not a cluster.", d: "(−2, 0)", b: "push" },
     why: "Power, permits and failure domains cap a single site.",
@@ -549,6 +551,13 @@ const REV_Q4 = ["i-old", "i-rnt", "m-rbd", "a-med", "f-lev"];
 const LOG = [
   { when: "Dec 1, 2026", id: "s-pqc", moves: [[0, 1, 2], [1, 2, 3], [2, 1, 2]], why: "data stolen today raises the urgency" },
   { when: "Dec 1, 2026", id: "a-med", moves: [[1, 3, 2]], why: "makes room for post-quantum under the heat budget" },
+  { when: "Dec 1, 2026", id: "i-tok", moves: [[0, 2, 3], [1, 2, 3]], why: "token selling is where neoclouds take off over the next two years" },
+  { when: "Dec 1, 2026", id: "i-rnt", moves: [[0, 1, 2], [1, -1, 1], [2, -2, 0]], why: "re-read against the neocloud thesis: renting is the floor, not a short" },
+  { when: "Dec 1, 2026", id: "i-old", moves: [[0, 1, 2]], why: "H100 rents are up 53% in a year, so the second life is already paying" },
+  { when: "Dec 1, 2026", id: "e-trb", moves: [[0, 3, 2], [2, 0, 1]], why: "makes room for token sellers now; slot reservations already run to 2031" },
+  { when: "Dec 1, 2026", id: "c-pkg", moves: [[1, 3, 2]], why: "the CoWoS squeeze runs through 2028, then moves to substrates and test" },
+  { when: "Dec 1, 2026", id: "e-ons", moves: [[2, 1, 2]], why: "onsite power is becoming how campuses are designed, not a stopgap" },
+  { when: "Dec 1, 2026", note: "Tier review. Six parts moved after a pass against the theses." },
   { when: "Dec 1, 2026", note: "First calibration. All 31 parts reviewed against their theses: 29 held, 2 moved." }
 ];
 
@@ -796,7 +805,7 @@ function openSheet(id) {
    <h4>Conviction over time</h4><table><thead><tr>${HZ.map(z => `<th class="num">${z.label} · ${z.span}</th>`).join("")}</tr></thead><tbody><tr>${s.s.map(x => `<td class="num">${chip(x)}</td>`).join("")}</tr></tbody></table>
    ${spark(s, 480, 90)}
    <h4>Absolute maximum rating</h4><div class="amr">${WARN}<div><b style="font-weight:600">I’m wrong if:</b> ${esc(s.trip)}<small>Conditions beyond this rating may cause permanent damage to the thesis.</small></div></div>
-   <h4>The thesis behind it</h4><div class="app"><span class="bin" style="color:${BINC[s.th.b]}"><i style="background:${BINC[s.th.b]}"></i>${BINS[s.th.b]} · Die ${s.th.d}</span><p>${esc(s.th.t)}</p><a class="btn pri" href="${thesisURL(s)}">Read the thesis ↗</a></div>
+   <h4>${s.th2 ? "The theses behind it" : "The thesis behind it"}</h4>${[s.th, s.th2].filter(Boolean).map(t => `<div class="app"><span class="bin" style="color:${BINC[t.b]}"><i style="background:${BINC[t.b]}"></i>${BINS[t.b]} · Die ${t.d}</span><p>${esc(t.t)}</p><a class="btn pri" href="${SITE}#${t.a}">Read the thesis ↗</a></div>`).join("")}
    <h4>Where it sits</h4><div class="pkg">${miniDie(x => x.id === s.id ? col(v) : "#14283f", s.id)}<p>In the ${LAYERS[s.L].block.toLowerCase()} of the stack, next to ${SEG.filter(x => x.L === s.L && x.id !== s.id).slice(0, 2).map(x => esc(x.short)).join(" and ") || "nothing else"}.</p></div>
    <h4>Revision history</h4><table class="rev"><tbody>${LOG.filter(e => e.id === s.id).map(e => `<tr><td>Moved</td><td>${qtr(e.when)}</td><td>${e.moves.map(([h2, f, t]) => `${HZ[h2].label} ${fi(f)} → ${fi(t)}`).join(", ")}: ${esc(e.why)}</td></tr>`).join("")}<tr><td>Rev A</td><td>${revA(s)}</td><td>${revA(s) === "Q3 2026" ? "First calibration, on Q3 2026 results" : "First calibration"}</td></tr>${s.moved ? `<tr><td>Thesis</td><td>—</td><td>Updated ${esc(s.moved)}</td></tr>` : ""}</tbody></table>
    <p class="foot">${DRAFT ? "Draft scores. " : ""}Not investment advice.</p>`;
