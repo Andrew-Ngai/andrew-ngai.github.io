@@ -302,16 +302,6 @@ html.paused .die-echo.land{animation:none}
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(calc(32*var(--u)),6vw,calc(96*var(--u)));align-items:start}
 @media (max-width:860px){.contact-grid{grid-template-columns:1fr}.contact-io .pinout{max-width:none}.rules{margin-top:calc(84*var(--u))}.contact-copy{order:1}.contact-io{order:2}.rules{order:3}}
 .contact .lede{margin-top:calc(22*var(--u))}
-/* my training data: the people whose work taught me the most */
-.refs{margin-top:clamp(calc(56*var(--u)),7vw,calc(88*var(--u)));padding-top:calc(20*var(--u));border-top:calc(1*var(--u)) solid var(--rule)}
-.refs-k{margin:0 0 calc(12*var(--u));font-family:var(--label);font-weight:700;font-size:calc(15*var(--u));letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
-.refs-k span{margin-left:calc(12*var(--u));letter-spacing:.04em;text-transform:none;font-weight:600;color:var(--faint)}
-.refs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:calc(10*var(--u)) calc(30*var(--u))}
-.refs li{white-space:nowrap}
-.refs b{font-family:var(--label);font-weight:700;font-size:calc(19*var(--u));color:var(--paper)}
-.refs i{margin-left:calc(7*var(--u));font-family:var(--serif);font-size:calc(16*var(--u));color:var(--faint)}
-@media (max-width:560px){.refs-k span{display:block;margin:calc(5*var(--u)) 0 0;line-height:1.3}.refs ul{display:grid;grid-template-columns:1fr 1fr;gap:calc(16*var(--u)) calc(18*var(--u))}.refs li{display:flex;flex-direction:column;white-space:normal}.refs b{font-size:calc(17*var(--u));line-height:1.12}.refs i{margin:calc(3*var(--u)) 0 0;font-size:calc(14.5*var(--u));line-height:1.2}}
-@media (max-width:330px){.refs ul{grid-template-columns:1fr}}
 .send-h{line-height:.98}
 .send-h .nw{white-space:nowrap}
 @media (max-width:299px){.send-h .nw{white-space:normal}}
@@ -5635,6 +5625,7 @@ html.paused .xk-ants,html.paused .xk-blink,html.paused .xk-spin{animation:none}
 .xsi3b-dot.on{fill:var(--amber)}
 
 </style>
+<script data-goatcounter="https://andrewngai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -5788,21 +5779,6 @@ html.paused .xk-ants,html.paused .xk-blink,html.paused .xk-spin{animation:none}
           <div class="pinout" id="contactLinks"></div>
           <p class="mail-note" id="mailNote" hidden></p>
         </div>
-      </div>
-      <div class="refs">
-        <p class="refs-k" id="refs-h">My training data<span>one book, podcast and late-night video at a time</span></p>
-        <ul aria-labelledby="refs-h">
-          <li><b>Leopold Aschenbrenner</b><i>Situational Awareness</i></li>
-          <li><b>Chris Miller</b><i>Chip War</i></li>
-          <li><b>Marc Andreessen</b><i>a16z</i></li>
-          <li><b>Aswath Damodaran</b><i>NYU Stern</i></li>
-          <li><b>Jack Altman</b><i>Uncapped</i></li>
-          <li><b>Richard Coffin</b><i>The Plain Bagel</i></li>
-          <li><b>Anthony Cheung &amp; Piers Curran</b><i>Market Maker</i></li>
-          <li><b>Matt Huang</b><i>FORJ Media</i></li>
-          <li><b>Ben Chon</b><i>Rareliquid</i></li>
-          <li><b>Leo Cui</b><i>FoundersX Ventures</i></li>
-        </ul>
       </div>
     </div>
   </section>
@@ -13207,9 +13183,17 @@ const hugPills = root => root.querySelectorAll(".hug").forEach(g => {
 const fitViz = root => { setType(root); shapeSvgs(root); sizePane(root); fitFrames(root); fitPkg(root); hugPills(root); };
 let fitRaf = 0;
 addEventListener("resize", () => { if (memo.hidden) return; cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(() => { fitViz(memo); refitSlides(); refitWired(); }); });
+function track(name, title, tries = 0) {
+  const gc = window.goatcounter;
+  if (gc && gc.count) { try { gc.count({ path: name, title, event: true }); } catch (e) {} return; }
+  if (tries < 20) setTimeout(() => track(name, title, tries + 1), 500);
+}
+let lastTracked = "";
+const trackOnce = (name, title) => { if (name === lastTracked) return; lastTracked = name; track(name, title); };
 function openMemo(id) {
   const t = byId[id];
   if (!t) return;
+  trackOnce(`thesis/${id}`, t.title);
   if (memo.hidden) lastFocus = document.activeElement;
   memoId = id;
   memo.innerHTML = memoHTML(t);
@@ -13842,6 +13826,7 @@ function renderView(k) {
   body.classList.remove("swap"); void body.offsetWidth; body.classList.add("swap");
 }
 function openBoard() {
+  trackOnce("tldr", "TL;DR board");
   if (!board) return;
   if (board.hidden) boardFocus = document.activeElement;
   board.innerHTML = boardHTML();
@@ -13972,6 +13957,7 @@ function theaterHTML(f) {
 function openTheater(id, at = 0) {
   if (!theater) return;
   const f = filmBy(id);
+  trackOnce(`film/${f.id}`, f.title);
   if (theater.hidden) thFocus = document.activeElement;
   theater.innerHTML = theaterHTML(f);
   theater.hidden = false;

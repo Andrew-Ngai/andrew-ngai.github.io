@@ -4342,9 +4342,20 @@ const fitViz = root => { setType(root); shapeSvgs(root); sizePane(root); fitFram
 let fitRaf = 0;
 addEventListener("resize", () => { if (memo.hidden) return; cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(() => { fitViz(memo); refitSlides(); refitWired(); }); });
 
+/* visit counts: the home page is one page, so each thesis, the TL;DR board and each film is counted as an event.
+   No cookies and nothing that identifies a reader. The counter loads late, so a deep link waits for it. */
+function track(name, title, tries = 0) {
+  const gc = window.goatcounter;
+  if (gc && gc.count) { try { gc.count({ path: name, title, event: true }); } catch (e) {} return; }
+  if (tries < 20) setTimeout(() => track(name, title, tries + 1), 500);
+}
+let lastTracked = "";
+const trackOnce = (name, title) => { if (name === lastTracked) return; lastTracked = name; track(name, title); };
+
 function openMemo(id) {
   const t = byId[id];
   if (!t) return;
+  trackOnce(`thesis/${id}`, t.title);
   if (memo.hidden) lastFocus = document.activeElement;
   memoId = id;
   memo.innerHTML = memoHTML(t);
@@ -5038,6 +5049,7 @@ function renderView(k) {
 }
 
 function openBoard() {
+  trackOnce("tldr", "TL;DR board");
   if (!board) return;
   if (board.hidden) boardFocus = document.activeElement;
   board.innerHTML = boardHTML();
@@ -5178,6 +5190,7 @@ function theaterHTML(f) {
 function openTheater(id, at = 0) {
   if (!theater) return;
   const f = filmBy(id);
+  trackOnce(`film/${f.id}`, f.title);
   if (theater.hidden) thFocus = document.activeElement;
   theater.innerHTML = theaterHTML(f);
   theater.hidden = false;
