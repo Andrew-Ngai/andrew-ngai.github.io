@@ -139,8 +139,6 @@ h1 .hot{background:linear-gradient(90deg,#8de8df 0%,#3fd6c8 32%,#7aa7b4 55%,#e28
  background:repeating-linear-gradient(90deg,#3a5672 0 calc(6*var(--u)),transparent calc(6*var(--u)) calc(16*var(--u))) top/100% calc(4*var(--u)) no-repeat,repeating-linear-gradient(90deg,#3a5672 0 calc(6*var(--u)),transparent calc(6*var(--u)) calc(16*var(--u))) bottom/100% calc(4*var(--u)) no-repeat,
  repeating-linear-gradient(180deg,#3a5672 0 calc(6*var(--u)),transparent calc(6*var(--u)) calc(16*var(--u))) left/calc(4*var(--u)) 100% no-repeat,repeating-linear-gradient(180deg,#3a5672 0 calc(6*var(--u)),transparent calc(6*var(--u)) calc(16*var(--u))) right/calc(4*var(--u)) 100% no-repeat;opacity:.7}
 .diemark{position:absolute;z-index:3;left:calc(18*var(--u));bottom:calc(-11*var(--u));padding:0 calc(6*var(--u));background:#050b15;font:800 calc(10*var(--u)) var(--label);letter-spacing:.22em;color:#4d6680;white-space:nowrap}
-.chipart{position:absolute;z-index:3;right:calc(22*var(--u));top:calc(-16*var(--u));width:calc(30*var(--u));opacity:.55;filter:grayscale(.4)}
-.chipart svg{width:100%;height:auto}
 .blk{position:relative;display:flex;flex-direction:column;gap:calc(6*var(--u));padding:calc(6*var(--u));border:calc(1*var(--u)) dashed rgba(159,179,196,.22);border-radius:calc(3*var(--u));transition:opacity .25s,border-color .25s}
 .die.focus .blk:not(.on){opacity:.28}
 .die.focus .blk.on{border-color:var(--paper)}
@@ -208,51 +206,49 @@ h1 .hot{background:linear-gradient(90deg,#8de8df 0%,#3fd6c8 32%,#7aa7b4 55%,#e28
 .mdie i{display:block;height:calc(9*var(--u));border-radius:calc(1*var(--u))}
 
 
-.temps{margin-top:calc(22*var(--u));padding:calc(18*var(--u)) calc(20*var(--u)) calc(20*var(--u));border:calc(1*var(--u)) solid var(--rule);border-radius:calc(10*var(--u));background:linear-gradient(180deg,rgba(15,31,51,.94),rgba(9,20,34,.94))}
-.temps-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:calc(4*var(--u)) calc(24*var(--u));margin-bottom:calc(16*var(--u))}
+.temps{margin-top:calc(18*var(--u));padding:calc(12*var(--u)) calc(16*var(--u)) calc(14*var(--u));border:calc(1*var(--u)) solid var(--rule);border-radius:calc(10*var(--u));background:linear-gradient(180deg,rgba(15,31,51,.94),rgba(9,20,34,.94))}
+.temps-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:calc(2*var(--u)) calc(24*var(--u));margin-bottom:calc(10*var(--u))}
 .temps-h h3{margin:0;font:800 calc(14*var(--u)) var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
-.temps-h p{margin:0;font-size:calc(15*var(--u));color:var(--dim)}
+.temps-h p{margin:0;font-size:calc(14.5*var(--u));color:var(--dim)}
 .temps-h b{font-weight:500;color:var(--paper)}
-.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:0 calc(6*var(--u))}
-.tc{position:relative;grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:calc(12*var(--u));padding:calc(18*var(--u)) calc(12*var(--u)) calc(12*var(--u));border-radius:calc(5*var(--u));overflow:visible;
- background:linear-gradient(180deg,color-mix(in oklab,var(--c) 20%,#0b1828),#0a1626 72%);box-shadow:inset 0 0 0 calc(1*var(--u)) rgba(159,179,196,.12);transition:box-shadow .2s}
-.tc::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(6*var(--u));border-radius:calc(5*var(--u)) calc(5*var(--u)) 0 0;background:var(--c);box-shadow:0 0 calc(16*var(--u)) color-mix(in oklab,var(--c) 65%,transparent)}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:0 calc(6*var(--u))}
+.tc{position:relative;grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:calc(8*var(--u));padding:calc(12*var(--u)) calc(10*var(--u)) calc(8*var(--u));border-radius:calc(5*var(--u));
+ background:linear-gradient(180deg,color-mix(in oklab,var(--c) 18%,#0b1828),#0a1626 80%);box-shadow:inset 0 0 0 calc(1*var(--u)) rgba(159,179,196,.12);transition:box-shadow .2s}
+.tc::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(4*var(--u));border-radius:calc(5*var(--u)) calc(5*var(--u)) 0 0;background:var(--c);box-shadow:0 0 calc(14*var(--u)) color-mix(in oklab,var(--c) 65%,transparent)}
 .tc:hover{box-shadow:inset 0 0 0 calc(1*var(--u)) rgba(238,244,248,.55)}
-.tc-h{display:flex;flex-direction:column;gap:calc(2*var(--u));min-width:0}
-.tc-h b{font:800 calc(14*var(--u))/1.1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--lc)}
-.tc-h span{font:700 calc(12*var(--u))/1.15 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.tc-row{display:flex;align-items:center;gap:calc(10*var(--u));min-width:0}
-.tc-v{flex:none;display:grid;place-items:center;width:calc(58*var(--u));height:calc(36*var(--u));border-radius:calc(4*var(--u));font:800 calc(21*var(--u)) var(--display);font-variant-numeric:tabular-nums}
-.tc-n{display:flex;flex-direction:column;font:700 calc(12*var(--u))/1.3 var(--label);letter-spacing:.04em;color:var(--dim);white-space:nowrap}
-.tc-n b{font-weight:800;color:var(--paper)}.tc-n b.l{color:var(--teal)}.tc-n b.s{color:var(--coral)}
-.tc-pips{display:grid;grid-template-columns:repeat(var(--slots,7),minmax(0,1fr));gap:calc(3*var(--u));align-self:start}
-.tc-pips button,.tc-pips i{position:relative;display:block;aspect-ratio:1;width:100%;padding:0;border:0;border-radius:calc(2*var(--u))}
+.tc-top{display:flex;align-items:center;justify-content:space-between;gap:calc(8*var(--u));min-width:0}
+.tc-h{display:flex;flex-direction:column;min-width:0}
+.tc-h b{font:800 calc(14*var(--u))/1.1 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--lc)}
+.tc-h span{display:none;font:700 calc(11*var(--u))/1.15 var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.tc-v{flex:none;display:grid;place-items:center;width:calc(50*var(--u));height:calc(28*var(--u));border-radius:calc(4*var(--u));font:800 calc(18*var(--u)) var(--display);font-variant-numeric:tabular-nums}
+.tc-pips{display:grid;grid-template-columns:repeat(var(--slots,7),calc(13*var(--u)));gap:calc(3*var(--u));align-self:center}
+.tc-pips button,.tc-pips i{position:relative;display:block;width:calc(13*var(--u));height:calc(13*var(--u));padding:0;border:0;border-radius:calc(2*var(--u))}
 .tc-pips button{box-shadow:inset 0 0 0 calc(1*var(--u)) rgba(255,255,255,.14)}
 .tc-pips i{box-shadow:inset 0 0 0 calc(1*var(--u)) rgba(98,121,141,.28)}
 .tc-pips button:hover,.tc-pips button:focus-visible{outline:calc(2*var(--u)) solid var(--paper);outline-offset:calc(1*var(--u));z-index:3}
 .tc-pips button span{position:absolute;bottom:calc(100% + calc(6*var(--u)));left:50%;transform:translateX(-50%);padding:calc(3*var(--u)) calc(7*var(--u));border:calc(1*var(--u)) solid rgba(238,244,248,.4);border-radius:calc(3*var(--u));background:#050b15;font:700 calc(12*var(--u)) var(--label);white-space:nowrap;color:var(--paper);opacity:0;pointer-events:none;transition:opacity .15s}
 .tc-pips button:hover span,.tc-pips button:focus-visible span{opacity:1}
-.tc-t{align-self:end}
-.tc-trw{position:relative;height:calc(30*var(--u));margin:0 calc(6*var(--u))}
+.tc-trw{position:relative;height:calc(24*var(--u));margin:0 calc(5*var(--u))}
 .tc-trw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tc-trw i{position:absolute;width:calc(10*var(--u));height:calc(10*var(--u));margin:calc(-5*var(--u)) 0 0 calc(-5*var(--u));border-radius:50%;box-shadow:0 0 0 calc(2*var(--u)) #07101d}
-.tc-ax{display:flex;justify-content:space-between;margin-top:calc(4*var(--u));font:700 calc(11*var(--u)) var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.tc-trw i{position:absolute;width:calc(8*var(--u));height:calc(8*var(--u));margin:calc(-4*var(--u)) 0 0 calc(-4*var(--u));border-radius:50%;box-shadow:0 0 0 calc(2*var(--u)) #07101d}
 
 @media(max-width:1240px){
- .strip{grid-template-columns:minmax(calc(140*var(--u)),.8fr) auto minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:none;gap:calc(6*var(--u)) 0}
- .tc{grid-column:1/-1;grid-row:auto;grid-template-columns:subgrid;grid-template-rows:none;align-items:center;column-gap:calc(20*var(--u));padding:calc(12*var(--u)) calc(16*var(--u)) calc(12*var(--u)) calc(20*var(--u))}
- .tc::before{right:auto;bottom:0;width:calc(6*var(--u));height:auto;border-radius:calc(5*var(--u)) 0 0 calc(5*var(--u))}
- .tc-pips{align-self:center;max-width:calc(220*var(--u))}
- .tc-t{align-self:center}
+ .strip{grid-template-columns:minmax(calc(130*var(--u)),.7fr) auto auto minmax(0,1fr);grid-template-rows:none;gap:calc(4*var(--u)) 0}
+ .tc{grid-column:1/-1;grid-row:auto;grid-template-columns:subgrid;grid-template-rows:none;align-items:center;column-gap:calc(20*var(--u));padding:calc(7*var(--u)) calc(14*var(--u)) calc(7*var(--u)) calc(18*var(--u))}
+ .tc::before{right:auto;bottom:0;width:calc(4*var(--u));height:auto;border-radius:calc(5*var(--u)) 0 0 calc(5*var(--u))}
+ .tc-top{display:contents}
+ .tc-h{flex-direction:row;align-items:baseline;gap:calc(8*var(--u))}
+ .tc-h span{display:block}
+ .tc-trw{max-width:calc(260*var(--u))}
 }
 @media(max-width:620px){
- .temps{padding:calc(14*var(--u)) calc(12*var(--u))}
+ .temps{padding:calc(12*var(--u)) calc(10*var(--u))}
  .strip{grid-template-columns:minmax(0,1fr) auto}
- .tc{grid-template-rows:auto auto auto;row-gap:calc(10*var(--u));column-gap:calc(12*var(--u));padding:calc(14*var(--u)) calc(12*var(--u)) calc(10*var(--u)) calc(18*var(--u))}
- .tc-h{grid-column:1;grid-row:1}
- .tc-row{grid-column:2;grid-row:1}
- .tc-pips{grid-column:1/-1;grid-row:2;max-width:calc(260*var(--u))}
- .tc-t{grid-column:1/-1;grid-row:3}
+ .tc{grid-template-rows:auto auto;row-gap:calc(6*var(--u));column-gap:calc(10*var(--u));padding:calc(9*var(--u)) calc(10*var(--u)) calc(8*var(--u)) calc(14*var(--u))}
+ .tc-h{grid-column:1;grid-row:1;flex-direction:column;gap:0}
+ .tc-v{grid-column:2;grid-row:1}
+ .tc-pips{grid-column:1;grid-row:2}
+ .tc-trw{grid-column:2;grid-row:2;width:calc(84*var(--u))}
 }
 
 
@@ -414,7 +410,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
 
  </section>
  <section class="temps" aria-labelledby="tempsH">
-  <div class="temps-h"><h3 id="tempsH">Layer temperatures</h3><p>Average conviction for each layer of the stack, <b id="tempsHz">Now · 2026–27</b>. Each pip is one call. Hover a layer to find it on the chip.</p></div>
+  <div class="temps-h"><h3 id="tempsH">Layer temperatures</h3><p>Average conviction by layer, <b id="tempsHz">now, 2026–27</b>. Each square is one call; each line runs now → next → later. Hover a layer to find it on the chip.</p></div>
   <div class="strip" id="strip"></div>
  </section>
 
@@ -426,7 +422,6 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
  <footer class="foot-band"><span>Scores change only with a dated note naming what moved them. Not investment advice.</span><span><a href="https://andrew-ngai.github.io/#theses">Back to the theses</a></span></footer>
 </main>
 
-<template id="chipart"><svg class="echo echo-idle" viewBox="-16 -22 132 138" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><radialGradient id="pq13b" cx="35%" cy="18%" r="85%"><stop offset="0" stop-color="#b7a6ff"/><stop offset=".5" stop-color="#8f76ff"/><stop offset="1" stop-color="#6c4ff2"/></radialGradient><radialGradient id="pq13w" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#f7f4ff"/><stop offset="1" stop-color="#e6dfff"/></radialGradient><linearGradient id="pq13f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efeaff"/><stop offset="1" stop-color="#d6c9ff"/></linearGradient><radialGradient id="pq13n" cx="30%" cy="30%" r="90%"><stop offset="0" stop-color="#9d86ff"/><stop offset="1" stop-color="#6547ec"/></radialGradient></defs><ellipse class="echo-shadow" cx="50" cy="110.5" rx="36" ry="3.2" fill="#000" opacity=".22"/><g class="echo-all"><path class="echo-fin-l" d="M11 33 C4 37 -0.5 52 0 66 C0.5 79 4 87.5 9 88.5 C14 89.5 16 84 16 72 C16 56 16.5 40 11 33 Z" fill="url(#pq13n)"/><path class="echo-fin-r" d="M89 33 C96 37 100.5 52 100 66 C99.5 79 96 87.5 91 88.5 C86 89.5 84 84 84 72 C84 56 83.5 40 89 33 Z" fill="url(#pq13n)"/><path d="M6 34 C6 12 26 0.5 50 0.5 C74 0.5 94 12 94 34 L93.5 84 C93.5 92 80 95 50 95 C20 95 6.5 92 6.5 84 Z" fill="url(#pq13b)"/><path d="M7.6 40.5 H10.4 M7.6 43.6 H10.4 M89.6 40.5 H92.4 M89.6 43.6 H92.4" stroke="#4f33c8" stroke-width=".9" stroke-linecap="round" opacity=".7"/><ellipse class="echo-foot-l" cx="29.5" cy="98" rx="20.5" ry="12.5" fill="url(#pq13f)"/><ellipse class="echo-foot-r" cx="70.5" cy="98" rx="20.5" ry="12.5" fill="url(#pq13f)"/><path d="M12.5 34 C12 14 24 3.2 50 3.2 C76 3.2 88 14 87.5 34 L87.5 80 C84 94 64 102.5 50 102.5 C36 102.5 16 94 12.5 80 Z" fill="url(#pq13w)"/><path d="M12.5 80 C16 94 36 102.5 50 102.5 C64 102.5 84 94 87.5 80" stroke="#ddd3fb" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="40.5" cy="6.6" rx="1.2" ry=".85" fill="#d5cbf7"/><ellipse cx="59.5" cy="6.6" rx="1.2" ry=".85" fill="#d5cbf7"/><path d="M34 10.8 Q50 8.51 66 10.8 C78.16 11.21 82 17.95 82 28.25 C82 37.84 78.16 46 66 46 L34 46 C21.84 46 18 37.84 18 28.25 C18 17.95 21.84 11.21 34 10.8 Z" fill="#261c3d"/><g class="echo-beat"><path d="M28.88 28.04 H40.53 L42.96 24.84 L46.16 31.23 L49.62 23.42 L52.56 30.03 L54.61 28.04 H71.12" stroke="#4fd2ff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".2"/><path d="M28.88 28.04 H40.53 L42.96 24.84 L46.16 31.23 L49.62 23.42 L52.56 30.03 L54.61 28.04 H71.12" stroke="#4fd2ff" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M26.96 15.47 C26.96 13.28 28.96 12.25 31.96 12.1 Q50 10.89 68.04 12.1 C71.04 12.25 73.04 13.28 73.04 15.47 C73.04 18.35 70.74 19.3 67.28 19.3 C63.82 19.3 62.32 18.74 61.52 17.03 C60.72 18.74 59.22 19.3 55.76 19.3 C52.3 19.3 50.8 18.74 50 17.03 C49.2 18.74 47.7 19.3 44.24 19.3 C40.78 19.3 39.28 18.74 38.48 17.03 C37.68 18.74 36.18 19.3 32.72 19.3 C29.26 19.3 26.96 18.35 26.96 15.47 Z" fill="#fff"/><path d="M26.96 41.03 C26.96 43.22 28.96 44.25 31.96 44.4 Q50 45.61 68.04 44.4 C71.04 44.25 73.04 43.22 73.04 41.03 C73.04 38.15 70.74 37.2 67.28 37.2 C63.82 37.2 62.32 37.76 61.52 39.47 C60.72 37.76 59.22 37.2 55.76 37.2 C52.3 37.2 50.8 37.76 50 39.47 C49.2 37.76 47.7 37.2 44.24 37.2 C40.78 37.2 39.28 37.76 38.48 39.47 C37.68 37.76 36.18 37.2 32.72 37.2 C29.26 37.2 26.96 38.15 26.96 41.03 Z" fill="#fff"/><g class="echo-eyes"><circle cx="11.6" cy="18.5" r="2.6" fill="#1b1530"/><circle cx="12.3" cy="17.7" r=".85" fill="#fff"/><circle cx="88.4" cy="18.5" r="2.6" fill="#1b1530"/><circle cx="89.1" cy="17.7" r=".85" fill="#fff"/></g></g></svg></template>
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="sheet" aria-label="Datasheet" aria-hidden="true"><div class="ds" id="ds"></div></aside>
 <div class="modal" id="modal" hidden><div class="modal-in" role="dialog" aria-label="Snapshot"><img id="snapImg" alt="Snapshot of the scorecard"><div class="btns"><p>Right-click or long-press the image to save it.</p><span style="display:flex;gap:8px"><a class="btn pri" id="snapDl" download="scorecard.png" href="#">Download</a><button class="btn" id="snapX">Close</button></span></div></div></div>
@@ -725,7 +720,7 @@ function buildDie() {
   die.innerHTML = Object.entries(AREAS).map(([a, L]) => `<div class="blk" data-a="${a}" data-l="${L}" style="grid-area:${a};border-color:${LAYERS[L].color}44">
     <div class="blk-h" style="color:${LAYERS[L].color}">${LAYERS[L].name}<em>${LAYERS[L].block}</em></div>
     <div class="tiles">${SEG.filter(s => s.L === L).map(s => `<button class="tile" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="t-code">${CODE(s)}</span><span class="t-name">${esc(s.short)}</span><span class="t-low"><span class="t-v"></span><span class="t-tr"><i></i><i></i><i></i></span></span></button>`).join("")}</div></div>`).join("")
-    + `<span class="diemark">AN-26 · STACK SoC · REV A · 31 BLOCKS</span><span class="chipart" title="Chip art. Real dies hide doodles too.">${$("#chipart").innerHTML}</span>`;
+    + `<span class="diemark">AN-26 · STACK SoC · REV A · 31 BLOCKS</span>`;
   $$(".tile", die).forEach(el => {
     el.addEventListener("click", () => openSheet(el.dataset.id));
     el.addEventListener("focus", () => { S.sel = el.dataset.id; paintScale(); });
@@ -787,13 +782,12 @@ function paintTemps() {
   strip.innerHTML = LAYER_ORDER.map(L => {
     const parts = SEG.filter(s => s.L === L), v = avg(parts.map(me)), c = col(v), tr = [0, 1, 2].map(i => avg(parts.map(s => s.s[i])));
     const nL = parts.filter(s => me(s) >= .5).length, nS = parts.filter(s => me(s) <= -.5).length;
-    const W = 120, H = 30, x = i => 6 + i * (W - 12) / 2, y = t => H / 2 - t / 3 * (H / 2 - 5), cx = x(clamp(pos(S.t), 0, 2));
+    const W = 120, H = 24, x = i => 6 + i * (W - 12) / 2, y = t => H / 2 - t / 3 * (H / 2 - 4), cx = x(clamp(pos(S.t), 0, 2));
     const pips = parts.map(s => { const pv = me(s); return `<button data-id="${s.id}" style="background:${col(pv)}" aria-label="${esc(s.short)}, ${fv(pv)}"><span>${esc(s.short)} ${fv(pv)}</span></button>`; }).join("") + "<i></i>".repeat(SLOTS - parts.length);
     return `<div class="tc" data-l="${L}" style="--c:${c};--lc:${LAYERS[L].color}">
-     <div class="tc-h"><b>${LAYERS[L].name}</b><span>${LAYERS[L].block}</span></div>
-     <div class="tc-row"><span class="tc-v" style="background:${c};color:${ink(c)}">${f1(v)}</span><span class="tc-n"><span><b class="l">${nL}</b> long</span><span><b class="s">${nS}</b> short</span></span></div>
+     <div class="tc-top"><div class="tc-h"><b>${LAYERS[L].name}</b><span>${LAYERS[L].block}</span></div><span class="tc-v" style="background:${c};color:${ink(c)}" title="${nL} long · ${nS} short">${f1(v)}</span></div>
      <div class="tc-pips">${pips}</div>
-     <div class="tc-t"><div class="tc-trw"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Average now ${f1(tr[0])}, next ${f1(tr[1])}, later ${f1(tr[2])}"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="#2f4f70" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><polyline points="${tr.map((t, i) => `${x(i)},${y(t).toFixed(1)}`).join(" ")}" fill="none" stroke="#62798d" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="${cx}" x2="${cx}" y1="0" y2="${H}" stroke="#eef4f8" stroke-opacity=".55" vector-effect="non-scaling-stroke"/></svg>${tr.map((t, i) => `<i style="left:${(x(i) / W * 100).toFixed(2)}%;top:${(y(t) / H * 100).toFixed(2)}%;background:${col(t)}"></i>`).join("")}</div><div class="tc-ax"><span>Now</span><span>Next</span><span>Later</span></div></div>
+     <div class="tc-trw"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Average now ${f1(tr[0])}, next ${f1(tr[1])}, later ${f1(tr[2])}"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="#2f4f70" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><polyline points="${tr.map((t, i) => `${x(i)},${y(t).toFixed(1)}`).join(" ")}" fill="none" stroke="#62798d" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="${cx}" x2="${cx}" y1="0" y2="${H}" stroke="#eef4f8" stroke-opacity=".55" vector-effect="non-scaling-stroke"/></svg>${tr.map((t, i) => `<i style="left:${(x(i) / W * 100).toFixed(2)}%;top:${(y(t) / H * 100).toFixed(2)}%;background:${col(t)}" title="${HZ[i].label} ${f1(t)}"></i>`).join("")}</div>
     </div>`;
   }).join("");
   $$(".tc-pips button", strip).forEach(b => b.addEventListener("click", () => openSheet(b.dataset.id)));
