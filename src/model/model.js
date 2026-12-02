@@ -343,7 +343,8 @@ function makeWorld() {
   scene.fog = new FogExp2(0x112a3d, .0004);
   const camera = new PerspectiveCamera(40, 1, .05, 80000);
   const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true; controls.dampingFactor = .075; controls.enablePan = false;
+  // one finger or the left button turns; two fingers, the right button or shift-drag slide you across the ground
+  controls.enableDamping = true; controls.dampingFactor = .075; controls.enablePan = true; controls.screenSpacePanning = false;
   controls.maxPolarAngle = Math.PI * .485; controls.minDistance = 1.2; controls.maxDistance = 14000;
   controls.zoomSpeed = .9; controls.rotateSpeed = .5; controls.autoRotateSpeed = .22;
 
@@ -1560,10 +1561,15 @@ function makeWorld() {
   }
 
   /* ------------------------------------------------ the camera: chapters, flights and the scale bar */
-  function view(k) {
-    const sv = (target, dist, az, el) => ({ target, dist, az, el });
+  // everything that's built: the campus, the plant and the football field
+  function siteBox() {
     const all = new Box3().setFromPoints([new Vector3(site.plant.c.x - site.plant.w / 2, 0, site.plant.c.z - site.plant.d / 2), new Vector3(lay.campus.maxX, 0, lay.campus.maxZ), new Vector3(lay.campus.minX, 0, lay.campus.minZ), new Vector3(site.plant.c.x + site.plant.w / 2, 0, site.plant.c.z + site.plant.d / 2)]);
     if (site.field && lay.nb) all.expandByPoint(site.field.clone().add(new Vector3(60, 0, 30)));
+    return all;
+  }
+  function view(k) {
+    const sv = (target, dist, az, el) => ({ target, dist, az, el });
+    const all = siteBox();
     const sz = all.getSize(new Vector3()), ctr = all.getCenter(new Vector3());
     // every view is framed for the whole screen, then pulled back to fit the open part of it (see measureFree)
     const tall = free.k, fit = 1, f = site.heroFace || 1, face = f > 0 ? 0 : Math.PI, hr = site.heroRack;
@@ -1756,7 +1762,7 @@ function makeWorld() {
     if (flight) { flight = null; controls.enabled = true; if (intro) { intro = false; document.body.classList.remove("intro"); } }
   });
   canvas.addEventListener("pointerup", e => {
-    if (!down) return;
+    if (!down || e.button !== 0) { down = null; return; }
     const still = Math.hypot(e.clientX - down.x, e.clientY - down.y) < 6 && performance.now() - down.t < 450;
     down = null;
     if (!still) return;
@@ -1782,8 +1788,93 @@ function makeWorld() {
   // once you take the camera, a Re-center button brings you back to the chapter's view
   const recenter = $("#recenter");
   const setMoved = v => { moved = v; recenter.hidden = !v; };
-  controls.addEventListener("start", () => { setMoved(true); follow = null; controls.autoRotate = false; stage.classList.add("touched"); });
-  canvas.addEventListener("wheel", () => { setMoved(true); controls.autoRotate = false; stage.classList.add("touched"); }, { passive: true });
+  // the hints stay up until you've tried a second gesture, so the one for moving gets seen
+  let gestures = 0;
+  const touched = () => { if (++gestures >= 2) stage.classList.add("touched"); };
+  controls.addEventListener("start", () => { setMoved(true); follow = null; controls.autoRotate = false; touched(); grab(); });
+  controls.addEventListener("end", () => { dragging = false; settleSoon(); });
+  canvas.addEventListener("wheel", () => { setMoved(true); controls.autoRotate = false; }, { passive: true });
+  canvas.addEventListener("contextmenu", e => e.preventDefault());
+
+  /* ------------------------------------------------ moving around: walls at the edge of the site, and a pull toward the nearest stop */
+  const lim = new Box3(), tv = new Vector3(), held = new Set();
+  let limFor = null, dragging = false, gest = null, settleT2 = 0;
+  // you can wander a little past what's built, then the edge pushes back
+  function limits() {
+    if (limFor === lay) return lim;
+    const b = siteBox(), sz = b.getSize(new Vector3());
+    lim.copy(b).expandByVector(new Vector3(Math.max(60, sz.x * .15), 0, Math.max(60, sz.z * .15)));
+    lim.min.y = 0; lim.max.y = Math.max(80, site.plant.h * 1.5);
+    limFor = lay; return lim;
+  }
+  function keepInside(dt) {
+    if (flight || !lay) return;
+    const L = limits(), t = controls.target; tv.copy(t).clamp(L.min, L.max).sub(t);
+    if (tv.lengthSq() < 1e-8) return;
+    // a soft wall: while you drag it gives a little; let go and it eases you back
+    tv.multiplyScalar(1 - Math.exp(-dt * (dragging ? 8 : 12)));
+    t.add(tv); camera.position.add(tv);
+  }
+  function grab() {
+    clearTimeout(settleT2); dragging = true;
+    if (!gest) gest = { t: controls.target.clone(), d: camera.position.distanceTo(controls.target) };
+  }
+  const settleSoon = () => { clearTimeout(settleT2); settleT2 = setTimeout(lockOn, 420); };
+  // which stop you're at: the area under the middle of the screen picks the place, how far out you are picks the scale
+  function scopeAt(t, d) {
+    const V = {}; CHAPTERS.forEach(c => { V[c.k] = view(c.k); });
+    const P = site.plant, C = lay.campus, cx = (C.minX + C.maxX) / 2, cz = (C.minZ + C.maxZ) / 2;
+    const off = (dx, dz) => Math.hypot(Math.max(dx, 0), Math.max(dz, 0));
+    const toPlant = off(Math.abs(t.x - P.c.x) - P.w / 2, Math.abs(t.z - P.c.z) - P.d / 2);
+    const toCampus = off(Math.abs(t.x - cx) - (C.maxX - C.minX) / 2, Math.abs(t.z - cz) - (C.maxZ - C.minZ) / 2);
+    const mid = (a, b) => Math.sqrt(V[a].dist * V[b].dist);
+    if (d > Math.sqrt(V.all.dist * Math.max(V.campus.dist, V.power.dist))) return { k: "all", v: V.all, on: true };
+    if (toPlant < toCampus) return { k: "power", v: V.power, on: toPlant === 0 };
+    if (d > mid("campus", "hall")) return { k: "campus", v: V.campus, on: toCampus === 0 };
+    const nearHero = Math.hypot(t.x - V.rack.target.x, t.z - V.rack.target.z) < Math.max(12, d * 1.5);
+    if (nearHero && d < mid("hall", "rack")) return d < mid("rack", "token") ? { k: "token", v: V.token } : { k: "rack", v: V.rack };
+    return { k: "hall", v: V.hall };
+  }
+  // when you let go somewhere new, the card follows; if you've reached a new area, the camera glides onto it
+  function lockOn() {
+    if (!gest || flight || dragging || held.size || intro) return;
+    const g = gest; gest = null;
+    const t = controls.target, d = camera.position.distanceTo(t);
+    const panned = Math.hypot(t.x - g.t.x, t.z - g.t.z) > g.d * .1, zoomed = Math.abs(Math.log(d / g.d)) > .2;
+    if (!panned && !zoomed) return;
+    const { k, v, on } = scopeAt(t, d);
+    if (k === chapter) return;
+    chapter = k; showCard(k);
+    // the plant, the campus and the overview are areas: glide onto them, keeping your angle,
+    // unless you've just zoomed in on something inside one to look closer
+    const looking = on && d < g.d * .85 && d < v.dist * .5;
+    if (!["campus", "power", "all"].includes(k) || looking) return;
+    const off = camera.position.clone().sub(t), az = Math.atan2(off.x, off.z), el = Math.asin(Math.min(1, off.y / d));
+    fly({ target: v.target.clone(), dist: Math.min(v.dist * 1.35, Math.max(v.dist * .65, d)), az, el: Math.max(.1, el) }, 1100);
+  }
+  // W A S D slide you across the ground, at a pace that suits how far out you are
+  addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest("input, textarea, select"))) return;
+    const k = e.key.toLowerCase();
+    if (!"wasd".includes(k) || k.length !== 1) return;
+    if (flight) { flight = null; controls.enabled = true; if (intro) { intro = false; document.body.classList.remove("intro"); } }
+    if (!held.size) { setMoved(true); follow = null; controls.autoRotate = false; touched(); grab(); dragging = false; }
+    held.add(k);
+  });
+  const keyUp = k => { if (held.delete(k) && !held.size) settleSoon(); };
+  addEventListener("keyup", e => keyUp(e.key.toLowerCase()));
+  addEventListener("blur", () => { const had = held.size; held.clear(); if (had) settleSoon(); });
+  const fwd = new Vector3(), side = new Vector3();
+  function stepKeys(dt) {
+    if (!held.size || flight) return;
+    const f = (held.has("w") ? 1 : 0) - (held.has("s") ? 1 : 0), r = (held.has("d") ? 1 : 0) - (held.has("a") ? 1 : 0);
+    if (!f && !r) return;
+    fwd.copy(controls.target).sub(camera.position).setY(0).normalize();
+    side.crossVectors(fwd, camera.up).normalize();
+    const d = camera.position.distanceTo(controls.target);
+    tv.copy(fwd).multiplyScalar(f).addScaledVector(side, r).normalize().multiplyScalar(d * .9 * dt);
+    controls.target.add(tv); camera.position.add(tv);
+  }
 
   /* ------------------------------------------------ sizing */
   let W = 1, H = 1, ox = 0, oy = 0;
@@ -1805,6 +1896,9 @@ function makeWorld() {
   }
   let frameT = 0;
   const ro = new ResizeObserver(size); ro.observe(stage);
+  // the phone's hints sit just above the card, whatever its height
+  const cardEl = $("#card");
+  new ResizeObserver(() => stage.parentNode.style.setProperty("--cardh", `${cardEl.offsetHeight}px`)).observe(cardEl);
 
   /* ------------------------------------------------ the loop */
   let visible = true, lastT = performance.now(), frameN = 0;
@@ -1884,7 +1978,9 @@ function makeWorld() {
     if (pending) { update(pending); pending = null; }
     stepFlight(now);
     stepFollow();
+    stepKeys(dt);
     if (!flight) controls.update();
+    keepInside(dt);
     ox += (W / 2 - free.cx - ox) * Math.min(1, dt * 6);
     oy += (H / 2 - free.cy - oy) * Math.min(1, dt * 6);
     camera.setViewOffset(W, H, ox, oy, W, H);
@@ -1904,7 +2000,7 @@ function makeWorld() {
 
   let settleT = 0;
   // a handle for local screenshots; the published build defines DEBUG as false and drops this
-  if (typeof DEBUG !== "undefined" && DEBUG) window.__m = { camera, controls, ECHOS, snap, view, echoView, sayEcho, scene, heroToken, get flight() { return flight; }, get free() { return free; }, get off() { return [ox, oy, W, H]; } };
+  if (typeof DEBUG !== "undefined" && DEBUG) window.__m = { camera, controls, ECHOS, snap, view, echoView, sayEcho, scene, heroToken, limits, scopeAt, get chapter() { return chapter; }, get flight() { return flight; }, get free() { return free; }, get off() { return [ox, oy, W, H]; } };
   return {
     update(r) { if (lay) pending = r; else update(r); },
     settle(big) {

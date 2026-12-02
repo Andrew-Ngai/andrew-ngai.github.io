@@ -146,7 +146,7 @@ button{font:inherit;color:inherit}
 .coach{position:absolute;right:var(--gutter);bottom:76px;z-index:3;display:flex;gap:6px;margin:0;padding:0;list-style:none;font-family:var(--label);font-weight:700;font-size:13.5px;color:var(--dim);transition:opacity .6s,right .45s var(--ease);pointer-events:none}
 .coach li{display:inline-flex;align-items:center;gap:7px;padding:6px 10px 7px;border:1px solid rgba(52,92,128,.45);border-radius:999px;background:rgba(7,16,29,.55)}
 .coach svg{width:16px;height:16px;fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.coach .tc{display:none}@media (hover:none){.coach .hv{display:none}.coach .tc{display:inline}}
+.coach .tc{display:none}@media (hover:none){.coach .hv,.coach .c-step{display:none}.coach .tc{display:inline}}
 .coach kbd{font:inherit;padding:0 4px;border:1px solid var(--rule);border-radius:3px;color:var(--paper)}
 .stage.touched~.coach{opacity:0}
 
@@ -243,8 +243,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 
 @media (max-width:1179px){.open .dock,.open .coach{right:var(--gutter)}}
 @media (max-width:1180px) and (min-width:761px){.console{width:350px}}
-@media (max-width:1499px){.coach li:nth-child(2),.coach li:nth-child(4){display:none}}
-@media (max-width:1100px){.coach li:nth-child(3){display:none}}
+@media (max-width:1499px){.coach .c-zoom,.coach .c-step{display:none}}
+@media (max-width:1100px){.coach .c-tap{display:none}}
 @media (max-width:760px){
   .app{height:calc(100svh - 28px);min-height:540px}
   .title{top:calc(var(--navh) + 8px);max-width:none;right:var(--gutter)}
@@ -255,7 +255,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .card-big{font-size:36px;margin:2px 0 4px}.card-txt{font-size:14px;line-height:1.4}.card-k{font-size:14px}
   .card-go{margin-top:9px}.step{min-height:36px;font-size:15px}
   .dock{bottom:12px;gap:8px}
-  .scalebar,.coach,.recenter span{display:none}
+  .scalebar,.recenter span{display:none}
+  .coach{left:var(--gutter);right:auto;bottom:calc(76px + var(--cardh, 150px) + 8px);font-size:12.5px}.open .coach{right:auto}
+  .coach .c-zoom,.coach .c-tap,.coach .c-step{display:none}.coach li{padding:5px 9px 6px;gap:6px}
   .chaps{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.chaps::-webkit-scrollbar{display:none}
   .chaps button{min-width:0;flex:1 0 auto;padding:6px 8px}
   .chaps b{font-size:15px}.chaps small{font-size:10.5px}
@@ -307,7 +309,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 </header>
 <div class="app">
   <div class="stage" id="stage">
-    <canvas id="cv" aria-label="A 3D model drawn to scale: one AI token beside a server rack, the data halls around it, and the power plants that feed them. Drag to look around."></canvas>
+    <canvas id="cv" aria-label="A 3D model drawn to scale: one AI token beside a server rack, the data halls around it, and the power plants that feed them. Drag to turn it; right-drag, shift-drag or two fingers to move around."></canvas>
     <div class="labels" id="labels" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
   </div>
@@ -336,10 +338,11 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <button class="tune" id="tune" type="button" aria-controls="console" aria-expanded="false">Tune the numbers</button>
   </div>
   <ul class="coach" aria-hidden="true">
-    <li><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 0 1 10 0M11 5.5 13 8l2.2-2.2M5 10.5 3 8 .8 10.2"/></svg>Drag to orbit</li>
-    <li><svg viewBox="0 0 16 16"><rect x="5" y="1.5" width="6" height="10" rx="3"/><path d="M8 4v2M8 13.5v1.5"/></svg>Scroll to zoom</li>
-    <li><svg viewBox="0 0 16 16"><path d="M6 9V3.5a1.2 1.2 0 0 1 2.4 0V8l3.4.8a1.6 1.6 0 0 1 1.2 1.8L12.4 14H6.6L4 10.6a1.2 1.2 0 0 1 1.8-1.6z"/></svg><span class="hv">Click</span><span class="tc">Tap</span>&nbsp;Echo or a building</li>
-    <li><kbd>←</kbd><kbd>→</kbd>to step</li>
+    <li class="c-turn"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 0 1 10 0M11 5.5 13 8l2.2-2.2M5 10.5 3 8 .8 10.2"/></svg><span class="hv">Drag to turn</span><span class="tc">One finger turns</span></li>
+    <li class="c-move"><svg viewBox="0 0 16 16"><path d="M8 1.5v13M1.5 8h13M8 1.5 6.2 3.3M8 1.5l1.8 1.8M8 14.5l-1.8-1.8M8 14.5l1.8-1.8M1.5 8l1.8-1.8M1.5 8l1.8 1.8M14.5 8l-1.8-1.8M14.5 8l-1.8 1.8"/></svg><span class="hv">Right-drag or <kbd>⇧</kbd> drag to move</span><span class="tc">Two fingers move</span></li>
+    <li class="c-zoom"><svg viewBox="0 0 16 16"><rect x="5" y="1.5" width="6" height="10" rx="3"/><path d="M8 4v2M8 13.5v1.5"/></svg><span class="hv">Scroll to zoom</span><span class="tc">Pinch to zoom</span></li>
+    <li class="c-tap"><svg viewBox="0 0 16 16"><path d="M6 9V3.5a1.2 1.2 0 0 1 2.4 0V8l3.4.8a1.6 1.6 0 0 1 1.2 1.8L12.4 14H6.6L4 10.6a1.2 1.2 0 0 1 1.8-1.6z"/></svg><span class="hv">Click</span><span class="tc">Tap</span>&nbsp;Echo or a building</li>
+    <li class="c-step"><kbd>←</kbd><kbd>→</kbd>to step · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>to move</li>
   </ul>
   <aside class="console" id="console" aria-label="Inputs and the math">
     <div class="console-h"><div><h2>Tune the numbers</h2><p>Every default is sourced below.</p></div><button type="button" id="close" aria-label="Close">×</button></div>

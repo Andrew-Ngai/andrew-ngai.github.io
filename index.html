@@ -302,6 +302,15 @@ html.paused .die-echo.land{animation:none}
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(calc(32*var(--u)),6vw,calc(96*var(--u)));align-items:start}
 @media (max-width:860px){.contact-grid{grid-template-columns:1fr}.contact-io .pinout{max-width:none}.rules{margin-top:calc(84*var(--u))}.contact-copy{order:1}.contact-io{order:2}.rules{order:3}}
 .contact .lede{margin-top:calc(22*var(--u))}
+/* reference designs: the people whose thinking these notes build on */
+.refs{margin-top:clamp(calc(56*var(--u)),7vw,calc(88*var(--u)));padding-top:calc(20*var(--u));border-top:calc(1*var(--u)) solid var(--rule)}
+.refs-k{margin:0 0 calc(12*var(--u));font-family:var(--label);font-weight:700;font-size:calc(15*var(--u));letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.refs-k span{margin-left:calc(12*var(--u));letter-spacing:.04em;text-transform:none;font-weight:600;color:var(--faint)}
+.refs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:calc(10*var(--u)) calc(30*var(--u))}
+.refs li{white-space:nowrap}
+.refs b{font-family:var(--label);font-weight:700;font-size:calc(19*var(--u));color:var(--paper)}
+.refs i{margin-left:calc(7*var(--u));font-family:var(--serif);font-size:calc(16*var(--u));color:var(--faint)}
+@media (max-width:560px){.refs-k span{display:block;margin:calc(4*var(--u)) 0 0}.refs ul{display:grid;gap:calc(9*var(--u))}.refs li{white-space:normal}}
 .send-h{line-height:.98}
 .send-h .nw{white-space:nowrap}
 @media (max-width:299px){.send-h .nw{white-space:normal}}
@@ -5778,6 +5787,21 @@ html.paused .xk-ants,html.paused .xk-blink,html.paused .xk-spin{animation:none}
           <div class="pinout" id="contactLinks"></div>
           <p class="mail-note" id="mailNote" hidden></p>
         </div>
+      </div>
+      <div class="refs">
+        <p class="refs-k" id="refs-h">Reference designs<span>the people whose thinking I build on</span></p>
+        <ul aria-labelledby="refs-h">
+          <li><b>Leopold Aschenbrenner</b><i>Situational Awareness</i></li>
+          <li><b>Chris Miller</b><i>Chip War</i></li>
+          <li><b>Marc Andreessen</b><i>a16z</i></li>
+          <li><b>Aswath Damodaran</b><i>NYU Stern</i></li>
+          <li><b>Jack Altman</b><i>Uncapped</i></li>
+          <li><b>Richard Coffin</b><i>The Plain Bagel</i></li>
+          <li><b>Anthony Cheung &amp; Piers Curran</b><i>Market Maker</i></li>
+          <li><b>Matt Huang</b><i>YouTube</i></li>
+          <li><b>Ben Chon</b><i>Rareliquid</i></li>
+          <li><b>Leo Kui</b><i>YouTube</i></li>
+        </ul>
       </div>
     </div>
   </section>

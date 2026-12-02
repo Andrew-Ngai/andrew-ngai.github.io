@@ -130,9 +130,16 @@ button{font:inherit;color:inherit}
 .cx-th:hover{text-decoration:underline}
 .cx-soon{margin:14px 0 0;padding:9px 12px 10px;border:1px dashed rgba(141,232,223,.55);border-radius:4px;font-family:var(--label);font-size:14.5px;line-height:1.35;color:var(--dim)}
 .cx-soon b{display:block;font-weight:800;font-size:15px;color:var(--teal-hi)}
-.cx-drawn{margin:14px 0 0;padding-left:10px;border-left:2px solid var(--rule);font-size:14px;line-height:1.4;font-style:italic;color:var(--faint)}
-.cx-src{margin:14px 0 0;font-family:var(--label);font-size:13.5px;line-height:1.45;color:var(--faint)}
-.cx-src a{color:var(--dim);text-decoration-color:var(--rule)}
+.cx-sure{--s:var(--teal);margin:14px 0 0}
+.cx-sure[data-s=specs]{--s:#8fb7e8}.cx-sure[data-s=inferred]{--s:var(--coral)}.cx-sure[data-s=outline]{--s:var(--dim)}
+.cx-sure p{margin:0;font-size:14px;line-height:1.42;color:var(--faint)}
+.cx-sure b{display:inline-flex;align-items:center;gap:7px;margin-right:4px;font-family:var(--label);font-weight:800;font-size:14.5px;letter-spacing:.01em;color:var(--paper)}
+.cx-sure b i{width:9px;height:9px;border-radius:50%;background:var(--s)}
+.cx-sure[data-s=outline] b i{background:none;border:1.5px dashed var(--s)}
+.cx-sure[data-s=inferred] b i{background:none;border:2px solid var(--s)}
+.cx-sure[data-s=specs] b i{background:linear-gradient(90deg,var(--s) 50%,transparent 50%);border:1.5px solid var(--s)}
+.cx-jump{display:inline-block;margin-top:7px;font-family:var(--label);font-weight:700;font-size:13.5px;color:var(--teal);text-decoration:none}
+.cx-jump:hover{color:var(--teal-hi)}
 
 /* the dock: pull-apart control and the three families */
 .cx-dock{position:absolute;z-index:5;left:var(--gutter);right:calc(min(388px,31vw) + var(--gutter) * 2);bottom:16px;display:grid;gap:8px;padding:10px 12px 11px;border:1px solid var(--edge);border-radius:4px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
@@ -175,6 +182,28 @@ button{font:inherit;color:inherit}
 /* the notes under the stage */
 .wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gutter)}
 .notes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);padding-block:clamp(56px,7vw,104px) 8px}
+.cite{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);margin-top:clamp(48px,6vw,88px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--rule);scroll-margin-top:calc(var(--navh) + 16px)}
+.cite h2{margin:0 0 14px;font-family:var(--display);font-weight:800;font-size:clamp(36px,3.6vw,54px);line-height:.92}
+.cite h3{margin:0 0 10px;font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.cite > div > p:not(.kicker){margin:0 0 14px;color:var(--dim);font-size:clamp(16px,1.15vw,18px);max-width:38rem}
+.cx-sure.big{padding:14px 16px 15px;border:1px solid var(--rule);border-left:3px solid var(--s);border-radius:3px;background:var(--ink-2);max-width:38rem}
+.cx-sure.big p{font-size:15.5px}.cx-sure.big b{font-size:16px}
+.cx-how{margin-top:8px!important;padding-top:8px;border-top:1px solid rgba(34,64,92,.6);font-style:italic}
+.src{list-style:none;margin:0;padding:0;font-family:var(--label);font-size:15.5px;line-height:1.38}
+.src li{border-bottom:1px solid rgba(34,64,92,.6)}
+.src a{color:var(--paper);text-decoration-color:var(--rule);text-underline-offset:3px}
+.src a:hover{text-decoration-color:var(--teal)}
+.src li span{display:block;margin-top:2px;color:var(--faint);font-weight:600;font-size:13.5px}
+.cx-gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 28px;margin-top:22px}
+.cx-g h4{margin:14px 0 2px;font-family:var(--label);font-weight:800;font-size:15px;color:var(--paper)}
+.cx-g .src li{padding:7px 0}.cx-g .src a{font-weight:600}
+.cx-gap{margin-top:16px!important;font-size:15px!important;font-style:italic;color:var(--faint)!important}
+.cx-index .cx-sure{padding:14px 0;border-bottom:1px solid rgba(34,64,92,.6)}
+.cx-index .cx-sure small{font-family:var(--label);font-weight:700;font-size:13px;color:var(--faint)}
+.cx-def{margin-top:4px!important;font-size:14px!important}
+.cx-idx{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px!important;font-family:var(--label);font-size:14.5px}
+.cx-idx a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(34,64,92,.9)}
+.cx-idx a:hover{color:var(--paper);border-color:var(--s)}
 .notes h2{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40px,4.4vw,64px);line-height:.92;letter-spacing:-.005em}
 .notes h3{margin:32px 0 10px;font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
 .notes p{margin:0 0 14px;color:var(--dim);font-size:clamp(17px,1.25vw,19px);max-width:38rem}
@@ -202,7 +231,7 @@ button{font:inherit;color:inherit}
   .shade{background:linear-gradient(180deg,rgba(4,10,19,.9) 0,rgba(4,10,19,.3) 22%,rgba(4,10,19,0) 38%),linear-gradient(0deg,rgba(4,10,19,.7) 0,rgba(4,10,19,0) 18%)}
   .cx-dock{position:relative;left:auto;right:auto;bottom:auto;margin:10px var(--gutter) 0}
   .cx-spec{position:relative;top:auto;right:auto;bottom:auto;width:auto;margin:10px var(--gutter) 0;overflow:visible}
-  .notes{grid-template-columns:1fr}
+  .notes,.cite{grid-template-columns:1fr}
 }
 @media (max-width:480px){.views a{padding:5px 10px 6px;font-size:13px}.cx-ex span.l{display:none}}
 @media (max-width:330px){.views svg{display:none}.views a{padding:5px 8px 6px;font-size:12.5px}}
@@ -283,8 +312,18 @@ button{font:inherit;color:inherit}
       <div class="ask" style="margin-top:30px;padding:20px 22px;border:1px solid var(--rule);border-radius:3px;background:var(--ink-2)"><p style="margin:0 0 14px">If you’ve held one of these and I’ve drawn it wrong, tell me.</p><a class="btn" style="display:inline-flex;font-family:var(--label);font-weight:700;font-size:18px;padding:10px 18px 11px;border:1.5px solid var(--teal);border-radius:3px;background:var(--teal);color:var(--ink);text-decoration:none" href="../../#contact">Tell me I’m wrong</a></div>
     </div>
   </section>
+  <section class="cite" id="sources" aria-label="Sources for this chip">
+    <div id="cite" aria-live="polite"></div>
+    <div class="cx-index">
+      <h3>Where the sources come from</h3>
+      <p>I start with what the maker published: spec sheets, white papers, and the talks engineers give at Hot Chips and ISCA. Then teardowns and die-shot analysis, which show what’s really inside. Then trade press that held the chip or photographed it. Reports from unnamed sources come last, only when nothing official exists, and the caption says “reportedly” when that’s all there is.</p>
+      <p>Each source is filed under the part of the drawing it backs: the layout, the memory, the silicon, the power and scale, or the story in the caption.</p>
+      <h3>How sure is each drawing</h3>
+      <div id="sureIdx"></div>
+    </div>
+  </section>
   <footer class="foot">
-    <span>© 2026 Andrew Ngai. Specs are the makers’ own where they publish them; sources are in each chip’s panel. Not investment advice.</span>
+    <span>© 2026 Andrew Ngai. Specs are the makers’ own where they publish them; every chip’s sources are listed above, with how sure its drawing is. Not investment advice.</span>
     <span><a href="../">Tokens → turbines</a> · <a href="../../">Back to the theses</a></span>
   </footer>
 </main>

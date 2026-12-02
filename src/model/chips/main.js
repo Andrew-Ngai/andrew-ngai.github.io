@@ -14,6 +14,8 @@ import { UnrealBloomPass } from "three-addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three-addons/postprocessing/OutputPass.js";
 import { CHIPS, SHELVES, SECTIONS, SRC, byId } from "./data.js";
 import { buildView } from "./build.js";
+import { CITE, SURE, PARTS, MORE } from "./cite.js";
+const ALLSRC = { ...SRC, ...MORE };
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -287,8 +289,7 @@ function renderSpec() {
     ${facts.length ? `<p class="cx-facts">${facts.map(esc).join(" · ")}</p>` : ""}
     <h3 class="cx-h">What you’re looking at <span>top to bottom</span></h3>
     <ol class="cx-layers">${rows}</ol>
-    ${c.drawn ? `<p class="cx-drawn">${esc(c.drawn)}</p>` : ""}
-    <p class="cx-src">Sources: ${c.src.map(k => SRC[k]).filter(Boolean).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("; ")}</p>`;
+    ${sureLine(c)}`;
   $$(".cx-ladder button").forEach(b => b.addEventListener("click", () => show(c.id, b.dataset.l)));
   $$(".cx-layer").forEach(r => {
     r.addEventListener("pointerenter", () => setFocus(r.dataset.k));
@@ -296,6 +297,53 @@ function renderSpec() {
     $("button", r).addEventListener("click", () => { S.pin = S.pin === r.dataset.k ? null : r.dataset.k; setFocus(S.pin); if (S.e < .5) setTarget(1); });
   });
   $("#spec").scrollTop = 0;
+  renderCite(c);
+}
+
+/* ================================================================ how sure each drawing is, and where it comes from */
+const cite = c => CITE[c.id] || { sure: "inferred", src: (c.src || []).map(k => [k, "t"]) };
+// one line in the panel: the grade, the note on how it was drawn, and a jump to the sources
+function sureLine(c) {
+  const ci = cite(c), g = SURE[ci.sure];
+  return `<div class="cx-sure" data-s="${ci.sure}"><p><b><i aria-hidden="true"></i>${g.n}</b>${c.drawn ? ` ${esc(c.drawn)}` : ""}</p>
+    <a href="#sources" class="cx-jump">${ci.src.length} ${ci.src.length === 1 ? "source" : "sources"}, and what each one backs ↓</a></div>`;
+}
+// the section below the model: this chip's sources, grouped by the part of the drawing each one backs
+function renderCite(c) {
+  const el = $("#cite"); if (!el) return;
+  const ci = cite(c), g = SURE[ci.sure];
+  // a source sits under every part it backs, so each part of the drawing can be checked on its own
+  const groups = PARTS.map(([k, n]) => {
+    const items = ci.src.filter(([, p]) => p.includes(k)).map(([key]) => {
+      const s = ALLSRC[key]; if (!s) return "";
+      return `<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`;
+    }).join("");
+    return items ? `<div class="cx-g"><h4>${n}</h4><ul class="src">${items}</ul></div>` : "";
+  }).join("");
+  // say plainly what nothing public covers
+  const has = k => ci.src.some(([, p]) => p.includes(k)), N = c.num || {};
+  const gaps = [!has("l") && "Nothing public shows how the package is laid out, so it’s drawn generic.",
+    !has("m") && !N.mem && "The memory isn’t disclosed.", !has("s") && !N.tr && !N.node && "Neither the transistor count nor the process is disclosed.",
+    !has("p") && !N.pw && !N.one && "Power and scale aren’t disclosed."].filter(Boolean);
+  el.innerHTML = `
+    <p class="kicker">Sources</p>
+    <h2>${esc(c.name)}</h2>
+    <div class="cx-sure big" data-s="${ci.sure}"><p><b><i aria-hidden="true"></i>${g.n}</b> ${esc(g.d)}</p>${c.drawn ? `<p class="cx-how">${esc(c.drawn)}</p>` : ""}</div>
+    <div class="cx-gs">${groups}</div>
+    ${gaps.length ? `<p class="cx-gap">${gaps.join(" ")}</p>` : ""}`;
+}
+// every chip, by how sure its drawing is
+function buildIndex() {
+  const el = $("#sureIdx"); if (!el) return;
+  el.innerHTML = Object.entries(SURE).map(([k, g]) => {
+    const list = ORDER.filter(c => cite(c).sure === k);
+    return `<div class="cx-sure" data-s="${k}"><p><b><i aria-hidden="true"></i>${g.n}</b> <small>${list.length}</small></p><p class="cx-def">${esc(g.d)}</p>
+      <p class="cx-idx">${list.map(c => `<a href="#${c.id}" data-id="${c.id}">${esc(c.name)}</a>`).join("")}</p></div>`;
+  }).join("");
+  el.addEventListener("click", e => {
+    const a = e.target.closest("a[data-id]"); if (!a) return;
+    e.preventDefault(); show(a.dataset.id); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
 }
 
 /* ================================================================ the rail: a strip of sections by shelf, then the chosen section's chips */
@@ -380,6 +428,9 @@ controls && controls.addEventListener("start", () => { S.idle = 0; cam.from = nu
 
 /* ================================================================ boot */
 buildRail();
+buildIndex();
+// the jump to the sources scrolls without touching the address, which holds the chip
+$("#spec").addEventListener("click", e => { if (!e.target.closest(".cx-jump")) return; e.preventDefault(); $("#sources").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); });
 resize();
 const h = location.hash.slice(1).split("-"), start = byId(h[0]) && !byId(h[0]).hidden ? h[0] : "h100";
 show(start, ["rack", "super", "gpu"].includes(h[1]) ? h[1] : null);

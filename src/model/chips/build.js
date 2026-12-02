@@ -233,6 +233,16 @@ export function pkg(chip, opt = {}) {
     const per = 3;
     for (const [cx] of dies) for (let e = -1; e <= 1; e += 2) for (let i = 0; i < per; i++)
       hbm.push([cx - (per - 1) * (hw + gap) / 2 + i * (hw + gap) + Math.sign(cx) * 2, e * (dd / 2 + gap + hd / 2)]);
+  } else if (lay === "hub") {
+    // one compute die in the middle; a memory die on each side of each half feeds its own stacks; I/O dies above and below
+    dies.push([0, 0, dw, dd]);
+    const [mw, md] = G.memDie || [7, 12], per = H.n / 4;
+    for (let s = -1; s <= 1; s += 2) for (let j = -1; j <= 1; j += 2) {
+      const mz = j * (hd + gap);
+      small.push([s * (dw / 2 + gap + mw / 2), mz, mw, md, "io", "memory"]);
+      for (let i = 0; i < per; i++) hbm.push([s * (dw / 2 + gap + mw + gap + hw / 2), mz + (i - (per - 1) / 2) * (hd + gap)]);
+    }
+    for (let j = -1; j <= 1; j += 2) small.push([0, j * (dd / 2 + gap + 4), 14, 8, "io", "I/O"]);
   }
   if (G.extra) G.extra.forEach(([nm, w, d, x, z]) => small.push([x, z, w, d, "io", nm]));
   // bounding box of everything on the interposer
