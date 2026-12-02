@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chips, exploded · Andrew Ngai</title>
-<meta name="description" content="Every AI chip in the theses, pulled apart in 3D: NVIDIA from T4 to Vera Rubin, Google’s TPUs from v1 to 8i, and the custom chips from Trainium to Cerebras’s wafer.">
+<meta name="description" content="Every AI chip, pulled apart in 3D: NVIDIA, AMD, Intel and Qualcomm; Google’s TPUs, AWS Trainium, Microsoft Maia and Meta MTIA; OpenAI and Tesla; Cerebras and the inference startups; Huawei, China’s clouds and GPU makers; and Korea.">
 <meta name="theme-color" content="#07101d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Every AI chip, pulled apart">
-<meta property="og:description" content="Lift the lid on 26 AI chips, layer by layer: dies, memory stacks, interposers and racks.">
+<meta property="og:description" content="Lift the lid on 92 AI chips from every shelf of the industry, layer by layer: dies, memory stacks, interposers and racks.">
 <meta property="og:url" content="https://andrew-ngai.github.io/model/chips/">
 <meta property="og:image" content="https://andrew-ngai.github.io/model/chips/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -93,7 +93,7 @@ button{font:inherit;color:inherit}
 .cl.flip::before{left:auto;right:-18px}
 .cl.ref{background:none;border-color:transparent}.cl.ref::before,.cl.ref::after{display:none}.cl.ref b{font-size:12.5px;font-weight:700;color:var(--dim)}
 .cl.flip::after{left:auto;right:-21px}
-@media (max-width:1100px){.cl span{display:none}}
+@media (max-width:1100px),(max-height:820px) and (min-width:861px){.cl span{display:none}}
 @media (max-width:700px){.cl{padding:2px 7px 3px}.cl b{font-size:12.5px}}
 
 /* the spec panel */
@@ -128,6 +128,8 @@ button{font:inherit;color:inherit}
 .cx-th{display:inline-block;margin-top:4px;font-family:var(--label);font-weight:600;font-size:13.5px;color:var(--teal);text-decoration:none}
 .cx-th::before{content:"Thesis → ";color:var(--faint)}
 .cx-th:hover{text-decoration:underline}
+.cx-soon{margin:14px 0 0;padding:9px 12px 10px;border:1px dashed rgba(141,232,223,.55);border-radius:4px;font-family:var(--label);font-size:14.5px;line-height:1.35;color:var(--dim)}
+.cx-soon b{display:block;font-weight:800;font-size:15px;color:var(--teal-hi)}
 .cx-drawn{margin:14px 0 0;padding-left:10px;border-left:2px solid var(--rule);font-size:14px;line-height:1.4;font-style:italic;color:var(--faint)}
 .cx-src{margin:14px 0 0;font-family:var(--label);font-size:13.5px;line-height:1.45;color:var(--faint)}
 .cx-src a{color:var(--dim);text-decoration-color:var(--rule)}
@@ -140,7 +142,16 @@ button{font:inherit;color:inherit}
 .cx-btn:hover{background:var(--teal);color:var(--ink)}
 .cx-step{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--edge);border-radius:3px;background:none;font-size:18px;color:var(--paper);cursor:pointer}
 .cx-step:hover{border-color:var(--teal)}
-.cx-rail{display:grid;gap:5px}
+.cx-rail{display:grid;gap:7px;min-width:0}
+.cx-secs{display:flex;align-items:center;gap:3px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:1px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 28px),transparent)}
+.cx-secs::-webkit-scrollbar{display:none}
+.cx-shelf{flex:none;margin:0 2px 0 10px;padding-left:10px;border-left:1px solid var(--rule);font-family:var(--label);font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.cx-shelf:first-child{margin-left:0;padding-left:0;border-left:0}
+.cx-sec{flex:none;display:inline-flex;align-items:baseline;gap:5px;padding:4px 9px 5px;border:0;border-radius:3px;background:none;font-family:var(--label);font-weight:800;font-size:14.5px;color:var(--dim);white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.cx-sec small{font-weight:600;font-size:11.5px;color:var(--faint)}
+.cx-sec:hover{color:var(--paper)}
+.cx-sec[aria-pressed="true"]{background:rgba(63,214,200,.16);color:var(--teal-hi);box-shadow:inset 0 0 0 1px rgba(63,214,200,.55)}
+.cx-sec[aria-pressed="true"] small{color:var(--teal)}
 .cx-lane{display:grid;grid-template-columns:150px minmax(0,1fr);min-width:0;align-items:center;gap:10px}
 .cx-lk{margin:0;display:grid;font-family:var(--label);line-height:1.15}
 .cx-lk b{font-weight:800;font-size:14px;color:var(--paper)}
@@ -153,6 +164,10 @@ button{font:inherit;color:inherit}
 .cx-pill:hover{border-color:var(--teal)}
 .cx-pill[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}
 .cx-pill[aria-pressed="true"] b,.cx-pill[aria-pressed="true"] small{color:var(--ink)}
+.cx-pill.ghost{border-style:dashed;background:none}
+.cx-pill.ghost b{color:var(--dim)}
+.cx-pill.ghost[aria-pressed="true"]{background:rgba(63,214,200,.14);border-color:var(--teal-hi)}
+.cx-pill.ghost[aria-pressed="true"] b{color:var(--teal-hi)}.cx-pill.ghost[aria-pressed="true"] small{color:var(--teal)}
 .cx-coach{position:absolute;z-index:3;left:var(--gutter);bottom:calc(16px + var(--dockh,150px) + 10px);margin:0;padding:0;display:flex;gap:6px;list-style:none;font-family:var(--label);font-weight:700;font-size:13px;color:var(--dim);pointer-events:none}
 .cx-coach li{padding:5px 10px 6px;border:1px solid rgba(52,92,128,.45);border-radius:999px;background:rgba(7,16,29,.55)}
 .cx-coach kbd{font:inherit;padding:0 4px;border:1px solid var(--edge);border-radius:3px;margin-right:2px}
@@ -174,7 +189,8 @@ button{font:inherit;color:inherit}
   .cx-spec{width:min(340px,38vw)}
   .cx-dock{right:calc(min(340px,38vw) + var(--gutter) * 2)}
   .cx-lane{grid-template-columns:minmax(0,1fr)}
-  .cx-lk span{display:none}
+  .cx-lk b{display:none}
+  .cx-lk span{font-size:13px;color:var(--dim)}
   .cx-coach{display:none}
 }
 @media (max-width:860px){
@@ -226,7 +242,7 @@ button{font:inherit;color:inherit}
       </nav>
       <p class="kicker">The model <span>· chips, exploded</span></p>
       <h1>Every AI chip, pulled apart.</h1>
-      <p class="lede">Lift the lid on 26 chips, from the T4 to Vera Rubin, every TPU and the custom chips chasing them. Tap a layer to see what it does.</p>
+      <p class="lede">Lift the lid on 92 chips, from the P100 to ones still being designed, drawn in outline. Tap a layer to see what it does.</p>
     </div>
     <ul class="cx-coach" aria-hidden="true"><li>Drag to turn</li><li>Scroll to zoom</li><li><kbd>←</kbd><kbd>→</kbd>next chip</li><li><kbd>E</kbd>pull apart</li></ul>
   </div>
@@ -237,7 +253,7 @@ button{font:inherit;color:inherit}
       <span class="l">Together</span><input type="range" id="ex" min="0" max="100" value="100" aria-label="How far apart"><span class="l">Apart</span>
       <button type="button" class="cx-step" id="nextChip" aria-label="Next chip">›</button>
     </div>
-    <div class="cx-rail" id="rail" role="group" aria-label="Chips by family"></div>
+    <div class="cx-rail" id="rail" role="group" aria-label="Chips by section"></div>
   </div>
   <aside class="cx-spec" id="spec" aria-live="polite" aria-label="About this chip"></aside>
 </div>
@@ -247,6 +263,7 @@ button{font:inherit;color:inherit}
       <p class="kicker">How to read it</p>
       <h2>The name is marketing. The layers are the chip.</h2>
       <p>Every modern AI chip is a stack. At the bottom, solder balls join it to a board. Above them, a substrate fans the wiring out. On top of that, a slab of silicon called an interposer packs compute and memory a few millimetres apart, because <b>moving data costs more energy than the math</b>. Then the compute dies, the memory stacks beside them, and a lid or cold plate to carry the heat away.</p>
+      <p>The chips are grouped by who sells them, or who they were built for: NVIDIA, AMD, Intel and Qualcomm sell to anyone; Google, AWS, Microsoft and Meta build for themselves; OpenAI and Tesla are buyers turning into builders; then the specialists, China and Korea.</p>
       <p>Pull a chip apart and the generations stop looking alike. The H100 and H200 are the same die with different memory. Blackwell stitched two dies together because one had hit the biggest size a lithography tool can print. Groq and Cerebras skip stacked memory altogether and keep everything in SRAM on the chip.</p>
       <p>The three numbers in the panel are the ones from <a href="../../#chipnames">Every GPU name is a scientist and a year</a>: how much memory a chip has, how fast it can read it, and how many chips act as one machine. They compare cleanly across makers. Compute claims don’t, because each maker quotes a different number format.</p>
       <h3>What’s drawn to scale</h3>
@@ -261,6 +278,7 @@ button{font:inherit;color:inherit}
         <li><i style="--c:#2a6b58"></i><span><b>Substrate and board.</b> Where fine wiring becomes board-sized.</span></li>
         <li><i style="--c:#f4977a"></i><span><b>CPUs.</b> Grace and Vera, which feed the GPUs.</span></li>
         <li><i style="--c:#c58a5c"></i><span><b>Lids and cold plates.</b> Where the heat goes.</span></li>
+        <li><i style="background:none;border:1.5px dashed #8de8df;box-shadow:none"></i><span><b>Dashed outlines.</b> Chips that are announced but not shipping yet, drawn from what’s been said so far.</span></li>
       </ul>
       <div class="ask" style="margin-top:30px;padding:20px 22px;border:1px solid var(--rule);border-radius:3px;background:var(--ink-2)"><p style="margin:0 0 14px">If you’ve held one of these and I’ve drawn it wrong, tell me.</p><a class="btn" style="display:inline-flex;font-family:var(--label);font-weight:700;font-size:18px;padding:10px 18px 11px;border:1.5px solid var(--teal);border-radius:3px;background:var(--teal);color:var(--ink);text-decoration:none" href="../../#contact">Tell me I’m wrong</a></div>
     </div>

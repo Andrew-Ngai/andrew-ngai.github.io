@@ -149,6 +149,10 @@ function layer(key, title, detail, link, off, extra = {}) {
   return { key, title, detail, link: link ? THESIS[link] : null, group: g, off: off.clone ? off : new Vector3(...off), ...extra };
 }
 const fmt = n => n.toLocaleString("en-US");
+// what a die looks like, and which thesis it leads back to
+const KIND = c => c.geo.kind || (c.geo.sramDie ? "sram" : { nv: "gpu", amd: "gpu", tpu: "tpu" }[c.fam] || "asic");
+const DIELINK = c => c.geo.dieLink || (c.fam === "nv" ? "names" : c.fam === "amd" ? "cuda" : "asic");
+const WORD = c => c.geo.word || ({ nv: "GPU", amd: "GPU" }[c.fam] || "chip");
 const trs = n => n >= 1000 ? `${fmt(n / 1000)} trillion` : `${fmt(n)} billion`;
 
 /* ---------------------------------------------------------------- an HBM stack: a base die and its DRAM layers, which fan out when pulled apart */
@@ -167,7 +171,7 @@ function hbmStack(spec, x, z, spare) {
     const top = i === n - 1;
     const mat = top ? std({ color: 0xffffff, map: hbmTop(spec.gen), roughness: .4, metalness: .3 }) : M.hbmL(i);
     const m = new Mesh(new BoxGeometry(w, t, d), top ? [M.hbmL(i), M.hbmL(i), mat, M.hbmL(i), M.hbmL(i), M.hbmL(i)] : mat);
-    m.userData.y0 = .32 + t * i + t / 2; m.userData.i = i + 1;
+    m.userData.y0 = .32 + t * i + t / 2; m.userData.i = i + 1; m.userData.thin = !top && i > 0;
     m.position.y = m.userData.y0;
     g.add(m); layers.push(m);
   }
@@ -190,9 +194,11 @@ export function pkg(chip, opt = {}) {
         hbm.push([s * (dw / 2 + gap + hw / 2), -span / 2 + hd / 2 + i * (hd + gap)]);
     }
   } else if (lay === "dual") {
-    for (let s = -1; s <= 1; s += 2) dies.push([s * (dw / 2 + .5), 0, dw, dd]);
+    // two or more dies in a row, memory above and below each one
+    const nd = G.nd || 2;
+    for (let i = 0; i < nd; i++) dies.push([(i - (nd - 1) / 2) * (dw + 1), 0, dw, dd]);
     if (H) {
-      const per = H.n / 4; // per die, per edge
+      const per = H.n / (2 * nd); // per die, per edge
       for (const [cx] of dies) for (let e = -1; e <= 1; e += 2) for (let i = 0; i < per; i++)
         hbm.push([cx - (per - 1) * (hw + gap) / 2 + i * (hw + gap), e * (dd / 2 + gap + hd / 2)]);
     }
@@ -208,13 +214,27 @@ export function pkg(chip, opt = {}) {
   } else if (lay === "ascend") {
     for (let s = -1; s <= 1; s += 2) dies.push([s * (dw / 2 + .6), 0, dw, dd]);
     for (let s = -1; s <= 1; s += 2) small.push([s * (dw / 2 + .6), dd / 2 + 5.5, 12, 8, "io", "I/O die"]);
-    for (const [cx] of dies) hbm.push([cx + Math.sign(cx) * (dw / 2 + gap + hw / 2), -dd / 4]), hbm.push([cx + Math.sign(cx) * (dw / 2 + gap + hw / 2), dd / 4 + 2]);
+    const per = H.n / 2, span = per * hd + (per - 1) * gap;
+    for (const [cx] of dies) for (let i = 0; i < per; i++) hbm.push([cx + Math.sign(cx) * (dw / 2 + gap + hw / 2), -span / 2 + hd / 2 + i * (hd + gap) + 1]);
+  } else if (lay === "grid") {
+    // compute chiplets in a grid, memory down the left and right
+    const [gc, gr] = G.grid;
+    for (let i = 0; i < gc; i++) for (let j = 0; j < gr; j++) dies.push([(i - (gc - 1) / 2) * (dw + .8), (j - (gr - 1) / 2) * (dd + .8), dw, dd]);
+    const bw = gc * dw + (gc - 1) * .8, per = H.n / 2, span = per * hd + (per - 1) * gap;
+    for (let s = -1; s <= 1; s += 2) for (let i = 0; i < per; i++) hbm.push([s * (bw / 2 + gap + hw / 2), -span / 2 + hd / 2 + i * (hd + gap)]);
+  } else if (lay === "amd3d") {
+    // I/O base dies in a grid, compute chiplets bonded on top, memory down the left and right
+    const [bc, br] = G.base;
+    for (let i = 0; i < bc; i++) for (let j = 0; j < br; j++) dies.push([(i - (bc - 1) / 2) * (dw + .6), (j - (br - 1) / 2) * (dd + .6), dw, dd]);
+    const bw = bc * dw + (bc - 1) * .6, per = H ? H.n / 2 : 0, span = per * hd + (per - 1) * gap;
+    for (let s = -1; s <= 1; s += 2) for (let i = 0; i < per; i++) hbm.push([s * (bw / 2 + gap + hw / 2), -span / 2 + hd / 2 + i * (hd + gap)]);
   } else if (lay === "mi455") {
     for (let s = -1; s <= 1; s += 2) dies.push([s * (dw / 2 + .6), 0, dw, dd]);
     const per = 3;
     for (const [cx] of dies) for (let e = -1; e <= 1; e += 2) for (let i = 0; i < per; i++)
       hbm.push([cx - (per - 1) * (hw + gap) / 2 + i * (hw + gap) + Math.sign(cx) * 2, e * (dd / 2 + gap + hd / 2)]);
   }
+  if (G.extra) G.extra.forEach(([nm, w, d, x, z]) => small.push([x, z, w, d, "io", nm]));
   // bounding box of everything on the interposer
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
   const grow = (x, z, w, d) => { x0 = Math.min(x0, x - w / 2); x1 = Math.max(x1, x + w / 2); z0 = Math.min(z0, z - d / 2); z1 = Math.max(z1, z + d / 2); };
@@ -243,14 +263,15 @@ export function pkg(chip, opt = {}) {
     const txt = {
       "CoWoS-S": "CoWoS-S: one slab of silicon wiring, so memory sits millimetres from the compute",
       "CoWoS-L": "CoWoS-L: silicon bridges in an organic layer, so the package can outgrow one slab of silicon",
-      "CoWoS": "TSMC CoWoS: silicon wiring that puts memory millimetres from the compute"
+      "CoWoS": "TSMC CoWoS: silicon wiring that puts memory millimetres from the compute",
+      "EFB bridges": "Elevated fan-out bridges: small slivers of silicon link each die to its memory, instead of one big interposer"
     }[G.inter] || "A silicon interposer: wiring far finer than any circuit board, linking dies to memory";
-    const Li = layer("inter", G.inter.startsWith("CoWoS") ? `Interposer · ${G.inter}` : "Interposer", txt, "backend", [0, 6 * k, 0]);
+    const Li = layer("inter", G.inter.startsWith("CoWoS") ? `Interposer · ${G.inter}` : G.inter === "EFB bridges" ? "Silicon bridges · EFB" : "Interposer", txt, "backend", [0, 6 * k, 0]);
     Li.group.add(box(iw, .7, id, M.inter(), 0, y, 0)); L.push(Li);
     y += .7;
   }
   // compute dies
-  const kind = G.sramDie ? "sram" : chip.fam === "nv" ? "gpu" : chip.fam === "tpu" ? "tpu" : "asic";
+  const kind = KIND(chip), stacked = lay === "mi455" || lay === "amd3d";
   const nd = dies.length;
   const dieDetail = (() => {
     const bits = [];
@@ -260,22 +281,24 @@ export function pkg(chip, opt = {}) {
     if (G.sramDie) bits.push(`about 500 MB of SRAM, no HBM`);
     return bits.join(" · ") || "Design details not published";
   })();
-  const dieTitle = lay === "mi455" ? "Base dies ×2 (3 nm)" : nd > 1 ? `${G.dieName} ×${nd}${G.link ? ` · joined by ${G.link}` : ""}` : `${G.dieName} die`;
-  const Ld = layer("die", dieTitle, lay === "mi455" ? "Cache and fabric dies that carry the memory controllers" : dieDetail, chip.fam === "nv" ? "names" : "asic", [0, 13 * k, 0]);
-  dies.forEach(([x, z, w, d]) => { const [sx, sz] = shift(x, z); const m = dieMesh(w, d, .9, lay === "mi455" ? "base" : kind, lay === "mi455" ? "base die" : G.dieName); m.position.x = sx; m.position.z = sz; m.position.y += y; Ld.group.add(m); });
+  const T = G.top || { name: "Compute chiplets", node: null, per: [2, 2], tag: "XCD" };
+  const dieTitle = stacked ? `${G.baseName || "Base dies"} ×${nd}${G.baseNode ? ` (${G.baseNode})` : ""}` : nd > 1 ? `${G.dieName} ×${nd}${G.link ? ` · joined by ${G.link}` : ""}` : /(die|chiplet)$/i.test(G.dieName) ? G.dieName : `${G.dieName} die`;
+  const Ld = layer("die", dieTitle, stacked ? (G.baseDetail || "Cache and fabric dies that carry the memory controllers") : dieDetail, DIELINK(chip), [0, 13 * k, 0]);
+  dies.forEach(([x, z, w, d]) => { const [sx, sz] = shift(x, z); const m = dieMesh(w, d, .9, stacked ? "base" : kind, stacked ? (G.baseTag || "base die") : G.dieName); m.position.x = sx; m.position.z = sz; m.position.y += y; Ld.group.add(m); });
   L.push(Ld);
   // 3D-stacked compute chiplets (AMD)
-  if (lay === "mi455") {
-    const Lc = layer("stack", "Compute chiplets (2 nm), bonded on top", `${trs(chip.num.tr)} transistors in all · stacked with hybrid bonding`, "heat", [0, 21 * k, 0]);
-    dies.forEach(([x, z, w, d]) => { for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const [sx, sz] = shift(x + (i - .5) * (w / 2), z + (j - .5) * (d / 2)); const m = dieMesh(w / 2 - 1, d / 2 - 1, .7, "gpu", "XCD"); m.position.x = sx; m.position.z = sz; m.position.y += y + .9; Lc.group.add(m); } });
+  if (stacked) {
+    const [pc, pr] = T.per, n3 = nd * pc * pr;
+    const Lc = layer("stack", `${T.name} ×${n3}${T.node ? ` (${T.node})` : ""}, bonded on top`, chip.num.tr ? `${trs(chip.num.tr)} transistors in all · stacked with hybrid bonding` : "Stacked with hybrid bonding, copper to copper", "heat", [0, 21 * k, 0]);
+    dies.forEach(([x, z, w, d]) => { for (let i = 0; i < pc; i++) for (let j = 0; j < pr; j++) { const [sx, sz] = shift(x + (i - (pc - 1) / 2) * (w / pc), z + (j - (pr - 1) / 2) * (d / pr)); const m = dieMesh(w / pc - 1, d / pr - 1, .7, kind === "asic" ? "asic" : "gpu", T.tag || "XCD"); m.position.x = sx; m.position.z = sz; m.position.y += y + .9; Lc.group.add(m); } });
     L.push(Lc);
   }
   // small chiplets
   if (small.length) {
     const io = small.filter(s => s[2] > .5);
     const blank = io.every(s => s[5] === "blank");
-    const Lx = layer("io", blank ? "Structural dies ×2" : G.io ? "Link chiplets" : `I/O and network chiplets ×${io.length}`,
-      blank ? "Small extra dies that fill out the package" : G.io ? "NVLink 6 to the other 71 GPUs, NVLink-C2C to the CPU" : "The wiring to memory, the network and the other chips",
+    const Lx = layer("io", G.extraTitle || (blank ? `Structural dies ×${io.length}` : G.io ? "Link chiplets" : `I/O and network chiplets ×${io.length}`),
+      G.extraDetail || (blank ? "Small extra dies that fill out the package" : G.io ? "NVLink 6 to the other 71 GPUs, NVLink-C2C to the CPU" : "The wiring to memory, the network and the other chips"),
       null, [0, 13 * k, 0]);
     io.forEach(([x, z, w, d, kd, nm]) => { const [sx, sz] = shift(x, z); const m = dieMesh(w, d, .7, "io", nm); m.position.x = sx; m.position.z = sz; m.position.y += y; Lx.group.add(m); });
     L.push(Lx);
@@ -301,39 +324,90 @@ export function pkg(chip, opt = {}) {
   return { layers: L, size: [sw, sd], k };
 }
 
-/* ---------------------------------------------------------------- a PCIe card: board, memory chips, the GPU, a heatsink */
+/* ---------------------------------------------------------------- a PCIe card or a compute module: board, memory chips, the chip, a heatsink */
 function card(chip) {
   const G = chip.geo, L = [];
-  const [bl, bw] = G.board, k = bl / 170;
-  const Lb = layer("board", G.low ? "Low-profile PCIe card" : "Full-size PCIe card", G.sata ? "Built to slide into a server’s drive bay" : "Plugs into a server’s PCIe slot; no NVLink", null, [0, 0, 0]);
+  const [bl, bw] = G.board, k = bl / 170, mod = G.module;
+  const boardTitle = G.boardTitle || (mod ? "Compute module" : G.low ? "Low-profile PCIe card" : "Full-size PCIe card");
+  const boardDetail = G.boardDetail || (G.sata ? "Built to slide into a server’s drive bay" : mod ? "The board the chip and its memory sit on" : chip.fam === "nv" ? "Plugs into a server’s PCIe slot; no NVLink" : "Plugs into a server’s PCIe slot");
+  const Lb = layer("board", boardTitle, boardDetail, null, [0, 0, 0]);
   Lb.group.add(box(bl, 1.6, bw, M.pcb()));
-  // gold fingers along the slot edge
-  const fingers = new InstancedMesh(new BoxGeometry(1.1, .2, 7), M.gold(), 60), o = new Object3D();
-  for (let i = 0; i < 60; i++) { o.position.set(-bl * .3 + i * 1.6, 1.7, bw / 2 - 3.5); o.updateMatrix(); fingers.setMatrixAt(i, o.matrix); }
-  Lb.group.add(fingers);
-  Lb.group.add(box(2, G.low ? 60 : 100, bw, M.steel(), bl / 2 + 1, -20, 0)); // bracket
-  L.push(Lb);
-  const gx = -bl * .08, gz = -bw * .05;
-  const Lg = layer("die", chip.fam === "tpu" ? `${G.dieName} chip` : `${G.dieName} GPU`, [chip.num.tr && `${trs(chip.num.tr)} transistors`, chip.num.node].filter(Boolean).join(" · ") || "Design details in the paper", chip.fam === "tpu" ? "asic" : "names", [0, 10 * k, 0]);
-  Lg.group.add(rbox(G.die[0] + 16, 1.4, G.die[1] + 16, .5, M.sub(), gx, 1.6, gz));
-  const dm = dieMesh(G.die[0], G.die[1], .9, chip.fam === "tpu" ? "tpu" : "gpu", G.dieName); dm.position.set(gx, dm.position.y + 3, gz); Lg.group.add(dm);
-  L.push(Lg);
-  const Lm = layer("mem", `Memory chips ×${G.mem.n}`, G.mem.label, "memory", [0, 10 * k, 0]);
-  const n = G.mem.n, r = Math.max(G.die[0], G.die[1]) / 2 + 22;
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 + Math.PI / n;
-    Lm.group.add(rbox(14, 1.1, 12, .3, M.dark(), gx + Math.cos(a) * r * 1.3, 1.6, gz + Math.sin(a) * r * .72));
+  const o = new Object3D();
+  if (!mod) {
+    // gold fingers along the slot edge
+    const fingers = new InstancedMesh(new BoxGeometry(1.1, .2, 7), M.gold(), 60);
+    for (let i = 0; i < 60; i++) { o.position.set(-bl * .3 + i * 1.6, 1.7, bw / 2 - 3.5); o.updateMatrix(); fingers.setMatrixAt(i, o.matrix); }
+    Lb.group.add(fingers);
+    Lb.group.add(box(2, G.low ? 60 : 100, bw, M.steel(), bl / 2 + 1, -20, 0)); // bracket
   }
-  L.push(Lm);
-  const Lc = layer("cooler", G.cooler === "shroud" ? "Heatsink and shroud" : "Heatsink", chip.num.pw ? `Passive: the server’s fans push air through it to shed ${chip.num.pw} W` : "Passive: the server’s fans push air through it", "heat", [0, 48 * k, -10 * k], { fade: true });
-  const hl = bl * .86, hw = bw * .86, ny = Math.round(hl / 3.2);
-  Lc.group.add(box(hl, 2, hw, M.alu(), -bl * .04, 10, 0));
-  const fins = new InstancedMesh(new BoxGeometry(.8, G.cooler === "shroud" ? 26 : 16, hw), M.alu(), ny);
-  for (let i = 0; i < ny; i++) { o.position.set(-bl * .04 - hl / 2 + i * 3.2, 12 + (G.cooler === "shroud" ? 13 : 8), 0); o.updateMatrix(); fins.setMatrixAt(i, o.matrix); }
-  Lc.group.add(fins);
-  if (G.cooler === "shroud") Lc.group.add(rbox(hl + 6, 32, hw + 6, 2, M.ghost(C.dim), -bl * .04, 8, 0));
-  L.push(Lc);
+  L.push(Lb);
+  const gx = G.gx ?? -bl * .08, gz = -bw * .05;
+  const word = WORD(chip), kind = KIND(chip);
+  const nd = G.dies || 1;
+  const Lg = layer("die", `${G.dieName} ${word}${nd > 1 ? ` ×${nd}` : ""}`, [chip.num.tr && `${trs(chip.num.tr)} transistors`, chip.num.node, G.sram && `${G.sram >= 1000 ? fmt(G.sram / 1000) + " GB" : G.sram + " MB"} of SRAM on chip`].filter(Boolean).join(" · ") || "Design details not published", DIELINK(chip), [0, 10 * k, 0]);
+  for (let i = 0; i < nd; i++) {
+    const x = gx + (i - (nd - 1) / 2) * (G.die[0] + 24);
+    Lg.group.add(rbox(G.die[0] + 16, 1.4, G.die[1] + 16, .5, M.sub(), x, 1.6, gz));
+    const dm = dieMesh(G.die[0], G.die[1], .9, kind, G.dieName); dm.position.set(x, dm.position.y + 3, gz); Lg.group.add(dm);
+  }
+  L.push(Lg);
+  if (G.mem) {
+    const Lm = layer("mem", `${G.mem.title || "Memory chips"} ×${G.mem.n}`, G.mem.label, "memory", [0, 10 * k, 0]);
+    const n = G.mem.n, [mw, md] = G.mem.size || [14, 12];
+    if (n <= 12 && nd === 1) {
+      const r = Math.max(G.die[0], G.die[1]) / 2 + 22;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + Math.PI / n;
+        Lm.group.add(rbox(mw, 1.1, md, .3, M.dark(), gx + Math.cos(a) * r * 1.3, 1.6, gz + Math.sin(a) * r * .72));
+      }
+    } else {
+      // two rows, above and below the chips
+      const per = Math.ceil(n / 2), step = Math.min(mw + 3, (bl * .9) / per);
+      for (let i = 0; i < n; i++) {
+        const row = i < per ? -1 : 1, j = i < per ? i : i - per, cnt = row < 0 ? per : n - per;
+        Lm.group.add(rbox(Math.min(mw, step - 2), 1.1, md, .3, M.dark(), gx - (cnt - 1) * step / 2 + j * step, 1.6, gz + row * (G.die[1] / 2 + 8 + md / 2 + 4)));
+      }
+    }
+    L.push(Lm);
+  }
+  const hl = bl * .86, hw = bw * .86;
+  if (G.cooler === "plate") {
+    const Lc = layer("cooler", "Cold plate", chip.num.pw ? `Liquid carries ${fmt(chip.num.pw)} W off the chip` : "Liquid carries the heat off the chip", "heat", [0, 40 * k, -10 * k], { fade: true });
+    Lc.group.add(rbox(hl * .7, 6, hw * .8, 1.2, M.copper(), gx, 6, gz));
+    L.push(Lc);
+  } else if (G.cooler !== "none") {
+    const Lc = layer("cooler", G.cooler === "shroud" ? "Heatsink and shroud" : "Heatsink", chip.num.pw ? `Passive: the server’s fans push air through it to shed ${fmt(chip.num.pw)} W` : "Passive: the server’s fans push air through it", "heat", [0, 48 * k, -10 * k], { fade: true });
+    const ny = Math.round(hl / 3.2);
+    Lc.group.add(box(hl, 2, hw, M.alu(), -bl * .04, 10, 0));
+    const fins = new InstancedMesh(new BoxGeometry(.8, G.cooler === "shroud" ? 26 : 16, hw), M.alu(), ny);
+    for (let i = 0; i < ny; i++) { o.position.set(-bl * .04 - hl / 2 + i * 3.2, 12 + (G.cooler === "shroud" ? 13 : 8), 0); o.updateMatrix(); fins.setMatrixAt(i, o.matrix); }
+    Lc.group.add(fins);
+    if (G.cooler === "shroud") Lc.group.add(rbox(hl + 6, 32, hw + 6, 2, M.ghost(C.dim), -bl * .04, 8, 0));
+    L.push(Lc);
+  }
   return { layers: L, size: [bl, bw], k };
+}
+
+/* ---------------------------------------------------------------- a training tile: a grid of dies on one carrier (Tesla Dojo) */
+function tile(chip) {
+  const G = chip.geo, L = [], n = G.grid || 5, [dw, dd] = G.die, gap = 1.6;
+  const span = n * dw + (n - 1) * gap, k = span / 70;
+  const Lb = layer("board", "Power and I/O board", "Power comes in from the top; data leaves through the edges", null, [0, 0, 0]);
+  Lb.group.add(box(span + 60, 4, span + 60, M.pcb()));
+  L.push(Lb);
+  const Lc = layer("inter", G.carrier || "Fan-out wafer carrier", G.carrierDetail || "One reconstituted wafer wires all the dies to each other at full speed", "backend", [0, 8 * k, 0]);
+  Lc.group.add(box(span + 8, 1, span + 8, M.inter(), 0, 4, 0));
+  L.push(Lc);
+  const Ld = layer("die", `${G.dieName} ×${n * n}`, [chip.num.tr && `${trs(chip.num.tr)} transistors each`, chip.num.node, G.sram && `${G.sram} MB of SRAM each`].filter(Boolean).join(" · "), "asic", [0, 16 * k, 0]);
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const m = dieMesh(dw, dd, .9, "asic", G.dieName); m.position.x = (i - (n - 1) / 2) * (dw + gap); m.position.z = (j - (n - 1) / 2) * (dd + gap); m.position.y += 5; Ld.group.add(m); }
+  L.push(Ld);
+  const Lp = layer("power", `Voltage regulators ×${n * n}`, G.powerDetail || "Each die gets its own power module, stacked straight on top", "heat", [0, 26 * k, 0]);
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) Lp.group.add(rbox(dw * .8, 5, dd * .8, .6, M.dark(), (i - (n - 1) / 2) * (dw + gap), 7, (j - (n - 1) / 2) * (dd + gap)));
+  L.push(Lp);
+  const Lq = layer("plate", "Cold plate", chip.num.pw ? `Water carries about ${fmt(chip.num.pw / 1000)} kW off the tile` : "Water carries the heat off the tile", "heat", [0, 40 * k, -10 * k], { fade: true });
+  Lq.group.add(rbox(span + 16, 10, span + 16, 2, M.copper(), 0, 14, 0));
+  L.push(Lq);
+  return { layers: L, size: [span + 60, span + 60], k };
 }
 
 /* ---------------------------------------------------------------- a superchip: one CPU, two GPUs, cold plates */
@@ -419,7 +493,7 @@ function rack(chip) {
 
 /* ---------------------------------------------------------------- the wafer */
 function wafer(chip) {
-  const G = chip.geo, L = [], s = G.side, k = 4.2;
+  const G = chip.geo, L = [], s = G.side, k = 4.2, N = chip.num;
   const Lb = layer("board", "Main board and power", "Power comes in from the back, straight up into the wafer", null, [0, 0, 0]);
   Lb.group.add(box(s + 90, 6, s + 90, M.pcb()));
   L.push(Lb);
@@ -427,14 +501,15 @@ function wafer(chip) {
   const disc = new Mesh(new CircleGeometry(150, 96), M.ghost(C.tealHi)); disc.rotation.x = -Math.PI / 2; disc.position.y = 6.2; Lw.group.add(disc);
   const ring = new Mesh(new CylinderGeometry(150, 150, .4, 96, 1, true), M.ghost(C.tealHi)); ring.position.y = 6.2; Lw.group.add(ring);
   L.push(Lw);
-  const Le = layer("wse", `WSE-3 Turbo · ${G.grid[0] * G.grid[1]} dies as one chip`, `${trs(chip.num.tr)} transistors, 900,000 cores and 44 GB of SRAM on ${fmt(46225)} mm²`, "asic", [0, 30 * k, 0]);
+  const memTxt = N.mem ? `${fmt(N.mem[0])} GB of SRAM` : "SRAM";
+  const Le = layer("wse", `${chip.name} · ${G.grid[0] * G.grid[1]} dies as one chip`, `${trs(N.tr)} transistors, ${fmt(G.cores)} cores and ${memTxt} on ${fmt(46225)} mm²`, "asic", [0, 30 * k, 0]);
   const top = std({ color: 0xffffff, map: waferTop(...G.grid), emissive: 0xffffff, emissiveMap: waferTop(...G.grid), emissiveIntensity: .5, roughness: .3, metalness: .4 });
   const m = new Mesh(new BoxGeometry(s, 1.4, s), [M.side(), M.side(), top, M.side(), M.side(), M.side()]); m.position.y = 7; Le.group.add(m);
   L.push(Le);
   const Lh = layer("scale", "One H100 die, for scale", "814 mm² against 46,225 mm²: about 57 of them would fit", "names", [0, 30 * k, 0]);
   const hd = dieMesh(28.5, 28.6, 1.4, "gpu", "GH100"); hd.position.set(s / 2 + 26, hd.position.y + 6.4, -s / 2 + 16); Lh.group.add(hd);
   L.push(Lh);
-  const Lp = layer("plate", "Cold plate", "Water cools the whole wafer from above; a CS-4 rack holds three of these", "heat", [0, 70 * k, -10 * k], { fade: true });
+  const Lp = layer("plate", "Cold plate", G.plate || "Water cools the whole wafer from above", "heat", [0, 70 * k, -10 * k], { fade: true });
   Lp.group.add(rbox(s + 30, 16, s + 30, 3, M.copper(), 0, 12, 0));
   for (const sx of [-1, 1]) Lp.group.add(new Mesh(new CylinderGeometry(7, 7, 60, 16), M.copper()).translateX(sx * 80).translateY(50));
   L.push(Lp);
@@ -450,6 +525,7 @@ export function buildView(chip, level) {
   else if (lv === "gpu") v = pkg(byId(chip.geo.gpu));
   else if (chip.tmpl === "card") v = card(chip);
   else if (chip.tmpl === "wafer") v = wafer(chip);
+  else if (chip.tmpl === "tile") v = tile(chip);
   else v = pkg(chip);
   const root = new Group();
   v.layers.forEach((l, i) => { l.i = i; root.add(l.group); l.group.traverse(o => { if (o.isMesh || o.isInstancedMesh) o.userData.layer = l.key; }); });

@@ -2,7 +2,8 @@
 // Bundled with three.js into model/chips.js (see src/model/build-chips.sh).
 import {
   Scene, PerspectiveCamera, WebGLRenderer, Color, HemisphereLight, DirectionalLight, PointLight, Group, Mesh, Vector2, Vector3, Box3,
-  Raycaster, PlaneGeometry, ShaderMaterial, CapsuleGeometry, SphereGeometry, PMREMGenerator, ACESFilmicToneMapping, SRGBColorSpace, MeshBasicMaterial
+  Raycaster, PlaneGeometry, ShaderMaterial, CapsuleGeometry, SphereGeometry, PMREMGenerator, ACESFilmicToneMapping, SRGBColorSpace, MeshBasicMaterial,
+  EdgesGeometry, LineSegments, LineDashedMaterial
 } from "three";
 import { OrbitControls } from "three-addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three-addons/environments/RoomEnvironment.js";
@@ -11,7 +12,7 @@ import { EffectComposer } from "three-addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three-addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three-addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three-addons/postprocessing/OutputPass.js";
-import { CHIPS, FAMILIES, SRC, byId } from "./data.js";
+import { CHIPS, SHELVES, SECTIONS, SRC, byId } from "./data.js";
 import { buildView } from "./build.js";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -21,7 +22,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const LIST = CHIPS.filter(c => !c.hidden);
-const ORDER = FAMILIES.flatMap(f => LIST.filter(c => c.fam === f.k).sort((a, b) => a.year - b.year));
+// each section's chips, oldest first; announced-only chips sort by when they're due
+const SEC = SECTIONS.map(s => ({ ...s, chips: LIST.filter(c => c.fam === s.k).sort((a, b) => a.year - b.year || !!a.ghost - !!b.ghost) })).filter(s => s.chips.length);
+const ORDER = SEC.flatMap(s => s.chips);
 
 /* ================================================================ the scene */
 const stage = $("#stage"), cv = $("#cv"), labelsEl = $("#labels");
@@ -74,12 +77,28 @@ scene.add(cardRef, person);
 const S = { chip: null, level: null, view: null, e: 0, target: 1, focus: null, pin: null, last: performance.now(), idle: 0, labels: [] };
 const ex = $("#ex"), exBtn = $("#exBtn");
 
+/* ================================================================ announced-only chips: drawn as dashed outlines over a faint fill */
+function ghostify(v) {
+  const k = v.k || 1, add = [];
+  v.root.traverse(o => {
+    if (!(o.isMesh || o.isInstancedMesh)) return;
+    const fill = new MeshBasicMaterial({ color: 0x3fd6c8, transparent: true, opacity: o.isInstancedMesh ? .025 : .055, depthWrite: false });
+    fill.userData.ghost = true;
+    o.material = fill;
+    if (o.isInstancedMesh || o.userData.thin) return;
+    const ln = new LineSegments(new EdgesGeometry(o.geometry, 25), new LineDashedMaterial({ color: 0x8de8df, dashSize: .9 * k, gapSize: .65 * k, transparent: true, opacity: .62, depthWrite: false }));
+    ln.computeLineDistances(); ln.userData.layer = o.userData.layer; add.push([o, ln]);
+  });
+  add.forEach(([o, ln]) => o.add(ln));
+}
+
 /* ================================================================ loading a chip */
 function show(id, level, keepCam) {
   const chip = byId(id) || LIST[0];
   if (S.view) { scene.remove(S.view.root); S.view.root.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   S.chip = chip; S.level = level || (chip.ladder ? chip.ladder[0] : null);
   const v = buildView(chip, S.level);
+  if (chip.ghost) ghostify(v);
   S.view = v; scene.add(v.root);
   // every material gets its own resting opacity, so layers can fade and isolate
   v.root.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.transparent = true; m.userData.o = m.opacity; }); });
@@ -140,7 +159,9 @@ function fit(keep) {
 function freeRect(W, H) {
   const st = stage.getBoundingClientRect(), spec = $("#spec").getBoundingClientRect(), dock = $("#dock").getBoundingClientRect(), ti = $(".title").getBoundingClientRect();
   if (innerWidth <= 860) return { x0: 8, y0: Math.min(H * .45, ti.bottom - st.top + 6), x1: W - 8, y1: H - 8 };
-  return { x0: Math.min(W * .3, (ti.right - st.left) * .45), y0: Math.max(0, ti.top - st.top), x1: spec.left - st.left - 14, y1: dock.top - st.top - 12 };
+  // keep clear of the hints above the dock when they're showing
+  const co = $(".cx-coach"), bottom = co && co.offsetParent ? co.getBoundingClientRect().top : dock.top;
+  return { x0: Math.min(W * .3, (ti.right - st.left) * (H < 820 ? .62 : .45)), y0: Math.max(0, ti.top - st.top), x1: spec.left - st.left - 14, y1: bottom - st.top - 12 };
 }
 
 /* ================================================================ the labels: a tag on each layer, with a leader to its edge */
@@ -173,6 +194,9 @@ function placeLabels() {
   let prev = -1e9;
   list.forEach(L => { L.ty = Math.max(L.y, prev); prev = L.ty + L.el.offsetHeight + 5; });
   const fr = freeRect(w, h);
+  // then lift the bottom of the stack back above the dock and the hints, if it ran past them
+  let floorY = fr.y1 + 14;
+  for (let i = list.length - 1; i >= 0; i--) { const L = list[i]; L.ty = Math.max(Math.min(L.ty, floorY - L.el.offsetHeight), Math.min(L.ty, fr.y0 + 40), L.y - 60); floorY = L.ty - 5; }
   if (S.refEl) {
     const o = S.view.ref === "person" ? person : cardRef;
     tmp.copy(o.position); if (o === person) tmp.y += 1900; else tmp.y += 4;
@@ -189,7 +213,7 @@ function placeLabels() {
     const lx = flip ? Math.max(4, L.x - 18 - lw) : L.x + 18;
     s.opacity = S.focus && S.focus !== L.l.key ? .25 : 1;
     s.transform = `translate(${lx.toFixed(1)}px, ${(L.ty - 9).toFixed(1)}px)`;
-    s.setProperty("--lead", `${Math.max(0, L.ty - L.y).toFixed(1)}px`);
+    s.setProperty("--lead", `${(L.ty - L.y).toFixed(1)}px`);
     L.el.classList.toggle("on", S.focus === L.l.key);
   });
 }
@@ -224,7 +248,7 @@ cv.addEventListener("pointerup", e => {
 function pick() {
   if (!S.view) return null;
   ray.setFromCamera(ptr, camera);
-  const hit = ray.intersectObject(S.view.root, true).find(h => { const m = [].concat(h.object.material)[0]; return m && m.opacity > .3; });
+  const hit = ray.intersectObject(S.view.root, true).find(h => { const m = [].concat(h.object.material)[0]; return m && (m.opacity > .3 || (m.userData.ghost && m.opacity > .02)) && h.object.userData.layer; });
   return hit ? hit.object.userData.layer : null;
 }
 function setFocus(k) {
@@ -245,19 +269,20 @@ function renderSpec() {
   const name = paint(c.name) || (c.sub && paint(`${c.sub} ${c.name}`)) || c.parts.map(([s], i) => `<span style="--c:${COLORS[i % 3]}">${esc(s)}</span>`).join(" ");
   const ladder = c.ladder ? `<div class="cx-ladder" role="group" aria-label="Zoom level">${c.ladder.map(l => `<button type="button" data-l="${l}" aria-pressed="${l === S.level}">${{ rack: "The rack", super: "A superchip", gpu: "One GPU" }[l]}</button>`).join("")}</div>` : "";
   const rows = [...v.layers].reverse().map(l => `<li class="cx-layer" data-k="${l.key}"><button type="button"><b>${esc(l.title)}</b><span>${esc(l.detail)}</span></button>${l.link ? `<a href="../../#${l.link[0]}" class="cx-th">${esc(l.link[1])}</a>` : ""}</li>`).join("");
-  const memTxt = N.mem ? (N.mem[0] < 1 ? `${N.mem[0] * 1000} MB` : `${fmt(N.mem[0])} GB`) : "Not disclosed";
+  const memTxt = N.mem ? (N.mem[0] < 1 ? `${Math.round(N.mem[0] * 1000)} MB` : N.mem[0] >= 1000 ? `${fmt(N.mem[0] / 1000)} TB` : `${fmt(N.mem[0])} GB`) : "Not disclosed";
   const bwTxt = N.bw == null ? "Not disclosed" : N.bw >= 1000 ? `${fmt(N.bw / 1000)} PB/s` : `${N.bw < .1 ? N.bw.toFixed(3) : N.bw < 1 ? N.bw.toFixed(2) : fmt(N.bw)} TB/s`;
   const facts = [N.tr && (N.tr >= 1000 ? `${fmt(N.tr / 1000)} trillion transistors` : `${fmt(N.tr)}B transistors`), N.node, N.pw && `${fmt(N.pw)} W`, N.rack].filter(Boolean);
   $("#spec").innerHTML = `
-    <p class="cx-k">${esc(c.maker)} · ${c.year}${c.sub ? ` · ${esc(c.sub)}` : ""}</p>
+    <p class="cx-k">${esc(c.maker)} · ${esc(c.yearTxt || c.year)}${c.sub ? ` · ${esc(c.sub)}` : ""}</p>
     <h2 class="cx-name">${name}</h2>
     <p class="cx-role">${esc(c.role)}</p>
     ${ladder}
+    ${c.ghost ? `<p class="cx-soon"><b>${esc(c.when || "Announced, not shipping yet.")}</b> Drawn in outline from what’s been said so far.</p>` : ""}
     <p class="cx-take">${esc(c.take)}</p>
     <dl class="cx-nums">
-      <div><dt>Memory</dt><dd><i style="--w:${bar(N.mem && N.mem[0], 0, 432)}%"></i><b>${memTxt}</b><small>${N.mem ? esc(N.mem[1]) : ""}</small></dd></div>
+      <div><dt>Memory</dt><dd><i class="log" style="--w:${N.mem ? bar(N.mem[0], .1, 2048, true) : 0}%"></i><b>${memTxt}</b><small>${N.mem ? esc(N.mem[1]) : ""}</small></dd></div>
       <div><dt>Bandwidth</dt><dd><i class="log" style="--w:${bar(N.bw, .03, 50000, true)}%"></i><b>${bwTxt}</b><small>${N.bw ? "log scale" : ""}</small></dd></div>
-      <div><dt>Act as one</dt><dd><i class="log" style="--w:${N.one ? bar(N.one[0], 1, 10000, true) : 0}%"></i><b>${N.one ? fmt(N.one[0]) : "—"}</b><small>${N.one ? esc(N.one[1]) : "not published"}</small></dd></div>
+      <div><dt>Act as one</dt><dd><i class="log" style="--w:${N.one ? bar(N.one[0], 1, 20000, true) : 0}%"></i><b>${N.one ? fmt(N.one[0]) : "—"}</b><small>${N.one ? esc(N.one[1]) : "not published"}</small></dd></div>
     </dl>
     ${facts.length ? `<p class="cx-facts">${facts.map(esc).join(" · ")}</p>` : ""}
     <h3 class="cx-h">What you’re looking at <span>top to bottom</span></h3>
@@ -273,17 +298,34 @@ function renderSpec() {
   $("#spec").scrollTop = 0;
 }
 
-/* ================================================================ the family rail */
+/* ================================================================ the rail: a strip of sections by shelf, then the chosen section's chips */
+let curSec = null;
 function buildRail() {
-  $("#rail").innerHTML = FAMILIES.map(f => `<div class="cx-lane" data-f="${f.k}"><p class="cx-lk"><b>${f.n}</b><span>${f.d}</span></p><div class="cx-pills">${LIST.filter(c => c.fam === f.k).sort((a, b) => a.year - b.year).map(c => `<button type="button" class="cx-pill" data-id="${c.id}"><b>${esc(c.name)}</b><small>${c.year}</small></button>`).join("")}</div></div>`).join("");
+  const strip = SHELVES.map(sh => {
+    const ss = SEC.filter(s => s.shelf === sh.k);
+    return ss.length ? `<span class="cx-shelf">${esc(sh.n)}</span>` + ss.map(s => `<button type="button" class="cx-sec" data-s="${s.k}" aria-pressed="false">${esc(s.n)}<small>${s.chips.length}</small></button>`).join("") : "";
+  }).join("");
+  $("#rail").innerHTML = `<div class="cx-secs" role="group" aria-label="Sections">${strip}</div><div class="cx-lane"><p class="cx-lk"><b id="secName"></b><span id="secTag"></span></p><div class="cx-pills" id="pills" role="group" aria-label="Chips in this section"></div></div>`;
+  $$(".cx-sec").forEach(b => b.addEventListener("click", () => {
+    const s = SEC.find(x => x.k === b.dataset.s);
+    // open on the newest chip that has shipped
+    show(([...s.chips].reverse().find(c => !c.ghost) || s.chips[0]).id);
+  }));
+}
+const slide = (row, el) => row.scrollTo({ left: el.offsetLeft - row.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+function fillLane(k) {
+  if (curSec === k) return;
+  curSec = k;
+  const s = SEC.find(x => x.k === k);
+  $("#secName").textContent = s.n; $("#secTag").textContent = s.d;
+  $("#pills").innerHTML = s.chips.map(c => `<button type="button" class="cx-pill${c.ghost ? " ghost" : ""}" data-id="${c.id}"${c.ghost ? ` title="Announced, not shipping yet"` : ""}><b>${esc(c.name)}</b><small>${esc(c.yearTxt || c.year)}</small></button>`).join("");
   $$(".cx-pill").forEach(b => b.addEventListener("click", () => show(b.dataset.id)));
+  // bring the section into view by scrolling the strip sideways only, never the page
+  $$(".cx-sec").forEach(b => { const on = b.dataset.s === k; b.setAttribute("aria-pressed", on); if (on) slide(b.parentElement, b); });
 }
 function markRail() {
-  // bring the chosen pill into view by scrolling its lane sideways only, never the page
-  $$(".cx-pill").forEach(b => {
-    const on = b.dataset.id === S.chip.id; b.setAttribute("aria-pressed", on);
-    if (on) { const lane = b.parentElement; lane.scrollTo({ left: b.offsetLeft - lane.offsetLeft - (lane.clientWidth - b.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" }); }
-  });
+  fillLane(S.chip.fam);
+  $$(".cx-pill").forEach(b => { const on = b.dataset.id === S.chip.id; b.setAttribute("aria-pressed", on); if (on) slide(b.parentElement, b); });
 }
 
 /* ================================================================ controls */
