@@ -628,7 +628,7 @@ const ink = c => lab(c)[0] > .70 ? "#07101d" : "#eef4f8";
 const chip = (v, cls = "") => { const c = col(v); return `<span class="hc${cls}" style="background:${c};color:${ink(c)}">${fv(v)}</span>`; };
 
 /* ================================================================ state */
-const S = { t: 2029, sel: "c-pkg", hover: null, playing: false, side: "all", sort: { k: "cur", d: -1 } };
+const S = { t: ANCHORS[0], sel: "c-pkg", hover: null, playing: false, side: "all", sort: { k: "cur", d: -1 } };
 const at = (s, t) => { const A = ANCHORS, v = s.s; if (t <= A[0]) return v[0]; if (t >= A[2]) return v[2]; const i = t < A[1] ? 0 : 1; return v[i] + (v[i + 1] - v[i]) * (t - A[i]) / (A[i + 1] - A[i]); };
 const me = s => at(s, S.t);
 const hIdx = (t = S.t) => ANCHORS.reduce((b, a, i) => Math.abs(t - a) < Math.abs(t - ANCHORS[b]) ? i : b, 0);
@@ -753,7 +753,7 @@ function paintScale() {
 function paintInfo() {
   let up = 0, dn = 0; SEG.forEach(s => { const d = me(s) - s.s[0]; if (d > .25) up++; else if (d < -.25) dn++; });
   const L = SEG.filter(s => me(s) >= .5).length, Sh = SEG.filter(s => me(s) <= -.5).length;
-  $("#camInfo").innerHTML = `<span><b style="color:var(--teal)">${L}</b> long · <b style="color:var(--coral)">${Sh}</b> short · <b style="color:var(--paper)">${SEG.length - L - Sh}</b> no edge</span><span>Since now · <b style="color:var(--teal)">▲ ${up}</b> heated · <b style="color:var(--coral)">▼ ${dn}</b> cooled</span><span class="hint">Hover or tap a tile to read it. Tap again for its datasheet.</span>`;
+  $("#camInfo").innerHTML = `<span><b style="color:var(--teal)">${L}</b> long · <b style="color:var(--coral)">${Sh}</b> short · <b style="color:var(--paper)">${SEG.length - L - Sh}</b> no edge</span>${S.t <= ANCHORS[0] + .01 ? `<span>Press play to watch the calls change</span>` : `<span>Since now · <b style="color:var(--teal)">▲ ${up}</b> heated · <b style="color:var(--coral)">▼ ${dn}</b> cooled</span>`}<span class="hint">Hover or tap a tile to read it. Tap again for its datasheet.</span>`;
 }
 function paintRail() {
   const s = BY[S.hover || S.sel] || SEG[0], v = me(s), sd = sideOf(v), h = hIdx(), c = col(v);
