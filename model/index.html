@@ -246,7 +246,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 @media (max-width:1499px){.coach .c-zoom,.coach .c-step{display:none}}
 @media (max-width:1100px){.coach .c-tap{display:none}}
 @media (max-width:760px){
-  .app{height:calc(100svh - 28px);min-height:540px}
+  .app{min-height:540px}
   .title{top:calc(var(--navh) + 8px);max-width:none;right:var(--gutter)}
   .kicker{margin-bottom:6px;font-size:12px}
   .title h1{font-size:clamp(24px,7vw,34px)}
@@ -271,6 +271,29 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .lb b{font-size:15px;padding:3px 8px 0}.lb small{font-size:12px;padding:0 8px 4px}
   .notes{grid-template-columns:1fr}
 }
+#math{scroll-margin-top:calc(var(--navh) + 12px)}
+/* phones: a slightly shorter model that starts locked, a button to explore it, and a way down to the reading */
+.explore,.below{display:none}
+.chaps{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent 100%)}
+.chaps.fl{--ml:22px}.chaps.fr{--mr:22px}
+@media (max-width:760px){
+  .app{height:calc(100svh - 52px)}
+  .below{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-top:1px solid var(--rule);background:var(--ink);font-family:var(--label);font-weight:700;font-size:15.5px;letter-spacing:.02em;color:var(--dim);text-decoration:none}
+  .below i{font-style:normal;color:var(--teal);animation:bob 2.4s ease-in-out infinite}
+}
+@media (max-width:760px) and (pointer:coarse){
+  .explore{position:absolute;right:var(--gutter);bottom:calc(76px + var(--cardh, 150px) + 8px);z-index:6;display:inline-flex;align-items:center;gap:7px;padding:7px 14px 8px;border:1px solid var(--teal);border-radius:999px;background:rgba(63,214,200,.16);color:var(--paper);font-family:var(--label);font-weight:800;font-size:14.5px;letter-spacing:.02em;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .explore svg{width:15px;height:15px;fill:none;stroke:var(--teal-hi);stroke-width:1.6;stroke-linecap:round}
+  .explore[aria-pressed=true]{border-color:var(--edge);background:var(--glass);font-weight:700}
+  .explore[aria-pressed=true] svg{display:none}
+  .explore.nudge{animation:nudge .8s var(--ease)}
+  .app.locked .coach{display:none}
+  .app.locked .stage canvas{touch-action:pan-y;cursor:default}
+}
+@media (max-width:360px) and (pointer:coarse){.coach .c-turn{display:none}}
+@keyframes nudge{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.below i,.explore.nudge{animation:none}}
 @media (max-width:420px){.ctl.two{grid-template-columns:1fr}.seg button{font-size:13px}.card-txt{font-size:13.5px}}
 @media (max-height:700px) and (min-width:761px){.card-txt{display:none}.card-big{font-size:42px}}
 @media (prefers-reduced-motion:reduce){.console,.dock,.coach,.card-big,.card-txt,.scalebar i{transition:none}.bom li.flash b{animation:none}}
@@ -344,11 +367,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <li class="c-tap"><svg viewBox="0 0 16 16"><path d="M6 9V3.5a1.2 1.2 0 0 1 2.4 0V8l3.4.8a1.6 1.6 0 0 1 1.2 1.8L12.4 14H6.6L4 10.6a1.2 1.2 0 0 1 1.8-1.6z"/></svg><span class="hv">Click</span><span class="tc">Tap</span>&nbsp;Echo or a building</li>
     <li class="c-step"><kbd>←</kbd><kbd>→</kbd>to step · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>to move</li>
   </ul>
+  <button type="button" class="explore" id="explore" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 0 1 10 0M11 5.5 13 8l2.2-2.2M5 10.5 3 8 .8 10.2"/></svg><span>Explore in 3D</span></button>
   <aside class="console" id="console" aria-label="Inputs and the math">
     <div class="console-h"><div><h2>Tune the numbers</h2><p>Every default is sourced below.</p></div><button type="button" id="close" aria-label="Close">×</button></div>
     <div class="panel" id="panel"></div>
   </aside>
 </div>
+<a class="below" href="#math">The math, the assumptions and the sources<i aria-hidden="true">↓</i></a>
 <main class="wrap">
   <section class="notes" id="math">
     <div>

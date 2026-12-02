@@ -296,6 +296,30 @@ function go(k) {
   if (!wide() && document.body.classList.contains("open")) openConsole(false);
 }
 $$("#chaps button").forEach(b => b.addEventListener("click", () => go(b.dataset.k)));
+
+/* ================================================================ phones: the model starts locked so a swipe scrolls the page */
+// one tap on Explore hands your fingers to the model; Done gives them back to the page
+const phoneLock = matchMedia("(max-width:760px) and (pointer:coarse)");
+let locked = false, onLock = null;
+function setLocked(v, scroll) {
+  locked = v;
+  const app = $(".app"), ex = $("#explore");
+  app.classList.toggle("locked", v);
+  ex.setAttribute("aria-pressed", String(!v));
+  $("span", ex).textContent = v ? "Explore in 3D" : "Done";
+  if (onLock) onLock(v);
+  // unlocking from partway down the page brings the whole model into view first
+  if (!v && scroll && app.getBoundingClientRect().top < -4) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+}
+function nudgeExplore() {
+  const ex = $("#explore"); ex.classList.remove("nudge"); void ex.offsetWidth; ex.classList.add("nudge");
+}
+$("#explore").addEventListener("click", () => setLocked(!locked, true));
+// the row of stops fades at whichever edge has more stops past it
+const chapsEl = $("#chaps"), edges = () => { const c = chapsEl; c.classList.toggle("fl", c.scrollLeft > 2); c.classList.toggle("fr", c.scrollLeft < c.scrollWidth - c.clientWidth - 2); };
+chapsEl.addEventListener("scroll", edges, { passive: true }); addEventListener("resize", edges); requestAnimationFrame(edges);
+setLocked(phoneLock.matches);
+phoneLock.addEventListener("change", () => setLocked(phoneLock.matches));
 const stepBy = d => { const i = CHAPTERS.findIndex(c => c.k === chapter); return CHAPTERS[Math.min(CHAPTERS.length - 1, Math.max(0, i + d))].k; };
 $("#prev").addEventListener("click", () => go(stepBy(-1)));
 $("#next").addEventListener("click", () => {
@@ -345,6 +369,11 @@ function makeWorld() {
   const controls = new OrbitControls(camera, canvas);
   // one finger or the left button turns; two fingers, the right button or shift-drag slide you across the ground
   controls.enableDamping = true; controls.dampingFactor = .075; controls.enablePan = true; controls.screenSpacePanning = false;
+  // on a phone the page owns the fingers until Explore is tapped
+  // the controls set touch-action inline, so the lock has to set it there too: locked, vertical swipes go to the page
+  const lockTouch = v => { canvas.style.touchAction = v ? "pan-y" : "none"; };
+  controls.enabled = !locked; lockTouch(locked);
+  onLock = v => { lockTouch(v); if (!flight) controls.enabled = !v; };
   controls.maxPolarAngle = Math.PI * .485; controls.minDistance = 1.2; controls.maxDistance = 14000;
   controls.zoomSpeed = .9; controls.rotateSpeed = .5; controls.autoRotateSpeed = .22;
 
@@ -1628,7 +1657,7 @@ function makeWorld() {
       if (k2 !== chapter) { chapter = k2; showCard(k2); }
     }
     if (u >= 1) {
-      flight = null; controls.enabled = true; controls.update();
+      flight = null; controls.enabled = !locked; controls.update();
       if (intro) { intro = false; document.body.classList.remove("intro"); chapter = "all"; showCard("all"); }
       if (f.done) f.done();
       if (f.to.follow) follow = f.to.follow;
@@ -1759,9 +1788,11 @@ function makeWorld() {
   let down = null;
   canvas.addEventListener("pointerdown", e => {
     down = { x: e.clientX, y: e.clientY, t: performance.now() };
-    if (flight) { flight = null; controls.enabled = true; if (intro) { intro = false; document.body.classList.remove("intro"); } }
+    if (flight) { flight = null; controls.enabled = !locked; if (intro) { intro = false; document.body.classList.remove("intro"); } }
   });
+  canvas.addEventListener("pointercancel", () => { down = null; });
   canvas.addEventListener("pointerup", e => {
+    if (locked && down && Math.abs(e.clientX - down.x) > 28 && Math.abs(e.clientX - down.x) > Math.abs(e.clientY - down.y)) nudgeExplore();
     if (!down || e.button !== 0) { down = null; return; }
     const still = Math.hypot(e.clientX - down.x, e.clientY - down.y) < 6 && performance.now() - down.t < 450;
     down = null;
@@ -1857,7 +1888,7 @@ function makeWorld() {
     if (e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest("input, textarea, select"))) return;
     const k = e.key.toLowerCase();
     if (!"wasd".includes(k) || k.length !== 1) return;
-    if (flight) { flight = null; controls.enabled = true; if (intro) { intro = false; document.body.classList.remove("intro"); } }
+    if (flight) { flight = null; controls.enabled = !locked; if (intro) { intro = false; document.body.classList.remove("intro"); } }
     if (!held.size) { setMoved(true); follow = null; controls.autoRotate = false; touched(); grab(); dragging = false; }
     held.add(k);
   });
