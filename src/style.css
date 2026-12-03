@@ -3503,6 +3503,8 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
   .dk-probe{position:absolute;left:0;top:-1px;width:6px;height:3px;border-radius:2px;background:var(--amber);box-shadow:0 0 10px var(--amber);opacity:0;transition:transform .35s var(--ease),opacity .25s}
   .foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
   /* Visuals: one button for Watch, Model and Scorecard. Its three cards fan open, and the choices are dealt above the dock */
+  /* the side cards fan out past the icon's square when it opens: let them show instead of being trimmed */
+  .dk-vis svg{overflow:visible}
   .dk-vis svg rect{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s var(--ease)}
   .dk-vis .fl{transform:rotate(-14deg)}.dk-vis .fr{transform:rotate(14deg)}
   .dk-vis .fc{fill:var(--ink-2)}.dk-vis .fc-f{fill:currentColor;stroke:none;transition:transform .35s var(--ease);transform-box:fill-box;transform-origin:50% 50%}
