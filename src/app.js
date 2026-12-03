@@ -6824,11 +6824,21 @@ function buildDock() {
   d.className = "dock";
   d.setAttribute("aria-label", "Sections");
   const link = ([h, l, ic, k]) => h ? `<a href="${h}" data-k="${k}">${ic}<span>${l}</span></a>` : `<button type="button" data-search>${ic}<span>${l}</span></button>`;
+  // under Watch, one stretch per film, as long as the film, each a little dimmer than the one before
+  const reelBar = () => {
+    const secs = FILMS.map(f => f.len.split(":").reduce((m, x) => m * 60 + +x, 0)), tot = secs.reduce((a, b) => a + b, 0);
+    let at = 0;
+    return "linear-gradient(90deg," + secs.map((t, i) => {
+      const a = at, b = at + t / tot * 100, c = `rgba(63,214,200,${(1 - .68 * i / Math.max(1, secs.length - 1)).toFixed(2)})`;
+      at = b;
+      return i === secs.length - 1 ? `${c} ${a.toFixed(2)}% 100%` : `${c} ${a.toFixed(2)}% calc(${b.toFixed(2)}% - 2px),transparent calc(${b.toFixed(2)}% - 2px) ${b.toFixed(2)}%`;
+    }).join(",") + ")";
+  };
   const VIS = [["#films", "Watch", ICON.play, "Field trips with Echo"], ["model/", "Model", ICON.model, "Turbines and chips"], ["map/", "Scorecard", ICON.score, "Hot to cold"]];
   d.innerHTML = [["#theses", "Theses", ICON.wafer, "theses"], ["#tldr", "TL;DR", ICON.grid, ""], ["", "Search", ICON.search, ""]].map(link).join("")
     + `<button type="button" class="dk-vis" data-k="films" aria-expanded="false" aria-controls="dkPop">${ICON.fan}<span>Visuals</span></button>`
     + link(["#contact", "Contact", ICON.pin, "contact"])
-    + `<div class="dk-pop" id="dkPop" role="group" aria-label="Visuals">${VIS.map(([h, l, ic, sub], i) => `<a href="${h}" class="dk-c${h === "map/" ? " heat" : ""}" style="--i:${i}" tabindex="-1">${ic}<b>${l}</b><small>${sub}</small></a>`).join("")}<i class="dk-notch"></i></div>`
+    + `<div class="dk-pop" id="dkPop" role="group" aria-label="Visuals">${VIS.map(([h, l, ic, sub], i) => `<a href="${h}" class="dk-c${{ "map/": " heat", "#films": " dk-reel", "model/": " dk-grow" }[h] || ""}" style="--i:${i}${h === "#films" ? `;--reel:${reelBar()}` : ""}" tabindex="-1">${ic}<b>${l}</b><small>${sub}</small></a>`).join("")}<i class="dk-notch"></i></div>`
     + `<i class="dk-probe" aria-hidden="true"></i>`;
   document.body.appendChild(d);
   const vis = $(".dk-vis", d), pop = $(".dk-pop", d), cards = $$(".dk-c", pop);

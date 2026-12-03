@@ -3230,6 +3230,8 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
   .dock .dk-pop .dk-c small{font:400 calc(12.5*var(--u))/1.25 var(--serif);letter-spacing:0;color:var(--dim)}
   .dock .dk-pop .dk-c.on{border-color:var(--amber)}
   .dock .dk-pop .dk-c:active{transform:scale(.97)}
+  .dock .dk-pop .dk-c.dk-reel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(3*var(--u));background:var(--reel)}
+  .dock .dk-pop .dk-c.dk-grow::after{content:"";position:absolute;left:calc(8*var(--u));right:calc(8*var(--u));bottom:calc(3*var(--u));height:calc(8*var(--u));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='xMidYMax meet'%3E%3Crect x='2.0' y='6.40' width='1.60' height='1.60' rx='.4' fill='%233fd6c8'/%3E%3Crect x='12.0' y='5.95' width='2.05' height='2.05' rx='.4' fill='%234fd0c0'/%3E%3Crect x='22.0' y='5.50' width='2.50' height='2.50' rx='.4' fill='%235fcab9'/%3E%3Crect x='32.0' y='5.05' width='2.95' height='2.95' rx='.4' fill='%2370c4b2'/%3E%3Crect x='42.0' y='4.60' width='3.40' height='3.40' rx='.4' fill='%2380bfab'/%3E%3Crect x='52.0' y='4.15' width='3.85' height='3.85' rx='.4' fill='%2391b9a4'/%3E%3Crect x='62.0' y='3.70' width='4.30' height='4.30' rx='.4' fill='%23a1b39d'/%3E%3Crect x='72.0' y='3.25' width='4.75' height='4.75' rx='.4' fill='%23b2ad96'/%3E%3Crect x='82.0' y='2.80' width='5.20' height='5.20' rx='.4' fill='%23c2a88f'/%3E%3Crect x='92.0' y='2.35' width='5.65' height='5.65' rx='.4' fill='%23d3a288'/%3E%3Crect x='102.0' y='1.90' width='6.10' height='6.10' rx='.4' fill='%23e39c81'/%3E%3Crect x='112.0' y='1.45' width='6.55' height='6.55' rx='.4' fill='%23f4977a'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
   .dock .dk-pop .dk-c.heat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(3*var(--u));background:linear-gradient(90deg,#c4f7f0,#2fc4b6 35%,#1d2c3e 55%,#e2806a 80%,#ffd6c8)}
   .dk-notch{position:absolute;bottom:calc(-7*var(--u));left:var(--nx,50%);width:calc(12*var(--u));height:calc(12*var(--u));margin-left:calc(-6*var(--u));background:#0c1a2b;border-right:calc(1*var(--u)) solid var(--rule);border-bottom:calc(1*var(--u)) solid var(--rule);transform:rotate(45deg)}
 }
@@ -3245,7 +3247,7 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
 
 </style><link rel="preload" href="viz.54a9b0f63f.css" as="style" fetchpriority="low">
 <link rel="preload" href="viz.cba23eba55.js" as="script" fetchpriority="low">
-<script defer src="app.21a93f8831.js"></script>
+<script defer src="app.1ac2b94ad7.js"></script>
 
 <script data-goatcounter="https://andrewngai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
