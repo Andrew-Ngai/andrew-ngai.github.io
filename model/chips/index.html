@@ -84,17 +84,19 @@ button{font:inherit;color:inherit}
 
 /* labels on the layers */
 .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-.cl{position:absolute;left:0;top:0;display:grid;gap:1px;max-width:250px;padding:3px 9px 5px;border:1px solid var(--edge);border-radius:3px;background:rgba(7,16,29,.78);font-family:var(--label);opacity:0;transition:opacity .25s,border-color .2s;will-change:transform,opacity}
-.cl::before{content:"";position:absolute;left:-18px;top:9px;width:18px;height:1px;background:rgba(141,232,223,.75);transform-origin:right center}
-.cl::after{content:"";position:absolute;left:-21px;top:calc(6px - var(--lead,0px));width:5px;height:5px;border-radius:50%;background:var(--teal-hi);box-shadow:0 0 8px var(--teal)}
-.cl b{font-weight:800;font-size:14.5px;line-height:1.15;color:var(--paper);white-space:nowrap}
+.cl{position:absolute;left:0;top:0;display:grid;gap:1px;max-width:250px;padding:3px 9px 5px;border:1px solid var(--edge);border-radius:3px;background:rgba(7,16,29,.78);font-family:var(--label);opacity:0;transition:opacity .25s,border-color .2s;transform-origin:0 0;will-change:transform,opacity}
+.leads{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.leads g{opacity:0;transition:opacity .25s}
+.leads polyline{fill:none;stroke:rgba(141,232,223,.75);stroke-width:1;stroke-linejoin:round;transition:stroke .2s}
+.leads g.on polyline{stroke:var(--teal-hi)}
+.leads .dot{fill:var(--teal-hi)}
+.leads .halo{fill:var(--teal);opacity:.3}
+.cl b{font-weight:800;font-size:14.5px;line-height:1.15;color:var(--paper);text-wrap:balance}
 .cl span{font-size:12.5px;line-height:1.25;color:var(--dim)}
 .cl.on{border-color:var(--teal)}
-.cl.flip::before{left:auto;right:-18px}
-.cl.ref{background:none;border-color:transparent}.cl.ref::before,.cl.ref::after{display:none}.cl.ref b{font-size:12.5px;font-weight:700;color:var(--dim)}
-.cl.flip::after{left:auto;right:-21px}
+.cl.ref{background:none;border-color:transparent}.cl.ref b{font-size:12.5px;font-weight:700;color:var(--dim)}
 @media (max-width:1100px),(max-height:820px) and (min-width:861px){.cl span{display:none}}
-@media (max-width:700px){.cl{padding:2px 7px 3px}.cl b{font-size:12.5px}}
+@media (max-width:700px){.cl{padding:2px 7px 3px;max-width:min(160px,42vw)}.cl b{font-size:12.5px}}
 
 /* the spec panel */
 .cx-spec{position:absolute;z-index:5;top:calc(var(--navh) + 12px);right:var(--gutter);bottom:16px;width:min(388px,31vw);overflow:auto;overscroll-behavior:contain;padding:18px 20px 20px;border:1px solid var(--edge);border-radius:4px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);scrollbar-width:thin;scrollbar-color:var(--rule) transparent}

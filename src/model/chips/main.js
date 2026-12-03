@@ -148,6 +148,7 @@ function fit(keep) {
   const t = Math.tan(camera.fov * Math.PI / 360);
   const fovV = 2 * Math.atan(t * (fr.y1 - fr.y0) / Hh), fovH = 2 * Math.atan(t * (fr.x1 - fr.x0) / Hh);
   const dist = r / Math.sin(Math.min(fovV, fovH) / 2) * .98;
+  S.fitD = dist;
   const target = c.clone();
   const pos = target.clone().addScaledVector(dir, dist);
   camera.near = dist / 50; camera.far = dist * 20; camera.updateProjectionMatrix();
@@ -166,9 +167,13 @@ function freeRect(W, H) {
   return { x0: Math.min(W * .3, (ti.right - st.left) * (H < 820 ? .62 : .45)), y0: Math.max(0, ti.top - st.top), x1: spec.left - st.left - 14, y1: bottom - st.top - 12 };
 }
 
-/* ================================================================ the labels: a tag on each layer, with a leader to its edge */
+/* ================================================================ the labels: a tag on each layer, with a leader running to it from the layer's edge */
+const SVGNS = "http://www.w3.org/2000/svg";
+const svgEl = (tag, cls) => { const e = document.createElementNS(SVGNS, tag); if (cls) e.setAttribute("class", cls); return e; };
 function buildLabels() {
   labelsEl.innerHTML = "";
+  // the leaders sit in one drawing under the tags, so a line always runs from its layer to its tag however far the tag has had to move
+  const svg = svgEl("svg", "leads"); labelsEl.appendChild(svg);
   const ref = document.createElement("div"); ref.className = "cl ref";
   ref.innerHTML = S.view.ref === "person" ? "<b>A person, 1.75 m</b>" : "<b>A credit card, for scale</b>";
   labelsEl.appendChild(ref); S.refEl = ref;
@@ -177,49 +182,132 @@ function buildLabels() {
     el.className = "cl"; el.dataset.k = l.key;
     el.innerHTML = `<b>${esc(l.title)}</b><span>${esc(l.detail)}</span>`;
     labelsEl.appendChild(el);
-    return { l, el, x: 0, y: 0 };
+    const g = svgEl("g"), line = svgEl("polyline"), halo = svgEl("circle", "halo"), dot = svgEl("circle", "dot");
+    halo.setAttribute("r", 5); dot.setAttribute("r", 2.5);
+    g.append(line, halo, dot); svg.appendChild(g);
+    return { l, el, g, line, halo, dot, x: 0, y: 0 };
   });
+  S.minScale = null;
 }
 const tmp = new Vector3();
-function placeLabels() {
+const GAP = 4, REACH = 18, SHOULDER = 9;  // space between tags; leader length when a tag sits level with its layer; the flat run into the tag
+function placeLabels(dt = 0) {
   const w = cv.clientWidth, h = cv.clientHeight, list = [];
+  // the tags shrink a little as you back away from the chip so their stack stays close to it, but never below 11px type
+  if (!S.minScale || S.minW !== innerWidth) {
+    const b = S.labels[0] && S.labels[0].el.querySelector("b"), fs = b ? parseFloat(getComputedStyle(b).fontSize) : 14;
+    S.minScale = Math.min(1, Math.max(.82, 11 / fs)); S.minW = innerWidth;
+  }
+  const away = controls && S.fitD ? camera.position.distanceTo(controls.target) / S.fitD : 1;
+  const sc = clamp(1 - (away - 1) * .16, S.minScale, 1), at = 9 * sc;  // at: how far down the tag its leader comes in
   S.labels.forEach(L => {
     const f = L.l.f || 0;
     tmp.copy(L.l.anchor).add(L.l.group.position).project(camera);
     const x = (tmp.x * .5 + .5) * w, y = (-tmp.y * .5 + .5) * h;
-    const on = f > .6 && tmp.z < 1 && x > -40 && x < w + 40;
+    const on = f > .6 && tmp.z < 1 && x > 2 && x < w - 2 && y > 2 && y < h - 2;  // a layer that has slid off the screen loses its tag
     L.show = on; L.x = x; L.y = y;
-    if (on) list.push(L);
+    if (on) { L.hh = L.el.offsetHeight * sc; L.ww = L.el.offsetWidth * sc; L.want = y - at; list.push(L); }
   });
-  // stack them so they never overlap: sort by height, then push each one clear of the one above
+  // stack them so they never overlap: a run of crowded tags is centred on the layers it points at, which keeps every leader short
   list.sort((a, b) => a.y - b.y);
-  let prev = -1e9;
-  list.forEach(L => { L.ty = Math.max(L.y, prev); prev = L.ty + L.el.offsetHeight + 5; });
   const fr = freeRect(w, h);
-  // then lift the bottom of the stack back above the dock and the hints, if it ran past them
-  let floorY = fr.y1 + 14;
-  for (let i = list.length - 1; i >= 0; i--) { const L = list[i]; L.ty = Math.max(Math.min(L.ty, floorY - L.el.offsetHeight), Math.min(L.ty, fr.y0 + 40), L.y - 60); floorY = L.ty - 5; }
-  // on a short screen there may not be room for them all: a label that would still sit on the one above it waits, unless it's the one in focus
-  let lastB = -1e9;
-  list.forEach(L => { const top = L.ty - 9; if (top < lastB + 2 && S.focus !== L.l.key) L.show = false; else lastB = top + L.el.offsetHeight; });
+  const stack = ls => {
+    const runs = [];
+    ls.forEach(L => {
+      let r = { ls: [L], top: L.want, h: L.hh };
+      while (runs.length) {
+        const p = runs[runs.length - 1];
+        if (p.top + p.h + GAP <= r.top) break;
+        runs.pop();
+        const all = p.ls.concat(r.ls); let off = 0, sum = 0;
+        all.forEach(M => { sum += M.want - off; off += M.hh + GAP; });
+        r = { ls: all, top: sum / all.length, h: off - GAP };
+      }
+      runs.push(r);
+    });
+    runs.forEach(r => { let t = r.top; r.ls.forEach(M => { M.top = t; t += M.hh + GAP; }); });
+    // keep the stack below the headline...
+    let ceil = Math.min(fr.y0, h * .5);
+    ls.forEach(L => { L.top = Math.max(L.top, ceil); ceil = L.top + L.hh + GAP; });
+    // ...then lift the bottom of it back above the dock and the hints, if it ran past them
+    let floorY = fr.y1 + 14;
+    for (let i = ls.length - 1; i >= 0; i--) { const L = ls[i]; L.top = Math.max(Math.min(L.top, floorY - L.hh), Math.min(L.top, fr.y0 + 40), L.want - 60); floorY = L.top - GAP; }
+    // on a short screen there may not be room for them all: a tag that would still sit on the one above it waits, unless it's the one in focus
+    let lastB = -1e9, hid = false;
+    ls.forEach(L => { if (L.top < lastB + 2 && S.focus !== L.l.key) { L.show = false; hid = true; } else lastB = L.top + L.hh; });
+    return hid;
+  };
+  // once some have stood down, the rest close up around the space they leave
+  for (let n = 0; n < 8 && stack(list.filter(L => L.show)); n++);
   const st0 = stage.getBoundingClientRect(), tr = $(".title") && $(".title").getBoundingClientRect();
   const tb = tr && tr.width ? { l: tr.left - st0.left - 6, r: tr.right - st0.left + 6, t: tr.top - st0.top - 4, b: tr.bottom - st0.top + 4 } : null;
+  // tags that ended up stacked against each other line up in a column, clear of every layer they point at, so no leader
+  // runs past another layer's dot; a tag on its own just hangs off its layer. The further a tag has had to move up or down,
+  // the further out the column sits, so leaders slope rather than drop straight.
+  const shown = list.filter(L => L.show), limR = Math.min(fr.x1 + 30, w - 4);
+  shown.forEach(L => { L.ly = L.top + at; L.out = REACH + Math.min(Math.abs(L.ly - L.y) * .5, 40); });
+  for (let i = 0; i < shown.length;) {
+    let j = i + 1;
+    while (j < shown.length && shown[j].top - (shown[j - 1].top + shown[j - 1].hh) <= GAP + 1) j++;
+    const run = shown.slice(i, j);
+    // the column goes right if there's room, sliding in toward the layers (never closer than 12px) to make it; else it goes
+    // left the same way; else each tag that fits on the right slides in on its own, and the rest hang left of their layers
+    const maxW = Math.max(...run.map(L => L.ww)), ax1 = Math.max(...run.map(L => L.x)), ax0 = Math.min(...run.map(L => L.x));
+    const colR = Math.min(Math.max(...run.map(L => L.x + L.out)), limR - maxW), colL = Math.max(Math.min(...run.map(L => L.x - L.out)), 4 + maxW);
+    // once on the left, it waits for a little spare room on the right before crossing back, so it doesn't flicker at the edge
+    const wasLeft = run.filter(L => L.flip).length * 2 > run.length;
+    const right = colR >= ax1 + 12 + (wasLeft ? 6 : 0), left = !right && colL <= ax0 - 12;
+    run.forEach(L => {
+      if (right) { L.flip = false; L.lx = colR; }
+      else if (left) { L.flip = true; L.lx = colL - L.ww; }
+      else {
+        L.flip = L.x + 12 + L.ww + (L.flip ? 6 : 0) > limR;
+        L.lx = clamp(L.flip ? L.x - L.out - L.ww : Math.min(L.x + L.out, limR - L.ww), 4, w - 4 - L.ww);
+      }
+    });
+    // two layers at about the same height can send their leaders across each other: swap their places in the column until none cross
+    if ((right || left) && run.length > 1) {
+      const top0 = run[0].top, kx = right ? colR - SHOULDER : colL + SHOULDER;
+      const lay = () => { let t = top0; run.forEach(L => { L.top = t; L.ly = t + at; t += L.hh + GAP; }); };
+      const side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      const crosses = (A, B) => { const p = [A.x, A.y], q = [kx, A.ly], r = [B.x, B.y], u = [kx, B.ly];
+        return side(p, q, r) * side(p, q, u) < 0 && side(r, u, p) * side(r, u, q) < 0; };
+      for (let pass = 0, moved = true; moved && pass < run.length; pass++) {
+        moved = false;
+        for (let k = 0; k + 1 < run.length; k++) if (crosses(run[k], run[k + 1])) { [run[k], run[k + 1]] = [run[k + 1], run[k]]; lay(); moved = true; }
+      }
+      if (left) run.forEach(L => { L.lx = colL - L.ww; });
+    }
+    i = j;
+  }
+  // when a tag's place changes all at once (it joins a column, swaps to uncross, or moves to the other side) it glides there
+  // instead of jumping; its leader is drawn to wherever it is, so it stays attached the whole way
+  const keep = calm ? 0 : Math.exp(-dt / .09);
   S.labels.forEach(L => {
-    const s = L.el.style;
-    if (!L.show) { s.opacity = 0; L.box = null; return; }
-    // a label hangs to the right of its layer, or to the left when that would run past the free space or off the screen
-    const lw = L.el.offsetWidth, flip = L.x + 18 + lw > Math.min(fr.x1 + 30, w - 4);
+    const s = L.el.style, gs = L.g.style;
+    const hide = () => { s.opacity = 0; gs.opacity = 0; L.box = null; L.pt = null; };
+    if (!L.show) return hide();
+    const flip = L.flip, lw = L.ww;
+    if (L.pt) { const dx = L.lx - L.pt[0], dy = L.top - L.pt[1]; if (Math.hypot(dx, dy) > 6) { L.ox -= dx; L.oy -= dy; } }
+    else { L.ox = 0; L.oy = 0; }
+    L.pt = [L.lx, L.top];
+    L.ox *= keep; L.oy *= keep; if (Math.abs(L.ox) + Math.abs(L.oy) < .3) { L.ox = 0; L.oy = 0; }
+    const lx = L.lx + L.ox, top = L.top + L.oy, ly = top + at;
     L.el.classList.toggle("flip", flip);
-    const lx = flip ? Math.max(4, L.x - 18 - lw) : L.x + 18;
-    // a label pushed left onto the headline and its blurb would cover them; it waits instead
-    if (flip && S.focus !== L.l.key && tb && lx < tb.r && lx + lw > tb.l && L.ty - 9 < tb.b && L.ty - 9 + L.el.offsetHeight > tb.t) { s.opacity = 0; L.box = null; return; }
-    s.opacity = S.focus && S.focus !== L.l.key ? .25 : 1;
-    s.transform = `translate(${lx.toFixed(1)}px, ${(L.ty - 9).toFixed(1)}px)`;
-    s.setProperty("--lead", `${(L.ty - L.y).toFixed(1)}px`);
-    L.el.classList.toggle("on", S.focus === L.l.key);
-    L.box = { l: lx, r: lx + lw, t: L.ty - 9, b: L.ty - 9 + L.el.offsetHeight };
+    // a tag pushed left onto the headline and its blurb would cover them; it waits instead
+    if (flip && S.focus !== L.l.key && tb && lx < tb.r && lx + lw > tb.l && top < tb.b && top + L.hh > tb.t) return hide();
+    const op = S.focus && S.focus !== L.l.key ? .25 : 1;
+    s.opacity = op; gs.opacity = op;
+    s.transform = `translate(${lx.toFixed(1)}px, ${top.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+    // the leader: from the layer, out to a knee, then flat into the tag
+    const ex = flip ? lx + lw : lx, kx = flip ? Math.min(ex + SHOULDER, L.x) : Math.max(ex - SHOULDER, L.x);
+    L.line.setAttribute("points", `${L.x.toFixed(1)},${L.y.toFixed(1)} ${kx.toFixed(1)},${ly.toFixed(1)} ${ex.toFixed(1)},${ly.toFixed(1)}`);
+    for (const c of [L.halo, L.dot]) { c.setAttribute("cx", L.x.toFixed(1)); c.setAttribute("cy", L.y.toFixed(1)); }
+    const on = S.focus === L.l.key;
+    L.el.classList.toggle("on", on); L.g.classList.toggle("on", on);
+    L.box = { l: lx, r: lx + lw, t: top, b: top + L.hh };
   });
-  // the thing for scale gets a caption too: kept on the screen, and hidden if it would sit on a layer's label
+  // the thing for scale gets a caption too: kept on the screen, and hidden if it would sit on a layer's tag
   if (S.refEl) {
     const o = S.view.ref === "person" ? person : cardRef;
     tmp.copy(o.position); if (o === person) tmp.y += 1900; else tmp.y += 4;
@@ -436,7 +524,7 @@ function frame(now) {
   if (hoverQ) { hoverQ = null; const k = pick(); setFocus(k || S.pin); }
   composer.render();
   if (!S.drawn) { S.drawn = true; document.body.classList.add("gl-ready"); }
-  placeLabels();
+  placeLabels(dt);
 }
 controls && controls.addEventListener("start", () => { S.idle = 0; cam.from = null; });
 
