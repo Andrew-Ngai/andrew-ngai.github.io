@@ -1,7 +1,7 @@
 """Build index.html from the files in src/.
 
 Run from anywhere: python3 src/build.py"""
-import hashlib, pathlib, re
+import hashlib, pathlib, re, subprocess
 
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent
@@ -65,10 +65,20 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
 
+# Files the published page points at. A visitor's browser may hold that page for a few minutes after a new one goes up,
+# so they stay until the next build after this one.
+try:
+    _live = subprocess.run(["git", "-C", str(OUT), "show", "HEAD:index.html"], capture_output=True, text=True).stdout
+except OSError:
+    _live = ""
+KEEP = set(re.findall(r'(?:app|viz)\.[0-9a-f]{10}\.(?:js|css)', _live))
+
+
 def write_hashed(stem, ext, text):
-    """Write text to <stem>.<hash>.<ext> at the site root, dropping older copies, and return the file name."""
+    """Write text to <stem>.<hash>.<ext> at the site root, dropping older copies the live page no longer needs, and return the file name."""
     for old in OUT.glob(f"{stem}.*.{ext}"):
-        old.unlink()
+        if old.name not in KEEP:
+            old.unlink()
     name = f"{stem}.{digest(text)}.{ext}"
     (OUT / name).write_text(text)
     return name

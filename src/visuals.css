@@ -660,6 +660,12 @@ html.paused .k-draw{animation:none!important;stroke-dashoffset:0}
 .mg-w{grid-template-columns:1fr 1fr}
 .mg-v{font-size:30px}
 .lo-n b{font-size:42px}}
+/* A narrow chart (a small phone, or a phone held sideways): no room for the package and its figures side by side,
+   so the figures go under a smaller package */
+.k-col.mg,.k-col.lo{container-type:inline-size}
+@container (max-width:345px){.mg-w{grid-template-columns:minmax(0,1fr);gap:4px}
+.mg-w .p3{min-width:0;height:130px}
+.mg-w .p3-rot{scale:.5}}
 .rc2-gap{cursor:pointer}
 #rcAd{filter:drop-shadow(0 0 6px var(--beat))}
 .rc2-out{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}

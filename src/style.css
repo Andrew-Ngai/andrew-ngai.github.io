@@ -622,6 +622,10 @@ blockquote.pull .qc{color:var(--bin)}
 /* update log: a dated pill in the header and beside each revised part, opening one note on what changed */
 .m-upd{appearance:none;font-family:var(--label);font-weight:700;letter-spacing:.03em;text-transform:none;color:var(--upd);background:none;border:1px solid var(--upd-line);border-radius:999px;cursor:pointer;white-space:nowrap}
 .m-upd{font-size:13px;padding:1px 9px 2px;margin-left:12px;vertical-align:1px}
+/* a long label never runs under the buttons beside it: it stops at the edge of the title column with an ellipsis (tap it for the full note) */
+.m-upd{max-width:calc(100% - 4px);overflow:hidden;text-overflow:ellipsis}
+.memo-meta{grid-template-columns:minmax(0,1fr)}
+.memo-meta .m-die{min-width:0}
 .m-upd:hover,.m-upd[aria-expanded="true"]{background:rgba(159,179,196,.05);border-color:var(--upd-hi);color:var(--dim)}
 .m-upd:focus-visible{outline:2px solid var(--dim);outline-offset:2px}
 .memo-upd-panel{position:absolute;top:calc(100% + 12px);left:var(--gutter);z-index:4;width:min(460px,calc(100vw - 2 * var(--gutter)));padding:16px 20px 14px;background:var(--ink-2);border:1px solid var(--upd-hi);border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.55)}

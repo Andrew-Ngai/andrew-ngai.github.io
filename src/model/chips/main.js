@@ -199,25 +199,38 @@ function placeLabels() {
   // then lift the bottom of the stack back above the dock and the hints, if it ran past them
   let floorY = fr.y1 + 14;
   for (let i = list.length - 1; i >= 0; i--) { const L = list[i]; L.ty = Math.max(Math.min(L.ty, floorY - L.el.offsetHeight), Math.min(L.ty, fr.y0 + 40), L.y - 60); floorY = L.ty - 5; }
-  if (S.refEl) {
-    const o = S.view.ref === "person" ? person : cardRef;
-    tmp.copy(o.position); if (o === person) tmp.y += 1900; else tmp.y += 4;
-    tmp.project(camera);
-    const x = (tmp.x * .5 + .5) * w, y = (-tmp.y * .5 + .5) * h, ok = tmp.z < 1 && x > 0 && x < fr.x1 && y > fr.y0 && y < fr.y1;
-    S.refEl.style.opacity = ok ? .8 : 0;
-    S.refEl.style.transform = `translate(${(x - S.refEl.offsetWidth / 2).toFixed(1)}px, ${(y - 30).toFixed(1)}px)`;
-  }
+  // on a short screen there may not be room for them all: a label that would still sit on the one above it waits, unless it's the one in focus
+  let lastB = -1e9;
+  list.forEach(L => { const top = L.ty - 9; if (top < lastB + 2 && S.focus !== L.l.key) L.show = false; else lastB = top + L.el.offsetHeight; });
+  const st0 = stage.getBoundingClientRect(), tr = $(".title") && $(".title").getBoundingClientRect();
+  const tb = tr && tr.width ? { l: tr.left - st0.left - 6, r: tr.right - st0.left + 6, t: tr.top - st0.top - 4, b: tr.bottom - st0.top + 4 } : null;
   S.labels.forEach(L => {
     const s = L.el.style;
-    if (!L.show) { s.opacity = 0; return; }
-    const lw = L.el.offsetWidth, flip = L.x + 18 + lw > fr.x1 + 30;
+    if (!L.show) { s.opacity = 0; L.box = null; return; }
+    // a label hangs to the right of its layer, or to the left when that would run past the free space or off the screen
+    const lw = L.el.offsetWidth, flip = L.x + 18 + lw > Math.min(fr.x1 + 30, w - 4);
     L.el.classList.toggle("flip", flip);
     const lx = flip ? Math.max(4, L.x - 18 - lw) : L.x + 18;
+    // a label pushed left onto the headline and its blurb would cover them; it waits instead
+    if (flip && S.focus !== L.l.key && tb && lx < tb.r && lx + lw > tb.l && L.ty - 9 < tb.b && L.ty - 9 + L.el.offsetHeight > tb.t) { s.opacity = 0; L.box = null; return; }
     s.opacity = S.focus && S.focus !== L.l.key ? .25 : 1;
     s.transform = `translate(${lx.toFixed(1)}px, ${(L.ty - 9).toFixed(1)}px)`;
     s.setProperty("--lead", `${(L.ty - L.y).toFixed(1)}px`);
     L.el.classList.toggle("on", S.focus === L.l.key);
+    L.box = { l: lx, r: lx + lw, t: L.ty - 9, b: L.ty - 9 + L.el.offsetHeight };
   });
+  // the thing for scale gets a caption too: kept on the screen, and hidden if it would sit on a layer's label
+  if (S.refEl) {
+    const o = S.view.ref === "person" ? person : cardRef;
+    tmp.copy(o.position); if (o === person) tmp.y += 1900; else tmp.y += 4;
+    tmp.project(camera);
+    const x = (tmp.x * .5 + .5) * w, y = (-tmp.y * .5 + .5) * h, rw = S.refEl.offsetWidth, rh = S.refEl.offsetHeight;
+    const rx = Math.max(4, Math.min(w - rw - 4, x - rw / 2)), ry = y - 30;
+    const hit = S.labels.some(L => L.show && L.box && rx < L.box.r && rx + rw > L.box.l && ry < L.box.b && ry + rh > L.box.t);
+    const ok = tmp.z < 1 && x > 0 && x < fr.x1 && y > fr.y0 && y < fr.y1 && !hit;
+    S.refEl.style.opacity = ok ? .8 : 0;
+    S.refEl.style.transform = `translate(${rx.toFixed(1)}px, ${ry.toFixed(1)}px)`;
+  }
 }
 
 /* ================================================================ pulling apart */

@@ -70,8 +70,8 @@ button{font:inherit;color:inherit}
 .lb{position:absolute;left:0;top:0;display:grid;justify-items:center;padding:0 0 26px;font-family:var(--label);white-space:nowrap;opacity:0;will-change:transform,opacity}
 .lb b{display:block;padding:4px 10px 0;border:1px solid var(--edge);border-bottom:0;border-radius:3px 3px 0 0;background:var(--glass);font-weight:800;font-size:17px;line-height:1.15;color:var(--paper)}
 .lb small{display:block;padding:0 10px 5px;border:1px solid var(--edge);border-top:0;border-radius:0 0 3px 3px;background:var(--glass);font-weight:600;font-size:13px;color:var(--dim)}
-.lb::after{content:"";position:absolute;left:50%;bottom:4px;width:1px;height:22px;background:linear-gradient(var(--edge),rgba(141,232,223,.8))}
-.lb::before{content:"";position:absolute;left:calc(50% - 3px);bottom:0;width:7px;height:7px;border-radius:50%;background:var(--teal-hi);box-shadow:0 0 10px var(--teal)}
+.lb::after{content:"";position:absolute;left:calc(50% - var(--sx,0px));bottom:4px;width:1px;height:22px;background:linear-gradient(var(--edge),rgba(141,232,223,.8))}
+.lb::before{content:"";position:absolute;left:calc(50% - 3px - var(--sx,0px));bottom:0;width:7px;height:7px;border-radius:50%;background:var(--teal-hi);box-shadow:0 0 10px var(--teal)}
 .lb b,.lb small{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .lb.flip{padding:26px 0 0}
 .lb.flip::after{top:4px;bottom:auto;background:linear-gradient(rgba(141,232,223,.8),var(--edge))}
@@ -289,6 +289,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 @media (max-width:360px){.views a b{display:none}}
 @media (max-width:330px){.views svg{display:none}.views a{padding:5px 8px 6px;font-size:12.5px}}
 .floor0{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:#06101c;transition:opacity .6s ease,visibility 0s .6s}.floor0 i{position:absolute;left:-60%;right:-60%;top:46%;height:110%;transform-origin:50% 0;transform:perspective(380px) rotateX(58deg);background-image:linear-gradient(rgba(63,214,200,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(63,214,200,.13) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}.gl-ready .floor0,.no-gl .floor0{opacity:0;visibility:hidden}
+/* a short phone (an iPhone SE, say) has no room between the headline and the card: the hints would sit on the headline, so they stay hidden */
+@media (max-width:600px) and (max-height:620px){.coach{display:none}}
 </style>
 <script data-goatcounter="https://andrewngai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="modulepreload" href="model.js">

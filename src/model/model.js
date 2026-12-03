@@ -1024,18 +1024,24 @@ function makeWorld() {
       return { l: r.left - sr.left - 8, r: r.right - sr.left + 8, t: r.top - sr.top - 6, b: r.bottom - sr.top + 6 };
     }).filter(b => b.r > b.l && b.b > b.t);
   };
+  // the dials slide in and out; measure again once they've landed, so labels keep clear of where they really are
+  const consoleEl = $(".console");
+  if (consoleEl) consoleEl.addEventListener("transitionend", e => { if (e.target === consoleEl && e.propertyName === "transform") measureText(); });
   // when two labels would overlap, the more important one wins and the other waits
   const LB_ORDER = ["plant", "campus", "hall", "rack", "token", "sub", "flow", "gas", "person", "truck", "field"];
   function placeLabels(dt) {
     const placed = [];
     LB_ORDER.map(k => LB[k]).forEach(l => {
-      let want = 0, x = 0, y = 0, flip = false;
+      let want = 0, x = 0, y = 0, flip = false, sx = 0;
       if (l.on) {
         const d = camera.position.distanceTo(l.p);
         v3.copy(l.p).project(camera);
         x = (v3.x + 1) / 2 * W; y = (1 - v3.y) / 2 * H;
-        if (v3.z < 1 && d > l.r[0] && d < l.r[1] && x > -40 && x < W + 40 && y > 20 && y < H) {
+        if (v3.z < 1 && d > l.r[0] && d < l.r[1] && x > 6 && x < W - 6 && y > 20 && y < H) {
           const w = l.el.offsetWidth / 2, h = l.el.offsetHeight;
+          // near the edge of the screen the box slides inward to stay whole, and its stem leans back to the point it labels
+          const cx = W > 2 * w + 12 ? Math.min(W - w - 6, Math.max(w + 6, x)) : x;
+          sx = Math.max(-(w - 5), Math.min(w - 5, cx - x)); x += sx;
           const hits = (y0, y1) => textBoxes.some(b => x + w > b.l && x - w < b.r && y1 > b.t && y0 < b.b) || placed.some(b => x + w + 4 > b.l && x - w - 4 < b.r && y1 > b.t && y0 < b.b);
           // a label sits above what it points at; if text or another label is in the way, it hangs below instead
           if (!hits(y - h, y)) want = 1; else if (!hits(y, y + h) && y + h < H - 10) { want = 1; flip = true; }
@@ -1048,6 +1054,7 @@ function makeWorld() {
       if (l.o < .01) { if (l.el.style.opacity !== "0") l.el.style.opacity = "0"; return; }
       l.el.style.opacity = l.o.toFixed(3);
       if (want) { if (flip !== l.flip) { l.flip = flip; l.el.classList.toggle("flip", flip); } }
+      if (want) l.el.style.setProperty("--sx", `${sx.toFixed(1)}px`);
       l.el.style.transform = `translate(-50%,${l.flip ? "0" : "-100%"}) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     });
   }
