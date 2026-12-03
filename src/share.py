@@ -63,10 +63,15 @@ a{{color:#3fd6c8}}
 """
 
 index = (OUT / "index.html").read_text()
-tail = "})();\n\n</script>"
-assert tail in index, "run build.py first"
+# the app lives in its own file (see build.py); inline it here so the card code can run inside it
+m = re.search(r'<script defer src="(app\.[0-9a-f]+\.js)"></script>\n', index)
+assert m, "run build.py first"
+app = (OUT / m.group(1)).read_text()
+tail = "})();\n"
+assert app.endswith(tail), "the app should end by closing its wrapper"
 card_js, card_css = (SRC / "share" / "card.js").read_text(), (SRC / "share" / "card.css").read_text()
-page = index.replace(tail, card_js + tail).replace("</head>", f"<style>\n{card_css}</style>\n</head>", 1)
+app = app[:-len(tail)] + card_js + tail
+page = index.replace(m.group(0), "").replace("</body>", f"<script>\n{app}</script>\n</body>", 1).replace("</head>", f"<style>\n{card_css}</style>\n</head>", 1)
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     src = pathlib.Path(tmp) / "cards.html"

@@ -422,6 +422,7 @@ function frame(now) {
   controls.update();
   if (hoverQ) { hoverQ = null; const k = pick(); setFocus(k || S.pin); }
   composer.render();
+  if (!S.drawn) { S.drawn = true; document.body.classList.add("gl-ready"); }
   placeLabels();
 }
 controls && controls.addEventListener("start", () => { S.idle = 0; cam.from = null; });
@@ -434,6 +435,7 @@ $("#spec").addEventListener("click", e => { if (!e.target.closest(".cx-jump")) r
 resize();
 const h = location.hash.slice(1).split("-"), start = byId(h[0]) && !byId(h[0]).hidden ? h[0] : "h100";
 show(start, ["rack", "super", "gpu"].includes(h[1]) ? h[1] : null);
+// the stage shows a plain grid until the first frame
 requestAnimationFrame(frame);
 const navEl = $("#nav"); const solid = () => navEl.classList.toggle("solid", scrollY > 40); addEventListener("scroll", solid, { passive: true }); solid();
 if (DEBUG) window.__c = { S, show, camera, controls };

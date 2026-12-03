@@ -237,8 +237,11 @@ button{font:inherit;color:inherit}
 @media (max-width:330px){.views svg{display:none}.views a{padding:5px 8px 6px;font-size:12.5px}}
 @media (max-width:400px){.cx-ex{flex-wrap:wrap;gap:8px 10px}.cx-ex input{order:5;flex-basis:100%}.cx-btn{flex:1;justify-content:center}}
 
+.floor0{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:#0b1a2e;transition:opacity .6s ease,visibility 0s .6s}.floor0 i{position:absolute;left:-60%;right:-60%;top:46%;height:110%;transform-origin:50% 0;transform:perspective(380px) rotateX(58deg);background-image:linear-gradient(rgba(63,214,200,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(63,214,200,.13) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}.gl-ready .floor0,.no-gl .floor0{opacity:0;visibility:hidden}
 </style>
 <script data-goatcounter="https://andrewngai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="modulepreload" href="../chips.js">
+<link rel="modulepreload" href="../shared.4WETDGM4.js">
 </head>
 <body>
 <header class="nav" id="nav">
@@ -263,6 +266,7 @@ button{font:inherit;color:inherit}
 <div class="app">
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="A 3D model of an AI chip, pulled apart into its layers. Drag to turn it."></canvas>
+    <div class="floor0" aria-hidden="true"><i></i></div>
     <div class="labels" id="labels" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
     <div class="title">

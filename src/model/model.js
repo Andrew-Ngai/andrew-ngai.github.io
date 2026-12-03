@@ -292,7 +292,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && document.body.class
 $("#chaps").innerHTML = CHAPTERS.map(c => `<button type="button" data-k="${c.k}" class="${c.tone === "p" ? "pw" : ""}" aria-pressed="false"><b>${c.n}</b><small></small></button>`).join("");
 function go(k) {
   chapter = k; showCard(k);
-  if (world) world.visit(k);
+  if (world) world.visit(k); else picked = true;
   if (!wide() && document.body.classList.contains("open")) openConsole(false);
 }
 $$("#chaps button").forEach(b => b.addEventListener("click", () => go(b.dataset.k)));
@@ -324,11 +324,21 @@ const GLYPHS = ["▁the", "▁power", "ing", "▁of", "▁AI", "token", "▁a", 
   "▁fast", "▁cool", "▁air", "▁light", "▁code", "▁line", "▁Echo", "##", "▁world", "▁time", "▁up", "▁out", "▁for", "▁next", "▁yes", "!"];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const small = matchMedia("(max-width: 760px)").matches;
-let world = null;
+let world = null, picked = false;
 if (wide()) document.body.classList.add("open");
-try { world = makeWorld(); } catch (e) { document.body.classList.add("no-gl"); }
+// The numbers and the card go up first, already on the stop the 3D will open on, and the 3D builds a frame later,
+// so the page paints and responds while it does; until the 3D first draws, the stage shows a plain grid.
+if (calm || location.hash === "#all") chapter = "all"; else chapter = "token";
 render();
-if (world) world.start(); else document.body.classList.remove("intro");
+const nextFrame = () => new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 0)));
+(async () => {
+  await nextFrame();
+  try { world = makeWorld(); } catch (e) { document.body.classList.add("no-gl"); }
+  if (!world) { document.body.classList.remove("intro"); return; }
+  world.update(calc(state));
+  // if the reader picked a stop while the 3D was loading, open there instead of on the intro
+  world.start(picked ? chapter : null);
+})();
 
 
 
@@ -2023,6 +2033,7 @@ function makeWorld() {
     placeBubble();
     if (frameN % 3 === 0) updateScale();
     if (composer) composer.render(); else renderer.render(scene, camera);
+    if (frameN === 1) document.body.classList.add("gl-ready");
   }
 
   let settleT = 0;
@@ -2040,9 +2051,10 @@ function makeWorld() {
     },
     visit(k) { setMoved(false); fly(view(k)); },
     frameSide,
-    start() {
+    start(k) {
       size();
-      if (calm || location.hash === "#all") { document.body.classList.remove("intro"); chapter = "all"; showCard("all"); snap(view("all")); controls.autoRotate = false; }
+      if (k) { document.body.classList.remove("intro"); chapter = k; showCard(k); snap(view(k)); controls.autoRotate = false; }
+      else if (calm || location.hash === "#all") { document.body.classList.remove("intro"); chapter = "all"; showCard("all"); snap(view("all")); controls.autoRotate = false; }
       else {
         chapter = "token"; showCard("token"); snap(view("token"));
         setTimeout(() => { sayEcho("sitter", "Hi, I’m Echo! 👋 Follow this token.", 2600); ECHOS.sitter.wave = performance.now(); }, 450);

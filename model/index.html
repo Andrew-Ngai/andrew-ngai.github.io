@@ -288,8 +288,11 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 @media (max-width:480px){.views a{padding:5px 10px 6px;font-size:13px}}
 @media (max-width:360px){.views a b{display:none}}
 @media (max-width:330px){.views svg{display:none}.views a{padding:5px 8px 6px;font-size:12.5px}}
+.floor0{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:#06101c;transition:opacity .6s ease,visibility 0s .6s}.floor0 i{position:absolute;left:-60%;right:-60%;top:46%;height:110%;transform-origin:50% 0;transform:perspective(380px) rotateX(58deg);background-image:linear-gradient(rgba(63,214,200,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(63,214,200,.13) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}.gl-ready .floor0,.no-gl .floor0{opacity:0;visibility:hidden}
 </style>
 <script data-goatcounter="https://andrewngai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="modulepreload" href="model.js">
+<link rel="modulepreload" href="shared.4WETDGM4.js">
 </head>
 <body class="intro">
 <header class="nav" id="nav">
@@ -314,6 +317,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <div class="app">
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="A 3D model drawn to scale: one AI token beside a server rack, the data halls around it, and the power plants that feed them. Drag to turn it; right-drag, shift-drag or two fingers to move around. On a touch screen, swipe up or down to scroll the page."></canvas>
+    <div class="floor0" aria-hidden="true"><i></i></div>
     <div class="labels" id="labels" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
   </div>
