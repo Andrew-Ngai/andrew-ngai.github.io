@@ -3244,10 +3244,47 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
 @media (max-width:760px) and (hover:none) and (pointer:coarse){.dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,26,43,.97)}}
 .on-touch{display:none}
 @media (hover:none){.on-hover{display:none}.on-touch{display:inline}}
+::selection{background:rgba(63,214,200,.30);color:#fff}
+.btn.primary::selection,.btn.primary *::selection{background:rgba(7,16,29,.22);color:var(--ink)}
+.viz-pane p.cap::before{font-family:var(--label);font-weight:800;letter-spacing:.12em;font-size:.82em;color:var(--amber);margin-right:.6em}
+.viz-pane .f1 p.cap::before{content:"FIG. 1"}
+.viz-pane .f2 p.cap::before{content:"FIG. 2"}
+.viz-pane .f3 p.cap::before{content:"FIG. 3"}
+.viz-pane .cap-set p.c1::before{content:"FIG. 1"}
+.viz-pane .cap-set p.c2::before{content:"FIG. 2"}
+.viz-pane .cap-set p.c3::before{content:"FIG. 3"}
+.share-toast{position:fixed;z-index:70;pointer-events:none;background:#0a1626;border:calc(1*var(--u)) solid #2c4b69;border-left:calc(3*var(--u)) solid var(--amber);border-radius:calc(5*var(--u));padding:calc(9*var(--u)) calc(14*var(--u)) calc(10*var(--u));font-family:var(--label);white-space:nowrap;box-shadow:0 calc(14*var(--u)) calc(30*var(--u)) rgba(0,0,0,.5);opacity:0;transform:translateY(calc(-4*var(--u)));transition:opacity .2s ease,transform .2s ease}
+.share-toast.on{opacity:1;transform:none}
+.share-toast b{display:block;font-weight:700;font-size:calc(16*var(--u));color:var(--paper)}
+.share-toast span{display:block;font-weight:600;font-size:calc(13*var(--u));letter-spacing:.04em;color:#9fb3c4;margin-top:calc(1*var(--u))}
+@media (prefers-reduced-motion:reduce){.share-toast{transition:none;transform:none}}
+.t-item .t-loc{display:block;width:calc(46*var(--u));height:calc(46*var(--u));margin-top:calc(10*var(--u));overflow:visible}
+.t-loc .ax{stroke:#3a5875;stroke-width:1;fill:none}
+.t-loc .ah{fill:#3a5875}
+.t-loc .ld{stroke:var(--bin,#62798d);stroke-width:.8;stroke-dasharray:1.5 1.5;fill:none}
+.t-loc circle{fill:var(--bin,#62798d)}
+.t-item.probe .t-loc .ld{stroke:#62798d}
+.t-item.probe .t-loc circle{fill:none;stroke:#62798d;stroke-width:1;stroke-dasharray:1.6 1.2}
+@media (max-width:520px){.t-item .t-loc{display:inline-block;width:calc(28*var(--u));height:calc(28*var(--u));margin:0 0 0 calc(8*var(--u));vertical-align:calc(-9*var(--u))}}
+@media (hover:hover) and (pointer:fine){
+  html::-webkit-scrollbar{width:calc(14*var(--u));background:var(--ink)}
+  html::-webkit-scrollbar-track{background:linear-gradient(90deg,transparent calc(6.5*var(--u)),#22405c calc(6.5*var(--u)),#22405c calc(7.5*var(--u)),transparent calc(7.5*var(--u))) var(--ink)}
+  html::-webkit-scrollbar-thumb{border:calc(1*var(--u)) solid transparent;border-radius:calc(3*var(--u));background-clip:padding-box;background:
+    radial-gradient(circle at 0 50%,transparent calc(3.6*var(--u)),var(--amber) calc(3.7*var(--u)),var(--amber) calc(4.6*var(--u)),transparent calc(4.8*var(--u))) padding-box,
+    linear-gradient(var(--amber),var(--amber)) 0 0/100% calc(1*var(--u)) no-repeat padding-box,
+    linear-gradient(var(--amber),var(--amber)) 0 100%/100% calc(1*var(--u)) no-repeat padding-box,
+    linear-gradient(var(--amber),var(--amber)) 100% 0/calc(1*var(--u)) 100% no-repeat padding-box,
+    linear-gradient(var(--amber),var(--amber)) 0 0/calc(1*var(--u)) calc(50% - calc(4.6*var(--u))) no-repeat padding-box,
+    linear-gradient(var(--amber),var(--amber)) 0 100%/calc(1*var(--u)) calc(50% - calc(4.6*var(--u))) no-repeat padding-box,
+    radial-gradient(circle at 0 50%,var(--ink) calc(3.6*var(--u)),transparent calc(3.7*var(--u))) padding-box,
+    #0c1a2b padding-box}
+  html::-webkit-scrollbar-thumb:hover{background-color:#12263d}
+}
+@supports (-moz-appearance:none){html{scrollbar-color:var(--amber) var(--ink);scrollbar-width:thin}}
 
 </style><link rel="preload" href="viz.54a9b0f63f.css" as="style" fetchpriority="low">
 <link rel="preload" href="viz.cba23eba55.js" as="script" fetchpriority="low">
-<script defer src="app.1ac2b94ad7.js"></script>
+<script defer src="app.6d2a9e0bc4.js"></script>
 
 <script data-goatcounter="https://andrewngai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>

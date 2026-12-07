@@ -3545,3 +3545,52 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
 /* copy that names the gesture: hover and click with a mouse, tap on a touch screen */
 .on-touch{display:none}
 @media (hover:none){.on-hover{display:none}.on-touch{display:inline}}
+
+/* ---------------------------------------------------------------- small finishes */
+
+/* selected text reads like exposed resist: a teal wash, the text kept bright */
+::selection{background:rgba(63,214,200,.30);color:#fff}
+.btn.primary::selection,.btn.primary *::selection{background:rgba(7,16,29,.22);color:var(--ink)}
+
+/* each slide's caption is numbered like a datasheet figure, by the slide it belongs to */
+.viz-pane p.cap::before{font-family:var(--label);font-weight:800;letter-spacing:.12em;font-size:.82em;color:var(--amber);margin-right:.6em}
+.viz-pane .f1 p.cap::before{content:"FIG. 1"}
+.viz-pane .f2 p.cap::before{content:"FIG. 2"}
+.viz-pane .f3 p.cap::before{content:"FIG. 3"}
+.viz-pane .cap-set p.c1::before{content:"FIG. 1"}
+.viz-pane .cap-set p.c2::before{content:"FIG. 2"}
+.viz-pane .cap-set p.c3::before{content:"FIG. 3"}
+
+/* the Share confirmation, a small note under the button */
+.share-toast{position:fixed;z-index:70;pointer-events:none;background:#0a1626;border:1px solid #2c4b69;border-left:3px solid var(--amber);border-radius:5px;padding:9px 14px 10px;font-family:var(--label);white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(-4px);transition:opacity .2s ease,transform .2s ease}
+.share-toast.on{opacity:1;transform:none}
+.share-toast b{display:block;font-weight:700;font-size:16px;color:var(--paper)}
+.share-toast span{display:block;font-weight:600;font-size:13px;letter-spacing:.04em;color:#9fb3c4;margin-top:1px}
+@media (prefers-reduced-motion:reduce){.share-toast{transition:none;transform:none}}
+
+/* the thesis list: a crosshair map under each coordinate, the die plotted in its bin color */
+.t-item .t-loc{display:block;width:46px;height:46px;margin-top:10px;overflow:visible}
+.t-loc .ax{stroke:#3a5875;stroke-width:1;fill:none}
+.t-loc .ah{fill:#3a5875}
+.t-loc .ld{stroke:var(--bin,#62798d);stroke-width:.8;stroke-dasharray:1.5 1.5;fill:none}
+.t-loc circle{fill:var(--bin,#62798d)}
+.t-item.probe .t-loc .ld{stroke:#62798d}
+.t-item.probe .t-loc circle{fill:none;stroke:#62798d;stroke-width:1;stroke-dasharray:1.6 1.2}
+@media (max-width:520px){.t-item .t-loc{display:inline-block;width:28px;height:28px;margin:0 0 0 8px;vertical-align:-9px}}
+
+/* on a desktop the page's scrollbar is a scribe lane: a hairline rail, and a slim thumb with the wafer's notch in its side */
+@media (hover:hover) and (pointer:fine){
+  html::-webkit-scrollbar{width:14px;background:var(--ink)}
+  html::-webkit-scrollbar-track{background:linear-gradient(90deg,transparent 6.5px,#22405c 6.5px,#22405c 7.5px,transparent 7.5px) var(--ink)}
+  html::-webkit-scrollbar-thumb{border:1px solid transparent;border-radius:3px;background-clip:padding-box;background:
+    radial-gradient(circle at 0 50%,transparent 3.6px,var(--amber) 3.7px,var(--amber) 4.6px,transparent 4.8px) padding-box,
+    linear-gradient(var(--amber),var(--amber)) 0 0/100% 1px no-repeat padding-box,
+    linear-gradient(var(--amber),var(--amber)) 0 100%/100% 1px no-repeat padding-box,
+    linear-gradient(var(--amber),var(--amber)) 100% 0/1px 100% no-repeat padding-box,
+    linear-gradient(var(--amber),var(--amber)) 0 0/1px calc(50% - 4.6px) no-repeat padding-box,
+    linear-gradient(var(--amber),var(--amber)) 0 100%/1px calc(50% - 4.6px) no-repeat padding-box,
+    radial-gradient(circle at 0 50%,var(--ink) 3.6px,transparent 3.7px) padding-box,
+    #0c1a2b padding-box}
+  html::-webkit-scrollbar-thumb:hover{background-color:#12263d}
+}
+@supports (-moz-appearance:none){html{scrollbar-color:var(--amber) var(--ink);scrollbar-width:thin}}

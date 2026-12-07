@@ -921,7 +921,7 @@ const ALL_THESES = [
     title: "Silicon can’t make light. Follow the laser.",
     h2: "Silicon can’t | make light. | Follow the laser.",
     short: "Follow the laser",
-    hook: "Leo Jiang calls transceivers the razor blades of the data center. Co-packaged optics folds the blade into the switch, all but one part: the laser, the one thing silicon can’t make.",
+    hook: "Leo Jiang calls transceivers the data center’s razor blades. Co-packaged optics folds them into the switch, all but the laser.",
     ref: { label: "Leo Jiang, “Who’s Making Trillions Off the AI Boom?” (2026): the optics chapter, from Coherent and Lumentum to co-packaged optics", href: SRC.leoVid },
     signal: `<p class="claim">Between racks, | AI talks in light. | Silicon can’t make light.</p>
       <p>Inside a rack, GPUs talk over copper. Between racks, the signal turns into light in a transceiver at each end of every fiber. Ethernet transceiver sales doubled in 2024 and rose almost 90% in 2025. LightCounting expected 2026 to slow down; instead, the first nine months pushed its forecast to 120% growth.</p>
@@ -943,7 +943,7 @@ const ALL_THESES = [
     title: "The CUDA moat is deepest where the money isn’t.",
     h2: "The CUDA moat | is deepest | where the money isn’t.",
     short: "Where the money isn’t",
-    hook: "Leo Jiang calls CUDA a 20-year trap: rewrite the code, retrain the engineers, risk the training run. True for the many. But those costs barely change with size, and most of Nvidia’s money comes from the few who can pay them.",
+    hook: "Leo Jiang calls CUDA a 20-year trap. But switching costs barely scale, and most of Nvidia’s money comes from the few who can pay them.",
     ref: { label: "Leo Jiang, “Who’s Making Trillions Off the AI Boom?” (2026): CUDA’s 20 years of trained developers, and why switching is so hard", href: SRC.leoVid },
     signal: `<p class="claim">A moat stops armies | that can’t afford | a bridge.</p>
       <p>The case for CUDA is real. Nvidia has trained developers on it for about 20 years, every framework is tuned for it first, and leaving means rewriting code, retraining engineers and risking a training run that costs hundreds of millions of dollars.</p>
@@ -966,7 +966,7 @@ const ALL_THESES = [
     title: "Every buildout runs in a circle. Look for the exit.",
     h2: "Every buildout | runs in a circle. | Look for the exit.",
     short: "Look for the exit",
-    hook: "Suppliers funding their customers isn’t a scandal. It’s how big networks get built. The question is never whether the money loops. It’s whether a paying customer sits at the end.",
+    hook: "Suppliers funding customers isn’t a scandal. It’s how networks get built. What matters is whether a paying customer sits at the end.",
     ref: { label: "Congressional Research Service, “The Role of Circular Finance in Funding AI Investment” (Nov 16, 2026): the worried case, in full", href: SRC.crsCirc },
     signal: `<p class="claim">Money going in circles | isn’t the warning. | Money with no way out is.</p>
       <p>The worry peaked in November 2026. The IMF counts $1.4 trillion of future revenue promised in 14 circular AI deals since 2023, backed by about $650 billion of debt and $300 billion of equity. The chip index is down 34% from its June high, and Nvidia’s CEO, the force behind its customer financing, resigned on November 12.</p>
@@ -990,7 +990,7 @@ const ALL_THESES = [
     title: "A humanoid is an EV with legs. Building it is the easy part.",
     h2: "A humanoid is | an EV with legs. | Building it is | the easy part.",
     short: "An EV with legs",
-    hook: "Strip the skin off a humanoid and the parts list reads like an electric car’s, which is why China already ships nearly all of them. But Waymo ordered 82,000 cars in 2018 and runs about 3,000 today. Robots aren’t won in the factory.",
+    hook: "A humanoid’s parts list reads like an EV’s, so China ships nearly all of them. But Waymo ordered 82,000 cars in 2018 and runs about 3,000.",
     ref: { k: "Reference design", label: "My own read of 2026 humanoid shipments (Smart Analytics Global), the IEA’s Global EV Outlook and Waymo’s ten-year ramp", href: SRC.sagH1 },
     signal: `<p class="claim">Strip off the skin | and a humanoid | is an EV parts list.</p>
       <p>Chinese makers shipped more than 97% of the world’s humanoid robots in the first half of 2026, by Smart Analytics Global’s count.</p>
@@ -1014,7 +1014,7 @@ const ALL_THESES = [
     title: "There’s no internet for hands. Physical AI has to film one.",
     h2: "There’s no internet | for hands. | Physical AI has | to film one.",
     short: "No internet for hands",
-    hook: "Language models learned from text the internet had already written. Robots need hands doing things, on camera, and almost none of that was ever recorded. So the first real business in physical AI is recording it, and the scoreboard is how often a human still has to step in.",
+    hook: "Robots need footage of hands at work, and almost none exists. The first business is recording it, scored by how often a human has to step in.",
     ref: { label: "Generalist, “GEN-0: Embodied Foundation Models That Scale with Physical Interaction” (Nov 2025): the first scaling laws for robot data", href: SRC.gen0 },
     signal: `<p class="claim">Robots have | no internet to read. | So we’re filming one.</p>
       <p>In November 2025, Generalist showed that robot models get predictably better as they train on more physical data, the same kind of scaling law that powered language models. It took 270,000 hours of robots doing real tasks, growing by 10,000 hours a week. By April 2026 it had half a million hours, and its new model reached 99% average success on tasks where its earlier models managed 64%.</p>
@@ -1060,7 +1060,7 @@ const ALL_THESES = [
     title: "GPUs discover the model. ASICs mass-produce it.",
     h2: "GPUs discover | the model. | ASICs mass-produce it.",
     short: "Discover, then mass-produce",
-    hook: "A GPU can run any model, and it pays for that freedom on every token. Once a model is settled and served by the billion, a chip built only for that work wins on speed, power and cost. The catch was the entry fee: about $725 million and two to three years per design. Only gigawatt buyers could pay it, and AI is shrinking the wait.",
+    hook: "A chip built for one settled model beats a GPU on speed, power and cost. The catch: about $725 million and years per design. AI cuts the years.",
     ref: { label: "Mark Horowitz, “Computing’s Energy Problem” (ISSCC 2014): moving data costs more than math", href: SRC.axHorowitz },
     signal: `<p class="claim">A GPU can run anything. | It pays for that | on every token.</p>
       <p>A CPU has dozens of powerful cores that work through hard tasks one step at a time; a GPU has thousands of simpler ones that all work at once. That wins any job made of millions of small, identical sums, from fluid simulations to early Bitcoin mining to the matrix multiplication that AI training and inference are built on.</p>
@@ -1083,7 +1083,7 @@ const ALL_THESES = [
     title: "AI bias isn’t only learned. Your first prompt steers it.",
     h2: "AI bias isn’t | only learned. | Your first prompt | steers it.",
     short: "Your first prompt steers it",
-    hook: "A model’s weights are frozen when you start a chat, but its answers aren’t. Training lays out a map where every word sits near the ideas it was seen with, stereotypes included. Your first prompt picks a starting point on that map, and every word after it is written in that light. Bias lives in the map and in the route.",
+    hook: "Training builds a map where words sit near the ideas they were seen with, stereotypes included. Your first prompt picks the route through it.",
     ref: { k: "Reference design", label: "Anthropic’s “Persona vectors” (2025) and “The assistant axis” (2026): traits are directions in a model’s activations, and chats move models along them", href: SRC.biAxis },
     signal: `<p class="claim">The weights don’t move | when you chat. | The answers still do.</p>
       <p>In 2024, University of Washington researchers put about 120 first names on roughly 550 real résumés and asked three embedding models to match them to job listings. With everything else identical, they favored white-associated names in 85% of tests and female-associated names in 11%.</p>
@@ -1107,7 +1107,7 @@ const ALL_THESES = [
     title: "AI sped up medicine’s cheap half. The money is in the expensive half.",
     h2: "AI sped up | medicine’s cheap half. | The money is in | the expensive half.",
     short: "The expensive half",
-    hook: "AI made the early, cheap steps of medicine fast: finding targets, designing molecules, writing the visit note. The slow, costly steps barely moved: proving a drug works in people, making a cure for one patient, and getting the bill paid. The value goes to whoever speeds those up.",
+    hook: "AI sped up medicine’s cheap steps: targets, molecules, notes. The costly ones barely moved: human trials, one-patient cures, getting paid.",
     ref: { k: "Reference design", label: "My own read, built on BCG’s 2024 analysis in Drug Discovery Today", href: SRC.rxBcg },
     signal: `<p class="claim">Faster discovery | hasn’t made | medicine cheaper. | Not yet.</p>
       <p>In September 2026, Insilico’s rentosertib became, by its account, the first drug with an AI-found target and an AI-designed molecule to reach Phase III. But in BCG’s 2024 count, 21 of 24 AI-discovered molecules passed Phase I, which asks whether a drug is safe, far above the usual 40–65%. Then 4 of 10 passed Phase II, which asks whether it works: about the usual rate. AI has gotten good at the cheap question, not yet the expensive one.</p>`,
@@ -1152,7 +1152,7 @@ const ALL_THESES = [
     title: "SpaceX can launch the compute. Terafab has to make it.",
     h2: "SpaceX can launch | the compute. Terafab | has to make it.",
     short: "SpaceX needs Terafab",
-    hook: "SpaceX builds the rockets, the satellites and, since February 2026, the AI lab. The chip is the one stage it still buys. Terafab, the fab SpaceX is building with Tesla in Texas, is the plan to make it, and the clearest sign of where SpaceX thinks AI’s limit moves next.",
+    hook: "SpaceX owns every stage, from rockets to its AI lab, except the chip. Terafab, its fab with Tesla, bets that’s where AI’s limit moves next.",
     ref: { label: "SpaceX’s Q3 2026 earnings call: a first Terafab test chip around May or June 2027, and volume production aimed at Q3 2028", href: SRC.tfQ3call },
     signal: `<p class="claim">Rockets it builds. | Chips it buys.</p>
       <p>On November 25, 2026, the FCC approved Starmind, SpaceX’s plan for up to a million AI satellites, the first license of its kind: one must be working by 2033 and all million by 2040. The first ones, due to start launching in Q3 2027, run on Nvidia chips. Most of the rest are meant to run on D3, a chip of SpaceX’s own from Terafab, the fab it is building with Tesla in Texas. A research fab in Austin is due to make its first test chip around May or June 2027. The main fab, at Gibbons Creek in Grimes County, has a $16.8 billion first phase meant to be built by 2028, and SpaceX is aiming for volume production around Q3 2028.</p>
@@ -1174,7 +1174,7 @@ const ALL_THESES = [
     title: "Cognition sells an engineer. Factory sells the factory.",
     h2: "Cognition sells | an engineer. | Factory sells the factory.",
     short: "The factory, not the engineer",
-    hook: "Both sell AI that writes software to big companies. Cognition is building a better engineer. Factory is building the line every engineer, human or AI, works on. I’d rather own the line.",
+    hook: "Both sell AI that writes code. Cognition builds a better engineer; Factory builds the line every engineer works on. I’d rather own the line.",
     ref: { k: "Reference design", label: "My own read of Cognition’s and Factory’s September 2026 rounds, Factory 2.0 and Cognition’s “agent lab” pitch", href: SRC.fyCogE },
     signal: `<p class="claim">One week in September: | $48B for the engineer. | $5B for the factory.</p>
       <p>On September 8, 2026, Cognition raised more than $2 billion at a $48 billion valuation, led by Andreessen Horowitz and Accel, with run-rate revenue near $900 million. On September 25 it said it had passed $1 billion. On September 15, Factory raised $200 million at $5 billion, more than triple its April price. Both sell autonomous coding agents to big companies, at almost the same prices. Underneath, they’re building different businesses.</p>`,
@@ -1285,6 +1285,10 @@ const WIRES = {
 const wiresOf = (id, n = 3) => (WIRES[id] || []).filter(o => byId[o] && o !== id).slice(0, n);
 const num = v => (v < 0 ? "−" + Math.abs(v) : String(v));
 const dieLabel = d => `(${num(d[0])}, ${num(d[1])})`;
+const dieLoc = d => {
+  const x = (17 + d[0] * 1.3).toFixed(1), y = (17 - d[1] * 1.3).toFixed(1);
+  return `<svg class="t-loc" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><path class="ax" d="M17 3V31M3 17H31"/><path class="ah" d="M17 3l-2 3h4zM31 17l-3-2v4z"/><path class="ld" d="M${x} 17V${y}M17 ${y}H${x}"/><circle cx="${x}" cy="${y}" r="2.4"/></svg>`;
+};
 let echoN = 0;
 const FIN_DOWN_L = "M11 33 C4 37 -0.5 52 0 66 C0.5 79 4 87.5 9 88.5 C14 89.5 16 84 16 72 C16 56 16.5 40 11 33 Z";
 const FIN_DOWN_R = "M89 33 C96 37 100.5 52 100 66 C99.5 79 96 87.5 91 88.5 C86 89.5 84 84 84 72 C84 56 83.5 40 89 33 Z";
@@ -1819,8 +1823,8 @@ function renderHome() {
   addEventListener("resize", () => { cancelAnimationFrame(spanRaf); spanRaf = requestAnimationFrame(fitSpan); });
   $("#tlist").innerHTML = LISTED.map(t => {
     const b = BINS[t.stance];
-    return `<li><a class="t-item" href="#${t.id}" data-id="${t.id}" style="--bin:${b.css}"><span class="t-die">Die ${dieLabel(t.die)}${lastUpd(t) ? `<span class="t-upd"><span class="t-upd-k">Updated </span>${lastUpd(t).tag}</span>` : ""}</span><span class="t-title">${sentences(t.h2 || t.title)}</span><span class="t-hook">${t.hook}</span><span class="bin">${b.label}</span></a></li>`;
-  }).join("") + PROBES.map((p, i) => `<li><div class="t-item probe" data-id="probe${i}" tabindex="0"><span class="t-die">Die ${dieLabel(p.die)}</span><span class="t-title">${p.title}</span><span class="t-hook">${p.hook}</span>${p.note ? `<span class="t-hook t-note">${p.note}</span>` : ""}<span class="bin probe">In probe</span></div></li>`).join("");
+    return `<li><a class="t-item" href="#${t.id}" data-id="${t.id}" style="--bin:${b.css}"><span class="t-die">Die ${dieLabel(t.die)}${dieLoc(t.die)}${lastUpd(t) ? `<span class="t-upd"><span class="t-upd-k">Updated </span>${lastUpd(t).tag}</span>` : ""}</span><span class="t-title">${sentences(t.h2 || t.title)}</span><span class="t-hook">${t.hook}</span><span class="bin">${b.label}</span></a></li>`;
+  }).join("") + PROBES.map((p, i) => `<li><div class="t-item probe" data-id="probe${i}" tabindex="0"><span class="t-die">Die ${dieLabel(p.die)}${dieLoc(p.die)}</span><span class="t-title">${p.title}</span><span class="t-hook">${p.hook}</span>${p.note ? `<span class="t-hook t-note">${p.note}</span>` : ""}<span class="bin probe">In probe</span></div></li>`).join("");
   const pins = [
     CONFIG.linkedin && { tag: "in", name: "LinkedIn", handle: "in/andrewrngai", role: "Work and intros.", href: CONFIG.linkedin, ext: 1 },
     CONFIG.instagram && { tag: "ig", name: "Instagram", handle: "@andrew.ngai_", role: "The side channel. Life outside the theses.", href: CONFIG.instagram, ext: 1 },
@@ -2102,6 +2106,8 @@ function buildMap() {
   addEventListener("resize", follow);
 }
 const memo = $("#memo");
+const BASE_TITLE = document.title;
+const tabTitle = s => { const d = document.createElement("textarea"); d.innerHTML = plain(s); return `${BASE_TITLE} · ${d.value.trim()}`; };
 let memoId = null, lastFocus = null, memoKeys = null, markMore = () => {}, refitWired = () => {}, refitSlides = () => {};
 const plain = s => s.replace(/<[^>]+>/g, "").replace(/\s*\|\s*/g, " ");
 const phrases = (txt, tail = "") => {
@@ -2175,7 +2181,7 @@ function setType(root) {
 const lastUpd = t => (t.updates && t.updates.length ? t.updates[t.updates.length - 1] : null);
 const shareUrl = id => `${location.origin}/t/${id}/`;
 async function shareThesis(t, btn) {
-  const url = shareUrl(t.id), label = btn.querySelector(".ms-l"), was = label.dataset.l || (label.dataset.l = label.textContent);
+  const url = shareUrl(t.id);
   if (navigator.share && matchMedia("(pointer: coarse)").matches) {
     try { await navigator.share({ title: plain(t.title), url }); } catch (e) {}
     return;
@@ -2188,10 +2194,23 @@ async function shareThesis(t, btn) {
     try { ok = document.execCommand("copy"); } catch (e2) {}
     ta.remove();
   }
-  clearTimeout(btn._t);
-  btn.classList.toggle("done", ok);
-  label.textContent = ok ? "Link copied" : "Copy failed";
-  btn._t = setTimeout(() => { btn.classList.remove("done"); label.textContent = was; }, 2200);
+  shareToast(btn, ok ? "Link copied" : "Couldn’t copy the link", ok ? `Opens on die ${dieLabel(t.die)}` : url);
+}
+function shareToast(btn, head, sub) {
+  let el = $("#shareToast");
+  if (!el) {
+    el = Object.assign(document.createElement("div"), { id: "shareToast", className: "share-toast" });
+    el.setAttribute("role", "status");
+    document.body.appendChild(el);
+  }
+  el.innerHTML = `<b>${head}</b><span>${sub}</span>`;
+  el.classList.remove("on");
+  const r = btn.getBoundingClientRect(), w = el.offsetWidth;
+  el.style.left = `${Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2))}px`;
+  el.style.top = `${r.bottom + 10}px`;
+  requestAnimationFrame(() => el.classList.add("on"));
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("on"), 2400);
 }
 const wiredLinks = (t, cls) => wiresOf(t.id).map(o => { const u = byId[o]; return `<a class="${cls}" href="#${o}" style="--bin:${BINS[u.stance].css}"><i aria-hidden="true"></i>${u.short}</a>`; }).join("");
 const SHARE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>`;
@@ -2365,6 +2384,7 @@ function openMemo(id) {
   trackOnce(`thesis/${id}`, t.title);
   if (memo.hidden) lastFocus = document.activeElement;
   memoId = id;
+  document.title = tabTitle(t.title);
   memo.innerHTML = memoHTML(t);
   memo.hidden = false;
   if (VIZ_INIT[t.viz]) VIZ_INIT[t.viz](memo);
@@ -2482,6 +2502,8 @@ function closeMemo(updateUrl) {
   memo.hidden = true;
   memo.innerHTML = "";
   memoId = null;
+  document.title = BASE_TITLE;
+  const st = $("#shareToast"); if (st) st.classList.remove("on");
   document.documentElement.style.overflow = "";
   if (wafer) wafer.hold(false);
   if (updateUrl && boardBack) { boardBack = false; location.hash = "tldr"; return; }
@@ -4620,11 +4642,20 @@ function buildDock() {
   d.className = "dock";
   d.setAttribute("aria-label", "Sections");
   const link = ([h, l, ic, k]) => h ? `<a href="${h}" data-k="${k}">${ic}<span>${l}</span></a>` : `<button type="button" data-search>${ic}<span>${l}</span></button>`;
+  const reelBar = () => {
+    const secs = FILMS.map(f => f.len.split(":").reduce((m, x) => m * 60 + +x, 0)), tot = secs.reduce((a, b) => a + b, 0);
+    let at = 0;
+    return "linear-gradient(90deg," + secs.map((t, i) => {
+      const a = at, b = at + t / tot * 100, c = `rgba(63,214,200,${(1 - .68 * i / Math.max(1, secs.length - 1)).toFixed(2)})`;
+      at = b;
+      return i === secs.length - 1 ? `${c} ${a.toFixed(2)}% 100%` : `${c} ${a.toFixed(2)}% calc(${b.toFixed(2)}% - 2px),transparent calc(${b.toFixed(2)}% - 2px) ${b.toFixed(2)}%`;
+    }).join(",") + ")";
+  };
   const VIS = [["#films", "Watch", ICON.play, "Field trips with Echo"], ["model/", "Model", ICON.model, "Turbines and chips"], ["map/", "Scorecard", ICON.score, "Hot to cold"]];
   d.innerHTML = [["#theses", "Theses", ICON.wafer, "theses"], ["#tldr", "TL;DR", ICON.grid, ""], ["", "Search", ICON.search, ""]].map(link).join("")
     + `<button type="button" class="dk-vis" data-k="films" aria-expanded="false" aria-controls="dkPop">${ICON.fan}<span>Visuals</span></button>`
     + link(["#contact", "Contact", ICON.pin, "contact"])
-    + `<div class="dk-pop" id="dkPop" role="group" aria-label="Visuals">${VIS.map(([h, l, ic, sub], i) => `<a href="${h}" class="dk-c${h === "map/" ? " heat" : ""}" style="--i:${i}" tabindex="-1">${ic}<b>${l}</b><small>${sub}</small></a>`).join("")}<i class="dk-notch"></i></div>`
+    + `<div class="dk-pop" id="dkPop" role="group" aria-label="Visuals">${VIS.map(([h, l, ic, sub], i) => `<a href="${h}" class="dk-c${{ "map/": " heat", "#films": " dk-reel", "model/": " dk-grow" }[h] || ""}" style="--i:${i}${h === "#films" ? `;--reel:${reelBar()}` : ""}" tabindex="-1">${ic}<b>${l}</b><small>${sub}</small></a>`).join("")}<i class="dk-notch"></i></div>`
     + `<i class="dk-probe" aria-hidden="true"></i>`;
   document.body.appendChild(d);
   const vis = $(".dk-vis", d), pop = $(".dk-pop", d), cards = $$(".dk-c", pop);
