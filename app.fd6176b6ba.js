@@ -1681,8 +1681,8 @@ function loadViz() {
     let left = 2;
     const done = () => { if (--left === 0) { vizReady = true; ok(); } };
     const bad = el => () => { el.remove(); vizWait = null; fail(); };
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "viz.54a9b0f63f.css"; l.onload = done; l.onerror = bad(l);
-    const s = document.createElement("script"); s.src = "viz.cba23eba55.js"; s.async = false; s.onload = done; s.onerror = bad(s);
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "viz.ce5cde7095.css"; l.onload = done; l.onerror = bad(l);
+    const s = document.createElement("script"); s.src = "viz.da72ff5cd6.js"; s.async = false; s.onload = done; s.onerror = bad(s);
     document.head.appendChild(l); document.body.appendChild(s);
   });
   return vizWait;

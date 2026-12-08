@@ -5067,9 +5067,1627 @@ A["automate-1i"] = { html: () => {
   } };
 })();
 
+(() => { const A = window.AX, { S, $, $$, tween, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(61); const cl = v => Math.max(0, Math.min(1, v));
+
+// Circular finance: a three-tier fountain. The pump recirculates borrowed money; the question is whether water comes in from outside.
+A["circular-1b"] = { html: () => `<div class="k-col ci1b" data-m="now">
+      <svg viewBox="0 0 460 262" class="k-svg ci1b-svg" aria-label="A three-tier fountain of money. AI labs pay clouds, clouds pay chipmakers, and a pump sends chipmakers' money back up to the labs as investment, run on about $650 billion of debt and $300 billion of equity. In 2026 a channel of paying customers pours in at the top, Anthropic's $33.2 billion in nine months, so the pool fills and spills out of the exit, where debts get repaid. In 2000 the channel was dry: Lucent lent about $8.1 billion, the pool drained and the pump ran on nothing.">
+        <text x="14" y="18" font-size="13" class="t-strong">Money can run in circles. Watch where it gets in.</text>
+        <text x="14" y="33" font-size="10.5">Chipmakers fund their customers, who buy their chips. It works if someone outside pays.</text>
+        <g transform="translate(352 4)"><rect width="100" height="46" rx="6" class="ci1b-box"/><text x="50" y="13" text-anchor="middle" font-size="8" class="ci1b-k" id="ci1bK">PROMISED IN LOOPS</text>
+          <text x="50" y="33" text-anchor="middle" font-size="19" class="ci1b-big" id="ci1bBig">$1.4T</text><text x="50" y="42" text-anchor="middle" font-size="7.5" id="ci1bSub">14 deals since 2023</text></g>
+        <text x="14" y="60" font-size="8" class="ci1b-k c">PAYING CUSTOMERS</text><text x="14" y="84" font-size="7.5" id="ci1bIn">Anthropic: $33.2B in nine months</text>
+        <path d="M10 68 H132 Q150 68 158 80 L166 90" class="ci1b-ch"/><path d="M10 68 H132 Q150 68 158 80 L166 90" class="ci1b-w in"/>
+        <path d="M326 214 V58 Q326 46 314 46 H216 Q204 46 204 58 V70" class="ci1b-pipe"/><path d="M326 214 V58 Q326 46 314 46 H216 Q204 46 204 58 V70" class="ci1b-w up"/>
+        <path d="M204 72 V90" class="ci1b-w fall s"/>
+        <path d="M158 97 Q148 110 150 142" class="ci1b-w fall s"/><path d="M242 97 Q252 110 250 142" class="ci1b-w fall s"/>
+        <path d="M124 153 Q108 172 110 212" class="ci1b-w fall s"/><path d="M276 153 Q292 172 290 212" class="ci1b-w fall s"/>
+        <path d="M58 226 H34 Q22 226 22 238 V262" class="ci1b-ch x"/><path d="M58 226 H34 Q22 226 22 238 V262" class="ci1b-w out"/>
+        <text x="14" y="196" font-size="8" class="ci1b-k c">THE EXIT</text><text x="14" y="206" font-size="7.5" id="ci1bOut">debts get repaid</text>
+        <rect x="196" y="110" width="8" height="36" class="ci1b-stem"/><rect x="196" y="168" width="8" height="44" class="ci1b-stem"/>
+        <path d="M156 96 Q200 128 244 96 Z" class="ci1b-bowl"/><ellipse cx="200" cy="96" rx="44" ry="8" class="ci1b-rim"/><ellipse cx="200" cy="96" rx="39" ry="5.6" class="ci1b-sf" id="ci1bT"/>
+        <path d="M122 150 Q200 188 278 150 Z" class="ci1b-bowl"/><ellipse cx="200" cy="150" rx="78" ry="12" class="ci1b-rim"/><ellipse cx="200" cy="150" rx="72" ry="9" class="ci1b-sf" id="ci1bM"/>
+        <ellipse cx="200" cy="222" rx="142" ry="22" class="ci1b-rim pool"/><ellipse cx="200" cy="224" rx="134" ry="17" class="ci1b-sf" id="ci1bP"/>
+        <path d="M58 222 V236 Q200 272 342 236 V222 Q200 252 58 222 Z" class="ci1b-wall"/>
+        <text x="200" y="251" text-anchor="middle" font-size="8.5" class="ci1b-lb">CHIPMAKERS · Nvidia, AMD</text>
+        <text x="150" y="111" text-anchor="end" font-size="8.5" class="ci1b-lb">AI LABS</text><text x="150" y="120" text-anchor="end" font-size="7.5">OpenAI, Anthropic</text>
+        <text x="116" y="168" text-anchor="end" font-size="8.5" class="ci1b-lb">CLOUDS</text><text x="116" y="177" text-anchor="end" font-size="7.5">Oracle, neoclouds</text>
+        <g class="ci1b-pump"><rect x="314" y="118" width="24" height="28" rx="3"/><g transform="translate(326 132)"><g class="imp" id="ci1bImp"><path d="M0 -8 V8 M-8 0 H8 M-5.6 -5.6 L5.6 5.6 M-5.6 5.6 L5.6 -5.6"/></g></g></g>
+        <text x="344" y="124" font-size="8" class="ci1b-k">PUMP</text><text x="344" y="135" font-size="7.5">$650B of debt</text><text x="344" y="145" font-size="7.5">$300B of equity</text>
+        <text x="344" y="160" font-size="8" class="ci1b-warn" id="ci1bWarn">debt, no way out</text>
+        <text x="266" y="62" font-size="7.5" class="ci1b-pl">chipmakers invest back</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="then">2000: nobody paying yet</button><button type="button" class="k-b" data-v="now">2026: customers pay</button></div>
+      <p class="cf1-say" id="ci1bSay"></p>
+    </div>${capLS("Schematic. Deals, debt and equity: the IMF’s count via the Congressional Research Service (Nov 2026). Lucent’s vendor loans around 2000. Anthropic’s revenue: the first nine months of 2026.", "IMF via CRS, Nov 2026; Anthropic, 2026.")}`,
+  init: fr => {
+    const col = $(fr, ".ci1b"), say = $(fr, "#ci1bSay"), P = $(fr, "#ci1bP"), Mb = $(fr, "#ci1bM"), Tb = $(fr, "#ci1bT"), imp = $(fr, "#ci1bImp");
+    const T = { now: ["PROMISED IN LOOPS", "$1.4T", "14 deals since 2023", "Anthropic: $33.2B in nine months", "debts get repaid"], then: ["LUCENT’S LOANS", "$8.1B", "≈ a quarter of revenue", "the subscribers hadn’t arrived", "nothing left to repay with"] };
+    const SAY = {
+      now: "<b>2026:</b> the loop has an inlet. Chipmakers invest in the labs that buy their chips, but outside money keeps pouring in at the top: Anthropic’s revenue hit $33.2 billion in 2026’s first nine months, up from $2.5 billion a year earlier. Money that comes in can go out. That’s the exit.",
+      then: "<b>2000:</b> Lucent lent carriers about $8.1 billion to buy its gear, roughly a quarter of its revenue. The subscribers meant to repay it hadn’t arrived, so the only water in the fountain was borrowed. The pool drained and the pump ran on nothing."
+    };
+    let mode = "now", lvl = .85, a = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; ["#ci1bK", "#ci1bBig", "#ci1bSub", "#ci1bIn", "#ci1bOut"].forEach((s, i) => $(fr, s).textContent = T[v][i]); }, "now");
+    K.raf(fr, dt => {
+      const tgt = mode === "now" ? .95 : .08; lvl += (tgt - lvl) * Math.min(1, dt / (mode === "now" ? 1400 : 2600));
+      col.style.setProperty("--lv", lvl.toFixed(3));
+      P.setAttribute("cy", f1(224 + (1 - lvl) * 9)); P.setAttribute("rx", f1(110 + 24 * lvl)); P.setAttribute("ry", f1(12 + 5 * lvl));
+      Mb.setAttribute("rx", f1(40 + 32 * Math.min(1, lvl * 1.3))); Tb.setAttribute("rx", f1(18 + 21 * Math.min(1, lvl * 1.4)));
+      a += dt / 1000 * (120 + 520 * lvl); imp.setAttribute("transform", `rotate(${(a % 360).toFixed(0)})`);
+    });
+  } };
+
+// Humanoids: an X-ray line. An electric car goes in, its parts rearrange inside the gate, and a humanoid walks out.
+const RB = {
+  bat: [[0, -6, 44, 5], [0, -42, 12, 16]],
+  mot: [[[-26, -7], [0, -57]], [[-26, -7], [-11, -53]], [[26, -7], [11, -53]], [[-26, -7], [-15, -41]], [[26, -7], [15, -41]], [[-26, -7], [-17, -29]], [[26, -7], [17, -29]], [[-26, -7], [-6, -26]], [[26, -7], [6, -26]], [[-26, -7], [-7, -14]], [[26, -7], [7, -14]], [[-26, -7], [-7, -3]], [[26, -7], [7, -3]], [[26, -7], [0, -31]]],
+  cam: [[[6, -29], [-3, -67]], [[40, -15], [3, -67]]],
+  cpu: [[-33, -17], [0, -49]]
+};
+A["robots-1e"] = { html: () => {
+    let rol = ""; for (let x = 16; x < 450; x += 22) rol += `<circle cx="${x}" cy="204" r="3" class="rb1e-rl"/>`;
+    let wall = ""; for (let x = 0; x < 460; x += 46) wall += `<rect x="${x + 2}" y="44" width="42" height="150" class="rb1e-pn"/>`;
+    [70, 150, 330].forEach(x => wall += `<path d="M${x} 38 V58" class="rb1e-cord"/><path d="M${x - 9} 64 Q${x} 54 ${x + 9} 64 Z" class="rb1e-lamp"/><path d="M${x - 8} 64 L${x - 46} 196 H${x + 46} L${x + 8} 64 Z" class="rb1e-cone"/>`);
+    return `<div class="k-col rb1e" data-m="build">
+      <svg viewBox="0 0 460 262" class="k-svg rb1e-svg" aria-label="An X-ray line in a factory. An electric car rides in on a conveyor. Inside the X-ray gate its skin disappears and its parts rearrange: the battery pack becomes the torso's battery, the two drive motors become about thirty joint motors, the cameras become eyes and the computer moves to the chest. A humanoid walks out. China shipped more than 97% of humanoids in the first half of 2026. Putting them to work is the slow part: Waymo ordered up to 82,000 cars in 2018 and runs about 3,000.">
+        <defs><linearGradient id="rb1eX" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa8ff" stop-opacity="0"/><stop offset=".5" stop-color="#6aa8ff" stop-opacity=".55"/><stop offset="1" stop-color="#6aa8ff" stop-opacity="0"/></linearGradient></defs>
+        ${wall}
+        <text x="14" y="18" font-size="13" class="t-strong">Strip off the skin and it’s the same parts</text>
+        <text x="14" y="33" font-size="10.5">An X-ray line: an electric car goes in, a humanoid walks out.</text>
+        <g transform="translate(14 52)" class="rb1e-leg"><rect x="0" y="-6" width="12" height="6" rx="1" class="bat"/><text x="16" y="0" font-size="8">battery</text>
+          <circle cx="62" cy="-3" r="3" class="mot"/><text x="68" y="0" font-size="8">motors</text><circle cx="110" cy="-3" r="2.6" class="cam"/><text x="116" y="0" font-size="8">cameras</text>
+          <rect x="158" y="-6" width="9" height="6" rx="1" class="cpu"/><text x="171" y="0" font-size="8">computer</text></g>
+        <g transform="translate(330 4)"><rect width="122" height="48" rx="6" class="rb1e-box"/><text x="61" y="13" text-anchor="middle" font-size="7.5" class="rb1e-k" id="rb1eK">HUMANOIDS SHIPPED, H1 2026</text>
+          <text x="61" y="33" text-anchor="middle" font-size="18" class="rb1e-big" id="rb1eBig">97%</text><text x="61" y="43" text-anchor="middle" font-size="7.5" id="rb1eSub">from Chinese makers</text></g>
+        <rect x="0" y="194" width="460" height="68" class="rb1e-fl"/>
+        <rect x="6" y="198" width="${f1(448)}" height="8" rx="4" class="rb1e-belt"/>${rol}
+        <g id="rb1eDoor" class="rb1e-door"><rect x="408" y="112" width="40" height="86" rx="2" class="fr"/><rect x="412" y="116" width="32" height="82" class="in"/><text x="428" y="106" text-anchor="middle" font-size="7.5" class="rb1e-k">USEFUL WORK</text></g>
+        <g id="rb1eItems"></g>
+        <rect x="204" y="70" width="52" height="128" class="rb1e-win"/><rect x="204" y="70" width="52" height="16" fill="url(#rb1eX)" class="rb1e-scan"/>
+        <path d="M196 200 V70 Q196 62 204 62 H256 Q264 62 264 70 V200 H256 V72 H204 V200 Z" class="rb1e-gate"/>
+        <text x="230" y="58" text-anchor="middle" font-size="8.5" class="rb1e-k x">X-RAY</text>
+        <text x="104" y="224" text-anchor="middle" font-size="8">2 drive motors at the axles</text><text x="350" y="224" text-anchor="middle" font-size="8" id="rb1eR">about 30 motors in the joints</text>
+        <text x="230" y="240" text-anchor="middle" font-size="8.5" class="rb1e-tag" id="rb1eTag">China builds most of the world’s EVs, and most of its humanoids</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="build">Build it</button><button type="button" class="k-b" data-v="work">Put it to work</button></div>
+      <p class="cf1-say" id="rb1eSay"></p>
+    </div>${capLS("Schematic; motors drawn one per joint, about half of them. Humanoid shipments: Smart Analytics Global via TechRepublic. Optimus: Tesla’s statements. Waymo: its 2018 order and today’s fleet.", "Smart Analytics Global; Tesla; Waymo.")}`; },
+  init: fr => {
+    const col = $(fr, ".rb1e"), say = $(fr, "#rb1eSay"), ig = $(fr, "#rb1eItems"), door = $(fr, "#rb1eDoor");
+    const TX = { build: ["HUMANOIDS SHIPPED, H1 2026", "97%", "from Chinese makers", "China builds most of the world’s EVs, and most of its humanoids"], work: ["WAYMO, THE CURVE TO WATCH", "3,000", "running, of 82,000 ordered", "Building is fast. Finding each one a useful job is slow."] };
+    const SAY = {
+      build: "<b>Build it:</b> strip off the skin and the parts list is an EV’s: a battery, electric motors (about 30 in the joints instead of 2 at the axles), cameras and a computer. That’s why Chinese makers shipped more than 97% of humanoids in the first half of 2026, and why Tesla could turn its Fremont Model S and X line into an Optimus line in October 2026.",
+      work: "<b>Put it to work:</b> the slow part. In January 2026 Musk admitted no Optimus was doing useful work at Tesla, and sales are planned for the end of 2027. Waymo shows the curve: it ordered up to 82,000 cars in 2018 and runs about 3,000 today."
+    };
+    let mode = "build", items = [], acc = 3600, q = [], rel = 0;
+    const mk = () => {
+      const g = S("g", { class: "rb1e-it" }, ig);
+      const car = S("g", { class: "car" }, g);
+      S("path", { d: "M-42 -8 Q-42 -16 -34 -17 L-20 -18 Q-12 -30 4 -31 Q20 -31 28 -19 L38 -16 Q42 -14 42 -8 V-3 H-42 Z", class: "body" }, car);
+      S("path", { d: "M-10 -19 Q-4 -27 4 -27 Q14 -27 20 -19 Z", class: "glass" }, car);
+      [-26, 26].forEach(x => S("circle", { cx: x, cy: -3, r: 7, class: "wh" }, car));
+      const hum = S("g", { class: "hum" }, g);
+      S("circle", { cx: 0, cy: -66, r: 7.5, class: "sk" }, hum);
+      S("path", { d: "M-11 -56 H11 L9 -27 H-9 Z", class: "sk" }, hum);
+      S("path", { d: "M-11 -53 L-17 -29 M11 -53 L17 -29 M-6 -27 L-7 -1 M6 -27 L7 -1", class: "limb" }, hum);
+      const pg = S("g", { class: "pt" }, g);
+      const bat = S("rect", { class: "bat", rx: 1.2 }, pg), cpu = S("rect", { class: "cpu", width: 7, height: 5, rx: 1 }, pg);
+      const mot = RB.mot.map(() => S("circle", { r: 2.2, class: "mot" }, pg)), cam = RB.cam.map(() => S("circle", { r: 1.8, class: "cam" }, pg));
+      return { g, car, hum, pg, bat, cpu, mot, cam, x: -54, st: "belt", bob: rnd() * 6 };
+    };
+    const pose = (it, p) => {
+      const e = E.io(p), L = (a, b) => [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e];
+      const [b0, b1] = RB.bat, bw = b0[2] + (b1[2] - b0[2]) * e, bh = b0[3] + (b1[3] - b0[3]) * e, bc = L(b0, b1);
+      it.bat.setAttribute("x", f1(bc[0] - bw / 2)); it.bat.setAttribute("y", f1(bc[1] - bh / 2)); it.bat.setAttribute("width", f1(bw)); it.bat.setAttribute("height", f1(bh));
+      const c = L(...RB.cpu); it.cpu.setAttribute("x", f1(c[0] - 3.5)); it.cpu.setAttribute("y", f1(c[1] - 2.5));
+      RB.mot.forEach((m, i) => { const q = L(m[0], m[1]); it.mot[i].setAttribute("cx", f1(q[0])); it.mot[i].setAttribute("cy", f1(q[1])); it.mot[i].style.opacity = i < 2 || p > .05 ? 1 : 0; });
+      RB.cam.forEach((m, i) => { const q = L(m[0], m[1]); it.cam[i].setAttribute("cx", f1(q[0])); it.cam[i].setAttribute("cy", f1(q[1])); });
+      it.car.style.opacity = (1 - cl(p * 2.6)).toFixed(2); it.hum.style.opacity = cl((p - .55) * 2.4).toFixed(2);
+      it.pg.classList.toggle("xr", p > 0 && p < 1);
+    };
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; ["#rb1eK", "#rb1eBig", "#rb1eSub", "#rb1eTag"].forEach((s, i) => $(fr, s).textContent = TX[v][i]); q.forEach(it => it.g.remove()); q = []; }, "build");
+    K.raf(fr, dt => {
+      acc += dt; if (acc > 4600) { acc = 0; const it = mk(); pose(it, 0); items.push(it); }
+      const v = dt / 1000 * 34;
+      items = items.filter(it => {
+        if (it.st === "belt") {
+          const slot = mode === "work" ? 380 - q.length * 17 : 999;
+          it.x += v; if (it.x >= slot && mode === "work" && it.x > 266) { it.x = slot; it.st = "q"; q.push(it); if (q.length > 7) { const o = q.splice(1, 1)[0]; o.st = "gone"; o.t = 0; } }
+          const p = cl((it.x - 200) / 60); pose(it, p);
+          const y = it.x > 264 ? -Math.abs(Math.sin((it.x + it.bob) / 7)) * 1.5 : 0;
+          it.g.setAttribute("transform", `translate(${f1(it.x)} ${f1(200 + y)}) scale(1.22)`);
+          if (it.x > 480) { it.g.remove(); return false; }
+        } else if (it.st === "gone" || it.st === "in") {
+          it.t += dt / 700; it.g.style.opacity = (1 - it.t).toFixed(2); if (it.st === "in") { it.x += v; it.g.setAttribute("transform", `translate(${f1(it.x)} 200) scale(1.22)`); }
+          if (it.t >= 1) { it.g.remove(); return false; }
+        }
+        return true;
+      });
+      if (mode === "work") {
+        rel += dt; if (rel > 5200 && q.length) { rel = 0; const it = q.shift(); it.st = "in"; it.t = 0; ping(door, "go"); }
+        q.forEach((it, i) => { const sx = 380 - i * 17; it.x += (sx - it.x) * Math.min(1, dt / 300); it.g.setAttribute("transform", `translate(${f1(it.x)} 200) scale(1.22)`); });
+      }
+    });
+  } };
+
+// Cognition vs Factory: a cutaway building with two rooms. One sells the engineer; one sells the line.
+A["droids-1a"] = { html: () => {
+    let rol = ""; for (let x = 246; x <= 434; x += 17) rol += `<circle cx="${x}" cy="210" r="2.6" class="dr1a-rl"/>`;
+    const ST = [[258, "spec"], [296, "code"], [334, "test"], [372, "review"], [410, "ship"]];
+    const MD = [[282, "Claude"], [316, "GPT"], [352, "Gemini"], [388, "open"]];
+    let code = ""; for (let i = 0; i < 18; i++) code += `<rect x="${182 + (i % 3) * 3}" y="${124 + i * 6}" width="${f1(10 + (i * 37 % 22))}" height="2.2" rx="1"/>`;
+    return `<div class="k-col dr1a" data-m="eng">
+      <svg viewBox="0 0 460 262" class="k-svg dr1a-svg" aria-label="A building cut open to show two rooms. Left, Cognition, valued at $48 billion: one agent, Devin, takes each ticket and does every step itself, planning, coding, testing, then opening a pull request. Right, Factory, valued at $5 billion: a production line where tickets ride a conveyor past stations for spec, code, test, review and ship, and a router picks a model for each step: Claude, GPT, Gemini or an open model.">
+        <text x="14" y="18" font-size="13" class="t-strong">One sells the engineer. One sells the factory.</text>
+        <text x="14" y="33" font-size="10.5">Same buyers and almost the same prices, but different businesses underneath.</text>
+        <g class="dr1a-sign l"><rect x="58" y="42" width="124" height="18" rx="3"/><text x="120" y="55" text-anchor="middle" font-size="10">COGNITION · $48B</text></g>
+        <g class="dr1a-sign r"><rect x="280" y="42" width="112" height="18" rx="3"/><text x="336" y="55" text-anchor="middle" font-size="10">FACTORY · $5B</text></g>
+        <rect x="10" y="62" width="440" height="176" rx="3" class="dr1a-shell"/><rect x="223" y="62" width="6" height="176" class="dr1a-wall"/>
+        <g class="dr1a-room l" id="dr1aL">
+          <rect x="16" y="66" width="205" height="166" class="dr1a-in"/>
+          <rect x="34" y="66" width="10" height="48" class="dr1a-tube"/><rect x="28" y="114" width="22" height="5" rx="1" class="dr1a-tray"/>
+          <clipPath id="dr1aSc"><rect x="172" y="118" width="42" height="58"/></clipPath><rect x="170" y="116" width="46" height="62" rx="2" class="dr1a-scr"/><g clip-path="url(#dr1aSc)"><g class="dr1a-code" id="dr1aCode">${code}${code.replace(/y="(\d+)"/g, (m, y) => `y="${+y + 108}"`)}</g></g>
+          <circle cx="114" cy="86" r="14" class="dr1a-ring"/><circle cx="114" cy="86" r="14" class="dr1a-arc" id="dr1aArc" transform="rotate(-90 114 86)"/>
+          <text x="114" y="89" text-anchor="middle" font-size="8" class="dr1a-step" id="dr1aStep">plan</text>
+          <g class="dr1a-bot" id="dr1aBot"><rect x="94" y="106" width="40" height="28" rx="6" class="hd"/><circle cx="106" cy="120" r="3.4" class="ey"/><circle cx="122" cy="120" r="3.4" class="ey"/><rect x="99" y="136" width="30" height="40" rx="5" class="bd"/><path d="M99 146 L80 168 M129 146 L148 168" class="arm"/></g>
+          <text x="114" y="104" text-anchor="middle" font-size="0" class="dr1a-name">Devin</text>
+          <rect x="62" y="172" width="104" height="8" rx="2" class="dr1a-desk"/><rect x="66" y="180" width="96" height="44" class="dr1a-deskf"/><text x="114" y="206" text-anchor="middle" font-size="9.5" class="dr1a-dv">DEVIN</text>
+          <rect x="186" y="200" width="30" height="24" rx="2" class="dr1a-out"/><text x="201" y="216" text-anchor="middle" font-size="7.5">PRs</text>
+          <text x="22" y="228" font-size="7.5" class="dr1a-tag">one agent does every step</text>
+          <g id="dr1aCards"></g>
+        </g>
+        <g class="dr1a-room r" id="dr1aR">
+          <rect x="231" y="66" width="213" height="166" class="dr1a-in"/>
+          ${MD.map(([x, n]) => `<g class="dr1a-md" data-n="${n}"><rect x="${x - 15}" y="72" width="30" height="13" rx="3"/><text x="${x}" y="81.5" text-anchor="middle" font-size="7.5">${n}</text></g>`).join("")}
+          <path d="${MD.map(([x]) => `M${x} 85 L336 98`).join(" ")}" class="dr1a-wire"/>
+          <path d="M336 98 l9 5 v10 l-9 5 l-9 -5 v-10 Z" class="dr1a-router"/><text x="336" y="132" text-anchor="middle" font-size="7.5" class="dr1a-k">ROUTER</text>
+          <path d="M240 150 H436" class="dr1a-rail"/>
+          ${ST.map(([x, n]) => `<g class="dr1a-st" data-x="${x}"><path d="M${x} 150 V${178}" class="arm"/><rect x="${x - 6}" y="178" width="12" height="7" rx="1.5" class="hd"/><text x="${x}" y="226" text-anchor="middle" font-size="7.5">${n}</text></g>`).join("")}
+          <path d="M336 118 V150" class="dr1a-wire" id="dr1aDrop"/>
+          <rect x="240" y="204" width="198" height="8" rx="4" class="dr1a-belt"/>${rol}
+          <g id="dr1aTk"></g>
+          <text x="438" y="142" text-anchor="end" font-size="7.5" class="dr1a-tag">the customer owns the line</text>
+        </g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="eng">Cognition: the engineer</button><button type="button" class="k-b" data-v="fac">Factory: the line</button></div>
+      <p class="cf1-say" id="dr1aSay"></p>
+    </div>${capLS("Simplified from each company’s product pages. Devin can also be started from Slack and Linear; the difference is what each company sells, the agent or the line around it. Rounds: Cognition (Sept 8, 2026) and Factory (Sept 15, 2026).", "Company pages and funding announcements, Sept 2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".dr1a"), say = $(fr, "#dr1aSay"), arc = $(fr, "#dr1aArc"), step = $(fr, "#dr1aStep"), cards = $(fr, "#dr1aCards"), tk = $(fr, "#dr1aTk"), code = $(fr, "#dr1aCode"), bot = $(fr, "#dr1aBot");
+    const md = $$(fr, ".dr1a-md"), st = $$(fr, ".dr1a-st"), C = 2 * Math.PI * 14, STEPS = ["plan", "code", "test", "PR"];
+    arc.style.strokeDasharray = `0 ${C.toFixed(1)}`;
+    const SAY = {
+      eng: "<b>Cognition sells an engineer.</b> Devin takes a ticket and does every step itself, partly on Cognition’s own models, then opens a pull request. Investors priced that at $48 billion on September 8, 2026, and Cognition passed $1 billion of run-rate revenue weeks later.",
+      fac: "<b>Factory sells the factory.</b> Its droids staff each station of a line the customer owns, and a router picks the model for each step: Claude, GPT, Gemini or open models, in the cloud, on-premises or air-gapped. Investors priced that at $5 billion on September 15, more than triple its April price."
+    };
+    let t = 0, phase = "in", card = null, sc = 0, tix = [], acc = 900, scroll = 0;
+    K.tabs(fr, ".k-b", v => { col.dataset.m = v; say.innerHTML = SAY[v]; }, "eng");
+    K.raf(fr, dt => {
+      t += dt;
+      if (phase === "in") { if (!card) card = S("rect", { width: 12, height: 8, rx: 1.5, class: "dr1a-card", x: 33, y: 60 }, cards); const k = Math.min(1, t / 900), x = k < .5 ? 33 : 33 + (88 - 33) * E.io((k - .5) * 2), y = k < .5 ? 60 + 52 * E.in(k * 2) : 112 + (162 - 112) * E.io((k - .5) * 2); card.setAttribute("x", f1(x)); card.setAttribute("y", f1(y)); if (k >= 1) { phase = "work"; t = 0; sc = 0; } }
+      else if (phase === "work") { const k = t / 900; sc = Math.min(3, Math.floor(k)); step.textContent = STEPS[sc]; arc.style.strokeDasharray = `${(C * Math.min(1, k / 4)).toFixed(1)} ${C.toFixed(1)}`; scroll += dt / 30; code.setAttribute("transform", `translate(0 ${-(scroll % 108).toFixed(1)})`); bot.classList.toggle("on", true); if (k >= 4) { phase = "out"; t = 0; card.setAttribute("class", "dr1a-card pr"); } }
+      else if (phase === "out") { const k = Math.min(1, t / 700); card.setAttribute("x", f1(88 + (195 - 88) * E.io(k))); card.setAttribute("y", f1(162 + (206 - 162) * E.io(k))); if (k >= 1) { card.remove(); card = null; phase = "in"; t = 0; arc.style.strokeDasharray = `0 ${C.toFixed(1)}`; step.textContent = "plan"; bot.classList.remove("on"); } }
+      acc += dt; if (acc > 1100) { acc = 0; const g = S("g", { class: "dr1a-tix" }, tk); S("rect", { x: -6, y: -9, width: 12, height: 8, rx: 1.5 }, g); tix.push({ g, x: 236, seen: {} }); }
+      tix = tix.filter(o => {
+        o.x += dt / 1000 * 26; o.g.setAttribute("transform", `translate(${f1(o.x)} 204)`);
+        st.forEach((s, i) => { const sx = +s.dataset.x; if (!o.seen[i] && Math.abs(o.x - sx) < 1.5) { o.seen[i] = 1; ping(s, "hit"); ping(md[Math.floor(rnd() * md.length)], "on"); ping($(fr, "#dr1aDrop"), "on"); o.g.setAttribute("data-s", i + 1); } });
+        if (o.x > 446) { o.g.remove(); return false; } return true;
+      });
+    });
+  } };
+
+// Effective compute: the building as a tower of OOMs. Every floor is ten times the one below.
+A["ooms-1b"] = { html: () => {
+    const X0 = 118, W = 92, G = 246, H = 14, DX = 26, DY = -13;
+    let fl = "", ax = "", sky = "", city = "";
+    for (let f = 0; f < 12; f++) {
+      const y = G - (f + 1) * H; let w = "";
+      for (let k = 0; k < 8; k++) w += `<rect x="${X0 + 5 + k * 10.6}" y="${y + 4}" width="6.4" height="6" rx=".8" class="win" data-k="${k}"/>`;
+      fl += `<g class="oo1b-f" data-f="${f}"><rect x="${X0}" y="${y}" width="${W}" height="${H}" class="fr"/><path d="M${X0 + W} ${y} l${DX} ${DY} v${H} l${-DX} ${-DY} Z" class="sd"/>${w}</g>`;
+      ax += `<text x="${X0 - 8}" y="${y + H - 3}" text-anchor="end" font-size="7.5" class="oo1b-ax">${f + 1}</text>`;
+    }
+    ax += `<text x="${X0 - 8}" y="${G - 2}" text-anchor="end" font-size="7.5" class="oo1b-ax">0</text>`;
+    const r = K.rng(9); for (let i = 0; i < 40; i++) sky += `<circle cx="${f1(r() * 460)}" cy="${f1(40 + r() * 150)}" r="${f1(.4 + r() * .8)}" class="oo1b-star"/>`;
+    let x = 0; while (x < 460) { const w = 14 + r() * 26, h = 10 + r() * 34; if (x + w < X0 - 30 || x > X0 + W + DX + 10) city += `<rect x="${f1(x)}" y="${f1(G - h)}" width="${f1(w)}" height="${f1(h)}" class="oo1b-cty"/>`; x += w + 2; }
+    const band = (a, b, cls, l1, l2, l3) => { const y1 = G - b * H, y2 = G - a * H; return `<g class="oo1b-band ${cls}"><path d="M246 ${y1} h6 V${y2} h-6" class="br"/><text x="258" y="${f1((y1 + y2) / 2 - 5)}" font-size="9.5" class="t-strong">${l1}</text><text x="258" y="${f1((y1 + y2) / 2 + 6)}" font-size="8">${l2}</text><text x="258" y="${f1((y1 + y2) / 2 + 16)}" font-size="8" class="oo1b-sub">${l3}</text></g>`; };
+    return `<div class="k-col oo1b" data-m="y23">
+      <svg viewBox="0 0 460 262" class="k-svg oo1b-svg" aria-label="A tower where every floor is ten times more effective compute than the one below, counted in orders of magnitude, or OOMs, above GPT-2. GPT-2 in 2019, a preschooler, sits at the ground floor. GPT-4 in 2023, a smart high schooler, sits 4.5 to 6 floors up. Aschenbrenner expects another jump that size by 2027, drawn as floors still under construction, and treats AGI there as the starting line.">
+        <defs><linearGradient id="oo1bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101d"/><stop offset="1" stop-color="#0c2035"/></linearGradient>
+          <radialGradient id="oo1bOrb" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#8de8df"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <rect x="0" y="38" width="460" height="${G - 38}" fill="url(#oo1bSky)"/>${sky}${city}
+        <path d="M0 ${G} H460" class="oo1b-gr"/>
+        <text x="14" y="18" font-size="13" class="t-strong">The computer is now the building. Every floor is ×10.</text>
+        <text x="14" y="33" font-size="10.5">Effective compute, counted in orders of magnitude (OOMs) above GPT-2.</text>
+        <text x="${X0 - 8}" y="62" text-anchor="end" font-size="7.5" class="oo1b-axk">OOMs</text>${ax}
+        ${fl}
+        <path d="M${X0} ${G - 12 * H} l${DX} ${DY} h${W} l${-DX} ${-DY} Z" class="oo1b-roof"/>
+        <g class="oo1b-crane"><path d="M${X0 + 70} ${G - 12 * H} V${G - 12 * H - 40} M${X0 + 20} ${G - 12 * H - 36} H${X0 + 130} M${X0 + 70} ${G - 12 * H - 40} L${X0 + 20} ${G - 12 * H - 36} M${X0 + 70} ${G - 12 * H - 40} L${X0 + 130} ${G - 12 * H - 36} M${X0 + 112} ${G - 12 * H - 36} V${G - 12 * H - 18}"/><rect x="${X0 + 107}" y="${G - 12 * H - 18}" width="10" height="6" class="blk"/></g>
+        <line x1="${X0 + W / 2}" y1="${G}" x2="${X0 + W / 2}" y2="${G - 12 * H}" class="oo1b-shaft"/>
+        <circle r="13" fill="url(#oo1bOrb)" cx="${X0 + W / 2}" cy="${G - 7}" id="oo1bOrb"/>
+        <path d="M${X0 + W + DX + 2} ${G} H240" class="oo1b-lead" id="oo1bLead"/>
+        ${band(0, .35, "b0", "2019 · GPT-2", "a preschooler", "")}
+        ${band(4.5, 6, "b1", "2023 · GPT-4", "a smart high schooler", "4.5–6 OOMs up")}
+        ${band(9, 12, "b2", "2027 · another jump that size?", "AGI as the starting line", "his projection")}
+        <g transform="translate(348 4)"><rect width="104" height="46" rx="6" class="oo1b-box"/><text x="52" y="13" text-anchor="middle" font-size="8" class="oo1b-axk">VS GPT-2</text>
+          <text x="52" y="34" text-anchor="middle" font-size="17" class="oo1b-big" id="oo1bBig">×1</text><text x="52" y="43" text-anchor="middle" font-size="7.5" id="oo1bSub">effective compute</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="y19">2019 · GPT-2</button><button type="button" class="k-b" data-v="y23">2023 · GPT-4</button><button type="button" class="k-b" data-v="y27">2027 · ?</button></div>
+      <p class="cf1-say" id="oo1bSay"></p>
+    </div>${capLS("Aschenbrenner’s count of effective compute: physical compute plus better algorithms, in orders of magnitude. Bands are his ranges; 2027 is his projection.", "Aschenbrenner, Situational Awareness, ch. I (2024).")}`; },
+  init: fr => {
+    const col = $(fr, ".oo1b"), say = $(fr, "#oo1bSay"), orb = $(fr, "#oo1bOrb"), lead = $(fr, "#oo1bLead"), big = $(fr, "#oo1bBig"), sub = $(fr, "#oo1bSub");
+    const fls = $$(fr, ".oo1b-f"), G = 246, H = 14, X0 = 118, W = 92;
+    const LV = { y19: 0, y23: 5.25, y27: 10.5 }, BIG = { y19: ["×1", "effective compute"], y23: ["×10⁴·⁵–10⁶", "30,000 to 1,000,000×"], y27: ["×10⁹–10¹²", "if the jump repeats"] };
+    const SAY = {
+      y19: "<b>2019, GPT-2:</b> the ground floor. Aschenbrenner compares it to a preschooler: it could string sentences together and not much more. His method is to count orders of magnitude of effective compute, the raw compute plus the algorithmic gains that make each unit go further.",
+      y23: "<b>2023, GPT-4:</b> 4.5 to 6 floors up, which means about 30,000 to a million times GPT-2’s effective compute. He compares it to a smart high schooler. Each floor is ten times the one below, so the building grows faster than it looks.",
+      y27: "<b>2027:</b> he expects another jump the same size, drawn here as floors still under construction, and calls AGI by 2027 strikingly plausible. He treats that as the starting line, not the finish line: what comes after is AI that does AI research."
+    };
+    let lv = 5.25, tgt = 5.25, mode = "y23";
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; tgt = LV[v]; big.textContent = BIG[v][0]; sub.textContent = BIG[v][1]; }, "y23");
+    K.raf(fr, (dt, now) => {
+      lv += (tgt - lv) * Math.min(1, dt / 500);
+      const y = G - lv * H - 7; orb.setAttribute("cy", f1(y)); lead.setAttribute("d", `M${X0 + W + 28} ${f1(y)} H244`);
+      fls.forEach((g, f) => { const lit = Math.max(0, Math.min(1, lv - f)), proj = mode === "y27" && f >= 6; g.classList.toggle("proj", proj); g.querySelectorAll(".win").forEach((w, k) => { const on = (k + .5) / 8 <= lit; w.classList.toggle("on", on); w.classList.toggle("tw", on && Math.sin(now / 300 + f * 3 + k * 7) > .93); }); });
+    });
+  } };
+
+// The cluster ladder: one cluster per rung, ten times bigger every two years. Then the same gigawatts drawn as a fleet.
+const ISO = (cx, cy, s) => { const a = s * .866, b = s * .5; return { top: `M${f1(cx)} ${f1(cy - s - b * 2)} l${f1(a)} ${f1(b)} l${f1(-a)} ${f1(b)} l${f1(-a)} ${f1(-b)} Z`, l: `M${f1(cx - a)} ${f1(cy - s - b)} l${f1(a)} ${f1(b)} v${f1(s)} l${f1(-a)} ${f1(-b)} Z`, r: `M${f1(cx)} ${f1(cy - s)} l${f1(a)} ${f1(-b)} v${f1(s)} l${f1(-a)} ${f1(b)} Z` }; };
+A["fleet-1b"] = { html: () => {
+    let gr = ""; for (let k = -12; k <= 24; k++) { gr += `<path d="M${f1(230 + k * 22)} 262 L${f1(230 + k * 22 - 200 * .866 * 1.6)} ${f1(262 - 200 * .5 * 1.6)}" class="fl1b-g"/><path d="M${f1(230 + k * 22)} 262 L${f1(230 + k * 22 + 200 * .866 * 1.6)} ${f1(262 - 200 * .5 * 1.6)}" class="fl1b-g"/>`; }
+    const us = ISO(384, 214, 70);
+    return `<div class="k-col fl1b" data-m="ladder">
+      <svg viewBox="0 0 460 262" class="k-svg fl1b-svg" aria-label="Aschenbrenner's ladder drawn as cubes whose volume is power: a 1 gigawatt cluster around 2026, 10 gigawatts around 2028 and 100 gigawatts around 2030, next to a wire cube for all US electricity, about 480 gigawatts on average. In the fleet view the same gigawatts break into many smaller sites linked by fiber, the shape that's actually being built.">
+        <defs><radialGradient id="fl1bGl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".35"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <clipPath id="fl1bGc"><rect x="0" y="120" width="460" height="142"/></clipPath><g clip-path="url(#fl1bGc)">${gr}</g>
+        <text x="14" y="18" font-size="13" class="t-strong">The ladder drew one giant cluster. The money is buying a fleet.</text>
+        <text x="14" y="33" font-size="10.5">Ten times bigger every two years. Cube volume is power.</text>
+        <g class="fl1b-us"><path d="${us.top}"/><path d="${us.l}"/><path d="${us.r}"/></g>
+        <text x="384" y="236" text-anchor="middle" font-size="8.5" class="t-strong">all US electricity</text><text x="384" y="246" text-anchor="middle" font-size="7.5">about 480 GW on average</text>
+        <g id="fl1bFib"></g><g id="fl1bC"></g>
+        <g id="fl1bLab">
+          <text x="58" y="238" text-anchor="middle" font-size="8.5" class="t-strong">2026</text><text x="58" y="248" text-anchor="middle" font-size="7.5">1 GW</text>
+          <text x="132" y="238" text-anchor="middle" font-size="8.5" class="t-strong">2028</text><text x="132" y="248" text-anchor="middle" font-size="7.5">10 GW</text>
+          <text x="246" y="238" text-anchor="middle" font-size="8.5" class="t-strong">2030</text><text x="246" y="248" text-anchor="middle" font-size="7.5">100 GW, over a fifth of US power</text></g>
+        <g transform="translate(14 46)"><rect width="168" height="40" rx="6" class="fl1b-box"/><text x="10" y="15" font-size="8" class="fl1b-k" id="fl1bK">THE LADDER</text><text x="10" y="30" font-size="9.5" id="fl1bT">one cluster per rung, ×10 per rung</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="ladder">The ladder: one cluster</button><button type="button" class="k-b" data-v="fleet">What’s being built: a fleet</button></div>
+      <p class="cf1-say" id="fl1bSay"></p>
+    </div>${capLS("Ladder: Aschenbrenner, Situational Awareness, ch. IIIa (June 2024). US average power from about 4,200 TWh a year (EIA). Fleet: Stargate’s seven US sites; spending from Q3 2026 guidance. Sites illustrative.", "Aschenbrenner, 2024; EIA; company guidance.")}`; },
+  init: fr => {
+    const col = $(fr, ".fl1b"), say = $(fr, "#fl1bSay"), cg = $(fr, "#fl1bC"), fib = $(fr, "#fl1bFib"), kk = $(fr, "#fl1bK"), tt = $(fr, "#fl1bT");
+    const SAY = {
+      ladder: "<b>The ladder:</b> one cluster per rung, ten times bigger every two years: about 1 GW around 2026, 10 GW around 2028 and 100 GW around 2030, more than a fifth of US electricity. The spending is on pace: Amazon, Alphabet, Microsoft and Meta guided to about $730 billion of 2026 capex.",
+      fleet: "<b>A fleet:</b> the same gigawatts are going up as many sites, wherever the power is. Stargate is seven US sites aiming for 9+ GW by 2029, and OpenAI moved Abilene’s planned expansion to other sites instead of making one campus bigger. Fiber ties them together."
+    };
+    const r = K.rng(4), cubes = [];
+    const add = (bx, by, s, grp, cls) => { const g = S("g", { class: "fl1b-c " + cls }, cg); const p = ISO(0, 0, 1); ["top", "l", "r"].forEach(k => S("path", { d: p[k], class: k }, g)); cubes.push({ g, grp, x: bx, y: by, s, x0: bx, y0: by, s0: s }); return cubes[cubes.length - 1]; };
+    const base = [[58, 222, 9, 0], [132, 220, 19.4, 1], [246, 218, 41.8, 2]];
+    const parts = [];
+    base.forEach(([x, y, s, k]) => { if (k === 0) add(x, y, s, 0, "one"); });
+    for (let i = 0; i < 10; i++) parts.push(add(132, 220, 19.4, 1, "bit"));
+    for (let i = 0; i < 14; i++) parts.push(add(246, 218, 41.8, 2, "bit"));
+    const slots = []; for (let rr = 0; rr < 4; rr++) for (let cc = 0; cc < 6; cc++) slots.push([30 + cc * 50 + (rr % 2) * 24 + (r() - .5) * 10, 150 + rr * 27 + (r() - .5) * 6]);
+    slots.sort(() => r() - .5);
+    const scat = parts.map((c, i) => [slots[i][0], slots[i][1], c.grp === 1 ? 8 : 12]);
+    let mode = "ladder", k = 0, links = [];
+    const place = c => { const sc = c.s; c.g.setAttribute("transform", `translate(${f1(c.x)} ${f1(c.y)}) scale(${f1(sc)})`); };
+    const buildLinks = () => { fib.innerHTML = ""; links = []; const pts = parts.map((c, i) => scat[i]); for (let i = 0; i < pts.length; i++) { let j = -1, best = 1e9; pts.forEach((q, m) => { if (m === i) return; const d = Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]); if (d < best && d > 1) { best = d; j = m; } }); if (j < 0) continue; const [x1, y1] = pts[i], [x2, y2] = pts[j]; const e = S("path", { d: `M${f1(x1)} ${f1(y1 - 4)} Q${f1((x1 + x2) / 2)} ${f1(Math.min(y1, y2) - 30)} ${f1(x2)} ${f1(y2 - 4)}`, class: "fl1b-f" }, fib); links.push(e); } };
+    buildLinks();
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; kk.textContent = v === "ladder" ? "THE LADDER" : "THE FLEET"; tt.textContent = v === "ladder" ? "one cluster per rung, ×10 per rung" : "the same gigawatts, many sites"; }, "ladder");
+    K.raf(fr, dt => {
+      k += ((mode === "fleet" ? 1 : 0) - k) * Math.min(1, dt / 700);
+      parts.forEach((c, i) => { const [sx, sy, ss] = scat[i], e = E.io(k), j = (i % 10) / 10 * .25; c.x = c.x0 + (sx - c.x0) * e; c.y = c.y0 + (sy - c.y0) * e; c.s = c.s0 + (ss - c.s0) * e; c.g.style.opacity = (k < .02 ? (i === 0 || i === 10 ? 1 : 0) : 1).toFixed(2); });
+      cubes.slice().sort((a, b) => a.y - b.y).forEach(c => { cg.appendChild(c.g); place(c); });
+      fib.style.opacity = Math.max(0, k * 1.2 - .2).toFixed(2);
+    });
+  } };
+
+// The builders fund: a tower built filing by filing, then cut down by leverage.
+const BLD = [["Feb ’25", .25], ["May ’25", 1.0], ["Aug ’25", 2.1], ["Nov ’25", 4.1], ["Feb ’26", 5.5], ["May ’26", 13.7], ["Aug ’26", 20.2]];
+A["builders-1b"] = { html: () => {
+    const G = 240, PX = 8, X0 = 150, W = 86, DX = 22, DY = -11, r = K.rng(12);
+    let city = "", x = 0; while (x < 460) { const w = 16 + r() * 28, h = 14 + r() * 46; if (x + w < X0 - 8 || x > X0 + W + DX + 70) city += `<rect x="${f1(x)}" y="${f1(G - h)}" width="${f1(w)}" height="${f1(h)}" class="bd1b-cty"/>`; x += w + 3; }
+    let stars = ""; for (let i = 0; i < 34; i++) stars += `<circle cx="${f1(r() * 460)}" cy="${f1(44 + r() * 120)}" r="${f1(.4 + r() * .7)}" class="oo1b-star"/>`;
+    let ax = ""; [0, 5, 10, 15, 20].forEach(v => ax += `<path d="M${X0 - 6} ${G - v * PX} h-4" class="bd1b-tk"/><text x="${X0 - 12}" y="${G - v * PX + 3}" text-anchor="end" font-size="7.5" class="bd1b-ax">$${v}B</text>`);
+    return `<div class="k-col bd1b" data-m="build">
+      <svg viewBox="0 0 460 262" class="k-svg bd1b-svg" aria-label="A tower built filing by filing: Aschenbrenner's fund's disclosed US positions, from $0.25 billion in its first filing to $20.2 billion in August 2026, led by memory makers SanDisk and Micron with builders like Bloom Energy, CoreWeave and IREN. In the bust view, margin calls in the July 2026 sell-off force a sale of most of the portfolio to Citadel, and the next filing shows $1.6 billion, mostly options.">
+        <defs><linearGradient id="bd1bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101d"/><stop offset="1" stop-color="#0c2035"/></linearGradient></defs>
+        <rect x="0" y="38" width="460" height="${G - 38}" fill="url(#bd1bSky)"/>${stars}${city}
+        <rect x="0" y="${G}" width="460" height="${262 - G}" class="bd1b-gnd"/>
+        <text x="14" y="18" font-size="13" class="t-strong">The thesis held up. The leverage didn’t.</text>
+        <text x="14" y="33" font-size="10.5">Aschenbrenner’s fund, built filing by filing: the US positions in each 13F.</text>
+        ${ax}
+        <g id="bd1bT"></g>
+        <g class="bd1b-crane"><path d="M432 ${G} V56 M170 62 H448 M432 56 L170 62 M432 56 L448 62" class="mast"/><rect x="438" y="62" width="10" height="10" class="cw"/><path d="M0 0" id="bd1bCab" class="cab"/><rect id="bd1bHook" width="16" height="6" class="hk"/></g>
+        <g id="bd1bLab"></g>
+        <g id="bd1bBolt" class="bd1b-bolt"><path d="M340 44 L322 82 L336 82 L316 124 L348 74 L334 74 L350 44 Z"/></g>
+        <text x="398" y="112" text-anchor="middle" font-size="8.5" class="bd1b-warn" id="bd1bWarn">July 2026: margin calls</text>
+        <g transform="translate(348 4)"><rect width="104" height="46" rx="6" class="bd1b-box"/><text x="52" y="13" text-anchor="middle" font-size="8" class="bd1b-k" id="bd1bK">AT THE PEAK</text>
+          <text x="52" y="34" text-anchor="middle" font-size="18" class="bd1b-big" id="bd1bBig">81×</text><text x="52" y="43" text-anchor="middle" font-size="7.5" id="bd1bSub">the first filing</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="build">The build</button><button type="button" class="k-b" data-v="bust">The bust</button></div>
+      <p class="cf1-say" id="bd1bSay"></p>
+    </div>${capLS("US positions disclosed in each 13F filing, by filing date. Not total assets; shorts and non-US holdings aren’t shown.", "Situational Awareness LP 13F filings, 2025–2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".bd1b"), say = $(fr, "#bd1bSay"), tg = $(fr, "#bd1bT"), lab = $(fr, "#bd1bLab"), hook = $(fr, "#bd1bHook"), cab = $(fr, "#bd1bCab"), bolt = $(fr, "#bd1bBolt");
+    const G = 240, PX = 8, X0 = 150, W = 86, DX = 22, DY = -11;
+    const SAY = {
+      build: "<b>The build:</b> if AI keeps scaling, someone has to build it. The fund’s disclosed US positions went from $255 million in its first filing to about $20 billion in August 2026, led by memory makers SanDisk and Micron, with builders like Bloom Energy, CoreWeave and IREN. By August its big semiconductor hedges were gone.",
+      bust: "<b>The bust:</b> then leverage caught up with it. After margin calls in the July 2026 AI sell-off, the fund sold most of its stock portfolio to Citadel on July 30. Its next filing showed $1.6 billion, mostly options. The builders kept building; the fund had to sell."
+    };
+    const K2 = { build: ["AT THE PEAK", "81×", "the first filing"], bust: ["AUG ’26 TO NOV ’26", "−92%", "$20.2B to $1.6B"] };
+    const floors = []; let prev = 0;
+    BLD.forEach(([d, v], i) => {
+      const h = (v - prev) * PX, y = G - v * PX, g = S("g", { class: "bd1b-fl" + (i >= 5 ? " big" : "") }, tg);
+      S("rect", { x: X0, y: f1(y), width: W, height: f1(h), class: "fr" }, g); S("path", { d: `M${X0 + W} ${f1(y)} l${DX} ${DY} v${f1(h)} l${-DX} ${-DY} Z`, class: "sd" }, g);
+      for (let yy = y + 3; yy < y + h - 3; yy += 5) for (let k = 0; k < 7; k++) S("rect", { x: X0 + 5 + k * 11.5, y: f1(yy), width: 6, height: 2.6, class: "win", style: `--o:${(.25 + ((k * 13 + yy) % 7) / 10).toFixed(2)}` }, g);
+      if (i >= 5) S("rect", { x: X0 + 6, y: f1(y + h / 2 - 6), width: W - 12, height: 12, rx: 2, class: "bd1b-pl" }, g);
+      if (i === 5) { const t = S("text", { x: X0 + W / 2, y: f1(y + h / 2 + 3), "text-anchor": "middle", "font-size": 8, class: "bd1b-sg" }, g); t.textContent = "SanDisk · Micron"; }
+      if (i === 6) { const t = S("text", { x: X0 + W / 2, y: f1(y + h / 2 + 3), "text-anchor": "middle", "font-size": 8, class: "bd1b-sg" }, g); t.textContent = "Bloom · CoreWeave · IREN"; }
+      floors.push({ g, y, h, v, d }); prev = v;
+    });
+    const roof = S("path", { d: "", class: "bd1b-roof" }, tg);
+    const stub = S("g", { class: "bd1b-stub" }, tg); S("rect", { x: X0, y: G - 1.6 * PX, width: W, height: 1.6 * PX, class: "fr" }, stub); S("path", { d: `M${X0 + W} ${G - 1.6 * PX} l${DX} ${DY} v${1.6 * PX} l${-DX} ${-DY} Z`, class: "sd" }, stub);
+    let ly = 999; const labs = floors.map(f => { const y = Math.min(f.y + 4, ly - 11); ly = y; const g = S("g", { class: "bd1b-lb" }, lab); S("path", { d: `M${X0 + W + DX + 2} ${f1(f.y)} L${X0 + W + DX + 12} ${f1(y - 3)} H262`, class: "ld" }, g); const t = S("text", { x: 264, y: f1(y), "font-size": 7.5 }, g); t.innerHTML = `${f.d} <tspan class="v">$${f.v < 1 ? f.v : f.v.toFixed(1)}B</tspan>`; return g; });
+    const nl = S("g", { class: "bd1b-lb nov" }, lab); { const y = G - 1.6 * PX; S("path", { d: `M${X0 + W + DX + 2} ${y} L${X0 + W + DX + 12} ${y + 6} H262`, class: "ld" }, nl); const t = S("text", { x: 264, y: y + 9, "font-size": 7.5 }, nl); t.innerHTML = `Nov ’26 <tspan class="v">$1.6B, mostly options</tspan>`; }
+    let mode = "build", n = 0, t = 0, fall = 0;
+    const show = () => { floors.forEach((f, i) => { const on = i < n; f.g.style.opacity = on ? 1 : 0; labs[i].style.opacity = on ? 1 : 0; }); const top = n ? floors[n - 1].y : G; roof.setAttribute("d", n ? `M${X0} ${f1(top)} l${DX} ${DY} h${W} l${-DX} ${-DY} Z` : ""); };
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; ["#bd1bK", "#bd1bBig", "#bd1bSub"].forEach((s, i) => $(fr, s).textContent = K2[v][i]); t = 0; fall = 0; if (v === "build") { n = 0; floors.forEach(f => { f.g.removeAttribute("transform"); }); } else { n = 7; ping(bolt, "go"); } show(); }, "build");
+    K.onEnter(fr, () => { if (mode === "build") { n = 0; t = 0; show(); } });
+    K.raf(fr, dt => {
+      t += dt;
+      if (mode === "build") {
+        if (n < 7) {
+          const f = floors[n], k = Math.min(1, t / 900), hx = X0 + W / 2 - 8, hy0 = G - 8, hy = f.y - 12 - 8;
+          const x = 380 + (hx - 380) * E.io(Math.min(1, k * 1.6)), y = k < .4 ? hy0 + (hy - 40 - hy0) * E.out(k / .4) : hy - 40 + 40 * E.io((k - .4) / .6);
+          hook.setAttribute("x", f1(x)); hook.setAttribute("y", f1(Math.min(y, G - 8))); cab.setAttribute("d", `M${f1(x + 8)} 62 V${f1(Math.min(y, G - 8))}`);
+          if (k >= 1) { n++; t = 0; show(); }
+        } else { hook.setAttribute("x", 372); hook.setAttribute("y", 92); cab.setAttribute("d", "M380 62 V92"); }
+      } else {
+        fall = Math.min(1, t / 1800); hook.setAttribute("x", 372); hook.setAttribute("y", 92); cab.setAttribute("d", "M380 62 V92");
+        floors.forEach((f, i) => { const d = Math.max(0, fall * 1.6 - (6 - i) * .1); f.g.setAttribute("transform", `translate(${f1(d * d * 14 * (i % 2 ? 1 : -1))} ${f1(d * d * 140)}) rotate(${f1(d * 8 * (i % 2 ? 1 : -1))} ${X0 + W / 2} ${f1(f.y)})`); f.g.style.opacity = Math.max(0, 1 - d).toFixed(2); labs[i].style.opacity = Math.max(0, 1 - fall * 2).toFixed(2); });
+        roof.style.opacity = Math.max(0, 1 - fall * 3).toFixed(2);
+      }
+    });
+  } };
+
+// Paycheck: a gravity well. Free trades bring people in; the direct deposit is what everything else orbits.
+A["paycheck-1e"] = { html: () => `<div class="k-col pc1e" data-m="pay">
+      <svg viewBox="0 0 460 262" class="k-svg pc1e-svg" aria-label="A stretchy grid like space-time. With free trading, the dip in the middle is shallow and a card, savings, investing and retirement drift past without being caught. When the paycheck lands by direct deposit, the dip deepens and everything else falls into orbit around it. Robinhood Banking holds nearly $5 billion from more than 350,000 customers, about 40% of them on direct deposit.">
+        <defs><radialGradient id="pc1eGl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".6"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Trades went free. Now everyone wants the paycheck.</text>
+        <text x="14" y="33" font-size="10.5">Whoever gets the direct deposit becomes the center everything else orbits.</text>
+        <g id="pc1eMesh"></g>
+        <ellipse cx="196" cy="166" rx="30" ry="12" fill="url(#pc1eGl)" id="pc1eGlow"/>
+        <g id="pc1eObj"></g>
+        <g id="pc1ePay" class="pc1e-pay"><rect x="-13" y="-8" width="26" height="16" rx="2"/><path d="M-13 -8 L0 2 L13 -8"/><text x="0" y="22" text-anchor="middle" font-size="8">paycheck</text></g>
+        <g transform="translate(348 46)"><rect width="104" height="58" rx="6" class="pc1e-box"/><text x="52" y="13" text-anchor="middle" font-size="7.5" class="pc1e-k" id="pc1eK">ROBINHOOD BANKING</text>
+          <text x="52" y="35" text-anchor="middle" font-size="19" class="pc1e-big" id="pc1eBig">~$5B</text><text x="52" y="45" text-anchor="middle" font-size="7.5" id="pc1eS1">350,000+ customers</text><text x="52" y="54" text-anchor="middle" font-size="7.5" id="pc1eS2">~40% on direct deposit</text></g>
+        <g transform="translate(348 112)"><rect width="104" height="40" rx="6" class="pc1e-box"/><text x="52" y="13" text-anchor="middle" font-size="7.5" class="pc1e-k">EVERY ROBINHOOD ACCOUNT</text><text x="52" y="27" text-anchor="middle" font-size="11" class="t-strong">$396B</text><text x="52" y="36" text-anchor="middle" font-size="7.5">28.7M funded customers</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="free">Trades went free</button><button type="button" class="k-b" data-v="pay">The paycheck lands</button></div>
+      <p class="cf1-say" id="pc1eSay"></p>
+    </div>${capLS("Trade costs: Fortune and AAII averages; today’s fee pages. Robinhood’s Q3 2026 results. Vlad Tenev on Uncapped with Jack Altman, episode 33 (Nov 2025). The well is a metaphor.", "Robinhood Q3 2026; Uncapped, Nov 2025.")}`,
+  init: fr => {
+    const col = $(fr, ".pc1e"), say = $(fr, "#pc1eSay"), mesh = $(fr, "#pc1eMesh"), og = $(fr, "#pc1eObj"), pay = $(fr, "#pc1ePay"), glow = $(fr, "#pc1eGlow");
+    const CX = 196, CY = 156, SX = 14, SY = 8, NU = 12, NV = 7;
+    const lines = []; for (let v = -NV; v <= NV; v++) lines.push(S("path", { class: "pc1e-ln" + (v === 0 ? " c" : "") }, mesh)); for (let u = -NU; u <= NU; u++) lines.push(S("path", { class: "pc1e-ln" + (u === 0 ? " c" : "") }, mesh));
+    const OB = [["card", 0], ["savings", 1.57], ["investing", 3.14], ["retirement", 4.71]];
+    const obs = OB.map(([n, a], i) => { const g = S("g", { class: "pc1e-ob" }, og); S("circle", { r: 6.5 }, g); const t = S("text", { y: -10, "text-anchor": "middle", "font-size": 8 }, g); t.textContent = n; return { g, a, i, dx: -170 - i * 90 }; });
+    const TX = { free: ["ONE ONLINE STOCK TRADE", "$20 → $0", "1998 to today", "at Robinhood, Schwab, Fidelity"], pay: ["ROBINHOOD BANKING", "~$5B", "350,000+ customers", "~40% on direct deposit"] };
+    const SAY = {
+      free: "<b>Trades went free.</b> An online stock trade cost about $20 in 1998. Today it costs nothing at Robinhood, Schwab or Fidelity. Free trading brings people in, but a trading app sits at the edge of their money: the paycheck, the bills and the savings orbit somewhere else.",
+      pay: "<b>The paycheck lands.</b> “We wanna be your primary and your secondary financial account,” Vlad Tenev said. Once the direct deposit arrives, the card, the savings and the investing fall into its orbit, and the money is Robinhood’s to lose."
+    };
+    let mode = "pay", D = 60, a = 0, pt = 0;
+    const depth = (u, v) => D * Math.exp(-(u * u + v * v * 2.2) / 14);
+    const P = (u, v) => [CX + u * SX + v * 4, CY + v * SY + depth(u, v)];
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; ["#pc1eK", "#pc1eBig", "#pc1eS1", "#pc1eS2"].forEach((s, i) => $(fr, s).textContent = TX[v][i]); pt = 0; }, "pay");
+    K.raf(fr, dt => {
+      const tgt = mode === "pay" ? 62 : 12; D += (tgt - D) * Math.min(1, dt / 600);
+      let k = 0;
+      for (let v = -NV; v <= NV; v++, k++) { let d = ""; for (let u = -NU; u <= NU; u += .5) { const [x, y] = P(u, v); d += (u === -NU ? "M" : "L") + f1(x) + " " + f1(y); } lines[k].setAttribute("d", d); }
+      for (let u = -NU; u <= NU; u++, k++) { let d = ""; for (let v = -NV; v <= NV; v += .5) { const [x, y] = P(u, v); d += (v === -NV ? "M" : "L") + f1(x) + " " + f1(y); } lines[k].setAttribute("d", d); }
+      a += dt / 1000 * (mode === "pay" ? .9 : 0);
+      obs.forEach(o => {
+        let u, v;
+        if (mode === "pay") { const r = 3.6 + o.i * 1.6, th = a * (1.3 - o.i * .2) + o.a * 1.3; u = r * Math.cos(th); v = r * .62 * Math.sin(th); }
+        else { o.dx += dt / 1000 * 26; if (o.dx > 200) o.dx -= 360; u = o.dx / SX; v = -4.5 + o.i * 3; }
+        const [x, y] = P(u, v); o.g.setAttribute("transform", `translate(${f1(x)} ${f1(y - 4)})`);
+      });
+      pt += dt; const k2 = (pt % 3600) / 3600, py = k2 < .5 ? 50 + (CY + D - 16 - 50) * E.in(k2 / .5) : CY + D - 16;
+      pay.setAttribute("transform", `translate(${CX} ${f1(py)})`); pay.style.opacity = mode === "pay" ? (k2 < .85 ? 1 : (1 - (k2 - .85) / .15)).toFixed(2) : 0;
+      if (mode === "pay" && k2 >= .5 && k2 - dt / 3600 < .5) ping(glow, "on");
+      glow.setAttribute("cy", f1(CY + D)); glow.setAttribute("rx", f1(20 + D * .3));
+    });
+  } };
+
+// Time with friends: the table seen from above. One seat per ten minutes; the clock around the table winds back.
+A["screentime-1a"] = { html: () => {
+    const cx = 150, cy = 150; let ticks = "";
+    for (let m = 0; m < 60; m++) { const a = (m / 60 * 360 - 90) * Math.PI / 180, r1 = m % 5 ? 101 : 97; ticks += `<line x1="${f1(cx + r1 * Math.cos(a))}" y1="${f1(cy + r1 * Math.sin(a))}" x2="${f1(cx + 105 * Math.cos(a))}" y2="${f1(cy + 105 * Math.sin(a))}" class="sc1a-tk"/>`; }
+    return `<div class="k-col sc1a" data-m="y20">
+      <svg viewBox="0 0 460 262" class="k-svg sc1a-svg" aria-label="A round table seen from above, with a clock around it. Each seat stands for ten minutes a day with friends in person. In 2003, six seats were full: about an hour a day. In 2020, only two were left: about 20 minutes, and the empty seats glow with phone screens. For 15 to 24 year olds the drop was about 70%.">
+        <defs><radialGradient id="sc1aLamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7d6" stop-opacity=".22"/><stop offset="1" stop-color="#ffe7d6" stop-opacity="0"/></radialGradient>
+          <pattern id="sc1aH" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#0c1a2b"/><line x1="0" y1="0" x2="0" y2="5" stroke="#f4977a" stroke-opacity=".45" stroke-width="1.4"/></pattern></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">An hour with friends, down to twenty minutes</text>
+        <text x="14" y="33" font-size="10.5">Each seat is ten minutes a day with friends in person, in the US.</text>
+        <circle cx="${cx}" cy="${cy}" r="118" fill="url(#sc1aLamp)" id="sc1aLamp"/>
+        <circle cx="${cx}" cy="${cy}" r="104" class="sc1a-ring"/>
+        <circle cx="${cx}" cy="${cy}" r="104" class="sc1a-lost" stroke="url(#sc1aH)"/>
+        <circle cx="${cx}" cy="${cy}" r="104" class="sc1a-arc" id="sc1aArc" transform="rotate(-90 ${cx} ${cy})"/>
+        ${ticks}
+        <circle cx="${cx}" cy="${cy}" r="48" class="sc1a-table"/><circle cx="${cx}" cy="${cy}" r="42" class="sc1a-wood"/>
+        <g id="sc1aSeats"></g>
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="24" class="sc1a-big" id="sc1aMin">20</text><text x="${cx}" y="${cy + 10}" text-anchor="middle" font-size="8.5">minutes a day</text><text x="${cx}" y="${cy + 21}" text-anchor="middle" font-size="8.5" class="sc1a-yr" id="sc1aYr">2020</text>
+        <g transform="translate(286 62)">
+          <text x="0" y="0" font-size="8" class="sc1a-k">IN-PERSON TIME WITH FRIENDS</text>
+          <text x="0" y="34" font-size="30" class="sc1a-n">60<tspan class="ar" dx="6">→</tspan><tspan class="b" dx="6" id="sc1aTo">20</tspan></text>
+          <text x="0" y="48" font-size="8.5">minutes a day, 2003 → 2020</text>
+          <g transform="translate(0 66)"><circle cx="5" cy="-3" r="4" class="sc1a-lg p"/><text x="14" y="0" font-size="8.5">a friend at the table</text>
+            <rect x="2" y="9" width="6" height="9" rx="1.2" class="sc1a-lg ph"/><text x="14" y="16" font-size="8.5">an empty seat, a screen</text>
+            <rect x="0" y="25" width="10" height="7" class="sc1a-lg h"/><text x="14" y="32" font-size="8.5">time that went</text></g>
+          <text x="0" y="128" font-size="11" class="sc1a-young">Ages 15 to 24:</text><text x="0" y="142" font-size="11" class="sc1a-young">down about 70%</text>
+          <text x="0" y="170" font-size="8.5" class="sc1a-q">If AI hands people hours back,</text><text x="0" y="181" font-size="8.5" class="sc1a-q">where do those hours go?</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="y03">2003</button><button type="button" class="k-b" data-v="y20">2020</button><button type="button" class="k-b" data-v="yng">Ages 15–24</button></div>
+      <p class="cf1-say" id="sc1aSay"></p>
+    </div>${capLS("Average daily time with friends in person, U.S. (Surgeon General’s advisory, 2023). Seats are illustrative: one per ten minutes; the 15–24 view shows the share that remained.", "U.S. Surgeon General’s advisory, 2023.")}`; },
+  init: fr => {
+    const col = $(fr, ".sc1a"), say = $(fr, "#sc1aSay"), sg = $(fr, "#sc1aSeats"), arc = $(fr, "#sc1aArc"), mEl = $(fr, "#sc1aMin"), yEl = $(fr, "#sc1aYr"), lamp = $(fr, "#sc1aLamp");
+    const cx = 150, cy = 150, C = 2 * Math.PI * 104;
+    const seats = [...Array(6)].map((_, i) => {
+      const a = (i / 6 * 360 - 90 + 30) * Math.PI / 180, x = cx + 66 * Math.cos(a), y = cy + 66 * Math.sin(a);
+      const g = S("g", { class: "sc1a-seat", transform: `translate(${f1(x)} ${f1(y)}) rotate(${f1(a * 180 / Math.PI + 90)})` }, sg);
+      S("rect", { x: -11, y: -4, width: 22, height: 14, rx: 4, class: "ch" }, g);
+      const p = S("g", { class: "pp" }, g); S("path", { d: "M-10 9 Q0 -1 10 9 Z", class: "sh" }, p); S("circle", { cx: 0, cy: 0, r: 6.5, class: "hd" }, p);
+      const ph = S("rect", { x: -3.5, y: -16, width: 7, height: 11, rx: 1.5, class: "ph" }, g);
+      return { g, p, ph };
+    });
+    const SAY = {
+      y03: "<b>2003:</b> Americans spent about an hour a day with friends in person. Six seats at the table, all full.",
+      y20: "<b>2020:</b> about 20 minutes. Two of every three seats emptied out, mostly into screens. If the other theses on this page are right, AI is about to hand people a lot of hours back. The question is where those hours go.",
+      yng: "<b>Ages 15 to 24:</b> the drop was about 70%. This view shows what was left of their 2003 time: fewer than two seats in six. The people with the most to gain from time together lost the most of it."
+    };
+    const ST = { y03: [60, "2003", 1], y20: [20, "2020", 1 / 3], yng: [18, "15–24", .3] };
+    let mode = "y20", frac = 1 / 3, show = 20;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; yEl.textContent = ST[v][1]; }, "y20");
+    K.raf(fr, dt => {
+      const tf = ST[mode][2]; frac += (tf - frac) * Math.min(1, dt / 500);
+      arc.style.strokeDasharray = `${(C * frac).toFixed(1)} ${C.toFixed(1)}`;
+      const mins = mode === "yng" ? Math.round(frac * 100) : Math.round(frac * 60); mEl.textContent = mode === "yng" ? mins + "%" : mins;
+      seats.forEach((s, i) => { const on = (i + .5) / 6 < frac; s.p.style.opacity = on ? 1 : .0; s.ph.style.opacity = on ? 0 : 1; s.g.classList.toggle("off", !on); });
+      lamp.style.opacity = (.35 + .65 * frac).toFixed(2);
+    });
+  } };
+
+// Heat: Moore's 1965 point, drawn as an exploded flat chip. Every hot spot sits right under the cooling surface.
+A["heat-1b"] = { html: () => {
+    const cx = 168, cy = 132, a = 11.5, b = 5.75, NI = 10, NJ = 6;
+    const P = (i, j, z) => [cx + (i - j) * a, cy + (i + j) * b - z];
+    const quad = (i0, j0, i1, j1, z) => { const p = [P(i0, j0, z), P(i1, j0, z), P(i1, j1, z), P(i0, j1, z)]; return "M" + p.map(q => f1(q[0]) + " " + f1(q[1])).join(" L") + " Z"; };
+    const slab = (i0, j0, i1, j1, z0, z1, cls) => { const t = quad(i0, j0, i1, j1, z1); const A1 = P(i1, j0, z1), B1 = P(i1, j1, z1), C1 = P(i0, j1, z1); const A0 = P(i1, j0, z0), B0 = P(i1, j1, z0), C0 = P(i0, j1, z0);
+      return `<path d="M${f1(A1[0])} ${f1(A1[1])} L${f1(B1[0])} ${f1(B1[1])} L${f1(B0[0])} ${f1(B0[1])} L${f1(A0[0])} ${f1(A0[1])} Z" class="${cls} r"/><path d="M${f1(B1[0])} ${f1(B1[1])} L${f1(C1[0])} ${f1(C1[1])} L${f1(C0[0])} ${f1(C0[1])} L${f1(B0[0])} ${f1(B0[1])} Z" class="${cls} l"/><path d="${t}" class="${cls} t"/>`; };
+    let cells = ""; for (let j = 0; j < NJ; j++) for (let i = 0; i < NI; i++) cells += `<path d="${quad(i + .1, j + .1, i + .9, j + .9, 0)}" class="he1b-c" data-i="${i}" data-j="${j}"/>`;
+    let fins = ""; for (let i = 0; i <= NI; i += 1) { const p1 = P(i - .5, -.5, 55), p2 = P(i - .5, NJ + .5, 55), p3 = P(i - .5, NJ + .5, 82), p4 = P(i - .5, -.5, 82); fins += `<path d="M${f1(p1[0])} ${f1(p1[1])} L${f1(p2[0])} ${f1(p2[1])} L${f1(p3[0])} ${f1(p3[1])} L${f1(p4[0])} ${f1(p4[1])} Z" class="he1b-fin"/>`; }
+    const lbl = (x, y, tx, t1, t2) => { x = +x; y = +y; return `<path d="M${x} ${y} H${tx - 4}" class="he1b-ld"/><text x="${tx}" y="${y - 1}" font-size="8.5" class="t-strong">${t1}</text><text x="${tx}" y="${y + 9}" font-size="7.5">${t2}</text>`; };
+    const [sx, sy] = P(NI + .5, -.5, 68), [dx, dy] = P(NI, 0, -2), [kx, ky] = P(NI + .9, -.9, -14);
+    return `<div class="k-col he1b">
+      <svg viewBox="0 0 460 262" class="k-svg he1b-svg" aria-label="An exploded flat chip seen at an angle. One layer of transistors glows with heat in a thermal-camera palette; each hot spot's heat rises straight up, a short path with nothing in the way, into the heat sink's fins. A thermometer reads cool. Gordon Moore, 1965: a surface available for cooling close to each center of heat generation.">
+        <defs><linearGradient id="he1bTh" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3fd6c8"/><stop offset=".6" stop-color="#f4977a"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">One flat layer: every hot spot right under the cooling</text>
+        <text x="14" y="33" font-size="10.5">Moore’s 1965 point, exploded. Tap a hot spot.</text>
+        ${slab(-1, -1, NI + 1, NJ + 1, -16, -8, "he1b-pkg")}
+        ${slab(-.3, -.3, NI + .3, NJ + .3, -6, 0, "he1b-die")}
+        ${cells}
+        <g id="he1bP"></g>
+        ${slab(-.5, -.5, NI + .5, NJ + .5, 48, 55, "he1b-sink")}${fins}
+        ${slab(-.5, -.5, NI + .5, NJ + .5, 40, 43, "he1b-tim")}
+        ${lbl(f1(sx + 4), f1(sy), 318, "heat sink", "the cooling surface")}
+        ${lbl(f1(dx + 6), f1(dy), 318, "one layer of transistors", "every hot spot is near the top")}
+        ${lbl(f1(kx + 4), f1(ky + 16), 318, "package", "wires out the bottom")}
+        <g transform="translate(428 56)"><rect x="-7" y="0" width="14" height="98" rx="7" class="he1b-tb"/><rect x="-3.5" y="58" width="7" height="36" rx="3.5" fill="url(#he1bTh)" id="he1bTq"/><circle cy="104" r="11" class="he1b-bulb"/><text y="128" text-anchor="middle" font-size="8.5" id="he1bTt">cool</text></g>
+      </svg>
+    </div>${capLS("Moore, 1965: flat chips keep a cooling surface close to every source of heat. Drawn exploded, not to scale.", "Moore, Electronics, 1965.")}`; },
+  init: fr => {
+    const cx = 168, cy = 132, a = 11.5, b = 5.75, P = (i, j, z) => [cx + (i - j) * a, cy + (i + j) * b - z];
+    const cells = $$(fr, ".he1b-c"), pg = $(fr, "#he1bP"), tq = $(fr, "#he1bTq"), heat = cells.map(() => rnd() * .6);
+    let ps = [], acc = 0, burst = 0;
+    cells.forEach((c, k) => c.addEventListener("click", () => { heat[k] = 1.6; burst = 1; for (let n = 0; n < 8; n++) ps.push({ i: +c.dataset.i + .2 + rnd() * .6, j: +c.dataset.j + .2 + rnd() * .6, z: 0, v: .05 + rnd() * .03, e: S("circle", { r: 1.6, class: "he1b-p hot" }, pg) }); }));
+    K.raf(fr, (dt, now) => {
+      cells.forEach((c, k) => { heat[k] = Math.max(.15, heat[k] - dt / 2600) ; const h = Math.min(1, heat[k] * (.75 + .25 * Math.sin(now / 420 + k * 1.7))); c.style.setProperty("--h", h.toFixed(2)); });
+      acc += dt; while (acc > 45) { acc -= 45; const k = Math.floor(rnd() * cells.length); heat[k] = Math.min(1.2, heat[k] + .35); const c = cells[k]; ps.push({ i: +c.dataset.i + .2 + rnd() * .6, j: +c.dataset.j + .2 + rnd() * .6, z: 0, v: .045 + rnd() * .03, e: S("circle", { r: 1.5, class: "he1b-p" }, pg) }); }
+      ps = ps.filter(p => { p.z += dt * p.v; const [x, y] = P(p.i, p.j, p.z); p.e.setAttribute("cx", f1(x)); p.e.setAttribute("cy", f1(y)); p.e.style.opacity = Math.max(0, 1 - p.z / 44).toFixed(2); if (p.z > 40) { p.e.remove(); return false; } return true; });
+      burst = Math.max(0, burst - dt / 1500); tq.setAttribute("y", f1(58 - burst * 18)); tq.setAttribute("height", f1(36 + burst * 18));
+    });
+  } };
+
+// The slowdown is the moat: a staircase of nodes, each step taller than the last, and fewer climbers on each.
+const STEPS = [["28 nm", 2011], ["16/14 nm", 2014], ["7 nm", 2018], ["5 nm", 2020], ["3 nm", 2022], ["2 nm", 2025]];
+const CLIMB = [
+  ["TSMC", "#3fd6c8", [2011, 2015, 2018, 2020, 2022, 2025], null],
+  ["Samsung", "#6aa8ff", [2011, 2015, 2019, 2021, 2022, 2025], null],
+  ["Intel", "#eef4f8", [2011, 2014, 2019, 2023, 2024, 2025], "late, but still climbing"],
+  ["SMIC", "#f4977a", [2015, 2019, 2022], "7 nm class without EUV", 2023.5],
+  ["GlobalFoundries", "#c9a3ff", [2011, 2015], "quit 7 nm in 2018", 2018],
+  ["UMC", "#9fb3c4", [2013, 2017], "stopped at 14 nm", 2018.4]
+];
+A["moat-1b"] = { html: () => {
+    const R = [14, 18, 22, 27, 32, 38], X = k => 26 + k * 66, Gr = 240; let y = Gr, steps = "";
+    const TOP = R.map(r => (y -= r));
+    STEPS.forEach(([n, yr], k) => { const x = X(k), t = TOP[k]; steps += `<g class="mo1b-st" data-k="${k}"><path d="M${x} ${t} h62 l10 -6 h-62 Z" class="mtp"/><rect x="${x}" y="${t}" width="62" height="${Gr - t}" class="fr"/><path d="M${x + 62} ${t} l10 -6 V${Gr - 6} l-10 6 Z" class="sd"/><text x="${x + 31}" y="${t + 14}" text-anchor="middle" font-size="9" class="t-strong">${n}</text><text x="${x + 31}" y="${t + 24}" text-anchor="middle" font-size="7.5">${yr}</text></g>`; });
+    return `<div class="k-col mo1b">
+      <svg viewBox="0 0 460 262" class="k-svg mo1b-svg" aria-label="A staircase of leading-edge chip nodes from 28 nanometers in 2011 to 2 nanometers in 2025, each step taller than the last. Six chipmakers start climbing. GlobalFoundries quit 7 nanometers in 2018 and UMC stopped at 14. SMIC reached a 7 nanometer class without EUV machines. TSMC, Samsung and, late, Intel reach the top. One company, ASML, sells the EUV machines every top step needs.">
+        <text x="14" y="18" font-size="13" class="t-strong">Every step got taller, and fewer climbers made it</text>
+        <text x="14" y="33" font-size="10.5">Leading-edge chip nodes as Moore’s law slowed. “3 nm” is a name now, not a size.</text>
+        <path d="M0 ${Gr} H460" class="mo1b-gr"/>
+        ${steps}
+        <g id="mo1bNote"></g><g id="mo1bC"></g>
+        <g transform="translate(14 46)" class="mo1b-leg">${CLIMB.map(([n, c], i) => `<g transform="translate(${(i % 3) * 82} ${Math.floor(i / 3) * 12})"><circle cx="4" cy="-3" r="3.6" fill="${c}"/><text x="11" y="0" font-size="8">${n}</text></g>`).join("")}</g>
+        <g transform="translate(14 76)"><rect width="104" height="52" rx="6" class="mo1b-box"/><text x="52" y="13" text-anchor="middle" font-size="7.5" class="mo1b-k">STILL CLIMBING</text>
+          <text x="52" y="35" text-anchor="middle" font-size="20" class="mo1b-big" id="mo1bN">6</text><text x="52" y="46" text-anchor="middle" font-size="7.5" id="mo1bY">chipmakers, 2011</text></g>
+        <text x="${X(5) + 36}" y="${TOP[5] - 16}" text-anchor="middle" font-size="7.5" class="mo1b-asml">EUV: one seller, ASML</text>
+      </svg>
+    </div>${capLS("Simplified: one step per node family, dated to volume production; node names don’t line up exactly across companies. Exits: GlobalFoundries (2018), UMC (2018). SMIC: 7 nm class with older DUV tools under export controls. EUV: ASML.", "Company announcements; Miller, Chip War (2022).")}`; },
+  init: fr => {
+    const R = [14, 18, 22, 27, 32, 38], X = k => 26 + k * 66, Gr = 240; let y = Gr; const TOP = R.map(r => (y -= r));
+    const cg = $(fr, "#mo1bC"), ng = $(fr, "#mo1bNote"), nEl = $(fr, "#mo1bN"), yEl = $(fr, "#mo1bY"), stp = $$(fr, ".mo1b-st");
+    const cl = CLIMB.map(([n, c, ys, note, quit], i) => { const e = S("circle", { r: 4, fill: c, class: "mo1b-dot" }, cg); return { n, c, ys, note, quit, e, i, x: 8, y: Gr, k: -1, noted: false }; });
+    let yr = 2010.6, hold = 0;
+    const spot = (o, k) => [X(k) + 8 + o.i * 9, TOP[k] - 4];
+    const NOTE = { GlobalFoundries: ["end", 128, 190], UMC: ["end", 128, 176], SMIC: ["end", 186, 160], Intel: ["start", 192, 140] };
+    K.onEnter(fr, () => { yr = 2010.6; hold = 0; ng.innerHTML = ""; cl.forEach(o => { o.k = -1; o.noted = false; o.x = 8 + o.i * 5; o.y = Gr - 4; o.e.classList.remove("out"); }); });
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) { yr = 2010.6; ng.innerHTML = ""; cl.forEach(o => { o.k = -1; o.noted = false; o.e.classList.remove("out"); }); } }
+      else yr = Math.min(2026, yr + dt / 1000 * 1.25);
+      if (yr >= 2026 && hold <= 0) hold = 4000;
+      let top = -1; cl.forEach(o => { while (o.k + 1 < o.ys.length && yr >= o.ys[o.k + 1]) o.k++; top = Math.max(top, o.k); });
+      cl.forEach(o => {
+        const [tx, ty] = o.k < 0 ? [8 + o.i * 5, Gr - 4] : spot(o, o.k);
+        const hop = Math.abs(tx - o.x) > .5 ? -Math.sin(Math.min(1, Math.abs(tx - o.x) / 66) * Math.PI) * 10 : 0;
+        o.x += (tx - o.x) * Math.min(1, dt / 260); o.y += (ty - o.y) * Math.min(1, dt / 260);
+        o.e.setAttribute("cx", f1(o.x)); o.e.setAttribute("cy", f1(o.y + hop * .3));
+        const stuck = !!o.quit && yr >= o.quit;
+        if (stuck) o.e.classList.add("out");
+        if (o.note && !o.noted && ((o.n === "Intel" && yr >= 2019.5 && yr < 2023) || stuck)) {
+          o.noted = true; const [x, yy] = spot(o, o.k), g = S("g", { class: "mo1b-n" }, ng), [an, lx, ly] = NOTE[o.n];
+          S("path", { d: `M${f1(x)} ${f1(yy - 5)} V${f1(ly)} H${f1(an === "end" ? lx + 3 : lx - 3)}`, stroke: o.c, fill: "none" }, g); const t = S("text", { x: lx, y: ly + 3, "text-anchor": an, "font-size": 7.5, fill: o.c }, g); t.textContent = `${o.n}: ${o.note}`; ping(g, "in");
+        }
+      });
+      const at = cl.filter(o => !o.e.classList.contains("out")).length;
+      nEl.textContent = at; yEl.textContent = `of 6 chipmakers, ${Math.max(2011, Math.floor(yr))}`;
+      stp.forEach((s, k) => s.classList.toggle("on", k <= top));
+    });
+  } };
+
+// An agent is a brain with a body: the model in the head, the harness in the hands, chest and pockets.
+A["agent-1b"] = { html: () => {
+    const body = `<ellipse cx="132" cy="62" rx="15" ry="17"/><rect x="126" y="78" width="12" height="9" rx="2"/>
+      <path d="M104 90 Q132 83 160 90 L156 156 Q154 167 149 170 L115 170 Q110 167 108 156 Z"/>
+      <path d="M101 92 L93 104 L84 166 Q88 171 93 169 L102 118 Z"/><path d="M163 92 L171 104 L180 166 Q176 171 171 169 L162 118 Z"/>
+      <path d="M114 172 L130 172 L128 250 L117 250 Z"/><path d="M134 172 L150 172 L147 250 L136 250 Z"/>`;
+    const r = K.rng(17); let net = "", nodes = [];
+    for (let i = 0; i < 16; i++) { const a = r() * 6.28, d = Math.sqrt(r()) * 11; nodes.push([132 + d * Math.cos(a), 60 + d * 1.15 * Math.sin(a)]); }
+    nodes.forEach((p, i) => { const q = nodes[(i * 5 + 3) % 16]; net += `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(q[0])} ${f1(q[1])}" class="ag1b-syn"/>`; });
+    nodes.forEach(p => net += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="1.5" class="ag1b-neu"/>`);
+    const part = (id, x, y, icon, lx, ly, anchor, t1, t2) => `<g class="ag1b-pt" id="${id}"><circle cx="${x}" cy="${y}" r="8" class="ring"/>${icon}</g><path d="M${x + (anchor === "end" ? -9 : 9)} ${y} L${lx + (anchor === "end" ? 4 : -4)} ${ly - 3}" class="ag1b-ld"/><text x="${lx}" y="${ly - 2}" text-anchor="${anchor}" font-size="9" class="t-strong">${t1}</text><text x="${lx}" y="${ly + 8}" text-anchor="${anchor}" font-size="7.5">${t2}</text>`;
+    return `<div class="k-col ag1b" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1b-svg" aria-label="A figure drawn as a hologram. The brain in its head is the model, a network of firing neurons. The body is the harness: tools in one hand, payments in the other, a permissions badge on the chest and memory in a notebook at the hip. Signals run from the brain down the nerves to each part and back, and finished actions appear in a log. With the body switched off, the brain keeps deciding but nothing happens.">
+        <defs><pattern id="ag1bDot" width="3.6" height="3.6" patternUnits="userSpaceOnUse"><circle cx="1.8" cy="1.8" r=".7" fill="#6aa8ff"/></pattern>
+          <radialGradient id="ag1bBr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8de8df" stop-opacity=".7"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The model is the brain. The harness is the body.</text>
+        <text x="14" y="33" font-size="10.5">A brain decides. A body is how the decision reaches the world.</text>
+        <ellipse cx="132" cy="252" rx="66" ry="8" class="ag1b-pad"/>
+        <g class="ag1b-body"><g fill="url(#ag1bDot)" class="fill">${body}</g><g class="line">${body}</g></g>
+        <path id="ag1bN0" d="M132 74 V140 Q120 142 96 156 L90 162" class="ag1b-nv"/><path id="ag1bN1" d="M132 74 V140 Q144 142 168 156 L174 162" class="ag1b-nv"/>
+        <path id="ag1bN2" d="M132 74 V112" class="ag1b-nv"/><path id="ag1bN3" d="M132 74 V150 Q140 156 152 160" class="ag1b-nv"/>
+        <circle cx="132" cy="60" r="22" fill="url(#ag1bBr)" class="ag1b-glow"/>${net}
+        ${part("ag1bT", 88, 170, `<path d="M84 173 L92 165 M90 163 a3 3 0 1 0 4 4" class="ic"/>`, 26, 178, "start", "TOOLS", "search, browse, run code")}
+        ${part("ag1bP", 176, 170, `<rect x="171" y="166" width="10" height="7" rx="1" class="ic"/><path d="M171 169 H181" class="ic"/>`, 238, 178, "end", "PAYMENTS", "a mandate to buy")}
+        ${part("ag1bB", 132, 116, `<rect x="128" y="111" width="8" height="10" rx="1.5" class="ic"/><circle cx="132" cy="115" r="1.6" class="ic"/>`, 26, 118, "start", "PERMISSIONS", "what it may touch")}
+        ${part("ag1bM", 154, 160, `<rect x="150" y="155" width="8" height="10" rx="1" class="ic"/><path d="M152 158 H156 M152 161 H156" class="ic"/>`, 238, 136, "end", "MEMORY", "notes between sessions")}
+        <text x="164" y="52" font-size="9" class="t-strong">MODEL</text><text x="164" y="62" font-size="7.5">the brain</text><path d="M148 58 H161" class="ag1b-ld"/>
+        <g id="ag1bSig"></g>
+        <g transform="translate(266 46)"><rect width="186" height="150" rx="7" class="ag1b-log"/><text x="10" y="15" font-size="8" class="ag1b-k" id="ag1bLk">WHAT GOT DONE</text><g id="ag1bL"></g></g>
+        <g id="ag1bTh"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="brain">Brain only</button><button type="button" class="k-b" data-v="body">Brain with a body</button></div>
+      <p class="cf1-say" id="ag1bSay"></p>
+    </div>${capLS("Schematic. The definition is Anthropic’s, “Building effective agents” (December 2024); the four parts of the body follow its guide to harnesses for long-running agents (November 2025).", "Anthropic, 2024–2025.")}`; },
+  init: fr => {
+    const col = $(fr, ".ag1b"), say = $(fr, "#ag1bSay"), sg = $(fr, "#ag1bSig"), log = $(fr, "#ag1bL"), th = $(fr, "#ag1bTh"), lk = $(fr, "#ag1bLk");
+    const N = [0, 1, 2, 3].map(i => $(fr, "#ag1bN" + i)), PT = ["#ag1bT", "#ag1bP", "#ag1bB", "#ag1bM"].map(s => $(fr, s)), neu = $$(fr, ".ag1b-neu");
+    const ACT = [[0, "searched three campsites"], [3, "saved notes on what you liked"], [2, "checked: may it book?"], [0, "found the tent you own"], [1, "bought the fuel, under $40"], [3, "wrote tomorrow’s checklist"], [0, "ran the tests, all pass"], [2, "asked before emailing anyone"], [1, "paid the site fee, with your OK"]];
+    const THINK = ["I’d book the 9:40 site", "the tent needs stakes", "buy fuel before Friday", "email the group", "check the forecast"];
+    const SAY = {
+      brain: "<b>Brain only:</b> ask any frontier model what to pack for a camping trip and you’ll get a good list. Buying it is the hard part. Without a body, the model keeps deciding, and nothing happens.",
+      body: "<b>Brain with a body:</b> Anthropic defines agents as “systems where LLMs dynamically direct their own processes and tool usage.” The model decides. The harness, with its tools, memory, permissions and payments, carries each decision out and brings the result back."
+    };
+    let mode = "body", t = 0, idx = 0, sig = null, rows = [], thinks = [];
+    const addRow = s => { rows.unshift(s); rows = rows.slice(0, 6); log.innerHTML = rows.map((r, i) => `<g transform="translate(10 ${32 + i * 19})" opacity="${(1 - i * .14).toFixed(2)}"><circle cx="3" cy="-3" r="2.6" class="ag1b-ok"/><text x="10" y="0" font-size="8.5">${r}</text></g>`).join(""); };
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; lk.textContent = v === "body" ? "WHAT GOT DONE" : "WHAT GOT DONE: NOTHING"; rows = []; log.innerHTML = ""; thinks.forEach(x => x.e.remove()); thinks = []; t = 0; if (sig) { sig.e.remove(); sig = null; } }, "body");
+    K.raf(fr, (dt, now) => {
+      neu.forEach((n, i) => n.style.opacity = (.35 + .65 * Math.max(0, Math.sin(now / 190 + i * 2.3))).toFixed(2));
+      t += dt;
+      if (mode === "body") {
+        if (!sig && t > 500) { t = 0; const [p, txt] = ACT[idx % ACT.length]; idx++; sig = { p, txt, e: S("circle", { r: 3, class: "ag1b-s" }, sg), k: 0, back: false }; }
+        if (sig) {
+          sig.k += dt / 650; const path = N[sig.p], L = path.getTotalLength(), k = Math.min(1, sig.k), pt = path.getPointAtLength(L * (sig.back ? 1 - k : k));
+          sig.e.setAttribute("cx", f1(pt.x)); sig.e.setAttribute("cy", f1(pt.y));
+          if (k >= 1) { if (!sig.back) { sig.back = true; sig.k = 0; ping(PT[sig.p], "fire"); addRow(sig.txt); sig.e.setAttribute("class", "ag1b-s back"); } else { sig.e.remove(); sig = null; t = 0; } }
+        }
+      } else {
+        if (t > 1300) { t = 0; const s = THINK[idx++ % THINK.length], g = S("g", { class: "ag1b-th" }, th); const w = s.length * 4.3 + 12; S("rect", { x: -w / 2, y: -9, width: w, height: 13, rx: 6.5 }, g); const tx = S("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = s; thinks.push({ e: g, x: 132 + (rnd() - .5) * 60, y: 40, t: 0 }); }
+        thinks = thinks.filter(o => { o.t += dt / 5200; o.e.setAttribute("transform", `translate(${f1(o.x)} ${f1(104 - o.t * 64)})`); o.e.style.opacity = Math.min(1, Math.max(0, 1 - o.t) * 2).toFixed(2); if (o.t >= 1) { o.e.remove(); return false; } return true; });
+      }
+    });
+  } };
+})();
+
+(() => { const A = window.AX, { S, $, $$, tween, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(77); const cl = v => Math.max(0, Math.min(1, v));
+const CIRC_CAP = capLS("Schematic. Deals, debt and equity: the IMF’s count via the Congressional Research Service (Nov 2026). Lucent’s vendor loans around 2000. Anthropic’s revenue: the first nine months of 2026.", "IMF via CRS, Nov 2026; Anthropic, 2026.");
+const CIRC_SAY = {
+  now: "<b>2026:</b> the loop has an on-ramp and an exit. Chipmakers invest in the labs that buy their chips, but outside money keeps coming in: Anthropic’s revenue hit $33.2 billion in 2026’s first nine months, up from $2.5 billion a year earlier. Money that comes in can go out to repay the loans.",
+  then: "<b>2000:</b> Lucent lent young carriers about $8.1 billion to buy its gear, roughly a quarter of its revenue. The subscribers meant to repay it hadn’t arrived, so the only money in the loop was borrowed, and it had no way out."
+};
+
+// Circular, option C: a roundabout at night. Money circles from chipmakers to labs to clouds; look for the on-ramp and the exit.
+A["circular-1c"] = { html: () => {
+    const CX = 200, CY = 162, r = K.rng(8); let blocks = "";
+    [[14, 44, 70, 50], [14, 196, 90, 60], [300, 190, 40, 60], [96, 228, 70, 30]].forEach(([x, y, w, h]) => { for (let i = 0; i < 6; i++) { const bx = x + r() * (w - 14), by = y + r() * (h - 12); blocks += `<rect x="${f1(bx)}" y="${f1(by)}" width="${f1(10 + r() * 8)}" height="${f1(8 + r() * 6)}" rx="1" class="ci1c-bk"/>`; } });
+    const st = (a, name, who) => { const x = CX + 104 * Math.cos(a * Math.PI / 180), y = CY + 92 * Math.sin(a * Math.PI / 180); return `<g transform="translate(${f1(x)} ${f1(y)})" class="ci1c-st"><rect x="-34" y="-12" width="68" height="24" rx="3"/><text y="-1" text-anchor="middle" font-size="9" class="t-strong">${name}</text><text y="8" text-anchor="middle" font-size="7">${who}</text></g>`; };
+    return `<div class="k-col ci1c" data-m="now">
+      <svg viewBox="0 0 460 262" class="k-svg ci1c-svg" aria-label="A roundabout at night, seen from above. Money circles clockwise from chipmakers to AI labs to clouds and back to chipmakers. Borrowed money enters from one ramp. In 2026 a second ramp brings in paying customers and an exit lets money out to repay lenders, so traffic flows. In 2000 the customer ramp and the exit were blocked, so the borrowed money had nowhere to go and the circle jammed.">
+        <defs><radialGradient id="ci1cL" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7d6" stop-opacity=".14"/><stop offset="1" stop-color="#ffe7d6" stop-opacity="0"/></radialGradient></defs>
+        ${blocks}
+        <text x="14" y="18" font-size="13" class="t-strong">Money can go round and round. Look for the exit.</text>
+        <text x="14" y="33" font-size="10.5">Chipmakers fund labs, labs pay clouds, clouds buy chips. Watch the ramps.</text>
+        <path d="M0 ${CY} H${CX - 64}" class="ci1c-rd"/><path d="M${CX + 64} ${CY} H350" class="ci1c-rd"/><path d="M92 50 L${f1(CX + 64 * Math.cos(-2.2))} ${f1(CY + 64 * Math.sin(-2.2))}" class="ci1c-rd"/>
+        <circle cx="${CX}" cy="${CY}" r="64" class="ci1c-ring"/><circle cx="${CX}" cy="${CY}" r="64" class="ci1c-lane"/>
+        <circle cx="${CX}" cy="${CY}" r="44" class="ci1c-isl"/><circle cx="${CX}" cy="${CY}" r="38" fill="url(#ci1cL)"/>
+        <path d="M0 ${CY} H${CX - 64}" class="ci1c-ln"/><path d="M${CX + 64} ${CY} H350" class="ci1c-ln"/>
+        <text x="${CX}" y="${CY - 4}" text-anchor="middle" font-size="8" class="ci1c-k">THE LOOP</text><text x="${CX}" y="${CY + 9}" text-anchor="middle" font-size="12" class="ci1c-big" id="ci1cN">$1.4T</text><text x="${CX}" y="${CY + 19}" text-anchor="middle" font-size="7">promised, 14 deals</text>
+        ${st(-90, "CHIPMAKERS", "Nvidia, AMD")}${st(32, "AI LABS", "OpenAI, Anthropic")}${st(148, "CLOUDS", "Oracle, neoclouds")}
+        <g class="ci1c-bar in" transform="translate(70 ${CY})"><rect x="-2" y="-12" width="4" height="24" rx="1"/></g>
+        <g class="ci1c-bar out" transform="translate(300 ${CY})"><rect x="-2" y="-12" width="4" height="24" rx="1"/></g>
+        <text x="8" y="${CY - 14}" font-size="8" class="ci1c-k c">PAYING CUSTOMERS</text><text x="8" y="${CY + 22}" font-size="7.5" id="ci1cIn">Anthropic: $33.2B in 9 months</text>
+        <text x="84" y="44" font-size="8" class="ci1c-k b">BORROWED MONEY</text><text x="84" y="54" font-size="7" class="ci1c-sm">$650B debt · $300B equity</text>
+        <text x="${CX + 72}" y="${CY - 14}" font-size="8" class="ci1c-k c">THE EXIT</text><text x="${CX + 72}" y="${CY + 22}" font-size="7.5" id="ci1cOut">loans get repaid</text>
+        <g id="ci1cCars"></g>
+        <g transform="translate(356 46)"><rect width="96" height="74" rx="6" class="ci1c-box"/><text x="48" y="14" text-anchor="middle" font-size="7.5" class="ci1c-k">CARS ON THE LOOP</text>
+          <text x="48" y="40" text-anchor="middle" font-size="22" class="ci1c-big" id="ci1cCnt">0</text><text x="48" y="54" text-anchor="middle" font-size="7.5" id="ci1cFlow">flowing</text><text x="48" y="65" text-anchor="middle" font-size="7" class="ci1c-sm">each car is money</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="then">2000: no way out</button><button type="button" class="k-b" data-v="now">2026: customers pay</button></div>
+      <p class="cf1-say" id="ci1cSay"></p>
+    </div>${CIRC_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".ci1c"), say = $(fr, "#ci1cSay"), cg = $(fr, "#ci1cCars"), cnt = $(fr, "#ci1cCnt"), flow = $(fr, "#ci1cFlow");
+    const CX = 200, CY = 162, R = 64, BA = -2.2, TX = { now: ["$1.4T", "Anthropic: $33.2B in 9 months", "loans get repaid"], then: ["$8.1B", "the subscribers hadn’t arrived", "nothing to repay with"] };
+    let mode = "now", cars = [], accC = 0, accB = 0;
+    const car = cls => { const e = S("line", { class: "ci1c-car " + cls }, cg); return e; };
+    const put = (c, x, y) => { const dx = x - (c.px ?? x), dy = y - (c.py ?? y), d = Math.hypot(dx, dy); if (d > .01) { c.ux = dx / d; c.uy = dy / d; } c.px = x; c.py = y; c.e.setAttribute("x1", f1(x - (c.ux || 0) * 6)); c.e.setAttribute("y1", f1(y - (c.uy || 0) * 6)); c.e.setAttribute("x2", f1(x)); c.e.setAttribute("y2", f1(y)); };
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = CIRC_SAY[v]; ["#ci1cN", "#ci1cIn", "#ci1cOut"].forEach((s, i) => $(fr, s).textContent = TX[v][i]); cars.forEach(c => c.e.remove()); cars = []; }, "now");
+    K.raf(fr, dt => {
+      const ring = cars.filter(c => c.st === "ring").length, jam = mode === "then" ? Math.min(1, ring / 26) : Math.min(.4, ring / 60);
+      accC += dt; accB += dt;
+      if (mode === "now" && accC > 520) { accC = 0; cars.push({ e: car("c"), st: "in", x: -6, y: CY, cls: "c" }); }
+      if (accB > (mode === "now" ? 1300 : 300) && ring < 34) { accB = 0; cars.push({ e: car("b"), st: "inb", k: 0, cls: "b" }); }
+      const w = (1.25 - 1.05 * jam) * dt / 1000;
+      cars = cars.filter(c => {
+        if (c.st === "in") { c.x += dt / 1000 * 80; if (c.x >= CX - R) { c.st = "ring"; c.a = Math.PI; c.go = 0; } else put(c, c.x, CY); }
+        if (c.st === "inb") { c.k += dt / 1400; const sx = 92, sy = 50, ex = CX + R * Math.cos(BA), ey = CY + R * Math.sin(BA); if (c.k >= 1) { c.st = "ring"; c.a = BA; c.go = 0; } else put(c, sx + (ex - sx) * c.k, sy + (ey - sy) * c.k); }
+        if (c.st === "ring") {
+          const a0 = c.a; c.a += w; c.go += w;
+          const crossed = Math.floor((a0) / (2 * Math.PI)) !== Math.floor(c.a / (2 * Math.PI));
+          if (mode === "now" && crossed && c.go > 1.2 && rnd() < .55) { c.st = "out"; c.x = CX + R; }
+          else put(c, CX + R * Math.cos(c.a), CY + R * Math.sin(c.a));
+        }
+        if (c.st === "out") { c.x += dt / 1000 * 80; put(c, c.x, CY); if (c.x > 352) { c.e.remove(); return false; } }
+        c.e.classList.toggle("jam", mode === "then" && c.st === "ring" && jam > .35);
+        return true;
+      });
+      cnt.textContent = ring; flow.textContent = mode === "now" ? "flowing in and out" : jam > .8 ? "gridlock" : "piling up";
+    });
+  } };
+
+// Circular, option D: a train loop. Railroads once paid their iron makers in bonds; the loop runs as long as passengers board.
+A["circular-1d"] = { html: () => {
+    const CX = 222, CY = 150, RX = 140, RY = 64; let ties = "";
+    for (let k = 0; k < 64; k++) { const a = k / 64 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); ties += `<path d="M${f1(CX + (RX - 6) * c)} ${f1(CY + (RY - 5) * s)} L${f1(CX + (RX + 6) * c)} ${f1(CY + (RY + 5) * s)}" class="ci1d-tie"/>`; }
+    const st = (x, y, name, who) => `<g transform="translate(${x} ${y})" class="ci1d-st"><path d="M-30 -11 l30 -8 l30 8" class="roof"/><rect x="-30" y="-11" width="60" height="24" rx="2"/><text y="0" text-anchor="middle" font-size="7.5" class="t-strong">${name}</text><text y="9" text-anchor="middle" font-size="6.5">${who}</text></g>`;
+    return `<div class="k-col ci1d" data-m="now">
+      <svg viewBox="0 0 460 262" class="k-svg ci1d-svg" aria-label="A train loop with three stations: chipmakers, AI labs and clouds. The train carries money around the loop, and its fuel is borrowed money. In 2026 passengers board at a junction from the paying-customers town, so the cars fill and the train keeps running, dropping repayments at the exit. In 2000 nobody boarded: the borrowed fuel ran down and the train stopped. Early US railroads worked the same way, paying their iron makers partly in railroad bonds.">
+        <defs><radialGradient id="ci1dT" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7d6" stop-opacity=".25"/><stop offset="1" stop-color="#ffe7d6" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The loop runs as long as someone gets on</text>
+        <text x="14" y="33" font-size="10.5">Early railroads paid their iron makers in railroad bonds. The train only paid off with passengers.</text>
+        <g class="ci1d-town"><circle cx="30" cy="236" r="40" fill="url(#ci1dT)" id="ci1dGlow"/>${[[6, 228], [20, 222], [34, 230], [10, 242], [28, 244], [44, 240]].map(([x, y]) => `<path d="M${x} ${y} l6 -6 l6 6 v8 h-12 Z" class="hs"/><rect x="${x + 4}" y="${y + 2}" width="3" height="3" class="wn"/>`).join("")}<text x="6" y="214" font-size="8" class="ci1d-k c">PAYING CUSTOMERS</text></g>
+        <path d="M60 232 Q100 230 ${f1(CX - RX * .707)} ${f1(CY + RY * .707)}" class="ci1d-spur" id="ci1dSpur"/>
+        <ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" class="ci1d-bed"/>${ties}
+        <ellipse cx="${CX}" cy="${CY}" rx="${RX - 3}" ry="${RY - 2.5}" class="ci1d-rail"/><ellipse cx="${CX}" cy="${CY}" rx="${RX + 3}" ry="${RY + 2.5}" class="ci1d-rail"/>
+        ${st(222, 66, "CHIPMAKERS", "Nvidia, AMD")}${st(330, 232, "AI LABS", "OpenAI, Anthropic")}${st(44, 140, "CLOUDS", "Oracle, neoclouds")}
+        <g id="ci1dPax"></g><g id="ci1dTrain"></g>
+        <g transform="translate(${CX} ${CY})" class="ci1d-mid"><text y="-6" text-anchor="middle" font-size="8" class="ci1d-k">PROMISED IN LOOPS</text><text y="12" text-anchor="middle" font-size="18" class="ci1d-big" id="ci1dBig">$1.4T</text><text y="23" text-anchor="middle" font-size="7.5" id="ci1dSub">14 deals since 2023</text></g>
+        <g transform="translate(374 42)"><rect width="80" height="64" rx="6" class="ci1d-box"/><text x="40" y="13" text-anchor="middle" font-size="7.5" class="ci1d-k">FUEL: BORROWED</text>
+          <rect x="10" y="20" width="60" height="7" rx="3.5" class="ci1d-gt"/><rect x="10" y="20" width="60" height="7" rx="3.5" class="ci1d-gf" id="ci1dFuel"/>
+          <text x="40" y="40" text-anchor="middle" font-size="7.5">$650B debt</text><text x="40" y="50" text-anchor="middle" font-size="7.5">$300B equity</text><text x="40" y="60" text-anchor="middle" font-size="7.5" class="ci1d-warn" id="ci1dWarn">running on empty</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="then">2000: nobody boarding</button><button type="button" class="k-b" data-v="now">2026: passengers on board</button></div>
+      <p class="cf1-say" id="ci1dSay"></p>
+    </div>${capLS("Schematic. Railroad bonds: the thesis’s first take. Deals, debt and equity: the IMF’s count via the Congressional Research Service (Nov 2026). Lucent’s vendor loans around 2000. Anthropic’s revenue: the first nine months of 2026.", "IMF via CRS, Nov 2026; Anthropic, 2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".ci1d"), say = $(fr, "#ci1dSay"), tg = $(fr, "#ci1dTrain"), pg = $(fr, "#ci1dPax"), fuel = $(fr, "#ci1dFuel"), glow = $(fr, "#ci1dGlow");
+    const CX = 222, CY = 150, RX = 140, RY = 64, NC = 6, JA = Math.PI * .75;
+    const TX = { now: ["$1.4T", "14 deals since 2023"], then: ["$8.1B", "Lucent’s vendor loans"] };
+    const cars = [...Array(NC)].map((_, i) => { const g = S("g", { class: "ci1d-car" + (i === 0 ? " loco" : "") }, tg); S("rect", { x: -9, y: -4.5, width: 18, height: 9, rx: i === 0 ? 3.5 : 1.6 }, g); if (i) S("rect", { x: -6, y: -2, width: 12, height: 4, rx: 1, class: "load" }, g); else S("circle", { cx: 6, cy: 0, r: 1.8, class: "lamp" }, g); return { g, fill: .6 }; });
+    let mode = "now", th = 0, v = .55, fl = 1, pax = [], acc = 0;
+    K.tabs(fr, ".k-b", m => { mode = m; col.dataset.m = m; say.innerHTML = CIRC_SAY[m]; $(fr, "#ci1dBig").textContent = TX[m][0]; $(fr, "#ci1dSub").textContent = TX[m][1]; if (m === "then") { fl = 1; v = .55; cars.forEach(c => c.fill = .15); } else { fl = 1; v = .55; } }, "now");
+    K.raf(fr, dt => {
+      if (mode === "then") { fl = Math.max(0, fl - dt / 7000); v += (.55 * Math.sqrt(fl) - v) * Math.min(1, dt / 600); }
+      else { fl = Math.min(1, fl + dt / 3000); v += (.55 - v) * Math.min(1, dt / 600); }
+      fuel.style.transform = `scaleX(${fl.toFixed(3)})`;
+      th += v * dt / 1000;
+      cars.forEach((c, i) => { const a = th - i * .13, x = CX + RX * Math.cos(a), y = CY + RY * Math.sin(a), ang = Math.atan2(RY * Math.cos(a), -RX * Math.sin(a)) * 180 / Math.PI; c.g.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) rotate(${ang.toFixed(0)})`); if (i) { c.fill = Math.max(.12, c.fill - dt / 26000); c.g.style.setProperty("--f", c.fill.toFixed(2)); } });
+      const near = ((th % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), atJ = Math.abs(near - JA) < .5;
+      acc += dt; if (mode === "now" && acc > 260) { acc = 0; pax.push({ e: S("circle", { r: 1.6, class: "ci1d-px" }, pg), k: 0 }); }
+      const spur = $(fr, "#ci1dSpur"), L = spur.getTotalLength();
+      pax = pax.filter(p => { p.k += dt / 2200; const pt = spur.getPointAtLength(L * Math.min(1, p.k)); p.e.setAttribute("cx", f1(pt.x)); p.e.setAttribute("cy", f1(pt.y)); if (p.k >= 1) { if (atJ) { const c = cars[1 + Math.floor(rnd() * (NC - 1))]; c.fill = Math.min(1, c.fill + .2); p.e.remove(); return false; } p.k = 1; } return true; });
+      if (pax.length > 18) { pax.shift().e.remove(); }
+      glow.style.opacity = mode === "now" ? 1 : .25;
+    });
+  } };
+
+// Circular, option E: a circuit. Borrowed money is a capacitor; paying customers are the generator. Without a source, the loop runs down.
+A["circular-1e"] = { html: () => {
+    const P = "M70 78 H340 V222 H70 Z";
+    const led = (x, y, name, who, rot) => `<g class="ci1e-led" transform="translate(${x} ${y}) rotate(${rot})"><circle r="15" class="halo"/><path d="M-7 -7 L7 0 L-7 7 Z" class="d"/><path d="M7 -7 V7" class="k"/></g><text x="${x}" y="${y + (rot ? 0 : -22)}" dx="${rot ? 20 : 0}" text-anchor="${rot ? "start" : "middle"}" font-size="8.5" class="t-strong">${name}</text><text x="${x}" y="${y + (rot ? 10 : -13)}" dx="${rot ? 20 : 0}" text-anchor="${rot ? "start" : "middle"}" font-size="7">${who}</text>`;
+    let pcb = ""; for (let x = 14; x < 460; x += 18) pcb += `<path d="M${x} 40 V262" class="ci1e-g"/>`; for (let y = 40; y < 262; y += 18) pcb += `<path d="M0 ${y} H460" class="ci1e-g"/>`;
+    return `<div class="k-col ci1e" data-m="now">
+      <svg viewBox="0 0 460 262" class="k-svg ci1e-svg" aria-label="Circular finance drawn as an electric circuit. Money is current running around a loop through three lights: chipmakers, AI labs and clouds. Borrowed money, $650 billion of debt and $300 billion of equity, is a capacitor. Paying customers are a generator. In 2026 the generator is connected, current keeps flowing, the lights stay bright and some current leaves through the exit to repay loans. In 2000 the switch was open: the capacitor ran down and the lights went dark.">
+        ${pcb}
+        <text x="14" y="18" font-size="13" class="t-strong">A loop needs a power source</text>
+        <text x="14" y="33" font-size="10.5">Money is the current. Borrowed money only stores charge. Customers generate it.</text>
+        <path d="${P}" class="ci1e-tr"/><path d="${P}" class="ci1e-cur" id="ci1eCur"/>
+        ${led(150, 78, "CHIPMAKERS", "Nvidia, AMD", 0)}${led(262, 78, "AI LABS", "OpenAI, Anthropic", 0)}${led(340, 150, "CLOUDS", "Oracle, neoclouds", 90)}
+        <g transform="translate(70 150)" class="ci1e-cap"><rect x="-14" y="-12" width="28" height="24" class="bg"/><path d="M-10 -3 H10 M-10 3 H10" class="pl"/><path d="M0 -12 V-3 M0 3 V12" class="ld"/></g>
+        <text x="62" y="128" text-anchor="end" font-size="8.5" class="t-strong">BORROWED</text><text x="62" y="138" text-anchor="end" font-size="7">$650B debt</text><text x="62" y="147" text-anchor="end" font-size="7">$300B equity</text>
+        <rect x="8" y="158" width="48" height="6" rx="3" class="ci1e-bt"/><rect x="8" y="158" width="48" height="6" rx="3" class="ci1e-bf" id="ci1eQ"/><text x="8" y="174" font-size="7" class="ci1e-sm">charge left</text>
+        <g transform="translate(160 222)" class="ci1e-gen"><circle r="15" class="bg"/><path d="M-8 0 q4 -8 8 0 t8 0" class="w"/></g>
+        <text x="160" y="250" text-anchor="middle" font-size="8.5" class="t-strong">PAYING CUSTOMERS</text><text x="160" y="259" text-anchor="middle" font-size="7" id="ci1eIn">Anthropic: $33.2B in nine months</text>
+        <g class="ci1e-sw" id="ci1eSw"><circle cx="196" cy="222" r="2.4"/><circle cx="222" cy="222" r="2.4"/><path d="M196 222 L222 222" class="arm" id="ci1eArm"/></g>
+        <rect x="192" y="214" width="34" height="16" class="ci1e-gap"/>
+        <path d="M340 190 H392 V214" class="ci1e-tr"/><path d="M340 190 H392 V214" class="ci1e-cur ex" id="ci1eEx"/>
+        <path d="M384 214 H400 M387 219 H397 M390 224 H394" class="ci1e-gnd"/><text x="404" y="186" font-size="8.5" class="t-strong">THE EXIT</text><text x="404" y="196" font-size="7" id="ci1eOut">loans repaid</text>
+        <g transform="translate(406 92)" class="ci1e-amm"><circle r="26" class="bg"/><path d="M-20 4 A21 21 0 0 1 20 4" class="sc"/><path d="M0 4 L0 -16" class="nd" id="ci1eNd"/><circle r="2.4" class="hub"/><text y="17" text-anchor="middle" font-size="9" class="t-strong">A</text></g>
+        <text x="406" y="132" text-anchor="middle" font-size="7.5" class="ci1e-k">CURRENT</text><text x="406" y="58" text-anchor="middle" font-size="7.5" class="ci1e-k" id="ci1eK">$1.4T PROMISED</text>
+        <g id="ci1eE"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="then">2000: switch open</button><button type="button" class="k-b" data-v="now">2026: customers connected</button></div>
+      <p class="cf1-say" id="ci1eSay"></p>
+    </div>${CIRC_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".ci1e"), say = $(fr, "#ci1eSay"), eg = $(fr, "#ci1eE"), path = $(fr, "#ci1eCur"), L = path.getTotalLength(), q = $(fr, "#ci1eQ"), nd = $(fr, "#ci1eNd"), arm = $(fr, "#ci1eArm"), leds = $$(fr, ".ci1e-led");
+    const TX = { now: ["Anthropic: $33.2B in nine months", "loans repaid", "$1.4T PROMISED"], then: ["the subscribers hadn’t arrived", "nothing to repay with", "LUCENT: $8.1B LENT"] };
+    const els = [...Array(26)].map((_, i) => ({ e: S("circle", { r: 1.9, class: "ci1e-el" }, eg), d: i / 26 * L }));
+    let mode = "now", I = 1, chg = 1;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = CIRC_SAY[v]; ["#ci1eIn", "#ci1eOut", "#ci1eK"].forEach((s, i) => $(fr, s).textContent = TX[v][i]); if (v === "then") chg = 1; arm.setAttribute("d", v === "now" ? "M196 222 L222 222" : "M196 222 L218 208"); }, "now");
+    K.raf(fr, dt => {
+      if (mode === "then") { chg = Math.max(0, chg - dt / 6500); I += (chg - I) * Math.min(1, dt / 400); } else { chg = Math.min(1, chg + dt / 2500); I += (1 - I) * Math.min(1, dt / 400); }
+      q.style.transform = `scaleX(${chg.toFixed(3)})`; col.style.setProperty("--i", I.toFixed(3));
+      nd.setAttribute("transform", `rotate(${(-70 + 140 * I).toFixed(1)})`);
+      els.forEach(o => { o.d = (o.d + dt / 1000 * 70 * I) % L; const p = path.getPointAtLength(o.d); o.e.setAttribute("cx", f1(p.x)); o.e.setAttribute("cy", f1(p.y)); o.e.style.opacity = (.15 + .85 * I).toFixed(2); });
+      leds.forEach(l => l.style.setProperty("--i", I.toFixed(3)));
+    });
+  } };
+
+const PAY_CAP = capLS("Robinhood’s Q3 2026 results. Vlad Tenev on Uncapped with Jack Altman, episode 33 (Nov 2025). Bill split and amounts are illustrative.", "Robinhood Q3 2026; Uncapped, Nov 2025.");
+const PAY_SAY = {
+  app: "<b>A trading app:</b> trades went free, so the app earns little from them, and the paycheck lands at a bank. The bank pays the rent and the card, and only what’s left over trickles across to invest. The app sees the end of the month, not the start.",
+  pay: "<b>The primary account:</b> “We wanna be your primary and your secondary financial account,” Vlad Tenev said. Once the paycheck lands at Robinhood, the rent, the card, the savings and the investing all flow from there, and the money is Robinhood’s to lose. About 40% of Robinhood Banking’s 350,000+ customers have moved their direct deposit."
+};
+const PAY_BOX = `<g transform="translate(352 46)"><rect width="100" height="60" rx="6" class="pc1f-box"/><text x="50" y="13" text-anchor="middle" font-size="7.5" class="pc1f-k">ROBINHOOD BANKING</text>
+  <text x="50" y="35" text-anchor="middle" font-size="19" class="pc1f-big">~$5B</text><text x="50" y="46" text-anchor="middle" font-size="7.5">350,000+ customers</text><text x="50" y="56" text-anchor="middle" font-size="7.5">~40% on direct deposit</text></g>`;
+
+// Paycheck, option F: plumbing. The paycheck fills the first tank it reaches, and everything else is paid from there.
+A["paycheck-1f"] = { html: () => {
+    const BILLS = [["rent", 60], ["card", 118], ["savings", 176], ["investing", 234]];
+    return `<div class="k-col pc1f" data-m="pay">
+      <svg viewBox="0 0 460 262" class="k-svg pc1f-svg" aria-label="Payday drawn as plumbing. The paycheck flows from the employer through a valve, the direct-deposit switch, into the first tank it reaches. From that tank, pipes pay rent, the card, savings and investing. With a trading app, the valve points at a bank and only a trickle of leftovers reaches the app. As the primary account, the valve points at Robinhood and every pipe runs from its tank.">
+        <text x="14" y="18" font-size="13" class="t-strong">Whoever the paycheck reaches first pays for everything after</text>
+        <text x="14" y="33" font-size="10.5">Payday as plumbing. The valve is the direct-deposit switch.</text>
+        <g class="pc1f-emp"><rect x="14" y="50" width="40" height="34" rx="2"/>${[0, 1, 2].map(i => [0, 1, 2].map(j => `<rect x="${19 + i * 12}" y="${55 + j * 9}" width="6" height="5" class="w"/>`).join("")).join("")}</g>
+        <text x="34" y="96" text-anchor="middle" font-size="7.5" class="pc1f-k">EMPLOYER</text>
+        <path d="M54 66 H186" class="pc1f-p"/><path d="M54 66 H186" class="pc1f-w on" id="pc1fMain"/>
+        <path d="M200 80 V96 Q200 104 192 104 H106 Q98 104 98 112 V118" class="pc1f-p"/><path d="M200 80 V96 Q200 104 192 104 H106 Q98 104 98 112 V118" class="pc1f-w" id="pc1fToA"/>
+        <path d="M214 66 H286 Q294 66 294 74 V118" class="pc1f-p"/><path d="M214 66 H286 Q294 66 294 74 V118" class="pc1f-w" id="pc1fToB"/>
+        <g class="pc1f-valve"><circle cx="200" cy="66" r="14" class="b"/><g id="pc1fV"><path d="M200 66 L214 66 M200 66 L200 80" class="h"/></g><circle cx="200" cy="66" r="3" class="c"/></g>
+        <text x="200" y="46" text-anchor="middle" font-size="7.5" class="pc1f-k c">DIRECT DEPOSIT</text>
+        <g class="pc1f-tank a"><rect x="66" y="118" width="64" height="74" rx="6" class="gl"/><rect x="69" y="121" width="58" height="68" rx="4" class="wt" id="pc1fLA"/><text x="60" y="158" text-anchor="end" font-size="8.5" class="t-strong">YOUR</text><text x="60" y="168" text-anchor="end" font-size="8.5" class="t-strong">BANK</text></g>
+        <g class="pc1f-tank b"><rect x="262" y="118" width="64" height="74" rx="6" class="gl"/><rect x="265" y="121" width="58" height="68" rx="4" class="wt" id="pc1fLB"/><text x="332" y="174" font-size="8.5" class="t-strong">ROBINHOOD</text></g>
+        <path d="M130 170 H262" class="pc1f-p thin"/><path d="M130 170 H262" class="pc1f-w tr" id="pc1fTr"/><text x="196" y="164" text-anchor="middle" font-size="7" id="pc1fTrL">leftovers, if any</text>
+        ${BILLS.map(([n, x], i) => `<g class="pc1f-bill" data-i="${i}"><path d="M98 192 V214 H${x} V226" class="pc1f-p bA"/><path d="M98 192 V214 H${x} V226" class="pc1f-w bA" id="pc1fBA${i}"/><path d="M294 192 V214 H${x} V226" class="pc1f-p bB"/><path d="M294 192 V214 H${x} V226" class="pc1f-w bB" id="pc1fBB${i}"/><rect x="${x - 20}" y="226" width="40" height="18" rx="3" class="cup"/><text x="${x}" y="239" text-anchor="middle" font-size="8">${n}</text></g>`).join("")}
+        ${PAY_BOX}
+        <g transform="translate(352 114)"><rect width="100" height="40" rx="6" class="pc1f-box"/><text x="50" y="13" text-anchor="middle" font-size="7.5" class="pc1f-k">EVERY ACCOUNT</text><text x="50" y="27" text-anchor="middle" font-size="11" class="t-strong">$396B</text><text x="50" y="36" text-anchor="middle" font-size="7.5">28.7M funded customers</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="app">A trading app</button><button type="button" class="k-b" data-v="pay">The primary account</button></div>
+      <p class="cf1-say" id="pc1fSay"></p>
+    </div>${PAY_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".pc1f"), say = $(fr, "#pc1fSay"), V = $(fr, "#pc1fV"), LA = $(fr, "#pc1fLA"), LB = $(fr, "#pc1fLB");
+    const on = (id, b) => $(fr, id).classList.toggle("on", b);
+    let mode = "pay", t = 0, la = .2, lb = .6, ang = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = PAY_SAY[v]; t = 0; }, "pay");
+    K.raf(fr, dt => {
+      ang += ((mode === "pay" ? 0 : 90) - ang) * Math.min(1, dt / 300); V.setAttribute("transform", `rotate(${ang.toFixed(1)} 200 66)`);
+      t = (t + dt) % 4200; const fill = t < 1200, pay = t >= 1200 && t < 3400;
+      on("#pc1fMain", fill); on("#pc1fToA", fill && mode === "app"); on("#pc1fToB", fill && mode === "pay");
+      const pA = mode === "app", k = dt / 1200;
+      if (pA) { if (fill) la = Math.min(1, la + k * .8); if (pay) la = Math.max(.08, la - k * .32); lb += ((t > 3000 && t < 3800 ? .2 : lb) - lb) * .02; if (t > 3000 && t < 3800) lb = Math.min(.25, lb + k * .1); else lb = Math.max(.06, lb - k * .02); }
+      else { if (fill) lb = Math.min(1, lb + k * .8); if (pay) lb = Math.max(.1, lb - k * .3); la = Math.max(.04, la - k * .2); }
+      on("#pc1fTr", pA && t > 3000 && t < 3800);
+      for (let i = 0; i < 4; i++) { on("#pc1fBA" + i, pA && pay && i < 3); on("#pc1fBB" + i, (!pA && pay) || (pA && i === 3 && t > 3400)); }
+      const set = (el, l) => { const h = 68 * l; el.setAttribute("y", f1(121 + 68 - h)); el.setAttribute("height", f1(h)); };
+      set(LA, la); set(LB, lb);
+    });
+  } };
+
+// Paycheck, option G: a heartbeat. Every payday is a beat; whoever holds the account is the heart that pumps it out.
+A["paycheck-1g"] = { html: () => {
+    const N = [["rent", 70, 132], ["card", 82, 212], ["savings", 330, 128], ["investing", 336, 206], ["retirement", 206, 246]];
+    const heart = "M0 18 C-30 -2 -32 -26 -14 -30 C-5 -32 0 -24 0 -18 C0 -24 5 -32 14 -30 C32 -26 30 -2 0 18 Z";
+    return `<div class="k-col pc1g" data-m="pay">
+      <svg viewBox="0 0 460 262" class="k-svg pc1g-svg" aria-label="The paycheck drawn as a heartbeat. A monitor shows a spike every payday. Whoever holds the account is the heart: on every beat it pumps money out to rent, the card, savings, investing and retirement. With a trading app, the heart is your bank and only a faint pulse reaches investing at Robinhood. As the primary account, Robinhood is the heart and every vessel runs from it.">
+        <defs><radialGradient id="pc1gG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".45"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>
+          <clipPath id="pc1gM"><rect x="14" y="42" width="330" height="40"/></clipPath></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The paycheck is the heartbeat of your money</text>
+        <text x="14" y="33" font-size="10.5">It lands every two weeks. Whoever holds it feels every beat.</text>
+        <rect x="14" y="42" width="330" height="40" rx="5" class="pc1g-mon"/><g clip-path="url(#pc1gM)"><path id="pc1gEcg" class="pc1g-ecg"/></g><text x="20" y="53" font-size="7" class="pc1g-k">PAYDAYS</text>
+        ${N.map(([n, x, y], i) => `<path d="M206 ${i === 4 ? 176 : 158} Q${f1((206 + x) / 2)} ${f1((158 + y) / 2 + (i % 2 ? 26 : -26))} ${x} ${y}" class="pc1g-v" id="pc1gV${i}"/>`).join("")}
+        <circle cx="206" cy="158" r="58" fill="url(#pc1gG)" class="pc1g-glow" id="pc1gGlow"/>
+        <g transform="translate(206 160)" id="pc1gH"><path d="${heart}" class="pc1g-heart" transform="scale(1.35)"/></g>
+        <text x="206" y="157" text-anchor="middle" font-size="8.5" class="pc1g-who" id="pc1gWho">ROBINHOOD</text><text x="206" y="167" text-anchor="middle" font-size="6.5" class="pc1g-sm">primary account</text>
+        ${N.map(([n, x, y], i) => `<g class="pc1g-n" data-i="${i}" transform="translate(${x} ${y})"><circle r="15" class="o"/><text y="3" text-anchor="middle" font-size="7.5">${n}</text><text y="${y > 220 ? -20 : 26}" text-anchor="middle" font-size="6.5" class="own">Robinhood</text></g>`).join("")}
+        <g id="pc1gP"></g>
+        ${PAY_BOX}
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="app">A trading app</button><button type="button" class="k-b" data-v="pay">The primary account</button></div>
+      <p class="cf1-say" id="pc1gSay"></p>
+    </div>${PAY_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".pc1g"), say = $(fr, "#pc1gSay"), ecg = $(fr, "#pc1gEcg"), H = $(fr, "#pc1gH"), glow = $(fr, "#pc1gGlow"), who = $(fr, "#pc1gWho"), pg = $(fr, "#pc1gP");
+    const V = [0, 1, 2, 3, 4].map(i => $(fr, "#pc1gV" + i)), nodes = $$(fr, ".pc1g-n");
+    let mode = "pay", t = 0, off = 0, ps = [];
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = PAY_SAY[v]; who.textContent = v === "pay" ? "ROBINHOOD" : "YOUR BANK"; nodes.forEach((n, i) => n.classList.toggle("rh", v === "pay" || i === 3)); }, "pay");
+    nodes.forEach(n => n.classList.add("rh"));
+    K.raf(fr, dt => {
+      off = (off + dt / 1000 * 60) % 110;
+      let d = ""; for (let x = -110; x < 360; x += 110) { const b = 14 + x - off; d += `${x === -110 ? "M" : "L"}${f1(b)} 66 H${f1(b + 70)} L${f1(b + 74)} 60 L${f1(b + 78)} 66 L${f1(b + 81)} 70 L${f1(b + 85)} 46 L${f1(b + 89)} 78 L${f1(b + 92)} 66 H${f1(b + 110)}`; }
+      ecg.setAttribute("d", d);
+      t += dt; const beat = t > 1833; if (beat) { t = 0; ping(H, "beat"); ping(glow, "beat");
+        V.forEach((v, i) => { const weak = mode === "app" && i !== 3 ? false : mode === "app" && i === 3; const n = mode === "app" ? (i === 3 ? 1 : 3) : 4; for (let k = 0; k < n; k++) ps.push({ v, L: v.getTotalLength(), k: -k * .12, e: S("circle", { r: weak ? 1.4 : 2.4, class: "pc1g-pk" + (mode === "pay" || i === 3 ? " rh" : "") + (weak ? " weak" : "") }, pg) }); }); }
+      ps = ps.filter(p => { p.k += dt / 900; if (p.k < 0) { p.e.style.opacity = 0; return true; } const pt = p.v.getPointAtLength(p.L * Math.min(1, p.k)); p.e.setAttribute("cx", f1(pt.x)); p.e.setAttribute("cy", f1(pt.y)); p.e.style.opacity = (1 - Math.max(0, p.k - .7) / .3).toFixed(2); if (p.k >= 1) { p.e.remove(); return false; } return true; });
+    });
+  } };
+
+// Paycheck, option H: a coin sorter. The paycheck pours into one machine, which drops it into every tube.
+A["paycheck-1h"] = { html: () => {
+    const T = [["rent", 118], ["bills", 160], ["card", 202], ["savings", 244], ["investing", 290]];
+    const ry = x => 96 + (x - 84) * .22;
+    return `<div class="k-col pc1h" data-m="pay">
+      <svg viewBox="0 0 460 262" class="k-svg pc1h-svg" aria-label="A coin sorter. On payday the paycheck pours in as coins, which roll down a rail and drop into tubes for rent, bills, the card, savings and investing. With a trading app, the machine belongs to your bank and only the leftover coins reach investing at Robinhood. As the primary account, the machine is Robinhood's and every tube is its product.">
+        <text x="14" y="18" font-size="13" class="t-strong">The paycheck goes into one machine. It sorts everything else.</text>
+        <text x="14" y="33" font-size="10.5">Whoever owns the machine touches every dollar on its way out.</text>
+        <g class="pc1h-env" id="pc1hEnv"><rect x="40" y="46" width="34" height="22" rx="2"/><path d="M40 46 L57 58 L74 46"/><text x="36" y="60" text-anchor="end" font-size="7.5" class="pc1h-k">PAYCHECK</text></g>
+        <path d="M66 74 L100 74 L92 92 L74 92 Z" class="pc1h-hop"/>
+        <rect x="70" y="84" width="270" height="164" rx="10" class="pc1h-body"/>
+        <path d="M84 ${ry(84)} L330 ${f1(ry(330))}" class="pc1h-rail"/>
+        ${T.map(([n, x], i) => `<rect x="${x - 6}" y="${f1(ry(x) - 1)}" width="12" height="4" class="pc1h-hole"/><g class="pc1h-tube" data-i="${i}"><rect x="${x - 13}" y="${f1(ry(x) + 10)}" width="26" height="${f1(222 - ry(x) - 10)}" rx="4" class="g"/><rect x="${x - 11}" y="220" width="22" height="0" class="st" id="pc1hS${i}"/><text x="${x}" y="236" text-anchor="middle" font-size="7.5">${n}</text></g>`).join("")}
+        <g class="pc1h-plate"><rect x="132" y="240" width="146" height="16" rx="3"/><text x="205" y="251.5" text-anchor="middle" font-size="8.5" id="pc1hOwn">ROBINHOOD</text></g>
+        <g id="pc1hC"></g>
+        ${PAY_BOX}
+        <text x="354" y="128" font-size="8" class="pc1h-leg l1">● tubes your bank runs</text><text x="354" y="141" font-size="8" class="pc1h-leg l2">● tubes Robinhood runs</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="app">A trading app</button><button type="button" class="k-b" data-v="pay">The primary account</button></div>
+      <p class="cf1-say" id="pc1hSay"></p>
+    </div>${PAY_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".pc1h"), say = $(fr, "#pc1hSay"), cg = $(fr, "#pc1hC"), own = $(fr, "#pc1hOwn"), env = $(fr, "#pc1hEnv"), tubes = $$(fr, ".pc1h-tube");
+    const TX = [118, 160, 202, 244, 290], ry = x => 96 + (x - 84) * .22, ST = [0, 1, 2, 3, 4].map(i => $(fr, "#pc1hS" + i)), W = [.34, .2, .2, .16, .1];
+    let mode = "pay", coins = [], acc = 0, burst = 0, h = [0, 0, 0, 0, 0], t = 0;
+    const setOwn = () => tubes.forEach((g, i) => g.classList.toggle("rh", mode === "pay" || i === 4));
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = PAY_SAY[v]; own.textContent = v === "pay" ? "ROBINHOOD" : "YOUR BANK"; h = [0, 0, 0, 0, 0]; setOwn(); }, "pay");
+    setOwn();
+    K.raf(fr, dt => {
+      t += dt; if (t > 3600) { t = 0; burst = 30; ping(env, "go"); }
+      acc += dt; if (burst > 0 && acc > 70) { acc = 0; burst--; let u = rnd(), tgt = 0; for (let i = 0; i < 5; i++) { if (u < W[i]) { tgt = i; break; } u -= W[i]; tgt = i; }
+        if (mode === "app" && tgt === 4 && rnd() < .5) tgt = 3;
+        coins.push({ e: S("circle", { r: 3.2 + (4 - tgt) * .3, class: "pc1h-coin" }, cg), x: 84, st: "roll", tgt, vy: 0 }); }
+      coins = coins.filter(c => {
+        if (c.st === "roll") { c.x += dt / 1000 * 95; c.y = ry(c.x) - 4; if (c.x >= TX[c.tgt]) { c.st = "drop"; c.x = TX[c.tgt]; } }
+        else { c.vy += dt / 1000 * 420; c.y += c.vy * dt / 1000; const top = 220 - h[c.tgt]; if (c.y >= top - 3) { h[c.tgt] = Math.min(96, h[c.tgt] + 4.2); c.e.remove(); return false; } }
+        c.e.setAttribute("cx", f1(c.x)); c.e.setAttribute("cy", f1(c.y)); c.e.classList.toggle("rh", mode === "pay" || c.tgt === 4); return true;
+      });
+      h = h.map(v => Math.max(0, v - dt / 1000 * 4));
+      ST.forEach((s, i) => { s.setAttribute("y", f1(220 - h[i])); s.setAttribute("height", f1(h[i])); });
+    });
+  } };
+
+const AG_CAP = capLS("Schematic. Definition: Anthropic, “Building effective agents” (December 2024); the body follows its guide to harnesses for long-running agents (November 2025). Payment mandates: Google’s AP2.", "Anthropic, 2024–2025; Google AP2.");
+
+// Agent, option C: an iceberg. The model is the tip you talk to; the harness is the mass below the waterline.
+A["agent-1c"] = { html: () => {
+    const tip = "M196 96 L204 72 L214 58 L222 48 L232 58 L241 68 L252 96 Z";
+    const body = "M150 96 L120 136 L98 186 L88 240 L96 296 L122 344 L170 378 L250 386 L320 362 L358 316 L372 262 L362 200 L334 146 L296 110 L262 96 Z";
+    const r = K.rng(5); let stars = ""; for (let i = 0; i < 30; i++) stars += `<circle cx="${f1(r() * 460)}" cy="${f1(40 + r() * 50)}" r="${f1(.4 + r() * .6)}" class="oo1b-star"/>`;
+    const L = [[150, "TOOLS", "search, browse, run code"], [196, "MEMORY", "progress notes, git, a checklist"], [242, "PERMISSIONS", "what it may touch"], [288, "PAYMENTS", "a signed mandate to buy"], [334, "THE LOOP", "decide, act, check, repeat"]];
+    return `<div class="k-col ag1c" data-m="top">
+      <svg viewBox="0 0 460 262" class="k-svg ag1c-svg" aria-label="An iceberg at night. Above the waterline is the small tip you talk to: the model, which decides. Below is the much larger mass that lets it act: tools to search, browse and run code; memory built from progress notes, git and a checklist; permissions for what it may touch; payments through a signed mandate to buy; and the loop that ties them together.">
+        <defs><linearGradient id="ag1cW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2a40"/><stop offset="1" stop-color="#040a14"/></linearGradient>
+          <linearGradient id="ag1cI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8de8df" stop-opacity=".45"/><stop offset="1" stop-color="#1d5f63" stop-opacity=".25"/></linearGradient>
+          <clipPath id="ag1cB"><path d="${body}"/></clipPath><clipPath id="ag1cV"><rect width="460" height="262"/></clipPath></defs>
+        <g clip-path="url(#ag1cV)"><g id="ag1cScene">
+          <rect x="0" y="0" width="460" height="96" fill="#07101d"/>${stars}
+          <rect x="0" y="96" width="460" height="340" fill="url(#ag1cW)"/>
+          ${[120, 210, 300].map(x => `<path d="M${x} 96 L${x - 40} 430 H${x + 30} Z" class="ag1c-ray"/>`).join("")}
+          <path d="${body}" fill="url(#ag1cI)" class="ag1c-body"/>
+          <g clip-path="url(#ag1cB)">${L.map(([y], i) => `<rect x="60" y="${y - 22}" width="340" height="44" class="ag1c-band" data-i="${i}"/>`).join("")}</g>
+          ${L.map(([y, a, b], i) => `<g class="ag1c-lb" data-i="${i}"><text x="228" y="${y - 2}" text-anchor="middle" font-size="10" class="t-strong">${a}</text><text x="228" y="${y + 10}" text-anchor="middle" font-size="8">${b}</text></g>`).join("")}
+          <rect x="0" y="99" width="460" height="340" class="ag1c-murk" id="ag1cMurk"/>
+          <path d="${tip}" class="ag1c-tip"/><circle cx="222" cy="72" r="10" class="ag1c-brain"/>
+          <path id="ag1cWave" class="ag1c-wave"/>
+          <g class="ag1c-chat"><rect x="18" y="52" width="140" height="17" rx="8" class="q"/><text x="88" y="63.5" text-anchor="middle" font-size="7.5">“What should I pack for camping?”</text>
+            <rect x="262" y="46" width="118" height="17" rx="8" class="a"/><text x="321" y="57.5" text-anchor="middle" font-size="7.5">“A tent, a stove and fuel.”</text></g>
+          <text x="262" y="78" font-size="9" class="t-strong">THE MODEL</text><text x="262" y="88" font-size="7.5">the tip: it decides</text>
+          <g id="ag1cBub"></g>
+        </g></g>
+        <rect x="0" y="0" width="460" height="38" fill="#07101d" opacity=".85"/>
+        <text x="14" y="18" font-size="13" class="t-strong">The model is the tip. The harness is everything below.</text>
+        <text x="14" y="33" font-size="10.5">Even Anthropic’s guide to long-running agents is mostly about the body.</text>
+        <g transform="translate(412 60)" class="ag1c-depth"><rect x="-3" y="0" width="6" height="170" rx="3" class="t"/><circle cy="0" r="5" class="d" id="ag1cD"/><text x="0" y="186" text-anchor="middle" font-size="7.5" class="ag1c-k" id="ag1cDl">SURFACE</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="top">What you talk to</button><button type="button" class="k-b" data-v="deep">What it takes to act</button></div>
+      <p class="cf1-say" id="ag1cSay"></p>
+    </div>${AG_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1c"), say = $(fr, "#ag1cSay"), sc = $(fr, "#ag1cScene"), wave = $(fr, "#ag1cWave"), bub = $(fr, "#ag1cBub"), D = $(fr, "#ag1cD"), Dl = $(fr, "#ag1cDl"), bands = $$(fr, ".ag1c-band"), labs = $$(fr, ".ag1c-lb");
+    const SAY = {
+      top: "<b>What you talk to:</b> the model, the part above the water. Ask any frontier model what to pack for a camping trip and you’ll get a good list. Buying the gear is the hard part, and that happens below the waterline.",
+      deep: "<b>What it takes to act:</b> the harness. Tools to search, browse and run code; memory, which Anthropic’s guide builds from progress notes, git and a checklist so each session knows what the last one did; permissions for what it may touch; and payments, like Google’s AP2 mandates, so it can buy what you approved."
+    };
+    let mode = "top", k = 0, t = 0, bs = [], acc = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; }, "top");
+    K.raf(fr, (dt, now) => {
+      k += ((mode === "deep" ? 1 : 0) - k) * Math.min(1, dt / 700);
+      sc.setAttribute("transform", `translate(0 ${f1(-98 * E.io(k))})`);
+      D.setAttribute("cy", f1(170 * k)); Dl.textContent = k > .5 ? "BELOW" : "SURFACE";
+      let d = "M0 96"; for (let x = 0; x <= 460; x += 10) d += ` L${x} ${f1(96 + 1.6 * Math.sin(x / 22 + now / 500))}`; wave.setAttribute("d", d);
+      t += dt; const act = Math.floor(t / 900) % 5;
+      bands.forEach((b, i) => b.classList.toggle("on", mode === "deep" && i === act)); labs.forEach((b, i) => b.classList.toggle("on", mode === "deep" && i === act));
+      acc += dt; if (acc > 300) { acc = 0; bs.push({ e: S("circle", { r: f1(.8 + rnd() * 1.6), class: "ag1c-bb" }, bub), x: 60 + rnd() * 340, y: 430, v: 14 + rnd() * 20 }); }
+      bs = bs.filter(b => { b.y -= b.v * dt / 1000; b.e.setAttribute("cx", f1(b.x + 3 * Math.sin(b.y / 12))); b.e.setAttribute("cy", f1(b.y)); if (b.y < 100) { b.e.remove(); return false; } return true; });
+    });
+  } };
+
+// Agent, option D: an octopus. One brain, and arms that each reach a different part of the world.
+A["agent-1d"] = { html: () => {
+    const r = K.rng(21); let net = "", nodes = [];
+    for (let i = 0; i < 14; i++) { const a = r() * 6.28, d = Math.sqrt(r()) * 16; nodes.push([150 + d * Math.cos(a), 88 + d * 1.2 * Math.sin(a)]); }
+    nodes.forEach((p, i) => { const q = nodes[(i * 5 + 3) % 14]; net += `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(q[0])} ${f1(q[1])}" class="ag1b-syn"/>`; }); nodes.forEach(p => net += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="1.5" class="ag1b-neu"/>`);
+    const lab = (x, y, a, t1, t2) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="9" class="t-strong">${t1}</text><text x="${x}" y="${y + 10}" text-anchor="${a}" font-size="7.5">${t2}</text>`;
+    return `<div class="k-col ag1d" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1d-svg" aria-label="An octopus. Its head holds the brain, the model, which decides. Its arms are the harness, each reaching a different part of the world: one types in a terminal for tools, one writes in a notebook for memory, one shows a badge at a gate for permissions, and one taps a card reader for payments. With the arms curled up, the brain can only think.">
+        <defs><radialGradient id="ag1dG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8de8df" stop-opacity=".6"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">One brain, many arms</text>
+        <text x="14" y="33" font-size="10.5">The model decides. Each arm of the harness reaches a different part of the world.</text>
+        <g class="ag1d-term" id="ag1dT0"><rect x="312" y="50" width="84" height="48" rx="4"/><rect x="312" y="50" width="84" height="9" rx="4" class="bar"/><g id="ag1dTl"></g></g>${lab(354, 112, "middle", "TOOLS", "search, browse, run code")}
+        <g class="ag1d-book" id="ag1dT1"><rect x="332" y="134" width="60" height="44" rx="3"/><path d="M362 134 V178" class="sp"/><g id="ag1dBl"></g></g>${lab(362, 192, "middle", "MEMORY", "notes, git, a checklist")}
+        <g class="ag1d-card" id="ag1dT2"><rect x="244" y="200" width="40" height="44" rx="5"/><rect x="250" y="206" width="28" height="12" rx="1.5" class="scr"/><text x="264" y="215" text-anchor="middle" font-size="6" id="ag1dCs">ready</text></g>${lab(292, 230, "start", "PAYMENTS", "a mandate to buy")}
+        <g class="ag1d-gate" id="ag1dT3"><rect x="40" y="196" width="40" height="46" rx="3"/><path d="M52 214 v-6 a8 8 0 0 1 16 0 v6" class="sh" id="ag1dSh"/><rect x="49" y="213" width="22" height="16" rx="2" class="lk"/></g>${lab(60, 256, "middle", "PERMISSIONS", "")}<text x="88" y="226" font-size="7.5">what it may touch</text>
+        <g id="ag1dArms"></g>
+        <path d="M118 108 Q114 56 150 50 Q186 56 182 108 Q182 130 150 134 Q118 130 118 108 Z" class="ag1d-head"/>
+        <circle cx="150" cy="88" r="24" fill="url(#ag1dG)" class="ag1b-glow"/>${net}
+        <ellipse cx="138" cy="114" rx="4" ry="5" class="ag1d-eye"/><ellipse cx="162" cy="114" rx="4" ry="5" class="ag1d-eye"/>
+        ${lab(194, 62, "start", "MODEL", "the brain")}
+        <g id="ag1dTh"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="brain">Arms curled: brain only</button><button type="button" class="k-b" data-v="body">Arms out: brain with a body</button></div>
+      <p class="cf1-say" id="ag1dSay"></p>
+    </div>${AG_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1d"), say = $(fr, "#ag1dSay"), ag = $(fr, "#ag1dArms"), tl = $(fr, "#ag1dTl"), bl = $(fr, "#ag1dBl"), cs = $(fr, "#ag1dCs"), sh = $(fr, "#ag1dSh"), th = $(fr, "#ag1dTh"), T = [0, 1, 2, 3].map(i => $(fr, "#ag1dT" + i));
+    const ENDS = [[312, 82], [332, 150], [250, 212], [80, 214]], BASE = [138, 146, 154, 162];
+    const arms = ENDS.map((e, i) => { const g = S("g", { class: "ag1d-arm" }, ag); const o = S("path", { class: "o" }, g), n = S("path", { class: "n" }, g); const su = [...Array(8)].map(() => S("circle", { r: 1.6, class: "su" }, g)); return { o, n, su, i }; });
+    const SAY = {
+      brain: "<b>Arms curled:</b> the brain alone. Ask any frontier model what to pack for a camping trip and you’ll get a good list, but it can’t open a terminal, remember last week, pass a gate or pay for anything.",
+      body: "<b>Arms out:</b> Anthropic calls agents “systems where LLMs dynamically direct their own processes and tool usage.” One brain decides; the harness reaches the world through tools, memory, permissions and payments, and brings the results back."
+    };
+    const LINES = ["$ search campsites", "$ npm test ✓", "$ open tide chart"], NOTES = ["likes site 14", "packed: tent ✓", "next: buy fuel"];
+    let mode = "body", k = 1, sig = null, idx = 0, wait = 400, thinks = [], acc = 0, tn = 0, bn = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; sig = null; }, "body");
+    K.raf(fr, (dt, now) => {
+      k += ((mode === "body" ? 1 : 0) - k) * Math.min(1, dt / 600);
+      arms.forEach(a => {
+        const bx = BASE[a.i], by = 130, [ex0, ey0] = [bx + (a.i - 1.5) * 16, 166], [ex1, ey1] = ENDS[a.i], e = E.io(k);
+        const ex = ex0 + (ex1 - ex0) * e, ey = ey0 + (ey1 - ey0) * e, w = 9 * Math.sin(now / 520 + a.i * 1.7);
+        const c1x = bx + (ex - bx) * .15 + w, c1y = by + 46 - 20 * e, c2x = ex - (ex - bx) * .35 - w * .6, c2y = ey + 30 * (1 - e) + w * .5;
+        const d = `M${bx} ${by} C${f1(c1x)} ${f1(c1y)} ${f1(c2x)} ${f1(c2y)} ${f1(ex)} ${f1(ey)}`; a.o.setAttribute("d", d); a.n.setAttribute("d", d);
+        const L = a.o.getTotalLength(); a.su.forEach((s, j) => { const p = a.o.getPointAtLength(L * (.18 + j * .1)); s.setAttribute("cx", f1(p.x)); s.setAttribute("cy", f1(p.y)); s.classList.toggle("lit", !!sig && sig.i === a.i && Math.abs(sig.k - (.18 + j * .1)) < .08); });
+      });
+      if (mode === "body" && k > .9) {
+        if (!sig) { wait -= dt; if (wait <= 0) { sig = { i: idx++ % 4, k: 0 }; } }
+        else { sig.k += dt / 700; if (sig.k >= 1) { const i = sig.i; ping(T[i], "hit");
+          if (i === 0) { const tx = S("text", { x: 318, y: 70 + (tn % 3) * 9, "font-size": 6.5, class: "ag1d-ln" }, tl); tx.textContent = LINES[tn % 3]; if (tl.childNodes.length > 3) tl.firstChild.remove(); [...tl.childNodes].forEach((c, j) => c.setAttribute("y", 70 + j * 9)); tn++; }
+          if (i === 1) { const tx = S("text", { x: 336, y: 146, "font-size": 6, class: "ag1d-ln" }, bl); tx.textContent = NOTES[bn % 3]; if (bl.childNodes.length > 3) bl.firstChild.remove(); [...bl.childNodes].forEach((c, j) => c.setAttribute("y", 146 + j * 9)); bn++; }
+          if (i === 2) { cs.textContent = "approved ✓"; setTimeout(() => cs.textContent = "ready", 900); }
+          if (i === 3) { sh.classList.add("open"); setTimeout(() => sh.classList.remove("open"), 900); }
+          sig = null; wait = 350; } }
+      }
+      acc += dt; if (mode === "brain" && acc > 1400) { acc = 0; const s = ["book site 14?", "need stakes", "buy fuel Friday", "email the group"][idx++ % 4], g = S("g", { class: "ag1b-th" }, th); const w = s.length * 4.3 + 12; S("rect", { x: -w / 2, y: -9, width: w, height: 13, rx: 6.5 }, g); const tx = S("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = s; thinks.push({ e: g, x: 66, t: 0 }); if (thinks.length > 3) { thinks[0].e.remove(); thinks.shift(); } }
+      thinks.forEach((o, i) => o.y = 76 + (i - thinks.length + 1) * 17 + 34);
+      thinks = thinks.filter(o => { o.t += dt / 5600; o.e.setAttribute("transform", `translate(${f1(o.x)} ${f1(o.y)})`); o.e.style.opacity = Math.min(1, (1 - o.t) * 2).toFixed(2); if (o.t >= 1 || mode !== "brain") { o.e.remove(); return false; } return true; });
+    });
+  } };
+
+// Agent, option E: a brain in a jar. Give it a body, part by part, and the checklist starts ticking.
+A["agent-1e"] = { html: () => {
+    const r = K.rng(33); let net = "", nodes = [];
+    for (let i = 0; i < 14; i++) { const a = r() * 6.28, d = Math.sqrt(r()) * 14; nodes.push([196 + d * Math.cos(a), 118 + d * Math.sin(a)]); }
+    nodes.forEach((p, i) => { const q = nodes[(i * 5 + 3) % 14]; net += `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(q[0])} ${f1(q[1])}" class="ag1b-syn"/>`; }); nodes.forEach(p => net += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="1.5" class="ag1b-neu"/>`);
+    const TASK = [["found a campsite", "tools"], ["saved what you liked", "memory"], ["checked it may book", "permissions"], ["bought fuel, with your OK", "payments"]];
+    return `<div class="k-col ag1e" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1e-svg" aria-label="A brain in a glass jar on a lab bench: the model. Alone, it can only talk. Give it a body and the parts lock on one by one: arms that use tools, a pack that holds memory, a badge for permissions and a card for payments. Then the task list starts ticking: found a campsite, saved what you liked, checked it may book, bought fuel with your OK.">
+        <defs><radialGradient id="ag1eG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8de8df" stop-opacity=".55"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">A brain in a jar can only talk</text>
+        <text x="14" y="33" font-size="10.5">The model is the brain. Bolt on the harness and it can act.</text>
+        <path d="M14 240 H300" class="ag1e-bench"/>
+        <g class="ag1e-p" data-p="legs"><rect x="182" y="198" width="11" height="40" rx="3"/><rect x="199" y="198" width="11" height="40" rx="3"/><rect x="178" y="234" width="17" height="5" rx="2"/><rect x="197" y="234" width="17" height="5" rx="2"/></g>
+        <g class="ag1e-p" data-p="torso"><rect x="174" y="152" width="44" height="48" rx="6"/><g class="part" data-k="2"><rect x="189" y="160" width="14" height="16" rx="2" class="badge"/><circle cx="196" cy="166" r="2.4" class="badge-i"/></g></g>
+        <g class="ag1e-p" data-p="pack"><g class="part" data-k="1"><rect x="150" y="150" width="20" height="34" rx="3" class="pack"/><path d="M154 158 h12 M154 164 h12 M154 170 h8" class="lines"/></g></g>
+        <g class="ag1e-p" data-p="armL"><path d="M176 160 L156 188 L150 206" class="arm"/><g class="part" data-k="0"><circle cx="150" cy="210" r="7" class="tool"/><path d="M146 210 h8 M150 206 v8" class="tool-i"/></g></g>
+        <g class="ag1e-p" data-p="armR"><path d="M216 160 L236 188 L242 206" class="arm"/><g class="part" data-k="3"><rect x="234" y="204" width="18" height="12" rx="2" class="card"/><path d="M234 208 h18" class="card-i"/></g></g>
+        <g class="ag1e-jar"><rect x="172" y="92" width="48" height="58" rx="10" class="gl"/><rect x="168" y="86" width="56" height="8" rx="3" class="lid"/><circle cx="196" cy="120" r="22" fill="url(#ag1eG)" class="ag1b-glow"/>${net}<path d="M178 100 v40" class="hl"/></g>
+        <g id="ag1eSay2" class="ag1e-bub"><rect x="40" y="70" width="118" height="30" rx="8"/><path d="M150 100 l12 8 l-2 -10" class="tail"/><text x="99" y="83" text-anchor="middle" font-size="7.5">“You’ll need a tent,</text><text x="99" y="93" text-anchor="middle" font-size="7.5">a stove and fuel.”</text></g>
+        <g class="ag1e-labs">
+          <text x="132" y="214" text-anchor="end" font-size="8.5" class="t-strong">TOOLS</text><text x="132" y="223" text-anchor="end" font-size="7">search, browse, run code</text>
+          <text x="140" y="148" text-anchor="end" font-size="8.5" class="t-strong">MEMORY</text><text x="140" y="157" text-anchor="end" font-size="7">notes, git, a checklist</text>
+          <text x="226" y="150" font-size="8.5" class="t-strong">PERMISSIONS</text><text x="226" y="159" font-size="7">what it may touch</text>
+          <text x="258" y="214" font-size="8.5" class="t-strong">PAYMENTS</text><text x="258" y="223" font-size="7">a mandate to buy</text></g>
+        <text x="236" y="108" font-size="9" class="t-strong">MODEL</text><text x="236" y="118" font-size="7.5">the brain in the jar</text>
+        <g transform="translate(316 50)"><rect width="136" height="122" rx="7" class="ag1b-log"/><text x="10" y="15" font-size="8" class="ag1b-k">TASK: A CAMPING TRIP</text>
+          ${TASK.map(([a, b], i) => `<g class="ag1e-t" data-i="${i}" transform="translate(10 ${34 + i * 22})"><rect x="0" y="-8" width="10" height="10" rx="2" class="bx"/><path d="M2 -3 l3 3 l5 -7" class="ck"/><text x="16" y="0" font-size="8">${a}</text><text x="16" y="9" font-size="6.5" class="by">${b}</text></g>`).join("")}</g>
+        <text x="384" y="190" text-anchor="middle" font-size="8" class="ag1e-st" id="ag1eSt">no hands: nothing ticks</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="jar">Brain in a jar</button><button type="button" class="k-b" data-v="body">Give it a body</button></div>
+      <p class="cf1-say" id="ag1eSay"></p>
+    </div>${AG_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1e"), say = $(fr, "#ag1eSay"), parts = $$(fr, ".ag1e-p"), tasks = $$(fr, ".ag1e-t"), st = $(fr, "#ag1eSt"), pk = $$(fr, ".ag1e-p .part");
+    const OFF = { legs: [0, 90], torso: [-260, 0], pack: [-200, -60], armL: [-160, 90], armR: [280, 40] }, ORDER = ["legs", "torso", "pack", "armL", "armR"];
+    const SAY = {
+      jar: "<b>Brain in a jar:</b> ask any frontier model what to pack for a camping trip and you’ll get a good list. Buying it is the hard part: OpenAI launched in-chat checkout in September 2025 and retired it in March 2026. Without a body, nothing on the list gets done.",
+      body: "<b>Give it a body:</b> Anthropic defines agents as “systems where LLMs dynamically direct their own processes and tool usage.” The model stays the brain. The harness bolts on tools, memory, permissions and payments, and the task list starts ticking."
+    };
+    let mode = "body", k = 1, t = 0, done = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; t = 0; done = 0; tasks.forEach(x => x.classList.remove("on")); st.textContent = v === "jar" ? "no hands: nothing ticks" : ""; if (v === "body") k = 0; }, "body");
+    K.raf(fr, dt => {
+      k = mode === "body" ? Math.min(1, k + dt / 2200) : Math.max(0, k - dt / 600);
+      parts.forEach(p => { const n = ORDER.indexOf(p.dataset.p), e = E.out(cl((k * 1.6 - n * .15) / .6)), [dx, dy] = OFF[p.dataset.p]; p.setAttribute("transform", `translate(${f1(dx * (1 - e))} ${f1(dy * (1 - e))})`); p.style.opacity = e.toFixed(2); });
+      if (mode === "body" && k >= 1) { t += dt; if (t > 1200) { t = 0; if (done >= 4) { done = 0; tasks.forEach(x => x.classList.remove("on")); } else { tasks[done].classList.add("on"); ping(pk.find(p => +p.dataset.k === done), "hit"); done++; } } }
+    });
+  } };
+})();
+
+(() => { const A = window.AX, { S, $, $$, tween, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(91); const cl = v => Math.max(0, Math.min(1, v));
+// Fifty years of one stock trade (same figures as the live replay), joined to the gravity well.
+const PE = [
+  ["1974", 100, "$100s", "by phone, to a broker", "<b>Before May 1, 1975:</b> commissions are fixed by the exchange, as they have been for 183 years. A retail trade can run a few hundred dollars."],
+  ["1975", 70, "$70.00", "by phone, discounter", "<b>After May Day 1975:</b> rates go free, and discounters like Schwab charge about $70 a trade."],
+  ["1995", 40, "$40.00", "online, over dial-up", "<b>1995:</b> the average minimum online commission is about $40."],
+  ["1998", 20, "$20.00", "online, price war", "<b>1998:</b> online competition halves it, to about $20."],
+  ["2005", 17.5, "$17.50", "in a browser", "<b>2005:</b> the average online trade is $17.50."],
+  ["2013", 8.5, "$7–10", "in a browser", "<b>2013:</b> still $7 to $10 a trade when Robinhood starts. Its app launches at $0 in 2015."],
+  ["2019", 4.95, "$4.95", "in an app", "<b>Mid-2019:</b> about $4.95 at the big online brokers."],
+  ["Today", 0, "$0.00", "in an app, any time", "<b>October 2019 on:</b> Schwab goes to $0, and TD Ameritrade and E*Trade follow within a day. With trades free, the prize is the paycheck: “We wanna be your primary and your secondary financial account,” Vlad Tenev said. Robinhood Banking now holds nearly $5 billion, about 40% of its customers on direct deposit, and 29% of Robinhood’s revenue is interest on what customers keep."]
+];
+const PCAP = capLS("One retail stock trade: Fortune (1975, 1990s, 2019), AAII averages (1995–2005), Vlad Tenev on Uncapped (2013). Today: Robinhood, Schwab and Fidelity fee pages; Robinhood’s Q3 2026 results. The well is a metaphor.", "Fortune; AAII; Robinhood Q3 2026; Uncapped.");
+const PBOX = (x, y) => `<g transform="translate(${x} ${y})"><rect width="100" height="58" rx="6" class="pc1f-box"/><text x="50" y="13" text-anchor="middle" font-size="7.5" class="pc1f-k">ROBINHOOD BANKING</text><text x="50" y="34" text-anchor="middle" font-size="18" class="pc1f-big">~$5B</text><text x="50" y="44" text-anchor="middle" font-size="7.5">350,000+ customers</text><text x="50" y="53" text-anchor="middle" font-size="7.5">~40% on direct deposit</text></g>`;
+const TICKS = (y, x0, dx, id) => `<path d="M${x0} ${y} H${x0 + dx * 7}" class="pcx-tl"/><g id="${id}">${PE.map((e, i) => `<g class="pcx-tk" data-i="${i}" transform="translate(${x0 + i * dx} ${y})"><circle r="4.5" class="c"/><text y="15" text-anchor="middle" font-size="7.5">${e[0]}</text><rect x="-${dx / 2}" y="-10" width="${dx}" height="30" class="hit"/></g>`).join("")}</g>`;
+// shared: a mesh that sags under one or more weights, era stepping, ticks
+const mesh = (g, cx, cy, sx, sy, nu, nv) => { const L = []; for (let v = -nv; v <= nv; v++) L.push(S("path", { class: "pc1e-ln" + (v === 0 ? " c" : "") }, g)); for (let u = -nu; u <= nu; u++) L.push(S("path", { class: "pc1e-ln" + (u === 0 ? " c" : "") }, g));
+  const P = (u, v, dep) => [cx + u * sx + v * 3.5, cy + v * sy + dep(u, v)];
+  return { P, draw(dep) { let k = 0; for (let v = -nv; v <= nv; v++, k++) { let d = ""; for (let u = -nu; u <= nu; u += .5) { const [x, y] = P(u, v, dep); d += (u === -nu ? "M" : "L") + f1(x) + " " + f1(y); } L[k].setAttribute("d", d); } for (let u = -nu; u <= nu; u++, k++) { let d = ""; for (let v = -nv; v <= nv; v += .5) { const [x, y] = P(u, v, dep); d += (v === -nv ? "M" : "L") + f1(x) + " " + f1(y); } L[k].setAttribute("d", d); } } };
+};
+const stepper = (fr, sel, onSet, ms = 1500) => {
+  let e = 0, auto = true, t = 0; const tks = $$(fr, sel);
+  const set = i => { e = i; tks.forEach((k, j) => { k.classList.toggle("on", j === i); k.classList.toggle("past", j < i); }); onSet(i); };
+  tks.forEach(k => k.addEventListener("click", () => { auto = false; set(+k.dataset.i); }));
+  set(7);
+  K.onEnter(fr, () => { auto = !K.paused(); t = 0; set(auto ? 0 : 7); });
+  return { tick(dt) { if (!auto) return; t += dt; if (t > ms && e < 7) { t = 0; set(e + 1); } }, get e() { return e; } };
+};
+const ORB = ["card", "savings", "investing", "retirement"];
+const orbiters = (g) => ORB.map((n, i) => { const o = S("g", { class: "pc1e-ob" }, g); S("circle", { r: 6 }, o); const t = S("text", { y: -9, "text-anchor": "middle", "font-size": 7.5 }, o); t.textContent = n; return { g: o, i }; });
+
+// P1: scrub fifty years. The commission sits in a shallow dip; at Today the paycheck takes the center and everything falls into orbit.
+A["paycheck-1i"] = { html: () => `<div class="k-col pc1i">
+      <svg viewBox="0 0 460 262" class="k-svg pc1i-svg" aria-label="Fifty years of one stock trade, and a stretchy grid like space-time. From 1974 to 2019 the commission, $100s falling to $4.95, sits in a shallow dip at the center. Today the trade is free, the paycheck lands by direct deposit in its place, the dip deepens and the card, savings, investing and retirement fall into orbit around it.">
+        <text x="14" y="18" font-size="13" class="t-strong">Trades went free. The center of gravity moved.</text>
+        <text x="14" y="33" font-size="10.5">Fifty years of one stock trade, and what sits at the center of your money now.</text>
+        <text x="14" y="62" font-size="8" class="pc1f-k">ONE STOCK TRADE</text>
+        <text x="14" y="92" font-size="30" class="pcx-yr" id="pc1iY">2019</text><text x="14" y="116" font-size="22" class="pcx-px" id="pc1iP">$4.95</text><text x="14" y="130" font-size="8" id="pc1iV">in an app</text>
+        <g id="pc1iM"></g><ellipse cx="270" cy="160" rx="26" ry="10" fill="url(#pc1iGr)" id="pc1iGl"/>
+        <defs><radialGradient id="pc1iGr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".6"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <g id="pc1iO"></g>
+        <g id="pc1iCoin" class="pcx-coin"><ellipse rx="10" ry="4" class="f"/><ellipse rx="10" ry="4" cy="-2" class="t"/></g><text x="270" y="120" text-anchor="middle" font-size="8" class="pcx-cl" id="pc1iCl">the commission</text>
+        <g id="pc1iPay" class="pc1e-pay"><rect x="-13" y="-8" width="26" height="16" rx="2"/><path d="M-13 -8 L0 2 L13 -8"/><text x="0" y="22" text-anchor="middle" font-size="8">paycheck</text></g>
+        ${PBOX(352, 40)}
+        ${TICKS(232, 34, 56, "pc1iT")}
+      </svg>
+      <p class="cf1-say" id="pc1iSay"></p>
+    </div>${PCAP}`,
+  init: fr => {
+    const m = mesh($(fr, "#pc1iM"), 270, 150, 12, 7, 11, 6), og = $(fr, "#pc1iO"), coin = $(fr, "#pc1iCoin"), pay = $(fr, "#pc1iPay"), gl = $(fr, "#pc1iGl"), say = $(fr, "#pc1iSay"), obs = orbiters(og);
+    let D = 60, cap = 1, a = 0, pt = 0, cs = 1;
+    const st = stepper(fr, "#pc1iT .pcx-tk", i => { const e = PE[i]; $(fr, "#pc1iY").textContent = e[0]; $(fr, "#pc1iP").textContent = e[2]; $(fr, "#pc1iV").textContent = e[3]; say.innerHTML = e[4]; pt = 0; });
+    K.raf(fr, (dt, now) => {
+      st.tick(dt); const e = st.e, today = e === 7, usd = PE[e][1];
+      D += ((today ? 60 : 6 + Math.sqrt(usd) * 1.4) - D) * Math.min(1, dt / 500); cap += ((today ? 1 : 0) - cap) * Math.min(1, dt / 700); cs += ((today ? 0 : 3 + usd / 9) - cs) * Math.min(1, dt / 400);
+      const dep = (u, v) => D * Math.exp(-(u * u + v * v * 2.2) / 12); m.draw(dep);
+      coin.setAttribute("transform", `translate(270 ${f1(150 + D - 3)}) scale(${(Math.max(.01, cs) / 10).toFixed(2)})`); coin.style.opacity = cs > .4 ? 1 : 0; const cl2 = $(fr, "#pc1iCl"); cl2.setAttribute("y", f1(150 + D - 10 - cs * 1.2)); cl2.style.opacity = today ? 0 : 1;
+      a += dt / 1000 * .9 * cap;
+      obs.forEach(o => { const r = 3.6 + o.i * 1.5, th = a * (1.3 - o.i * .2) + o.i * 1.6, u = (1 - cap) * (-9 + o.i * 5.6 + .5 * Math.sin(now / 900 + o.i)) + cap * r * Math.cos(th), v = (1 - cap) * (-5 + .3 * Math.cos(now / 1100 + o.i)) + cap * r * .62 * Math.sin(th), [x, y] = m.P(u, v, dep); o.g.setAttribute("transform", `translate(${f1(x)} ${f1(y - 4)})`); o.g.classList.toggle("cap", cap > .5); });
+      pt += dt; const k = cl(pt / 900); pay.setAttribute("transform", `translate(270 ${f1(60 + (150 + D - 14 - 60) * E.in(k))})`); pay.style.opacity = today ? 1 : 0;
+      gl.setAttribute("cy", f1(150 + D)); gl.style.opacity = (.2 + .8 * cap).toFixed(2);
+    });
+  } };
+
+// P2: two wells on one grid. The trade's well shrinks as commissions fall; the paycheck's well deepens and takes the orbits.
+A["paycheck-1j"] = { html: () => `<div class="k-col pc1j">
+      <svg viewBox="0 0 460 262" class="k-svg pc1j-svg" aria-label="One stretchy grid with two dips. The left dip is the trade: it is deep when a commission costs $100s in 1974 and shrinks to nothing as trades go free. The right dip is the paycheck: it barely exists until Robinhood adds banking, then deepens Today, when the card, savings, investing and retirement move into its orbit.">
+        <defs><radialGradient id="pc1jG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".6"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Two pulls on your money. One faded, one grew.</text>
+        <text x="14" y="33" font-size="10.5">The trade’s pull shrank with every price cut. The paycheck’s pull is the new prize.</text>
+        <g id="pc1jM"></g><ellipse cx="300" cy="160" rx="26" ry="10" fill="url(#pc1jG)" id="pc1jGl"/>
+        <g id="pc1jO"></g>
+        <g transform="translate(150 66)" class="pcx-lab"><text text-anchor="middle" font-size="8.5" class="pc1f-k">THE TRADE</text><text y="18" text-anchor="middle" font-size="18" class="pcx-px" id="pc1jP">$4.95</text><text y="30" text-anchor="middle" font-size="7.5" id="pc1jV">in an app</text></g>
+        <g transform="translate(300 66)" class="pcx-lab"><text text-anchor="middle" font-size="8.5" class="pc1f-k c">THE PAYCHECK</text><text y="18" text-anchor="middle" font-size="18" class="pcx-px c" id="pc1jQ">—</text><text y="30" text-anchor="middle" font-size="7.5" id="pc1jW">lands at a bank</text></g>
+        <text x="14" y="62" font-size="30" class="pcx-yr" id="pc1jY">2019</text>
+        ${TICKS(232, 34, 56, "pc1jT")}
+      </svg>
+      <p class="cf1-say" id="pc1jSay"></p>
+    </div>${PCAP}`,
+  init: fr => {
+    const m = mesh($(fr, "#pc1jM"), 226, 150, 12.5, 7, 13, 6), og = $(fr, "#pc1jO"), say = $(fr, "#pc1jSay"), gl = $(fr, "#pc1jGl"), obs = orbiters(og);
+    let Dt = 20, Dp = 4, cap = 0, a = 0;
+    const st = stepper(fr, "#pc1jT .pcx-tk", i => { const e = PE[i]; $(fr, "#pc1jY").textContent = e[0]; $(fr, "#pc1jP").textContent = e[2]; $(fr, "#pc1jV").textContent = e[3]; $(fr, "#pc1jQ").textContent = i === 7 ? "~$5B" : "—"; $(fr, "#pc1jW").textContent = i === 7 ? "Robinhood Banking, ~40% direct deposit" : i >= 5 ? "Robinhood is only a broker" : "lands at a bank"; say.innerHTML = e[4]; });
+    K.raf(fr, dt => {
+      st.tick(dt); const e = st.e, usd = PE[e][1];
+      Dt += (Math.sqrt(usd) * 4.6 - Dt) * Math.min(1, dt / 500); Dp += ((e === 7 ? 58 : e >= 5 ? 8 : 2) - Dp) * Math.min(1, dt / 500); cap += ((e === 7 ? 1 : 0) - cap) * Math.min(1, dt / 800);
+      const dep = (u, v) => Dt * Math.exp(-((u + 6) ** 2 + v * v * 2.2) / 9) + Dp * Math.exp(-((u - 6) ** 2 + v * v * 2.2) / 9); m.draw(dep);
+      a += dt / 1000 * .9;
+      obs.forEach(o => { const r = 2.6 + o.i * 1.1, th = a * (1.3 - o.i * .2) + o.i * 1.6, cx = -6 + 12 * cap, rr = o.i === 2 || cap > .5 ? r : r + 4, u = cx + rr * Math.cos(th), v = rr * .6 * Math.sin(th), [x, y] = m.P(u, v, dep); o.g.setAttribute("transform", `translate(${f1(x)} ${f1(y - 4)})`); o.g.style.opacity = cap > .5 || o.i === 2 ? 1 : .35; o.g.classList.toggle("cap", cap > .5); });
+      gl.setAttribute("cy", f1(150 + Dp)); gl.style.opacity = (.15 + .85 * cap).toFixed(2);
+    });
+  } };
+
+// P3: the trade confirmation from the live slide, next to the well. When the commission reads FREE, the receipt prints a direct deposit and the paycheck drops in.
+A["paycheck-1k"] = { html: () => `<div class="k-col pc1k">
+      <svg viewBox="0 0 460 262" class="k-svg pc1k-svg" aria-label="Left, a trade confirmation for 100 shares, its commission falling across fifty years from $100s in 1974 to $70, $40, $20, $17.50, $7 to $10, $4.95 and, today, free. Right, a stretchy grid. When the commission reads free, the receipt prints a direct deposit, the paycheck drops into the grid and the card, savings, investing and retirement fall into orbit around it.">
+        <defs><radialGradient id="pc1kG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".6"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">When the trade hit $0, the fight moved to your paycheck</text>
+        <text x="14" y="33" font-size="10.5">One stock trade’s receipt, fifty years running. Then what replaced it.</text>
+        <g class="pc1k-rc"><path d="M18 46 H150 V196 ${[...Array(11)].map(() => "l-6 -5 l-6 5").join(" ")} Z" class="pp"/>
+          <text x="84" y="60" text-anchor="middle" font-size="7.5" class="pc1f-k">TRADE CONFIRMATION</text><path d="M26 66 H142" class="dl"/>
+          <text x="26" y="80" font-size="8" class="mono">BUY 100 SH ACME</text><text x="26" y="92" font-size="7.5" class="mono" id="pc1kV">in an app</text>
+          <text x="26" y="110" font-size="7" class="pc1f-k">COMMISSION · <tspan id="pc1kY">2019</tspan></text><text x="142" y="134" text-anchor="end" font-size="24" class="pcx-px" id="pc1kP">$4.95</text>
+          <g id="pc1kFree" class="pc1k-free"><rect x="34" y="117" width="44" height="17" rx="3" transform="rotate(-8 56 125)"/><text x="56" y="129" text-anchor="middle" font-size="10" transform="rotate(-8 56 125)">FREE</text></g>
+          <path d="M26 144 H142" class="dl"/><g id="pc1kDD" class="pc1k-dd"><text x="26" y="158" font-size="7.5" class="mono">DIRECT DEPOSIT</text><text x="142" y="158" text-anchor="end" font-size="7.5" class="mono">→ here</text><text x="26" y="172" font-size="7" class="mono">primary account</text></g></g>
+        <g id="pc1kM"></g><ellipse cx="318" cy="166" rx="24" ry="9" fill="url(#pc1kG)" id="pc1kGl"/>
+        <g id="pc1kO"></g>
+        <g id="pc1kPay" class="pc1e-pay"><rect x="-13" y="-8" width="26" height="16" rx="2"/><path d="M-13 -8 L0 2 L13 -8"/><text x="0" y="22" text-anchor="middle" font-size="8">paycheck</text></g>
+        ${PBOX(352, 40)}
+        ${TICKS(232, 34, 56, "pc1kT")}
+      </svg>
+      <p class="cf1-say" id="pc1kSay"></p>
+    </div>${PCAP}`,
+  init: fr => {
+    const m = mesh($(fr, "#pc1kM"), 318, 156, 9.5, 6.5, 10, 6), og = $(fr, "#pc1kO"), say = $(fr, "#pc1kSay"), pay = $(fr, "#pc1kPay"), gl = $(fr, "#pc1kGl"), fre = $(fr, "#pc1kFree"), dd = $(fr, "#pc1kDD"), obs = orbiters(og);
+    let D = 50, cap = 1, a = 0, pt = 0;
+    const st = stepper(fr, "#pc1kT .pcx-tk", i => { const e = PE[i]; $(fr, "#pc1kY").textContent = e[0]; $(fr, "#pc1kP").textContent = e[2]; $(fr, "#pc1kV").textContent = e[3]; say.innerHTML = e[4]; fre.classList.toggle("on", i === 7); dd.classList.toggle("on", i === 7); pt = 0; ping($(fr, ".pc1k-rc"), "pr"); });
+    K.raf(fr, dt => {
+      st.tick(dt); const today = st.e === 7;
+      D += ((today ? 50 : 4) - D) * Math.min(1, dt / 600); cap += ((today ? 1 : 0) - cap) * Math.min(1, dt / 800);
+      const dep = (u, v) => D * Math.exp(-(u * u + v * v * 2.2) / 11); m.draw(dep);
+      a += dt / 1000 * .9 * cap;
+      obs.forEach(o => { const r = 3.2 + o.i * 1.3, th = a * (1.3 - o.i * .2) + o.i * 1.6, u = (1 - cap) * (-9 + o.i * 5) + cap * r * Math.cos(th), v = (1 - cap) * -5 + cap * r * .62 * Math.sin(th), [x, y] = m.P(u, v, dep); o.g.setAttribute("transform", `translate(${f1(x)} ${f1(y - 4)})`); o.g.style.opacity = (.35 + .65 * cap).toFixed(2); o.g.classList.toggle("cap", cap > .5); });
+      pt += dt; const k = cl((pt - 500) / 900), x = 150 + (318 - 150) * E.io(k), y = 160 + (156 + D - 14 - 160) * E.io(k) - Math.sin(k * Math.PI) * 60;
+      pay.setAttribute("transform", `translate(${f1(x)} ${f1(y)})`); pay.style.opacity = today && pt > 500 ? 1 : 0;
+      gl.setAttribute("cy", f1(156 + D)); gl.style.opacity = (.15 + .85 * cap).toFixed(2);
+    });
+  } };
+
+// P4: a coin funnel. One trade's commission rolls down a spiral through fifty years, shrinking as it goes; at the center, the paycheck.
+A["paycheck-1l"] = { html: () => {
+    const CX = 214, CY = 132, R = 176, sp = t => { const r = 1 - .9 * t, a = -Math.PI / 2 + t * Math.PI * 3.5; return [CX + R * r * Math.cos(a), CY + R * r * .36 * Math.sin(a) + (1 - r) ** 1.6 * 70, r]; };
+    let rings = ""; for (let k = 0; k <= 7; k++) { const r = 1 - k / 8; rings += `<ellipse cx="${CX}" cy="${f1(CY + (1 - r) ** 1.6 * 70)}" rx="${f1(R * r)}" ry="${f1(R * r * .36)}" class="pc1l-ring"/>`; }
+    let path = ""; for (let t = 0; t <= 1.0001; t += .005) { const [x, y] = sp(t); path += (t ? "L" : "M") + f1(x) + " " + f1(y); }
+    const TS = PE.map((_, i) => i / 7 * .94);
+    const marks = PE.map((e, i) => { const [x, y] = sp(TS[i]), left = x < CX; return i === 7 ? `<g class="pc1l-mk" data-i="7"><circle cx="${f1(x)}" cy="${f1(y)}" r="2.6" class="d"/></g>` : `<g class="pc1l-mk" data-i="${i}"><circle cx="${f1(x)}" cy="${f1(y)}" r="2.6" class="d"/><text x="${f1(x + (left ? -6 : 6))}" y="${f1(y - 5)}" text-anchor="${left ? "end" : "start"}" font-size="8" class="t-strong">${e[0]}</text><text x="${f1(x + (left ? -6 : 6))}" y="${f1(y + 5)}" text-anchor="${left ? "end" : "start"}" font-size="7.5" class="pr">${e[2]}</text></g>`; }).join("");
+    return `<div class="k-col pc1l">
+      <svg viewBox="0 0 460 262" class="k-svg pc1l-svg" aria-label="A coin funnel, like the ones in science museums. One stock trade's commission rolls down a spiral that runs through fifty years: $100s in 1974, $70 in 1975, $40 in 1995, $20 in 1998, $17.50 in 2005, $7 to $10 in 2013, $4.95 in 2019. The coin shrinks as it goes and vanishes at $0. At the center of the funnel lands the paycheck, and the card, savings, investing and retirement circle it.">
+        <defs><radialGradient id="pc1lG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".7"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pc1lF" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#07101d"/><stop offset="1" stop-color="#14283f"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Fifty years of commissions, spiraling down to $0</text>
+        <text x="14" y="33" font-size="10.5">One trade’s fee rolls down the funnel. At the bottom, the new prize: your paycheck.</text>
+        <ellipse cx="${CX}" cy="${CY}" rx="${R}" ry="${f1(R * .36)}" fill="url(#pc1lF)" class="pc1l-rim"/>${rings}
+        <path d="${path}" class="pc1l-sp"/>${marks}
+        <ellipse cx="${CX}" cy="${f1(CY + 66)}" rx="34" ry="12" fill="url(#pc1lG)" id="pc1lGl"/>
+        <g id="pc1lO"></g>
+        <g id="pc1lCoin" class="pcx-coin"><ellipse rx="10" ry="4" class="f"/><ellipse rx="10" ry="4" cy="-2" class="t"/></g>
+        <g id="pc1lPay" class="pc1e-pay"><rect x="-13" y="-8" width="26" height="16" rx="2"/><path d="M-13 -8 L0 2 L13 -8"/><text x="0" y="22" text-anchor="middle" font-size="8">paycheck</text></g>
+        ${PBOX(352, 196)}
+        <text x="14" y="230" font-size="30" class="pcx-yr" id="pc1lY">1974</text><text x="14" y="250" font-size="9" id="pc1lV">by phone, to a broker</text>
+      </svg>
+      <p class="cf1-say" id="pc1lSay"></p>
+    </div>${PCAP}`; },
+  init: fr => {
+    const CX = 214, CY = 132, R = 176, sp = t => { const r = 1 - .9 * t, a = -Math.PI / 2 + t * Math.PI * 3.5; return [CX + R * r * Math.cos(a), CY + R * r * .36 * Math.sin(a) + (1 - r) ** 1.6 * 70, r]; };
+    const TS = PE.map((_, i) => i / 7 * .94), coin = $(fr, "#pc1lCoin"), pay = $(fr, "#pc1lPay"), gl = $(fr, "#pc1lGl"), say = $(fr, "#pc1lSay"), mk = $$(fr, ".pc1l-mk"), og = $(fr, "#pc1lO"), obs = orbiters(og);
+    let t = 0, hold = 0, e = -1, cap = 0, a = 0, pt = 0;
+    K.onEnter(fr, () => { t = 0; hold = 0; e = -1; cap = 0; });
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) { t = 0; e = -1; cap = 0; } }
+      else { t = Math.min(1, t + dt / 1000 * (.05 + .1 * t)); if (t >= 1) hold = 6500; }
+      let ne = 0; TS.forEach((s, i) => { if (t >= s - .001) ne = i; });
+      if (ne !== e) { e = ne; const p = PE[e]; $(fr, "#pc1lY").textContent = p[0]; $(fr, "#pc1lV").textContent = p[3]; say.innerHTML = p[4]; mk.forEach((m, i) => { m.classList.toggle("on", i === e); m.classList.toggle("past", i < e); }); if (e === 7) pt = 0; }
+      const i0 = Math.min(6, e), f = cl((t - TS[i0]) / (TS[i0 + 1] - TS[i0])), usd = PE[i0][1] + (PE[i0 + 1][1] - PE[i0][1]) * f;
+      const [x, y, r] = sp(Math.min(t, .94)), s = Math.max(0, (3 + Math.sqrt(usd) * 1.1) / 10) * (.5 + .5 * r);
+      coin.setAttribute("transform", `translate(${f1(x)} ${f1(y - 2)}) scale(${f1(s)})`); coin.style.opacity = e === 7 && t > .95 ? 0 : 1;
+      cap += ((e === 7 ? 1 : 0) - cap) * Math.min(1, dt / 800); a += dt / 1000 * .9;
+      pt += dt; const k = cl(pt / 900); pay.setAttribute("transform", `translate(${CX} ${f1(40 + (CY + 60 - 40) * E.in(k))})`); pay.style.opacity = e === 7 ? 1 : 0;
+      obs.forEach(o => { const rr = 34 + o.i * 26, th = a * (1.5 - o.i * .25) + o.i * 1.6, rn = rr / R; o.g.setAttribute("transform", `translate(${f1(CX + rr * Math.cos(th))} ${f1(CY + (1 - rn) ** 1.6 * 70 + rr * .36 * Math.sin(th) - 4)})`); o.g.style.opacity = cap.toFixed(2); o.g.classList.add("cap"); });
+      gl.style.opacity = (.15 + .85 * cap).toFixed(2); mk.forEach(m => m.style.opacity = (1 - .55 * cap).toFixed(2));
+    });
+  } };
+
+// ---------------------------------------------------------- agent: four builds on the brain in a jar, four on the octopus
+const ACAP = capLS("Schematic. Definition: Anthropic, “Building effective agents” (December 2024); the body follows its guide to harnesses for long-running agents (November 2025). Checkout: OpenAI (Sept 2025, retired March 2026). Pulse: OpenAI. Mandates: Google’s AP2.", "Anthropic, 2024–2025; OpenAI; Google AP2.");
+const NET = (cx, cy, rx, ry, n, seed) => { const r = K.rng(seed), p = []; for (let i = 0; i < n; i++) { const a = r() * 6.28, d = Math.sqrt(r()); p.push([cx + rx * d * Math.cos(a), cy + ry * d * Math.sin(a)]); } let s = ""; p.forEach((q, i) => { const w = p[(i * 5 + 3) % n]; s += `<path d="M${f1(q[0])} ${f1(q[1])} L${f1(w[0])} ${f1(w[1])}" class="ag1b-syn"/>`; }); p.forEach(q => s += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="1.5" class="ag1b-neu"/>`); return s; };
+const FLICK = fr => { const n = $$(fr, ".ag1b-neu"); return now => n.forEach((c, i) => c.style.opacity = (.35 + .65 * Math.max(0, Math.sin(now / 190 + i * 2.3))).toFixed(2)); };
+const JAR = (cx, cy, s = 1, id = "") => `<g class="ag1e-jar" transform="translate(${cx} ${cy}) scale(${s})"${id ? ` id="${id}"` : ""}><rect x="-24" y="-28" width="48" height="58" rx="10" class="gl"/><rect x="-28" y="-34" width="56" height="8" rx="3" class="lid"/><circle cx="0" cy="0" r="21" fill="url(#agxG)" class="ag1b-glow"/>${NET(0, 0, 14, 14, 13, 7)}<path d="M-18 -20 v40" class="hl"/></g>`;
+const GLOW = `<radialGradient id="agxG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8de8df" stop-opacity=".55"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>`;
+// a robot body under a jar at (0,0): parts drawn at their assembled spots, each in its own group
+const BODY = { legs: `<rect x="-14" y="76" width="11" height="40" rx="3"/><rect x="3" y="76" width="11" height="40" rx="3"/><rect x="-18" y="112" width="17" height="5" rx="2"/><rect x="1" y="112" width="17" height="5" rx="2"/>`,
+  torso: `<rect x="-22" y="30" width="44" height="48" rx="6"/><g class="part" data-k="2"><rect x="-7" y="38" width="14" height="16" rx="2" class="badge"/><circle cx="0" cy="44" r="2.4" class="badge-i"/></g>`,
+  pack: `<g class="part" data-k="1"><rect x="-46" y="28" width="20" height="34" rx="3" class="pack"/><path d="M-42 36 h12 M-42 42 h12 M-42 48 h8" class="lines"/></g>`,
+  armL: `<path d="M-20 38 L-40 66 L-46 84" class="arm"/><g class="part" data-k="0"><circle cx="-46" cy="88" r="7" class="tool"/><path d="M-50 88 h8 M-46 84 v8" class="tool-i"/></g>`,
+  armR: `<path d="M20 38 L40 66 L46 84" class="arm"/><g class="part" data-k="3"><rect x="38" y="82" width="18" height="12" rx="2" class="card"/><path d="M38 86 h18" class="card-i"/></g>` };
+const BODYSVG = (cls = "") => Object.entries(BODY).map(([k, s]) => `<g class="ag1e-p ${cls}" data-p="${k}">${s}</g>`).join("");
+const TASK = [["found a campsite", "tools"], ["saved what you liked", "memory"], ["checked it may book", "permissions"], ["bought fuel, with your OK", "payments"]];
+const TASKBOX = (x, y, id) => `<g transform="translate(${x} ${y})" id="${id}"><rect width="136" height="118" rx="7" class="ag1b-log"/><text x="10" y="15" font-size="8" class="ag1b-k">TASK: A CAMPING TRIP</text>${TASK.map(([a, b], i) => `<g class="ag1e-t" data-i="${i}" transform="translate(10 ${34 + i * 22})"><rect x="0" y="-8" width="10" height="10" rx="2" class="bx"/><path d="M2 -3 l3 3 l5 -7" class="ck"/><text x="16" y="0" font-size="8">${a}</text><text x="16" y="9" font-size="6.5" class="by">${b}</text></g>`).join("")}</g>`;
+const ticker = (tasks, parts) => { let t = 0, d = 0; return { reset() { t = 0; d = 0; tasks.forEach(x => x.classList.remove("on")); }, tick(dt) { t += dt; if (t > 1200) { t = 0; if (d >= 4) { d = 0; tasks.forEach(x => x.classList.remove("on")); } else { tasks[d].classList.add("on"); const p = parts.find(q => +q.dataset.k === d); p && ping(p, "hit"); d++; } } } }; };
+const JSAY = {
+  jar: "<b>Brain in a jar:</b> ask any frontier model what to pack for a camping trip and you’ll get a good list. Buying it is the hard part: OpenAI launched in-chat checkout in September 2025 and retired it in March 2026. Without a body, nothing on the list gets done.",
+  body: "<b>With a body:</b> Anthropic defines agents as “systems where LLMs dynamically direct their own processes and tool usage.” The model stays the brain. The harness adds tools, memory, permissions and payments, and the task list starts ticking."
+};
+
+// J1: an assembly line. A gantry carries each part of the harness from the rack and bolts it onto the jar.
+A["agent-1f"] = { html: () => `<div class="k-col ag1f" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1f-svg" aria-label="A factory assembly line. A brain in a glass jar, the model, sits on a turntable. A gantry crane carries each part of the harness from a parts rack and bolts it on with a shower of sparks: legs, a torso with a permissions badge, a memory pack, an arm with tools and an arm with a payment card. Once it's built, the camping-trip task list starts ticking.">
+        <defs>${GLOW}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The model ships as a brain. The harness is built around it.</text>
+        <text x="14" y="33" font-size="10.5">An assembly line for an agent: one part of the body at a time.</text>
+        <path d="M20 50 H300" class="ag1f-rail"/><path d="M20 46 V54 M300 46 V54" class="ag1f-rail"/>
+        <g id="ag1fCar"><rect x="-10" y="44" width="20" height="10" rx="2" class="ag1f-cart"/><path id="ag1fCab" class="ag1f-cab"/><g id="ag1fHook"><path d="M-5 0 h10 M0 0 v5" class="ag1f-hk"/></g></g>
+        <g class="ag1f-rack"><rect x="246" y="112" width="52" height="124" rx="3"/>${[134, 160, 186, 212].map(y => `<path d="M246 ${y} H298"/>`).join("")}<text x="272" y="106" text-anchor="middle" font-size="7.5" class="ag1b-k">PARTS</text></g>
+        <ellipse cx="160" cy="238" rx="70" ry="9" class="ag1f-tt"/><path d="M14 240 H300" class="ag1e-bench"/>
+        <g transform="translate(160 118)" id="ag1fBody">${BODYSVG()}${JAR(0, 0)}</g>
+        <g id="ag1fSp"></g>
+        <text x="14" y="70" font-size="9" class="t-strong" id="ag1fNow">BOLTING ON: LEGS</text><text x="14" y="80" font-size="7.5" id="ag1fNow2">the loop that carries it</text>
+        ${TASKBOX(316, 60, "ag1fTask")}
+        <text x="384" y="196" text-anchor="middle" font-size="8" class="ag1e-st" id="ag1fSt"></text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="jar">Brain in a jar</button><button type="button" class="k-b" data-v="body">Build the body</button></div>
+      <p class="cf1-say" id="ag1fSay"></p>
+    </div>${ACAP}`,
+  init: fr => {
+    const col = $(fr, ".ag1f"), say = $(fr, "#ag1fSay"), car = $(fr, "#ag1fCar"), cab = $(fr, "#ag1fCab"), hook = $(fr, "#ag1fHook"), sp = $(fr, "#ag1fSp"), now1 = $(fr, "#ag1fNow"), now2 = $(fr, "#ag1fNow2"), st = $(fr, "#ag1fSt"), fl = FLICK(fr);
+    const ORDER = [["legs", "LEGS", "the loop that carries it", 196, 52], ["torso", "TORSO + BADGE", "permissions: what it may touch", 156, 30], ["pack", "MEMORY PACK", "notes, git, a checklist", 182, 22], ["armL", "LEFT ARM", "tools: search, browse, run code", 208, 60], ["armR", "RIGHT ARM", "payments: a mandate to buy", 134, 60]];
+    const P = Object.fromEntries($$(fr, ".ag1e-p").map(p => [p.dataset.p, p])), tk = ticker($$(fr, ".ag1e-t"), $$(fr, ".part"));
+    let mode = "body", step = 0, t = 0, sparks = [];
+    const reset = () => { step = 0; t = 0; tk.reset(); Object.values(P).forEach(p => { p.style.opacity = 0; }); };
+    K.onEnter(fr, () => { if (mode === "body") reset(); });
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = JSAY[v]; reset(); st.textContent = v === "jar" ? "no hands: nothing ticks" : ""; now1.textContent = v === "jar" ? "JUST THE MODEL" : "BOLTING ON: LEGS"; now2.textContent = v === "jar" ? "it can answer, not act" : "the loop that carries it"; }, "body");
+    K.raf(fr, (dt, nowt) => {
+      fl(nowt);
+      if (mode === "jar") { car.setAttribute("transform", "translate(272 0)"); cab.setAttribute("d", "M0 54 V70"); hook.setAttribute("transform", "translate(0 70)"); return; }
+      if (step < 5) {
+        const [k, n1, n2, , ty] = ORDER[step], p = P[k]; t += dt; const T = 1700, q = t / T;
+        let cx, hy; const x0 = 272, y0 = [140, 166, 192, 218, 218][step] - 6, x1 = 160;
+        if (q < .25) { cx = x0; hy = 70 + (y0 - 70) * E.io(q / .25); }
+        else if (q < .45) { cx = x0; hy = y0 - (y0 - 60) * E.io((q - .25) / .2); }
+        else if (q < .7) { cx = x0 + (x1 - x0) * E.io((q - .45) / .25); hy = 60; }
+        else { cx = x1; hy = 60 + (118 + ty - 60) * E.io(Math.min(1, (q - .7) / .2)); }
+        car.setAttribute("transform", `translate(${f1(cx)} 0)`); cab.setAttribute("d", `M0 54 V${f1(hy)}`); hook.setAttribute("transform", `translate(0 ${f1(hy)})`);
+        p.style.opacity = q > .25 ? 1 : 0; p.setAttribute("transform", q < .9 ? `translate(${f1(cx - 160)} ${f1(hy - 118 - ty)})` : "");
+        now1.textContent = "BOLTING ON: " + n1; now2.textContent = n2;
+        if (q >= 1) { for (let i = 0; i < 14; i++) sparks.push({ e: S("circle", { r: 1.2, class: "ag1f-spk" }, sp), x: 160, y: 118 + ty, vx: (rnd() - .5) * 120, vy: -40 - rnd() * 80, t: 0 }); step++; t = 0; if (step === 5) { now1.textContent = "BUILT"; now2.textContent = "now it can act"; } }
+      } else { car.setAttribute("transform", "translate(272 0)"); cab.setAttribute("d", "M0 54 V70"); hook.setAttribute("transform", "translate(0 70)"); tk.tick(dt); }
+      sparks = sparks.filter(s => { s.t += dt / 700; s.vy += 220 * dt / 1000; s.x += s.vx * dt / 1000; s.y += s.vy * dt / 1000; s.e.setAttribute("cx", f1(s.x)); s.e.setAttribute("cy", f1(s.y)); s.e.style.opacity = (1 - s.t).toFixed(2); if (s.t >= 1) { s.e.remove(); return false; } return true; });
+    });
+  } };
+
+// J2: a blueprint. The agent drawn as an exploded engineering view with a parts list.
+A["agent-1g"] = { html: () => {
+    const EX = { legs: [0, 30], torso: [0, 16], pack: [-58, 0], armL: [-46, 30], armR: [52, 30] };
+    const CO = [["1", "MODEL", "the brain: decides", 34, -28], ["2", "TOOLS", "search, browse, run code", -112, 102], ["3", "MEMORY", "notes, git, a checklist", -94, 16], ["4", "PERMISSIONS", "what it may touch", 32, 52], ["5", "PAYMENTS", "a signed mandate to buy", 118, 104], ["6", "THE LOOP", "decide, act, check, repeat", 28, 128]];
+    let grid = ""; for (let x = 0; x <= 460; x += 20) grid += `<path d="M${x} 40 V262" class="${x % 100 ? "ag1g-g" : "ag1g-g b"}"/>`; for (let y = 40; y <= 262; y += 20) grid += `<path d="M0 ${y} H460" class="${(y - 40) % 100 ? "ag1g-g" : "ag1g-g b"}"/>`;
+    return `<div class="k-col ag1g" data-m="ex">
+      <svg viewBox="0 0 460 262" class="k-svg ag1g-svg" aria-label="An engineering blueprint of an agent, drawn as an exploded view with numbered callouts and a parts list. 1, the model: the brain in a jar, which decides. 2, tools: an arm that searches, browses and runs code. 3, memory: a pack of progress notes, git and a checklist. 4, permissions: a badge for what it may touch. 5, payments: a card for a signed mandate to buy. 6, the loop: legs that carry it through decide, act, check, repeat.">
+        <defs>${GLOW}</defs>
+        <rect x="0" y="38" width="460" height="224" class="ag1g-bg"/>${grid}
+        <text x="14" y="18" font-size="13" class="t-strong">The parts list of an agent</text>
+        <text x="14" y="33" font-size="10.5">One part decides. Five parts let it act.</text>
+        <g transform="translate(150 96)" class="ag1g-fig">${Object.entries(BODY).map(([k, s]) => `<g class="ag1e-p ag1g-p" data-p="${k}" data-ex="${EX[k].join(",")}">${s}</g>`).join("")}${JAR(0, 0)}
+          ${CO.map(([n, , , x, y], i) => `<g class="ag1g-co" data-i="${i}"><circle cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-size="8">${n}</text></g>`).join("")}</g>
+        <g transform="translate(286 48)" class="ag1g-bom"><rect width="166" height="152" rx="3"/><text x="8" y="14" font-size="7.5" class="hd">PARTS LIST · AGENT, REV. 2026</text><path d="M4 19 H162"/>
+          ${CO.map(([n, a, b], i) => `<g class="ag1g-row" data-i="${i}" transform="translate(0 ${32 + i * 21})"><rect x="3" y="-11" width="160" height="19" rx="2" class="hl"/><text x="12" y="0" text-anchor="middle" font-size="8">${n}</text><text x="24" y="0" font-size="8.5" class="t-strong">${a}</text><text x="24" y="7.5" font-size="6.5">${b}</text></g>`).join("")}</g>
+        <text x="286" y="216" font-size="7" class="ag1g-tb">DRAWN TO EXPLAIN, NOT TO SCALE</text><text x="286" y="226" font-size="7" class="ag1g-tb">SHEET 1 OF 1</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="ex">Exploded view</button><button type="button" class="k-b" data-v="as">Assembled</button></div>
+      <p class="cf1-say" id="ag1gSay"></p>
+    </div>${ACAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1g"), say = $(fr, "#ag1gSay"), parts = $$(fr, ".ag1g-p"), co = $$(fr, ".ag1g-co"), rows = $$(fr, ".ag1g-row"), fl = FLICK(fr);
+    const SAY = {
+      ex: "<b>Exploded view:</b> the model is one part. Anthropic defines agents as “systems where LLMs dynamically direct their own processes and tool usage,” and the rest of the parts list is what lets the decision happen: tools, memory, permissions, payments, and the loop that runs them.",
+      as: "<b>Assembled:</b> put together, the brain can carry a task from start to finish. Even Anthropic’s guide to long-running agents is mostly about these other parts: progress notes, git and a checklist so each session knows what the last one did."
+    };
+    let mode = "ex", k = 1, t = 0, hi = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; }, "ex");
+    const MAP = { 1: "armL", 2: "pack", 3: "torso", 4: "armR", 5: "legs" };
+    K.raf(fr, (dt, now) => {
+      fl(now); k += ((mode === "ex" ? 1 : 0) - k) * Math.min(1, dt / 500);
+      parts.forEach(p => { const [dx, dy] = p.dataset.ex.split(",").map(Number); p.setAttribute("transform", `translate(${f1(dx * k)} ${f1(dy * k)})`); p.classList.toggle("hi", MAP[hi] === p.dataset.p); });
+      co.forEach(c => c.style.opacity = k.toFixed(2));
+      t += dt; if (t > 1300) { t = 0; hi = (hi + 1) % 6; }
+      rows.forEach((r, i) => r.classList.toggle("on", i === hi)); co.forEach((c, i) => c.classList.toggle("on", i === hi));
+      $(fr, ".ag1g-fig .ag1e-jar").classList.toggle("hi", hi === 0);
+    });
+  } };
+
+// J3: two jars, one task. The brain alone keeps answering; the brain with a body gets it done.
+A["agent-1h"] = { html: () => `<div class="k-col ag1h">
+      <svg viewBox="0 0 460 262" class="k-svg ag1h-svg" aria-label="Two identical brains in jars get the same task. The one on the left has no body: it keeps answering in speech bubbles, and its done counter stays at zero. The one on the right has a body, with tools, memory, permissions and payments: it works through the task list and its done counter climbs.">
+        <defs>${GLOW}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Same brain, same task. Only one has a body.</text>
+        <text x="14" y="33" font-size="10.5">The model on the left can only answer. The one on the right can act.</text>
+        <path d="M230 44 V256" class="ag1h-div"/>
+        <g transform="translate(14 46)" class="ag1h-task"><rect width="432" height="18" rx="4"/><text x="8" y="12.5" font-size="8" class="ag1b-k">TASK</text><text x="40" y="12.5" font-size="8.5" id="ag1hTask">Plan a camping trip for next weekend</text></g>
+        <text x="115" y="80" text-anchor="middle" font-size="8.5" class="ag1b-k">BRAIN ONLY</text><text x="345" y="80" text-anchor="middle" font-size="8.5" class="ag1b-k c">BRAIN + HARNESS</text>
+        ${JAR(115, 168)}<path d="M70 202 H160" class="ag1e-bench"/>
+        <g transform="translate(345 118) scale(.82)">${BODYSVG()}${JAR(0, 0)}</g><path d="M300 216 H392" class="ag1e-bench"/>
+        <g id="ag1hBub"></g>
+        <g class="ag1h-steps" transform="translate(240 226)">${["search", "remember", "check", "pay"].map((s, i) => `<g class="ag1h-s" data-i="${i}" transform="translate(${i * 52} 0)"><rect width="46" height="16" rx="3"/><rect width="46" height="16" rx="3" class="f"/><text x="23" y="11" text-anchor="middle" font-size="7.5">${s}</text></g>`).join("")}</g>
+        <g transform="translate(30 222)"><text font-size="8" class="ag1b-k">ANSWERS</text><text y="22" font-size="20" class="ag1h-n" id="ag1hA">0</text><text x="82" font-size="8" class="ag1b-k">DONE</text><text x="82" y="22" font-size="20" class="ag1h-n z">0</text></g>
+        <g transform="translate(420 110)"><text text-anchor="middle" font-size="8" class="ag1b-k">DONE</text><text y="24" text-anchor="middle" font-size="22" class="ag1h-n c" id="ag1hD">0</text></g>
+      </svg>
+      <p class="cf1-say">The same model sits in both jars. Ask it to plan a camping trip and it gives a good answer either way. Only the one on the right has a harness, Anthropic’s word for the tools, memory, permissions and payments around a model, so only it can search, remember, check and pay. OpenAI launched in-chat checkout in September 2025 and retired it in March 2026: the body is the hard part.</p>
+    </div>${ACAP}`,
+  init: fr => {
+    const bub = $(fr, "#ag1hBub"), aEl = $(fr, "#ag1hA"), dEl = $(fr, "#ag1hD"), task = $(fr, "#ag1hTask"), steps = $$(fr, ".ag1h-s"), fl = FLICK(fr);
+    const TASKS = ["Plan a camping trip for next weekend", "Fix the failing test and open a pull request", "Pay the campsite fee, under $40"];
+    const ANS = ["Try site 14, near the lake.", "You’ll need a tent and fuel.", "The test fails on line 42.", "Change the date check.", "The fee is $35.", "Pay it on the park’s site."];
+    let t = 0, a = 0, d = 0, s = 0, ti = 0, bs = [], bt = 0, sf = 0;
+    K.onEnter(fr, () => { t = 0; s = 0; sf = 0; steps.forEach(x => x.classList.remove("on", "go")); });
+    K.raf(fr, (dt, now) => {
+      fl(now);
+      bt += dt; if (bt > 1500) { bt = 0; a++; aEl.textContent = a; const txt = ANS[a % ANS.length], g = S("g", { class: "ag1h-b" }, bub); const w = txt.length * 4.2 + 14; S("rect", { x: -w / 2, y: -9, width: w, height: 14, rx: 7 }, g); const tx = S("text", { x: 0, y: 1, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = txt; bs.push({ g, t: 0 }); if (bs.length > 3) bs.shift().g.remove(); }
+      bs.forEach((b, i) => { b.t += dt / 6000; b.g.setAttribute("transform", `translate(115 ${f1(124 - (bs.length - 1 - i) * 15)})`); b.g.style.opacity = (1 - (bs.length - 1 - i) * .3).toFixed(2); });
+      t += dt; sf += dt / 900;
+      steps.forEach((x, i) => { x.classList.toggle("on", i < s); x.classList.toggle("go", i === s); x.querySelector(".f").style.transform = `scaleX(${i < s ? 1 : i === s ? Math.min(1, sf).toFixed(2) : 0})`; });
+      if (sf >= 1) { sf = 0; s++; if (s >= 4) { d++; dEl.textContent = d; ping(dEl, "pop"); s = 0; ti = (ti + 1) % 3; task.textContent = TASKS[ti]; } }
+    });
+  } };
+
+// J4: the trip itself. The brain alone waits at home; with a body it walks the trail and does each step.
+A["agent-1i"] = { html: () => {
+    const r = K.rng(4); let stars = "", trees = "";
+    for (let i = 0; i < 40; i++) stars += `<circle cx="${f1(r() * 460)}" cy="${f1(40 + r() * 80)}" r="${f1(.4 + r() * .7)}" class="oo1b-star"/>`;
+    for (let i = 0; i < 16; i++) { const x = r() * 460, h = 18 + r() * 26; trees += `<path d="M${f1(x)} ${f1(200 - h)} l${f1(h * .28)} ${f1(h)} h${f1(-h * .56)} Z" class="ag1i-tr"/>`; }
+    const STOP = [[130, "SEARCH", "tools: found site 14"], [210, "NOTES", "memory: you like the lake"], [290, "RANGER GATE", "permissions: may it book? yes"], [366, "STORE", "payments: fuel, with your OK"]];
+    return `<div class="k-col ag1i" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1i-svg" aria-label="A trail at night, from a house to a campsite. With only a brain, the model sits in a jar in the house window, thinking about the trip. With a body, it walks the trail and stops four times: a signpost where it searches with its tools, a notebook where it remembers what you liked, a ranger gate where it checks it's allowed to book, and a store where it pays for fuel with your approval. Then the tent goes up.">
+        <defs>${GLOW}<linearGradient id="ag1iS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101d"/><stop offset="1" stop-color="#10263c"/></linearGradient></defs>
+        <rect x="0" y="38" width="460" height="224" fill="url(#ag1iS)"/>${stars}<circle cx="404" cy="62" r="11" class="ag1i-moon"/>
+        <path d="M0 176 L60 120 L110 160 L170 104 L240 166 L300 118 L360 164 L420 112 L460 140 V262 H0 Z" class="ag1i-mt"/>${trees}
+        <rect x="0" y="200" width="460" height="62" class="ag1i-gr"/><path d="M40 222 Q120 214 200 222 T360 220 T440 222" class="ag1i-path"/>
+        <g class="ag1i-house"><path d="M14 222 V186 L40 168 L66 186 V222 Z"/><rect x="28" y="190" width="24" height="18" class="win"/></g>
+        ${STOP.map(([x, a, b], i) => `<g class="ag1i-st" data-i="${i}" transform="translate(${x} 222)"><path d="M0 0 V-90" class="pole"/><rect x="-26" y="-104" width="52" height="16" rx="3" class="sign"/><text y="-93" text-anchor="middle" font-size="7" class="t-strong">${a}</text><text y="14" text-anchor="middle" font-size="6.8" class="scap">${b}</text></g>`).join("")}
+        <g class="ag1i-camp"><path d="M412 222 l18 -24 l18 24 Z" class="tent" id="ag1iTent"/><path d="M402 222 l4 -8 l4 8 Z" class="fire" id="ag1iFire"/></g>
+        <g id="ag1iBot" class="ag1i-bot"><g class="body">${BODYSVG()}</g>${JAR(0, 0)}</g>
+        <g id="ag1iTh"></g>
+        <text x="14" y="60" font-size="9" class="t-strong" id="ag1iN">CAMPING TRIP</text><text x="14" y="70" font-size="7.5" id="ag1iN2">four steps, one brain</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="jar">Brain in a jar</button><button type="button" class="k-b" data-v="body">With a body</button></div>
+      <p class="cf1-say" id="ag1iSay"></p>
+    </div>${ACAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1i"), say = $(fr, "#ag1iSay"), bot = $(fr, "#ag1iBot"), th = $(fr, "#ag1iTh"), sts = $$(fr, ".ag1i-st"), tent = $(fr, "#ag1iTent"), legs = $(fr, '#ag1iBot [data-p="legs"]'), n1 = $(fr, "#ag1iN"), fl = FLICK(fr);
+    const XS = [130, 210, 290, 366];
+    let mode = "body", x = 40, wait = 0, si = 0, thinks = [], acc = 0, wi = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = JSAY[v]; x = 40; si = 0; wait = 0; sts.forEach(s => s.classList.remove("on")); tent.classList.remove("on"); n1.textContent = v === "jar" ? "STUCK AT HOME" : "CAMPING TRIP"; }, "body");
+    K.raf(fr, (dt, now) => {
+      fl(now);
+      if (mode === "jar") { bot.setAttribute("transform", "translate(40 196) scale(.42)"); acc += dt; if (acc > 1500) { acc = 0; const s = ["site 14 looks good", "need fuel", "is booking OK?", "pack the tent"][wi++ % 4], g = S("g", { class: "ag1b-th" }, th); const w = s.length * 4.3 + 12; S("rect", { x: -w / 2, y: -9, width: w, height: 13, rx: 6.5 }, g); const tx = S("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = s; thinks.push({ e: g, t: 0, x: 70 + rnd() * 60 }); }
+        thinks = thinks.filter(o => { o.t += dt / 4200; o.e.setAttribute("transform", `translate(${f1(o.x)} ${f1(164 - o.t * 70)})`); o.e.style.opacity = Math.min(1, (1 - o.t) * 2).toFixed(2); if (o.t >= 1) { o.e.remove(); return false; } return true; }); return; }
+      thinks.forEach(o => o.e.remove()); thinks = [];
+      if (wait > 0) { wait -= dt; } else if (si < 4 && x >= XS[si] - 4) { sts[si].classList.add("on"); ping(sts[si], "hit"); si++; wait = 900; } else if (x < 440) { x += dt / 1000 * 34; } else { tent.classList.add("on"); x += 0; if ((wait -= dt) < -2600) { x = 40; si = 0; sts.forEach(s => s.classList.remove("on")); tent.classList.remove("on"); wait = 0; } }
+      const walk = wait <= 0 && x < 440, sw = walk ? Math.sin(now / 120) : 0;
+      bot.setAttribute("transform", `translate(${f1(Math.min(x, 420))} ${f1(158 - Math.abs(sw) * 1.5)}) scale(.55)`);
+      legs.setAttribute("transform", `rotate(${f1(sw * 8)} 0 76)`);
+    });
+  } };
+
+// ---------------------------------------------------------- octopus builds
+const OHEAD = (cx, cy, s = 1) => `<g transform="translate(${cx} ${cy}) scale(${s})" class="agxo-head"><path d="M-32 10 Q-36 -42 0 -48 Q36 -42 32 10 Q32 32 0 36 Q-32 32 -32 10 Z" class="ag1d-head"/><circle cx="0" cy="-10" r="24" fill="url(#agxG)" class="ag1b-glow"/>${NET(0, -12, 16, 18, 14, 21)}<ellipse cx="-12" cy="16" rx="4" ry="5" class="ag1d-eye"/><ellipse cx="12" cy="16" rx="4" ry="5" class="ag1d-eye"/></g>`;
+const arms = (g, n) => [...Array(n)].map((_, i) => { const a = S("g", { class: "ag1d-arm" }, g); return { o: S("path", { class: "o" }, a), n: S("path", { class: "n" }, a), su: [...Array(7)].map(() => S("circle", { r: 1.5, class: "su" }, a)), i }; });
+const drawArm = (a, bx, by, ex, ey, now, sig, wob = 9) => {
+  const w = wob * Math.sin(now / 520 + a.i * 1.7), c1x = bx + (ex - bx) * .15 + w, c1y = by + 36, c2x = ex - (ex - bx) * .35 - w * .6, c2y = ey + w * .5;
+  const d = `M${f1(bx)} ${f1(by)} C${f1(c1x)} ${f1(c1y)} ${f1(c2x)} ${f1(c2y)} ${f1(ex)} ${f1(ey)}`; a.o.setAttribute("d", d); a.n.setAttribute("d", d);
+  const L = a.o.getTotalLength(); a.su.forEach((s, j) => { const p = a.o.getPointAtLength(L * (.2 + j * .11)); s.setAttribute("cx", f1(p.x)); s.setAttribute("cy", f1(p.y)); s.classList.toggle("lit", sig != null && Math.abs(sig - (.2 + j * .11)) < .08); });
+};
+const OSAY = {
+  brain: "<b>Arms curled:</b> the brain alone. Ask any frontier model what to pack for a camping trip and you’ll get a good list, but it can’t reach anything to act on it.",
+  body: "<b>Arms out:</b> Anthropic calls agents “systems where LLMs dynamically direct their own processes and tool usage.” One brain decides; the harness, with its tools, memory, permissions and payments, is the set of arms that reach the world."
+};
+
+// O1: a reef of apps. The octopus reaches into the coral and brings back what the task needs.
+A["agent-1j"] = { html: () => {
+    const T = [[56, 150, "BROWSER", "searched campsites"], [124, 196, "CALENDAR", "checked next weekend"], [316, 196, "STORE", "bought fuel, your OK"], [384, 150, "NOTES", "saved: likes the lake"]];
+    let ray = ""; [80, 200, 320].forEach(x => ray += `<path d="M${x} 38 L${x - 50} 262 H${x + 40} Z" class="ag1c-ray"/>`);
+    let coral = ""; const r = K.rng(12); for (let i = 0; i < 18; i++) { const x = r() * 460, h = 8 + r() * 18; coral += `<path d="M${f1(x)} 244 q${f1(-4 - r() * 4)} ${f1(-h / 2)} 0 ${f1(-h)} q${f1(4 + r() * 4)} ${f1(h / 2)} 0 ${f1(h)}" class="ag1j-sw"/>`; }
+    const icon = i => [`<circle r="9" class="ic"/><path d="M-9 0 H9 M0 -9 Q6 0 0 9 Q-6 0 0 -9" class="ic"/>`, `<rect x="-9" y="-8" width="18" height="16" rx="2" class="ic"/><path d="M-9 -3 H9 M-3 -3 V8 M3 -3 V8" class="ic"/>`, `<path d="M-9 -6 h3 l3 10 h10 l3 -7 h-15" class="ic"/><circle cx="-1" cy="7" r="1.6" class="ic"/><circle cx="7" cy="7" r="1.6" class="ic"/>`, `<rect x="-8" y="-9" width="16" height="18" rx="1.5" class="ic"/><path d="M-4 -4 h8 M-4 0 h8 M-4 4 h5" class="ic"/>`][i];
+    return `<div class="k-col ag1j" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1j-svg" aria-label="An octopus on a reef where every coral is an app: a browser, a calendar, a store and a notebook. Its head holds the brain, the model. In turn, each arm reaches into one app and brings back what the camping trip needs: campsites from the browser, a free weekend from the calendar, fuel from the store with your approval, and a note of what you liked. Curl the arms and the brain can only think.">
+        <defs>${GLOW}<linearGradient id="ag1jW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2a40"/><stop offset="1" stop-color="#040a14"/></linearGradient></defs>
+        <rect x="0" y="38" width="460" height="224" fill="url(#ag1jW)"/>${ray}
+        <path d="M0 238 Q60 226 120 236 T240 234 T360 238 T460 232 V262 H0 Z" class="ag1j-sand"/>${coral}
+        <text x="14" y="18" font-size="13" class="t-strong">One brain, and an arm in every app</text>
+        <text x="14" y="33" font-size="10.5">A reef where each coral is a tool. The arms bring back what the task needs.</text>
+        ${T.map(([x, y, a, b], i) => `<g class="ag1j-app" data-i="${i}" transform="translate(${x} ${y})"><path d="M-22 22 Q-26 0 -14 -16 Q0 -26 14 -16 Q26 0 22 22 Z" class="cor"/>${icon(i)}<text y="36" text-anchor="middle" font-size="8" class="t-strong">${a}</text><text y="46" text-anchor="middle" font-size="7" class="res">${b}</text></g>`).join("")}
+        <g id="ag1jArms"></g>${OHEAD(220, 110)}
+        <g id="ag1jBag" class="ag1j-bag" transform="translate(220 176)"><path d="M-16 0 h32 l-4 20 h-24 Z"/><text y="32" text-anchor="middle" font-size="7" class="ag1b-k">BROUGHT BACK</text><g id="ag1jIn"></g></g>
+        <g id="ag1jTh"></g><g id="ag1jBub"></g>
+        <text x="262" y="100" font-size="9" class="t-strong">MODEL</text><text x="262" y="110" font-size="7.5">the brain</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="brain">Arms curled</button><button type="button" class="k-b" data-v="body">Arms out</button></div>
+      <p class="cf1-say" id="ag1jSay"></p>
+    </div>${ACAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1j"), say = $(fr, "#ag1jSay"), A4 = arms($(fr, "#ag1jArms"), 4), apps = $$(fr, ".ag1j-app"), bin = $(fr, "#ag1jIn"), th = $(fr, "#ag1jTh"), bub = $(fr, "#ag1jBub"), fl = FLICK(fr);
+    const T = [[78, 142], [140, 182], [300, 182], [362, 142]], B = [[204, 138], [214, 144], [226, 144], [236, 138]];
+    let mode = "body", k = 1, cur = 0, ph = 0, items = [], bs = [], acc = 0, wi = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = OSAY[v]; }, "body");
+    K.raf(fr, (dt, now) => {
+      fl(now); k += ((mode === "body" ? 1 : 0) - k) * Math.min(1, dt / 600);
+      ph += dt / 1600; if (ph >= 1) { ph = 0; if (mode === "body") { ping(apps[cur], "hit"); const it = S("circle", { r: 3, class: "ag1j-it" }, bin); items.push({ e: it, t: 0, i: cur }); if (items.length > 6) items.shift().e.remove(); } cur = (cur + 1) % 4; }
+      A4.forEach((a, i) => { const [bx, by] = B[i], [tx, ty] = T[i], reach = i === cur ? Math.sin(Math.min(1, ph * 1.2) * Math.PI) : .25, rk = k * (.55 + .45 * reach), ex = bx + (tx - bx) * rk, ey = by + 20 * (1 - k) + (ty - by) * rk; drawArm(a, bx, by, ex, ey, now, i === cur && mode === "body" ? ph : null, 8); });
+      items.forEach((o, j) => { o.e.setAttribute("cx", f1(-10 + (j % 6) * 4)); o.e.setAttribute("cy", f1(10 - (j % 2) * 3)); });
+      acc += dt; if (mode === "brain" && acc > 1400) { acc = 0; const s = ["site 14?", "need fuel", "free Saturday?", "likes the lake"][wi++ % 4], g = S("g", { class: "ag1b-th" }, th); const w = s.length * 4.3 + 12; S("rect", { x: -w / 2, y: -9, width: w, height: 13, rx: 6.5 }, g); const tx = S("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = s; bs.push({ e: g, t: 0, x: 160 + rnd() * 120 }); }
+      bs = bs.filter(o => { o.t += dt / 4200; o.e.setAttribute("transform", `translate(${f1(o.x)} ${f1(70 - o.t * 22)})`); o.e.style.opacity = Math.min(1, (1 - o.t) * 2).toFixed(2); if (o.t >= 1 || mode !== "brain") { o.e.remove(); return false; } return true; });
+    });
+  } };
+
+// O2: the control desk. Eight arms, eight tools, all at once.
+A["agent-1k"] = { html: () => {
+    const D = [[40, 92, "browser"], [90, 66, "calendar"], [318, 66, "terminal"], [370, 92, "notes"], [52, 178, "keyboard"], [112, 200, "card reader"], [300, 200, "badge"], [362, 178, "phone"]];
+    const dev = (x, y, n, i) => `<g class="ag1k-dev" data-i="${i}" transform="translate(${x} ${y})"><rect x="-22" y="-14" width="44" height="28" rx="4" class="bx"/><rect x="-18" y="-10" width="36" height="20" rx="2" class="sc"/><g class="ln">${[0, 1, 2].map(j => `<rect x="-15" y="${-7 + j * 6}" width="${16 + ((i + j) * 7) % 14}" height="2.4" rx="1"/>`).join("")}</g><text y="24" text-anchor="middle" font-size="7.5">${n}</text></g>`;
+    return `<div class="k-col ag1k" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1k-svg" aria-label="An octopus at a control desk with eight devices: a browser, a calendar, a terminal, notes, a keyboard, a card reader, a badge reader and a phone. Its head holds the brain, the model. With its arms out, it works all eight at once and a counter of finished actions climbs. With its arms curled, the brain can only think.">
+        <defs>${GLOW}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">One brain, eight arms, all at once</text>
+        <text x="14" y="33" font-size="10.5">The model decides. The harness lets it work every tool in parallel.</text>
+        <rect x="14" y="44" width="432" height="96" rx="6" class="ag1k-wall"/><rect x="40" y="214" width="380" height="40" rx="4" class="ag1k-desk"/>
+        ${D.map(([x, y, n], i) => dev(x, y, n, i)).join("")}
+        <g id="ag1kArms"></g>${OHEAD(205, 120, .9)}
+        <g transform="translate(205 242)"><text text-anchor="middle" font-size="8" class="ag1b-k">ACTIONS FINISHED</text><text y="14" text-anchor="middle" font-size="14" class="ag1h-n c" id="ag1kN">0</text></g>
+        <g id="ag1kTh"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="brain">Arms curled</button><button type="button" class="k-b" data-v="body">Arms out</button></div>
+      <p class="cf1-say" id="ag1kSay"></p>
+    </div>${ACAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1k"), say = $(fr, "#ag1kSay"), A8 = arms($(fr, "#ag1kArms"), 8), devs = $$(fr, ".ag1k-dev"), nEl = $(fr, "#ag1kN"), th = $(fr, "#ag1kTh"), fl = FLICK(fr);
+    const T = [[56, 100], [100, 80], [310, 80], [354, 100], [68, 172], [118, 190], [294, 190], [346, 172]];
+    const ph = A8.map((_, i) => i * .37 % 1);
+    let mode = "body", k = 1, n = 0, bs = [], acc = 0, wi = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = OSAY[v]; }, "body");
+    K.raf(fr, (dt, now) => {
+      fl(now); k += ((mode === "body" ? 1 : 0) - k) * Math.min(1, dt / 600);
+      A8.forEach((a, i) => { const bx = 188 + (i % 4) * 11, by = 146; ph[i] += dt / (1400 + i * 170); if (ph[i] >= 1) { ph[i] = 0; if (mode === "body") { n++; nEl.textContent = n; ping(devs[i], "hit"); } }
+        const [tx, ty] = T[i], rk = k * (.85 + .15 * Math.sin(ph[i] * Math.PI)), ex = bx + (tx - bx) * rk, ey = by + 18 * (1 - k) + (ty - by) * rk; drawArm(a, bx, by, ex, ey, now, mode === "body" ? ph[i] : null, 5); });
+      acc += dt; if (mode === "brain" && acc > 1400) { acc = 0; const s = ["open the terminal?", "check Saturday", "pay the fee?", "text the group"][wi++ % 4], g = S("g", { class: "ag1b-th" }, th); const w = s.length * 4.3 + 12; S("rect", { x: -w / 2, y: -9, width: w, height: 13, rx: 6.5 }, g); const tx = S("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = s; bs.push({ e: g, t: 0, x: [168, 244, 206][wi % 3] }); }
+      bs = bs.filter(o => { o.t += dt / 4200; o.e.setAttribute("transform", `translate(${f1(o.x)} ${f1(74 - o.t * 20)})`); o.e.style.opacity = Math.min(1, (1 - o.t) * 2).toFixed(2); if (o.t >= 1 || mode !== "brain") { o.e.remove(); return false; } return true; });
+    });
+  } };
+
+// O3: out of the chat window. The model lives in a chat box; the harness lets its arms reach the room.
+A["agent-1l"] = { html: () => `<div class="k-col ag1l" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1l-svg" aria-label="An octopus inside a chat window on a laptop screen: the model, which talks. Inside the window it can only type answers. With a harness, its arms reach out of the screen into the room: to a calendar on the wall for memory, a filing cabinet for notes, a door lock for permissions and a shopping cart for payments.">
+        <defs>${GLOW}<clipPath id="ag1lC"><rect x="150" y="66" width="160" height="104" rx="3"/></clipPath></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The model lives in a chat box. The harness lets it out.</text>
+        <text x="14" y="33" font-size="10.5">Inside the window it can only answer. Outside, it can act.</text>
+        <rect x="0" y="40" width="460" height="222" class="ag1l-room"/><path d="M0 214 H460" class="ag1l-floor"/>
+        <g class="ag1l-obj" data-i="0" transform="translate(56 92)"><rect x="-26" y="-24" width="52" height="46" rx="3" class="bx"/><rect x="-26" y="-24" width="52" height="10" rx="3" class="hd"/>${[0, 1, 2, 3].map(j => [0, 1, 2, 3, 4].map(i => `<rect x="${-22 + i * 9}" y="${-10 + j * 8}" width="6" height="5" class="c"/>`).join("")).join("")}<text y="34" text-anchor="middle" font-size="8" class="t-strong">CALENDAR</text><text y="43" text-anchor="middle" font-size="7">tools: is Saturday free?</text></g>
+        <g class="ag1l-obj" data-i="1" transform="translate(404 92)"><rect x="-22" y="-30" width="44" height="56" rx="2" class="bx"/><path d="M-22 -11 H22 M-22 8 H22" class="c2"/><rect x="-5" y="-22" width="10" height="3" class="c"/><rect x="-5" y="-3" width="10" height="3" class="c"/><rect x="-5" y="16" width="10" height="3" class="c"/><text y="38" text-anchor="middle" font-size="8" class="t-strong">FILES</text><text y="47" text-anchor="middle" font-size="7">memory: notes, git</text></g>
+        <g class="ag1l-obj" data-i="2" transform="translate(56 172)"><rect x="-14" y="-28" width="28" height="56" rx="2" class="bx"/><rect x="-6" y="-6" width="12" height="16" rx="2" class="c"/><path d="M-4 -6 v-5 a4 4 0 0 1 8 0 v5" class="sh"/><text y="40" text-anchor="middle" font-size="8" class="t-strong">DOOR LOCK</text><text y="49" text-anchor="middle" font-size="7">permissions</text></g>
+        <g class="ag1l-obj" data-i="3" transform="translate(400 182)"><path d="M-22 -16 h6 l5 20 h24 l6 -14 h-32" class="sh"/><circle cx="-7" cy="10" r="3" class="c"/><circle cx="12" cy="10" r="3" class="c"/><text y="30" text-anchor="middle" font-size="8" class="t-strong">CART</text><text y="39" text-anchor="middle" font-size="7">payments, your OK</text></g>
+        <path d="M134 176 H326 L340 196 H120 Z" class="ag1l-base"/><rect x="140" y="56" width="180" height="122" rx="7" class="ag1l-bezel"/><rect x="150" y="66" width="160" height="104" rx="3" class="ag1l-scr"/>
+        <g clip-path="url(#ag1lC)"><g id="ag1lChat"></g>${OHEAD(230, 146, .5)}</g>
+        <g id="ag1lArms"></g>
+        <text x="230" y="208" text-anchor="middle" font-size="8" class="ag1b-k">THE MODEL, IN A CHAT WINDOW</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="brain">Inside the chat</button><button type="button" class="k-b" data-v="body">Out in the world</button></div>
+      <p class="cf1-say" id="ag1lSay"></p>
+    </div>${ACAP}`,
+  init: fr => {
+    const col = $(fr, ".ag1l"), say = $(fr, "#ag1lSay"), A4 = arms($(fr, "#ag1lArms"), 4), objs = $$(fr, ".ag1l-obj"), chat = $(fr, "#ag1lChat"), fl = FLICK(fr);
+    const T = [[82, 96], [382, 92], [70, 178], [378, 180]], B = [[222, 158], [238, 158], [226, 162], [234, 162]];
+    const SAY = {
+      brain: "<b>Inside the chat:</b> the model can answer anything you type, and stops at the edge of the window. Ask what to pack for a camping trip and you’ll get a good list; buying it is the hard part.",
+      body: "<b>Out in the world:</b> the harness is how the model’s decisions leave the window: tools to check a calendar, memory in notes and git, permissions for what it may open, and payments with your approval. Anthropic calls that combination an agent."
+    };
+    let mode = "body", k = 1, cur = 0, ph = 0, msgs = [], mt = 0, mi = 0;
+    const MSG = ["What should I pack?", "A tent, a stove, fuel.", "Is Saturday free?", "I can’t see your calendar."];
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; }, "body");
+    K.raf(fr, (dt, now) => {
+      fl(now); k += ((mode === "body" ? 1 : 0) - k) * Math.min(1, dt / 700);
+      ph += dt / 1500; if (ph >= 1) { ph = 0; if (mode === "body") ping(objs[cur], "hit"); cur = (cur + 1) % 4; }
+      A4.forEach((a, i) => { const [bx, by] = B[i], [tx, ty] = T[i], reach = i === cur ? Math.sin(Math.min(1, ph * 1.2) * Math.PI) : .3, rk = k * (.6 + .4 * reach), ex = bx + (tx - bx) * rk, ey = by + 14 * (1 - k) + (ty - by) * rk; drawArm(a, bx, by, ex, ey, now, i === cur && mode === "body" ? ph : null, 7); a.o.parentNode.style.opacity = (.15 + .85 * k).toFixed(2); });
+      mt += dt; if (mt > 1400) { mt = 0; const s = MSG[mi % 4], me = mi % 2 === 0, g = S("g", { class: "ag1l-msg" + (me ? " me" : "") }, chat); const w = s.length * 4 + 12; S("rect", { x: me ? 304 - w : 156, y: -9, width: w, height: 13, rx: 6 }, g); const tx = S("text", { x: me ? 304 - w / 2 : 156 + w / 2, y: 0, "text-anchor": "middle", "font-size": 7 }, g); tx.textContent = s; msgs.push(g); mi++; if (msgs.length > 3) msgs.shift().remove(); }
+      msgs.forEach((g, i) => g.setAttribute("transform", `translate(0 ${104 + (i - msgs.length + 1) * 15})`));
+    });
+  } };
+
+// O4: grow the arms in three steps: ask, anticipate, act.
+A["agent-1m"] = { html: () => {
+    const ST = [["ASK", "Say “camping next weekend” and it plans. A search arm is enough.", "tools: search"], ["ANTICIPATE", "ChatGPT Pulse can read a connected calendar overnight and suggest what to do before a trip.", "memory + calendar"], ["ACT", "It buys, and you approve. Google’s AP2 turns that approval into a signed mandate, like tickets under a price limit.", "permissions + payments"]];
+    const T = [[96, 92, "SEARCH", "tools"], [86, 196, "CALENDAR", "anticipates"], [348, 196, "MANDATE", "permissions"], [356, 104, "CHECKOUT", "payments"]];
+    return `<div class="k-col ag1m" data-m="2">
+      <svg viewBox="0 0 460 262" class="k-svg ag1m-svg" aria-label="An octopus whose arms grow in three steps. Ask: one arm, a search tool, and it plans when you say camping next weekend. Anticipate: a second arm reaches a calendar, the way ChatGPT Pulse reads a connected calendar overnight and suggests what to do before a trip. Act: two more arms, a signed mandate and a checkout, so it buys what you approved, the way Google's AP2 works.">
+        <defs>${GLOW}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The body grows in three steps: ask, anticipate, act</text>
+        <text x="14" y="33" font-size="10.5">Each step adds arms to the same brain.</text>
+        ${T.map(([x, y, a, b], i) => `<g class="ag1m-t" data-i="${i}" transform="translate(${x} ${y})"><rect x="-30" y="-16" width="60" height="32" rx="5" class="bx"/><text y="-1" text-anchor="middle" font-size="8" class="t-strong">${a}</text><text y="9" text-anchor="middle" font-size="7">${b}</text></g>`).join("")}
+        <g id="ag1mArms"></g>${OHEAD(224, 120)}
+        <g transform="translate(150 236)" class="ag1m-stage">${ST.map(([a], i) => `<g class="ag1m-s" data-i="${i}" transform="translate(${i * 54} 0)"><circle r="6" class="c"/><text y="16" text-anchor="middle" font-size="7.5">${a}</text></g>`).join("")}<path d="M6 0 H48 M60 0 H102" class="ln"/></g>
+        <g transform="translate(316 34)"><rect width="136" height="44" rx="6" class="ag1b-log"/><text x="8" y="13" font-size="7.5" class="ag1b-k" id="ag1mK">STEP 3 · ACT</text><text x="8" y="26" font-size="7.5" id="ag1mT1"></text><text x="8" y="36" font-size="7.5" id="ag1mT2"></text></g>
+      </svg>
+      <div class="k-seg">${ST.map(([a], i) => `<button type="button" class="k-b" data-v="${i}">${["1 · Ask", "2 · Anticipate", "3 · Act"][i]}</button>`).join("")}</div>
+      <p class="cf1-say" id="ag1mSay"></p>
+    </div>${ACAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1m"), say = $(fr, "#ag1mSay"), A4 = arms($(fr, "#ag1mArms"), 4), tg = $$(fr, ".ag1m-t"), sg = $$(fr, ".ag1m-s"),  kk = $(fr, "#ag1mK"), fl = FLICK(fr);
+    const T = [[126, 96], [116, 190], [318, 190], [326, 106]], B = [[208, 150], [216, 154], [232, 154], [240, 150]], NEED = [0, 1, 3, 3];
+    const STX = [["Say “camping next weekend”", "and it plans the trip."], ["Pulse reads your calendar", "overnight, before the trip."], ["It buys. You approve", "a signed mandate first."]];
+    const SAY = ["<b>Ask:</b> say “camping next weekend” and it plans. That works today, with one arm: a tool to search. Ask any frontier model what to pack and you’ll get a good list.", "<b>Anticipate:</b> a second arm reaches your calendar and memory. ChatGPT Pulse can already read a connected calendar overnight and suggest what to do before an upcoming trip.", "<b>Act:</b> the last arms carry permissions and payments. It buys, and you approve: Google’s AP2 turns approval into a signed “mandate” for the exact cart, or rules set ahead of time, like buying tickets the moment they go on sale under a price limit."];
+    let st = 2, gr = [1, 1, 1, 1], cur = 0, ph = 0;
+    K.tabs(fr, ".k-b", v => { st = +v; col.dataset.m = v; say.innerHTML = SAY[st]; $(fr, "#ag1mT1").textContent = STX[st][0]; $(fr, "#ag1mT2").textContent = STX[st][1]; kk.textContent = `STEP ${st + 1} · ${["ASK", "ANTICIPATE", "ACT"][st]}`; sg.forEach((s, i) => s.classList.toggle("on", i <= st)); }, "2");
+    K.raf(fr, (dt, now) => {
+      fl(now);
+      gr = gr.map((g, i) => g + ((i <= NEED[st] ? 1 : 0) - g) * Math.min(1, dt / 500));
+      ph += dt / 1400; if (ph >= 1) { ph = 0; let n = 0; do { cur = (cur + 1) % 4; n++; } while (gr[cur] < .5 && n < 5); if (gr[cur] > .5) ping(tg[cur], "hit"); }
+      A4.forEach((a, i) => { const [bx, by] = B[i], [tx2, ty] = T[i], g = gr[i], ex = bx + (tx2 - bx) * g * (.9 + .1 * Math.sin(ph * Math.PI)), ey = by + (ty - by) * g; drawArm(a, bx, by, ex, ey, now, i === cur && g > .5 ? ph : null, 7 * g); a.o.parentNode.style.opacity = Math.min(1, g * 1.5).toFixed(2); tg[i].classList.toggle("on", g > .5); });
+    });
+  } };
+})();
+
 // Swap the chosen visual into each slide. The original frame stays in the page, hidden, so its own wiring still finds what it expects.
 (function () {
-  const AX = window.AX, PICK = {"terafab":{"1":"terafab-1d","2":"terafab-2d","3":"terafab-3d"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1g","2":"health-2d","3":"health-3a"},"bias":{"1":"bias-1d","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1f","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1d","2":"robots-2a","3":"robots-3d"},"physical":{"1":"physical-1e","2":"physical-2d","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1d","2":"cuda-2a","3":"cuda-3b"},"circular":{"1":"circular-1a","2":"circular-2d","3":"circular-3c"},"paycheck":{"1":"paycheck-1d","2":"paycheck-2d","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2d","3":"contracts-3d"},"automate":{"1":"automate-1i","2":"automate-2a","3":"automate-3a"},"agent":{"1":"agent-1a","2":"agent-2a","3":"agent-3a"},"weights":{"2":"weights-2a","3":"weights-3a"},"ooms":{"1":"ooms-1a","2":"ooms-2b","3":"ooms-3b"},"molecules":{"1":"molecules-1a"},"bloom":{"1":"bloom-1e","2":"bloom-2a","3":"bloom-3a"},"fleet":{"1":"fleet-1a","2":"fleet-2a"},"gpulife":{"1":"gpulife-1e","2":"gpulife-2a","3":"gpulife-3a"},"saas":{"1":"saas-1a","2":"saas-2a","3":"saas-3a"},"neocloud":{"2":"neocloud-2a","3":"neocloud-3a"},"builders":{"1":"builders-1a"},"moat":{"1":"moat-1a","2":"moat-2b","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1a","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1a","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b"},"silicon":{"1":"silicon-1d","3":"silicon-3d"}};
+  const AX = window.AX, PICK = {"terafab":{"1":"terafab-1d","2":"terafab-2d","3":"terafab-3d"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1g","2":"health-2d","3":"health-3a"},"bias":{"1":"bias-1d","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1f","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1e","2":"robots-2a","3":"robots-3d"},"physical":{"1":"physical-1e","2":"physical-2d","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1d","2":"cuda-2a","3":"cuda-3b"},"circular":{"1":"circular-1c","2":"circular-2d","3":"circular-3c"},"paycheck":{"1":"paycheck-1i","2":"paycheck-2d","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2d","3":"contracts-3d"},"automate":{"1":"automate-1i","2":"automate-2a","3":"automate-3a"},"agent":{"1":"agent-1l","2":"agent-2a","3":"agent-3a"},"weights":{"2":"weights-2a","3":"weights-3a"},"ooms":{"1":"ooms-1b","2":"ooms-2b","3":"ooms-3b"},"molecules":{"1":"molecules-1a"},"bloom":{"1":"bloom-1e","2":"bloom-2a","3":"bloom-3a"},"fleet":{"1":"fleet-1b","2":"fleet-2a"},"gpulife":{"1":"gpulife-1e","2":"gpulife-2a","3":"gpulife-3a"},"saas":{"1":"saas-1a","2":"saas-2a","3":"saas-3a"},"neocloud":{"2":"neocloud-2a","3":"neocloud-3a"},"builders":{"1":"builders-1b"},"moat":{"1":"moat-1b","2":"moat-2b","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1b","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1a","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b"},"silicon":{"1":"silicon-1d","3":"silicon-3d"},"droids":{"1":"droids-1a"},"screentime":{"1":"screentime-1a"}};
   Object.keys(PICK).forEach(t => {
     const k = byId[t] && byId[t].viz; if (!k || !VIZ[k]) return;
     const base = VIZ[k], bi = VIZ_INIT[k], p = PICK[t];

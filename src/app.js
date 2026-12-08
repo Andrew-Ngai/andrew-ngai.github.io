@@ -2345,7 +2345,7 @@ const VIZ = {
         <svg class="nt-net" viewBox="0 0 460 70" aria-hidden="true">${Array.from({ length: 23 }, (_, i) => `<line x1="${10 + i * 20}" y1="0" x2="${150 + i * 7}" y2="60"/>`).join("")}<rect x="140" y="58" width="180" height="10" rx="3"/></svg>
         <p class="nt-w">The weights score every possible next token</p>
         <ol class="nt-cands" id="ntCands"></ol>
-        <div class="nt-ctrl"><button type="button" id="ntStep">Next token</button><button type="button" id="ntPlay" aria-label="Pause">❚❚</button></div>
+        <div class="nt-ctrl"><button type="button" id="ntStep">Next token</button><button type="button" id="ntPlay" aria-label="Pause">❚❚</button><button type="button" id="ntReset">Start over</button></div>
       </div><p class="cap">Illustrative probabilities. Real models pick from tens of thousands of tokens on every pass.</p></div>
       <div class="frame f2">${F2}<p class="cap">Costs: Cottier et al., Epoch AI. File size is arithmetic: 10¹² weights at 2 bytes each.</p></div>
       <div class="frame f3">${F3}<p class="cap">RAND, “Securing AI Model Weights” (2024). The attacker gets past rings that don’t exist yet.</p></div>
@@ -3475,6 +3475,7 @@ const VIZ_INIT = {
     const setPlay = v => { playing = v; $("#ntPlay", root).textContent = v ? "❚❚" : "▶"; $("#ntPlay", root).setAttribute("aria-label", v ? "Pause" : "Play"); };
     $("#ntStep", root).addEventListener("click", () => { setPlay(false); step(); });
     $("#ntPlay", root).addEventListener("click", () => setPlay(!playing));
+    $("#ntReset", root).addEventListener("click", () => { n = 0; busy = false; draw(); });
     setPlay(playing); draw();
     const timer = setInterval(() => {
       if (!root.contains(row) || memo.hidden) return clearInterval(timer);
