@@ -543,7 +543,7 @@ Object.assign(VIZ, {
         <svg class="nt-net" viewBox="0 0 460 70" aria-hidden="true">${Array.from({ length: 23 }, (_, i) => `<line x1="${10 + i * 20}" y1="0" x2="${150 + i * 7}" y2="60"/>`).join("")}<rect x="140" y="58" width="180" height="10" rx="3"/></svg>
         <p class="nt-w">The weights score every possible next token</p>
         <ol class="nt-cands" id="ntCands"></ol>
-        <div class="nt-ctrl"><button type="button" id="ntStep">Next token</button><button type="button" id="ntPlay" aria-label="Pause">❚❚</button></div>
+        <div class="nt-ctrl"><button type="button" id="ntStep">Next token</button><button type="button" id="ntPlay" aria-label="Pause">❚❚</button><button type="button" id="ntReset">Start over</button></div>
       </div><p class="cap">Illustrative probabilities. Real models pick from tens of thousands of tokens on every pass.</p></div>
       <div class="frame f2">${F2}<p class="cap">Costs: Cottier et al., Epoch AI. File size is arithmetic: 10¹² weights at 2 bytes each.</p></div>
       <div class="frame f3">${F3}<p class="cap">RAND, “Securing AI Model Weights” (2024). The attacker gets past rings that don’t exist yet.</p></div>
@@ -1571,6 +1571,7 @@ Object.assign(VIZ_INIT, {
     const setPlay = v => { playing = v; $("#ntPlay", root).textContent = v ? "❚❚" : "▶"; $("#ntPlay", root).setAttribute("aria-label", v ? "Pause" : "Play"); };
     $("#ntStep", root).addEventListener("click", () => { setPlay(false); step(); });
     $("#ntPlay", root).addEventListener("click", () => setPlay(!playing));
+    $("#ntReset", root).addEventListener("click", () => { n = 0; busy = false; draw(); });
     setPlay(playing); draw();
     const timer = setInterval(() => {
       if (!root.contains(row) || memo.hidden) return clearInterval(timer);
@@ -6114,14 +6115,3206 @@ A["automate-1i"] = { html: () => {
       rs = rs.filter(r => { r.t += dt / 1400; const k = E.out(Math.min(1, r.t)); r.e.setAttribute("rx", f1(17 + 120 * k)); r.e.setAttribute("ry", f1(6 + 37 * k)); r.e.style.opacity = (1 - r.t).toFixed(3); const rr = (17 + 120 * k) / 137; T.forEach(t => { if (rr >= t.d - .03 && t.tgt < r.lv * HMAX * t.hv) t.tgt = r.lv * HMAX * t.hv; }); if (r.t >= 1) { r.e.remove(); return false; } return true; });
       ticks = ticks.filter(t => { const x = 276 - (now - t.t) / 24000 * 256; if (x < 20) { t.e.remove(); return false; } t.e.setAttribute("transform", `translate(${f1(x)} 0)`); return true; });
       spH += (8 + gen * 6 - spH) * Math.min(1, dt / 400);
-      spire.setAttribute("y", f1(CY - spH)); spire.setAttribute("height", f1(spH)); stop.setAttribute("cy", f1(CY - spH));
-      T.forEach(t => { t.h += (t.tgt - t.h) * Math.min(1, dt / 350); const h = t.h; t.r.setAttribute("y", f1(t.y - h)); t.r.setAttribute("height", f1(h)); t.c.setAttribute("cy", f1(t.y - h)); t.g.style.setProperty("--l", Math.min(1, h / HMAX / .9).toFixed(3)); });
+      spire.setAttribute("y", f1(CY - Math.max(0, spH))); spire.setAttribute("height", f1(Math.max(0, spH))); stop.setAttribute("cy", f1(CY - spH));
+      T.forEach(t => { t.h += (t.tgt - t.h) * Math.min(1, dt / 350); const h = t.h; t.r.setAttribute("y", f1(t.y - Math.max(0, h))); t.r.setAttribute("height", f1(Math.max(0, h))); t.c.setAttribute("cy", f1(t.y - h)); t.g.style.setProperty("--l", Math.min(1, h / HMAX / .9).toFixed(3)); });
       pEl.style.transform = `scaleX(${prog.toFixed(3)})`; drawQ();
     });
   } };
 })();
+(() => { const A = window.AX, { S, $, $$, tween, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(61); const cl = v => Math.max(0, Math.min(1, v));
+A["circular-1b"] = { html: () => `<div class="k-col ci1b" data-m="now">
+      <svg viewBox="0 0 460 262" class="k-svg ci1b-svg" aria-label="A three-tier fountain of money. AI labs pay clouds, clouds pay chipmakers, and a pump sends chipmakers' money back up to the labs as investment, run on about $650 billion of debt and $300 billion of equity. In 2026 a channel of paying customers pours in at the top, Anthropic's $33.2 billion in nine months, so the pool fills and spills out of the exit, where debts get repaid. In 2000 the channel was dry: Lucent lent about $8.1 billion, the pool drained and the pump ran on nothing.">
+        <text x="14" y="18" font-size="13" class="t-strong">Money can run in circles. Watch where it gets in.</text>
+        <text x="14" y="33" font-size="10.5">Chipmakers fund their customers, who buy their chips. It works if someone outside pays.</text>
+        <g transform="translate(352 4)"><rect width="100" height="46" rx="6" class="ci1b-box"/><text x="50" y="13" text-anchor="middle" font-size="8" class="ci1b-k" id="ci1bK">PROMISED IN LOOPS</text>
+          <text x="50" y="33" text-anchor="middle" font-size="19" class="ci1b-big" id="ci1bBig">$1.4T</text><text x="50" y="42" text-anchor="middle" font-size="7.5" id="ci1bSub">14 deals since 2023</text></g>
+        <text x="14" y="60" font-size="8" class="ci1b-k c">PAYING CUSTOMERS</text><text x="14" y="84" font-size="7.5" id="ci1bIn">Anthropic: $33.2B in nine months</text>
+        <path d="M10 68 H132 Q150 68 158 80 L166 90" class="ci1b-ch"/><path d="M10 68 H132 Q150 68 158 80 L166 90" class="ci1b-w in"/>
+        <path d="M326 214 V58 Q326 46 314 46 H216 Q204 46 204 58 V70" class="ci1b-pipe"/><path d="M326 214 V58 Q326 46 314 46 H216 Q204 46 204 58 V70" class="ci1b-w up"/>
+        <path d="M204 72 V90" class="ci1b-w fall s"/>
+        <path d="M158 97 Q148 110 150 142" class="ci1b-w fall s"/><path d="M242 97 Q252 110 250 142" class="ci1b-w fall s"/>
+        <path d="M124 153 Q108 172 110 212" class="ci1b-w fall s"/><path d="M276 153 Q292 172 290 212" class="ci1b-w fall s"/>
+        <path d="M58 226 H34 Q22 226 22 238 V262" class="ci1b-ch x"/><path d="M58 226 H34 Q22 226 22 238 V262" class="ci1b-w out"/>
+        <text x="14" y="196" font-size="8" class="ci1b-k c">THE EXIT</text><text x="14" y="206" font-size="7.5" id="ci1bOut">debts get repaid</text>
+        <rect x="196" y="110" width="8" height="36" class="ci1b-stem"/><rect x="196" y="168" width="8" height="44" class="ci1b-stem"/>
+        <path d="M156 96 Q200 128 244 96 Z" class="ci1b-bowl"/><ellipse cx="200" cy="96" rx="44" ry="8" class="ci1b-rim"/><ellipse cx="200" cy="96" rx="39" ry="5.6" class="ci1b-sf" id="ci1bT"/>
+        <path d="M122 150 Q200 188 278 150 Z" class="ci1b-bowl"/><ellipse cx="200" cy="150" rx="78" ry="12" class="ci1b-rim"/><ellipse cx="200" cy="150" rx="72" ry="9" class="ci1b-sf" id="ci1bM"/>
+        <ellipse cx="200" cy="222" rx="142" ry="22" class="ci1b-rim pool"/><ellipse cx="200" cy="224" rx="134" ry="17" class="ci1b-sf" id="ci1bP"/>
+        <path d="M58 222 V236 Q200 272 342 236 V222 Q200 252 58 222 Z" class="ci1b-wall"/>
+        <text x="200" y="251" text-anchor="middle" font-size="8.5" class="ci1b-lb">CHIPMAKERS · Nvidia, AMD</text>
+        <text x="150" y="111" text-anchor="end" font-size="8.5" class="ci1b-lb">AI LABS</text><text x="150" y="120" text-anchor="end" font-size="7.5">OpenAI, Anthropic</text>
+        <text x="116" y="168" text-anchor="end" font-size="8.5" class="ci1b-lb">CLOUDS</text><text x="116" y="177" text-anchor="end" font-size="7.5">Oracle, neoclouds</text>
+        <g class="ci1b-pump"><rect x="314" y="118" width="24" height="28" rx="3"/><g transform="translate(326 132)"><g class="imp" id="ci1bImp"><path d="M0 -8 V8 M-8 0 H8 M-5.6 -5.6 L5.6 5.6 M-5.6 5.6 L5.6 -5.6"/></g></g></g>
+        <text x="344" y="124" font-size="8" class="ci1b-k">PUMP</text><text x="344" y="135" font-size="7.5">$650B of debt</text><text x="344" y="145" font-size="7.5">$300B of equity</text>
+        <text x="344" y="160" font-size="8" class="ci1b-warn" id="ci1bWarn">debt, no way out</text>
+        <text x="266" y="62" font-size="7.5" class="ci1b-pl">chipmakers invest back</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="then">2000: nobody paying yet</button><button type="button" class="k-b" data-v="now">2026: customers pay</button></div>
+      <p class="cf1-say" id="ci1bSay"></p>
+    </div>${capLS("Schematic. Deals, debt and equity: the IMF’s count via the Congressional Research Service (Nov 2026). Lucent’s vendor loans around 2000. Anthropic’s revenue: the first nine months of 2026.", "IMF via CRS, Nov 2026; Anthropic, 2026.")}`,
+  init: fr => {
+    const col = $(fr, ".ci1b"), say = $(fr, "#ci1bSay"), P = $(fr, "#ci1bP"), Mb = $(fr, "#ci1bM"), Tb = $(fr, "#ci1bT"), imp = $(fr, "#ci1bImp");
+    const T = { now: ["PROMISED IN LOOPS", "$1.4T", "14 deals since 2023", "Anthropic: $33.2B in nine months", "debts get repaid"], then: ["LUCENT’S LOANS", "$8.1B", "≈ a quarter of revenue", "the subscribers hadn’t arrived", "nothing left to repay with"] };
+    const SAY = {
+      now: "<b>2026:</b> the loop has an inlet. Chipmakers invest in the labs that buy their chips, but outside money keeps pouring in at the top: Anthropic’s revenue hit $33.2 billion in 2026’s first nine months, up from $2.5 billion a year earlier. Money that comes in can go out. That’s the exit.",
+      then: "<b>2000:</b> Lucent lent carriers about $8.1 billion to buy its gear, roughly a quarter of its revenue. The subscribers meant to repay it hadn’t arrived, so the only water in the fountain was borrowed. The pool drained and the pump ran on nothing."
+    };
+    let mode = "now", lvl = .85, a = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; ["#ci1bK", "#ci1bBig", "#ci1bSub", "#ci1bIn", "#ci1bOut"].forEach((s, i) => $(fr, s).textContent = T[v][i]); }, "now");
+    K.raf(fr, dt => {
+      const tgt = mode === "now" ? .95 : .08; lvl += (tgt - lvl) * Math.min(1, dt / (mode === "now" ? 1400 : 2600));
+      col.style.setProperty("--lv", lvl.toFixed(3));
+      P.setAttribute("cy", f1(224 + (1 - lvl) * 9)); P.setAttribute("rx", f1(110 + 24 * lvl)); P.setAttribute("ry", f1(12 + 5 * lvl));
+      Mb.setAttribute("rx", f1(40 + 32 * Math.min(1, lvl * 1.3))); Tb.setAttribute("rx", f1(18 + 21 * Math.min(1, lvl * 1.4)));
+      a += dt / 1000 * (120 + 520 * lvl); imp.setAttribute("transform", `rotate(${(a % 360).toFixed(0)})`);
+    });
+  } };
+const RB = {
+  bat: [[0, -6, 44, 5], [0, -42, 12, 16]],
+  mot: [[[-26, -7], [0, -57]], [[-26, -7], [-11, -53]], [[26, -7], [11, -53]], [[-26, -7], [-15, -41]], [[26, -7], [15, -41]], [[-26, -7], [-17, -29]], [[26, -7], [17, -29]], [[-26, -7], [-6, -26]], [[26, -7], [6, -26]], [[-26, -7], [-7, -14]], [[26, -7], [7, -14]], [[-26, -7], [-7, -3]], [[26, -7], [7, -3]], [[26, -7], [0, -31]]],
+  cam: [[[6, -29], [-3, -67]], [[40, -15], [3, -67]]],
+  cpu: [[-33, -17], [0, -49]]
+};
+A["robots-1e"] = { html: () => {
+    let rol = ""; for (let x = 16; x < 450; x += 22) rol += `<circle cx="${x}" cy="204" r="3" class="rb1e-rl"/>`;
+    let wall = ""; for (let x = 0; x < 460; x += 46) wall += `<rect x="${x + 2}" y="44" width="42" height="150" class="rb1e-pn"/>`;
+    [70, 150, 330].forEach(x => wall += `<path d="M${x} 38 V58" class="rb1e-cord"/><path d="M${x - 9} 64 Q${x} 54 ${x + 9} 64 Z" class="rb1e-lamp"/><path d="M${x - 8} 64 L${x - 46} 196 H${x + 46} L${x + 8} 64 Z" class="rb1e-cone"/>`);
+    return `<div class="k-col rb1e" data-m="build">
+      <svg viewBox="0 0 460 262" class="k-svg rb1e-svg" aria-label="An X-ray line in a factory. An electric car rides in on a conveyor. Inside the X-ray gate its skin disappears and its parts rearrange: the battery pack becomes the torso's battery, the two drive motors become about thirty joint motors, the cameras become eyes and the computer moves to the chest. A humanoid walks out. China shipped more than 97% of humanoids in the first half of 2026. Putting them to work is the slow part: Waymo ordered up to 82,000 cars in 2018 and runs about 3,000.">
+        <defs><linearGradient id="rb1eX" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa8ff" stop-opacity="0"/><stop offset=".5" stop-color="#6aa8ff" stop-opacity=".55"/><stop offset="1" stop-color="#6aa8ff" stop-opacity="0"/></linearGradient></defs>
+        ${wall}
+        <text x="14" y="18" font-size="13" class="t-strong">Strip off the skin and it’s the same parts</text>
+        <text x="14" y="33" font-size="10.5">An X-ray line: an electric car goes in, a humanoid walks out.</text>
+        <g transform="translate(14 52)" class="rb1e-leg"><rect x="0" y="-6" width="12" height="6" rx="1" class="bat"/><text x="16" y="0" font-size="8">battery</text>
+          <circle cx="62" cy="-3" r="3" class="mot"/><text x="68" y="0" font-size="8">motors</text><circle cx="110" cy="-3" r="2.6" class="cam"/><text x="116" y="0" font-size="8">cameras</text>
+          <rect x="158" y="-6" width="9" height="6" rx="1" class="cpu"/><text x="171" y="0" font-size="8">computer</text></g>
+        <g transform="translate(330 4)"><rect width="122" height="48" rx="6" class="rb1e-box"/><text x="61" y="13" text-anchor="middle" font-size="7.5" class="rb1e-k" id="rb1eK">HUMANOIDS SHIPPED, H1 2026</text>
+          <text x="61" y="33" text-anchor="middle" font-size="18" class="rb1e-big" id="rb1eBig">97%</text><text x="61" y="43" text-anchor="middle" font-size="7.5" id="rb1eSub">from Chinese makers</text></g>
+        <rect x="0" y="194" width="460" height="68" class="rb1e-fl"/>
+        <rect x="6" y="198" width="${f1(448)}" height="8" rx="4" class="rb1e-belt"/>${rol}
+        <g id="rb1eDoor" class="rb1e-door"><rect x="408" y="112" width="40" height="86" rx="2" class="fr"/><rect x="412" y="116" width="32" height="82" class="in"/><text x="428" y="106" text-anchor="middle" font-size="7.5" class="rb1e-k">USEFUL WORK</text></g>
+        <g id="rb1eItems"></g>
+        <rect x="204" y="70" width="52" height="128" class="rb1e-win"/><rect x="204" y="70" width="52" height="16" fill="url(#rb1eX)" class="rb1e-scan"/>
+        <path d="M196 200 V70 Q196 62 204 62 H256 Q264 62 264 70 V200 H256 V72 H204 V200 Z" class="rb1e-gate"/>
+        <text x="230" y="58" text-anchor="middle" font-size="8.5" class="rb1e-k x">X-RAY</text>
+        <text x="104" y="224" text-anchor="middle" font-size="8">2 drive motors at the axles</text><text x="350" y="224" text-anchor="middle" font-size="8" id="rb1eR">about 30 motors in the joints</text>
+        <text x="230" y="240" text-anchor="middle" font-size="8.5" class="rb1e-tag" id="rb1eTag">China builds most of the world’s EVs, and most of its humanoids</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="build">Build it</button><button type="button" class="k-b" data-v="work">Put it to work</button></div>
+      <p class="cf1-say" id="rb1eSay"></p>
+    </div>${capLS("Schematic; motors drawn one per joint, about half of them. Humanoid shipments: Smart Analytics Global via TechRepublic. Optimus: Tesla’s statements. Waymo: its 2018 order and today’s fleet.", "Smart Analytics Global; Tesla; Waymo.")}`; },
+  init: fr => {
+    const col = $(fr, ".rb1e"), say = $(fr, "#rb1eSay"), ig = $(fr, "#rb1eItems"), door = $(fr, "#rb1eDoor");
+    const TX = { build: ["HUMANOIDS SHIPPED, H1 2026", "97%", "from Chinese makers", "China builds most of the world’s EVs, and most of its humanoids"], work: ["WAYMO, THE CURVE TO WATCH", "3,000", "running, of 82,000 ordered", "Building is fast. Finding each one a useful job is slow."] };
+    const SAY = {
+      build: "<b>Build it:</b> strip off the skin and the parts list is an EV’s: a battery, electric motors (about 30 in the joints instead of 2 at the axles), cameras and a computer. That’s why Chinese makers shipped more than 97% of humanoids in the first half of 2026, and why Tesla could turn its Fremont Model S and X line into an Optimus line in October 2026.",
+      work: "<b>Put it to work:</b> the slow part. In January 2026 Musk admitted no Optimus was doing useful work at Tesla, and sales are planned for the end of 2027. Waymo shows the curve: it ordered up to 82,000 cars in 2018 and runs about 3,000 today."
+    };
+    let mode = "build", items = [], acc = 3600, q = [], rel = 0;
+    const mk = () => {
+      const g = S("g", { class: "rb1e-it" }, ig);
+      const car = S("g", { class: "car" }, g);
+      S("path", { d: "M-42 -8 Q-42 -16 -34 -17 L-20 -18 Q-12 -30 4 -31 Q20 -31 28 -19 L38 -16 Q42 -14 42 -8 V-3 H-42 Z", class: "body" }, car);
+      S("path", { d: "M-10 -19 Q-4 -27 4 -27 Q14 -27 20 -19 Z", class: "glass" }, car);
+      [-26, 26].forEach(x => S("circle", { cx: x, cy: -3, r: 7, class: "wh" }, car));
+      const hum = S("g", { class: "hum" }, g);
+      S("circle", { cx: 0, cy: -66, r: 7.5, class: "sk" }, hum);
+      S("path", { d: "M-11 -56 H11 L9 -27 H-9 Z", class: "sk" }, hum);
+      S("path", { d: "M-11 -53 L-17 -29 M11 -53 L17 -29 M-6 -27 L-7 -1 M6 -27 L7 -1", class: "limb" }, hum);
+      const pg = S("g", { class: "pt" }, g);
+      const bat = S("rect", { class: "bat", rx: 1.2 }, pg), cpu = S("rect", { class: "cpu", width: 7, height: 5, rx: 1 }, pg);
+      const mot = RB.mot.map(() => S("circle", { r: 2.2, class: "mot" }, pg)), cam = RB.cam.map(() => S("circle", { r: 1.8, class: "cam" }, pg));
+      return { g, car, hum, pg, bat, cpu, mot, cam, x: -54, st: "belt", bob: rnd() * 6 };
+    };
+    const pose = (it, p) => {
+      const e = E.io(p), L = (a, b) => [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e];
+      const [b0, b1] = RB.bat, bw = b0[2] + (b1[2] - b0[2]) * e, bh = b0[3] + (b1[3] - b0[3]) * e, bc = L(b0, b1);
+      it.bat.setAttribute("x", f1(bc[0] - bw / 2)); it.bat.setAttribute("y", f1(bc[1] - bh / 2)); it.bat.setAttribute("width", f1(bw)); it.bat.setAttribute("height", f1(bh));
+      const c = L(...RB.cpu); it.cpu.setAttribute("x", f1(c[0] - 3.5)); it.cpu.setAttribute("y", f1(c[1] - 2.5));
+      RB.mot.forEach((m, i) => { const q = L(m[0], m[1]); it.mot[i].setAttribute("cx", f1(q[0])); it.mot[i].setAttribute("cy", f1(q[1])); it.mot[i].style.opacity = i < 2 || p > .05 ? 1 : 0; });
+      RB.cam.forEach((m, i) => { const q = L(m[0], m[1]); it.cam[i].setAttribute("cx", f1(q[0])); it.cam[i].setAttribute("cy", f1(q[1])); });
+      it.car.style.opacity = (1 - cl(p * 2.6)).toFixed(2); it.hum.style.opacity = cl((p - .55) * 2.4).toFixed(2);
+      it.pg.classList.toggle("xr", p > 0 && p < 1);
+    };
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; ["#rb1eK", "#rb1eBig", "#rb1eSub", "#rb1eTag"].forEach((s, i) => $(fr, s).textContent = TX[v][i]); q.forEach(it => it.g.remove()); q = []; }, "build");
+    K.raf(fr, dt => {
+      acc += dt; if (acc > 4600) { acc = 0; const it = mk(); pose(it, 0); items.push(it); }
+      const v = dt / 1000 * 34;
+      items = items.filter(it => {
+        if (it.st === "belt") {
+          const slot = mode === "work" ? 380 - q.length * 17 : 999;
+          it.x += v; if (it.x >= slot && mode === "work" && it.x > 266) { it.x = slot; it.st = "q"; q.push(it); if (q.length > 7) { const o = q.splice(1, 1)[0]; o.st = "gone"; o.t = 0; } }
+          const p = cl((it.x - 200) / 60); pose(it, p);
+          const y = it.x > 264 ? -Math.abs(Math.sin((it.x + it.bob) / 7)) * 1.5 : 0;
+          it.g.setAttribute("transform", `translate(${f1(it.x)} ${f1(200 + y)}) scale(1.22)`);
+          if (it.x > 480) { it.g.remove(); return false; }
+        } else if (it.st === "gone" || it.st === "in") {
+          it.t += dt / 700; it.g.style.opacity = (1 - it.t).toFixed(2); if (it.st === "in") { it.x += v; it.g.setAttribute("transform", `translate(${f1(it.x)} 200) scale(1.22)`); }
+          if (it.t >= 1) { it.g.remove(); return false; }
+        }
+        return true;
+      });
+      if (mode === "work") {
+        rel += dt; if (rel > 5200 && q.length) { rel = 0; const it = q.shift(); it.st = "in"; it.t = 0; ping(door, "go"); }
+        q.forEach((it, i) => { const sx = 380 - i * 17; it.x += (sx - it.x) * Math.min(1, dt / 300); it.g.setAttribute("transform", `translate(${f1(it.x)} 200) scale(1.22)`); });
+      }
+    });
+  } };
+A["droids-1a"] = { html: () => {
+    let rol = ""; for (let x = 246; x <= 434; x += 17) rol += `<circle cx="${x}" cy="210" r="2.6" class="dr1a-rl"/>`;
+    const ST = [[258, "spec"], [296, "code"], [334, "test"], [372, "review"], [410, "ship"]];
+    const MD = [[282, "Claude"], [316, "GPT"], [352, "Gemini"], [388, "open"]];
+    let code = ""; for (let i = 0; i < 18; i++) code += `<rect x="${182 + (i % 3) * 3}" y="${124 + i * 6}" width="${f1(10 + (i * 37 % 22))}" height="2.2" rx="1"/>`;
+    return `<div class="k-col dr1a" data-m="eng">
+      <svg viewBox="0 0 460 262" class="k-svg dr1a-svg" aria-label="A building cut open to show two rooms. Left, Cognition, valued at $48 billion: one agent, Devin, takes each ticket and does every step itself, planning, coding, testing, then opening a pull request. Right, Factory, valued at $5 billion: a production line where tickets ride a conveyor past stations for spec, code, test, review and ship, and a router picks a model for each step: Claude, GPT, Gemini or an open model.">
+        <text x="14" y="18" font-size="13" class="t-strong">One sells the engineer. One sells the factory.</text>
+        <text x="14" y="33" font-size="10.5">Same buyers and almost the same prices, but different businesses underneath.</text>
+        <g class="dr1a-sign l"><rect x="58" y="42" width="124" height="18" rx="3"/><text x="120" y="55" text-anchor="middle" font-size="10">COGNITION · $48B</text></g>
+        <g class="dr1a-sign r"><rect x="280" y="42" width="112" height="18" rx="3"/><text x="336" y="55" text-anchor="middle" font-size="10">FACTORY · $5B</text></g>
+        <rect x="10" y="62" width="440" height="176" rx="3" class="dr1a-shell"/><rect x="223" y="62" width="6" height="176" class="dr1a-wall"/>
+        <g class="dr1a-room l" id="dr1aL">
+          <rect x="16" y="66" width="205" height="166" class="dr1a-in"/>
+          <rect x="34" y="66" width="10" height="48" class="dr1a-tube"/><rect x="28" y="114" width="22" height="5" rx="1" class="dr1a-tray"/>
+          <clipPath id="dr1aSc"><rect x="172" y="118" width="42" height="58"/></clipPath><rect x="170" y="116" width="46" height="62" rx="2" class="dr1a-scr"/><g clip-path="url(#dr1aSc)"><g class="dr1a-code" id="dr1aCode">${code}${code.replace(/y="(\d+)"/g, (m, y) => `y="${+y + 108}"`)}</g></g>
+          <circle cx="114" cy="86" r="14" class="dr1a-ring"/><circle cx="114" cy="86" r="14" class="dr1a-arc" id="dr1aArc" transform="rotate(-90 114 86)"/>
+          <text x="114" y="89" text-anchor="middle" font-size="8" class="dr1a-step" id="dr1aStep">plan</text>
+          <g class="dr1a-bot" id="dr1aBot"><rect x="94" y="106" width="40" height="28" rx="6" class="hd"/><circle cx="106" cy="120" r="3.4" class="ey"/><circle cx="122" cy="120" r="3.4" class="ey"/><rect x="99" y="136" width="30" height="40" rx="5" class="bd"/><path d="M99 146 L80 168 M129 146 L148 168" class="arm"/></g>
+          <text x="114" y="104" text-anchor="middle" font-size="0" class="dr1a-name">Devin</text>
+          <rect x="62" y="172" width="104" height="8" rx="2" class="dr1a-desk"/><rect x="66" y="180" width="96" height="44" class="dr1a-deskf"/><text x="114" y="206" text-anchor="middle" font-size="9.5" class="dr1a-dv">DEVIN</text>
+          <rect x="186" y="200" width="30" height="24" rx="2" class="dr1a-out"/><text x="201" y="216" text-anchor="middle" font-size="7.5">PRs</text>
+          <text x="22" y="228" font-size="7.5" class="dr1a-tag">one agent does every step</text>
+          <g id="dr1aCards"></g>
+        </g>
+        <g class="dr1a-room r" id="dr1aR">
+          <rect x="231" y="66" width="213" height="166" class="dr1a-in"/>
+          ${MD.map(([x, n]) => `<g class="dr1a-md" data-n="${n}"><rect x="${x - 15}" y="72" width="30" height="13" rx="3"/><text x="${x}" y="81.5" text-anchor="middle" font-size="7.5">${n}</text></g>`).join("")}
+          <path d="${MD.map(([x]) => `M${x} 85 L336 98`).join(" ")}" class="dr1a-wire"/>
+          <path d="M336 98 l9 5 v10 l-9 5 l-9 -5 v-10 Z" class="dr1a-router"/><text x="336" y="132" text-anchor="middle" font-size="7.5" class="dr1a-k">ROUTER</text>
+          <path d="M240 150 H436" class="dr1a-rail"/>
+          ${ST.map(([x, n]) => `<g class="dr1a-st" data-x="${x}"><path d="M${x} 150 V${178}" class="arm"/><rect x="${x - 6}" y="178" width="12" height="7" rx="1.5" class="hd"/><text x="${x}" y="226" text-anchor="middle" font-size="7.5">${n}</text></g>`).join("")}
+          <path d="M336 118 V150" class="dr1a-wire" id="dr1aDrop"/>
+          <rect x="240" y="204" width="198" height="8" rx="4" class="dr1a-belt"/>${rol}
+          <g id="dr1aTk"></g>
+          <text x="438" y="142" text-anchor="end" font-size="7.5" class="dr1a-tag">the customer owns the line</text>
+        </g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="eng">Cognition: the engineer</button><button type="button" class="k-b" data-v="fac">Factory: the line</button></div>
+      <p class="cf1-say" id="dr1aSay"></p>
+    </div>${capLS("Simplified from each company’s product pages. Devin can also be started from Slack and Linear; the difference is what each company sells, the agent or the line around it. Rounds: Cognition (Sept 8, 2026) and Factory (Sept 15, 2026).", "Company pages and funding announcements, Sept 2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".dr1a"), say = $(fr, "#dr1aSay"), arc = $(fr, "#dr1aArc"), step = $(fr, "#dr1aStep"), cards = $(fr, "#dr1aCards"), tk = $(fr, "#dr1aTk"), code = $(fr, "#dr1aCode"), bot = $(fr, "#dr1aBot");
+    const md = $$(fr, ".dr1a-md"), st = $$(fr, ".dr1a-st"), C = 2 * Math.PI * 14, STEPS = ["plan", "code", "test", "PR"];
+    arc.style.strokeDasharray = `0 ${C.toFixed(1)}`;
+    const SAY = {
+      eng: "<b>Cognition sells an engineer.</b> Devin takes a ticket and does every step itself, partly on Cognition’s own models, then opens a pull request. Investors priced that at $48 billion on September 8, 2026, and Cognition passed $1 billion of run-rate revenue weeks later.",
+      fac: "<b>Factory sells the factory.</b> Its droids staff each station of a line the customer owns, and a router picks the model for each step: Claude, GPT, Gemini or open models, in the cloud, on-premises or air-gapped. Investors priced that at $5 billion on September 15, more than triple its April price."
+    };
+    let t = 0, phase = "in", card = null, sc = 0, tix = [], acc = 900, scroll = 0;
+    K.tabs(fr, ".k-b", v => { col.dataset.m = v; say.innerHTML = SAY[v]; }, "eng");
+    K.raf(fr, dt => {
+      t += dt;
+      if (phase === "in") { if (!card) card = S("rect", { width: 12, height: 8, rx: 1.5, class: "dr1a-card", x: 33, y: 60 }, cards); const k = Math.min(1, t / 900), x = k < .5 ? 33 : 33 + (88 - 33) * E.io((k - .5) * 2), y = k < .5 ? 60 + 52 * E.in(k * 2) : 112 + (162 - 112) * E.io((k - .5) * 2); card.setAttribute("x", f1(x)); card.setAttribute("y", f1(y)); if (k >= 1) { phase = "work"; t = 0; sc = 0; } }
+      else if (phase === "work") { const k = t / 900; sc = Math.min(3, Math.floor(k)); step.textContent = STEPS[sc]; arc.style.strokeDasharray = `${(C * Math.min(1, k / 4)).toFixed(1)} ${C.toFixed(1)}`; scroll += dt / 30; code.setAttribute("transform", `translate(0 ${-(scroll % 108).toFixed(1)})`); bot.classList.toggle("on", true); if (k >= 4) { phase = "out"; t = 0; card.setAttribute("class", "dr1a-card pr"); } }
+      else if (phase === "out") { const k = Math.min(1, t / 700); card.setAttribute("x", f1(88 + (195 - 88) * E.io(k))); card.setAttribute("y", f1(162 + (206 - 162) * E.io(k))); if (k >= 1) { card.remove(); card = null; phase = "in"; t = 0; arc.style.strokeDasharray = `0 ${C.toFixed(1)}`; step.textContent = "plan"; bot.classList.remove("on"); } }
+      acc += dt; if (acc > 1100) { acc = 0; const g = S("g", { class: "dr1a-tix" }, tk); S("rect", { x: -6, y: -9, width: 12, height: 8, rx: 1.5 }, g); tix.push({ g, x: 236, seen: {} }); }
+      tix = tix.filter(o => {
+        o.x += dt / 1000 * 26; o.g.setAttribute("transform", `translate(${f1(o.x)} 204)`);
+        st.forEach((s, i) => { const sx = +s.dataset.x; if (!o.seen[i] && Math.abs(o.x - sx) < 1.5) { o.seen[i] = 1; ping(s, "hit"); ping(md[Math.floor(rnd() * md.length)], "on"); ping($(fr, "#dr1aDrop"), "on"); o.g.setAttribute("data-s", i + 1); } });
+        if (o.x > 446) { o.g.remove(); return false; } return true;
+      });
+    });
+  } };
+A["ooms-1b"] = { html: () => {
+    const X0 = 118, W = 92, G = 246, H = 14, DX = 26, DY = -13;
+    let fl = "", ax = "", sky = "", city = "";
+    for (let f = 0; f < 12; f++) {
+      const y = G - (f + 1) * H; let w = "";
+      for (let k = 0; k < 8; k++) w += `<rect x="${X0 + 5 + k * 10.6}" y="${y + 4}" width="6.4" height="6" rx=".8" class="win" data-k="${k}"/>`;
+      fl += `<g class="oo1b-f" data-f="${f}"><rect x="${X0}" y="${y}" width="${W}" height="${H}" class="fr"/><path d="M${X0 + W} ${y} l${DX} ${DY} v${H} l${-DX} ${-DY} Z" class="sd"/>${w}</g>`;
+      ax += `<text x="${X0 - 8}" y="${y + H - 3}" text-anchor="end" font-size="7.5" class="oo1b-ax">${f + 1}</text>`;
+    }
+    ax += `<text x="${X0 - 8}" y="${G - 2}" text-anchor="end" font-size="7.5" class="oo1b-ax">0</text>`;
+    const r = K.rng(9); for (let i = 0; i < 40; i++) sky += `<circle cx="${f1(r() * 460)}" cy="${f1(40 + r() * 150)}" r="${f1(.4 + r() * .8)}" class="oo1b-star"/>`;
+    let x = 0; while (x < 460) { const w = 14 + r() * 26, h = 10 + r() * 34; if (x + w < X0 - 30 || x > X0 + W + DX + 10) city += `<rect x="${f1(x)}" y="${f1(G - h)}" width="${f1(w)}" height="${f1(h)}" class="oo1b-cty"/>`; x += w + 2; }
+    const band = (a, b, cls, l1, l2, l3) => { const y1 = G - b * H, y2 = G - a * H; return `<g class="oo1b-band ${cls}"><path d="M246 ${y1} h6 V${y2} h-6" class="br"/><text x="258" y="${f1((y1 + y2) / 2 - 5)}" font-size="9.5" class="t-strong">${l1}</text><text x="258" y="${f1((y1 + y2) / 2 + 6)}" font-size="8">${l2}</text><text x="258" y="${f1((y1 + y2) / 2 + 16)}" font-size="8" class="oo1b-sub">${l3}</text></g>`; };
+    return `<div class="k-col oo1b" data-m="y23">
+      <svg viewBox="0 0 460 262" class="k-svg oo1b-svg" aria-label="A tower where every floor is ten times more effective compute than the one below, counted in orders of magnitude, or OOMs, above GPT-2. GPT-2 in 2019, a preschooler, sits at the ground floor. GPT-4 in 2023, a smart high schooler, sits 4.5 to 6 floors up. Aschenbrenner expects another jump that size by 2027, drawn as floors still under construction, and treats AGI there as the starting line.">
+        <defs><linearGradient id="oo1bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101d"/><stop offset="1" stop-color="#0c2035"/></linearGradient>
+          <radialGradient id="oo1bOrb" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#8de8df"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <rect x="0" y="38" width="460" height="${G - 38}" fill="url(#oo1bSky)"/>${sky}${city}
+        <path d="M0 ${G} H460" class="oo1b-gr"/>
+        <text x="14" y="18" font-size="13" class="t-strong">The computer is now the building. Every floor is ×10.</text>
+        <text x="14" y="33" font-size="10.5">Effective compute, counted in orders of magnitude (OOMs) above GPT-2.</text>
+        <text x="${X0 - 8}" y="62" text-anchor="end" font-size="7.5" class="oo1b-axk">OOMs</text>${ax}
+        ${fl}
+        <path d="M${X0} ${G - 12 * H} l${DX} ${DY} h${W} l${-DX} ${-DY} Z" class="oo1b-roof"/>
+        <g class="oo1b-crane"><path d="M${X0 + 70} ${G - 12 * H} V${G - 12 * H - 40} M${X0 + 20} ${G - 12 * H - 36} H${X0 + 130} M${X0 + 70} ${G - 12 * H - 40} L${X0 + 20} ${G - 12 * H - 36} M${X0 + 70} ${G - 12 * H - 40} L${X0 + 130} ${G - 12 * H - 36} M${X0 + 112} ${G - 12 * H - 36} V${G - 12 * H - 18}"/><rect x="${X0 + 107}" y="${G - 12 * H - 18}" width="10" height="6" class="blk"/></g>
+        <line x1="${X0 + W / 2}" y1="${G}" x2="${X0 + W / 2}" y2="${G - 12 * H}" class="oo1b-shaft"/>
+        <circle r="13" fill="url(#oo1bOrb)" cx="${X0 + W / 2}" cy="${G - 7}" id="oo1bOrb"/>
+        <path d="M${X0 + W + DX + 2} ${G} H240" class="oo1b-lead" id="oo1bLead"/>
+        ${band(0, .35, "b0", "2019 · GPT-2", "a preschooler", "")}
+        ${band(4.5, 6, "b1", "2023 · GPT-4", "a smart high schooler", "4.5–6 OOMs up")}
+        ${band(9, 12, "b2", "2027 · another jump that size?", "AGI as the starting line", "his projection")}
+        <g transform="translate(348 4)"><rect width="104" height="46" rx="6" class="oo1b-box"/><text x="52" y="13" text-anchor="middle" font-size="8" class="oo1b-axk">VS GPT-2</text>
+          <text x="52" y="34" text-anchor="middle" font-size="17" class="oo1b-big" id="oo1bBig">×1</text><text x="52" y="43" text-anchor="middle" font-size="7.5" id="oo1bSub">effective compute</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="y19">2019 · GPT-2</button><button type="button" class="k-b" data-v="y23">2023 · GPT-4</button><button type="button" class="k-b" data-v="y27">2027 · ?</button></div>
+      <p class="cf1-say" id="oo1bSay"></p>
+    </div>${capLS("Aschenbrenner’s count of effective compute: physical compute plus better algorithms, in orders of magnitude. Bands are his ranges; 2027 is his projection.", "Aschenbrenner, Situational Awareness, ch. I (2024).")}`; },
+  init: fr => {
+    const col = $(fr, ".oo1b"), say = $(fr, "#oo1bSay"), orb = $(fr, "#oo1bOrb"), lead = $(fr, "#oo1bLead"), big = $(fr, "#oo1bBig"), sub = $(fr, "#oo1bSub");
+    const fls = $$(fr, ".oo1b-f"), G = 246, H = 14, X0 = 118, W = 92;
+    const LV = { y19: 0, y23: 5.25, y27: 10.5 }, BIG = { y19: ["×1", "effective compute"], y23: ["×10⁴·⁵–10⁶", "30,000 to 1,000,000×"], y27: ["×10⁹–10¹²", "if the jump repeats"] };
+    const SAY = {
+      y19: "<b>2019, GPT-2:</b> the ground floor. Aschenbrenner compares it to a preschooler: it could string sentences together and not much more. His method is to count orders of magnitude of effective compute, the raw compute plus the algorithmic gains that make each unit go further.",
+      y23: "<b>2023, GPT-4:</b> 4.5 to 6 floors up, which means about 30,000 to a million times GPT-2’s effective compute. He compares it to a smart high schooler. Each floor is ten times the one below, so the building grows faster than it looks.",
+      y27: "<b>2027:</b> he expects another jump the same size, drawn here as floors still under construction, and calls AGI by 2027 strikingly plausible. He treats that as the starting line, not the finish line: what comes after is AI that does AI research."
+    };
+    let lv = 5.25, tgt = 5.25, mode = "y23";
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; tgt = LV[v]; big.textContent = BIG[v][0]; sub.textContent = BIG[v][1]; }, "y23");
+    K.raf(fr, (dt, now) => {
+      lv += (tgt - lv) * Math.min(1, dt / 500);
+      const y = G - lv * H - 7; orb.setAttribute("cy", f1(y)); lead.setAttribute("d", `M${X0 + W + 28} ${f1(y)} H244`);
+      fls.forEach((g, f) => { const lit = Math.max(0, Math.min(1, lv - f)), proj = mode === "y27" && f >= 6; g.classList.toggle("proj", proj); g.querySelectorAll(".win").forEach((w, k) => { const on = (k + .5) / 8 <= lit; w.classList.toggle("on", on); w.classList.toggle("tw", on && Math.sin(now / 300 + f * 3 + k * 7) > .93); }); });
+    });
+  } };
+const ISO = (cx, cy, s) => { const a = s * .866, b = s * .5; return { top: `M${f1(cx)} ${f1(cy - s - b * 2)} l${f1(a)} ${f1(b)} l${f1(-a)} ${f1(b)} l${f1(-a)} ${f1(-b)} Z`, l: `M${f1(cx - a)} ${f1(cy - s - b)} l${f1(a)} ${f1(b)} v${f1(s)} l${f1(-a)} ${f1(-b)} Z`, r: `M${f1(cx)} ${f1(cy - s)} l${f1(a)} ${f1(-b)} v${f1(s)} l${f1(-a)} ${f1(b)} Z` }; };
+A["fleet-1b"] = { html: () => {
+    let gr = ""; for (let k = -12; k <= 24; k++) { gr += `<path d="M${f1(230 + k * 22)} 262 L${f1(230 + k * 22 - 200 * .866 * 1.6)} ${f1(262 - 200 * .5 * 1.6)}" class="fl1b-g"/><path d="M${f1(230 + k * 22)} 262 L${f1(230 + k * 22 + 200 * .866 * 1.6)} ${f1(262 - 200 * .5 * 1.6)}" class="fl1b-g"/>`; }
+    const us = ISO(384, 214, 70);
+    return `<div class="k-col fl1b" data-m="ladder">
+      <svg viewBox="0 0 460 262" class="k-svg fl1b-svg" aria-label="Aschenbrenner's ladder drawn as cubes whose volume is power: a 1 gigawatt cluster around 2026, 10 gigawatts around 2028 and 100 gigawatts around 2030, next to a wire cube for all US electricity, about 480 gigawatts on average. In the fleet view the same gigawatts break into many smaller sites linked by fiber, the shape that's actually being built.">
+        <defs><radialGradient id="fl1bGl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".35"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <clipPath id="fl1bGc"><rect x="0" y="120" width="460" height="142"/></clipPath><g clip-path="url(#fl1bGc)">${gr}</g>
+        <text x="14" y="18" font-size="13" class="t-strong">The ladder drew one giant cluster. The money is buying a fleet.</text>
+        <text x="14" y="33" font-size="10.5">Ten times bigger every two years. Cube volume is power.</text>
+        <g class="fl1b-us"><path d="${us.top}"/><path d="${us.l}"/><path d="${us.r}"/></g>
+        <text x="384" y="236" text-anchor="middle" font-size="8.5" class="t-strong">all US electricity</text><text x="384" y="246" text-anchor="middle" font-size="7.5">about 480 GW on average</text>
+        <g id="fl1bFib"></g><g id="fl1bC"></g>
+        <g id="fl1bLab">
+          <text x="58" y="238" text-anchor="middle" font-size="8.5" class="t-strong">2026</text><text x="58" y="248" text-anchor="middle" font-size="7.5">1 GW</text>
+          <text x="132" y="238" text-anchor="middle" font-size="8.5" class="t-strong">2028</text><text x="132" y="248" text-anchor="middle" font-size="7.5">10 GW</text>
+          <text x="246" y="238" text-anchor="middle" font-size="8.5" class="t-strong">2030</text><text x="246" y="248" text-anchor="middle" font-size="7.5">100 GW, over a fifth of US power</text></g>
+        <g transform="translate(14 46)"><rect width="168" height="40" rx="6" class="fl1b-box"/><text x="10" y="15" font-size="8" class="fl1b-k" id="fl1bK">THE LADDER</text><text x="10" y="30" font-size="9.5" id="fl1bT">one cluster per rung, ×10 per rung</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="ladder">The ladder: one cluster</button><button type="button" class="k-b" data-v="fleet">What’s being built: a fleet</button></div>
+      <p class="cf1-say" id="fl1bSay"></p>
+    </div>${capLS("Ladder: Aschenbrenner, Situational Awareness, ch. IIIa (June 2024). US average power from about 4,200 TWh a year (EIA). Fleet: Stargate’s seven US sites; spending from Q3 2026 guidance. Sites illustrative.", "Aschenbrenner, 2024; EIA; company guidance.")}`; },
+  init: fr => {
+    const col = $(fr, ".fl1b"), say = $(fr, "#fl1bSay"), cg = $(fr, "#fl1bC"), fib = $(fr, "#fl1bFib"), kk = $(fr, "#fl1bK"), tt = $(fr, "#fl1bT");
+    const SAY = {
+      ladder: "<b>The ladder:</b> one cluster per rung, ten times bigger every two years: about 1 GW around 2026, 10 GW around 2028 and 100 GW around 2030, more than a fifth of US electricity. The spending is on pace: Amazon, Alphabet, Microsoft and Meta guided to about $730 billion of 2026 capex.",
+      fleet: "<b>A fleet:</b> the same gigawatts are going up as many sites, wherever the power is. Stargate is seven US sites aiming for 9+ GW by 2029, and OpenAI moved Abilene’s planned expansion to other sites instead of making one campus bigger. Fiber ties them together."
+    };
+    const r = K.rng(4), cubes = [];
+    const add = (bx, by, s, grp, cls) => { const g = S("g", { class: "fl1b-c " + cls }, cg); const p = ISO(0, 0, 1); ["top", "l", "r"].forEach(k => S("path", { d: p[k], class: k }, g)); cubes.push({ g, grp, x: bx, y: by, s, x0: bx, y0: by, s0: s }); return cubes[cubes.length - 1]; };
+    const base = [[58, 222, 9, 0], [132, 220, 19.4, 1], [246, 218, 41.8, 2]];
+    const parts = [];
+    base.forEach(([x, y, s, k]) => { if (k === 0) add(x, y, s, 0, "one"); });
+    for (let i = 0; i < 10; i++) parts.push(add(132, 220, 19.4, 1, "bit"));
+    for (let i = 0; i < 14; i++) parts.push(add(246, 218, 41.8, 2, "bit"));
+    const slots = []; for (let rr = 0; rr < 4; rr++) for (let cc = 0; cc < 6; cc++) slots.push([30 + cc * 50 + (rr % 2) * 24 + (r() - .5) * 10, 150 + rr * 27 + (r() - .5) * 6]);
+    slots.sort(() => r() - .5);
+    const scat = parts.map((c, i) => [slots[i][0], slots[i][1], c.grp === 1 ? 8 : 12]);
+    let mode = "ladder", k = 0, links = [];
+    const place = c => { const sc = c.s; c.g.setAttribute("transform", `translate(${f1(c.x)} ${f1(c.y)}) scale(${f1(sc)})`); };
+    const buildLinks = () => { fib.innerHTML = ""; links = []; const pts = parts.map((c, i) => scat[i]); for (let i = 0; i < pts.length; i++) { let j = -1, best = 1e9; pts.forEach((q, m) => { if (m === i) return; const d = Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]); if (d < best && d > 1) { best = d; j = m; } }); if (j < 0) continue; const [x1, y1] = pts[i], [x2, y2] = pts[j]; const e = S("path", { d: `M${f1(x1)} ${f1(y1 - 4)} Q${f1((x1 + x2) / 2)} ${f1(Math.min(y1, y2) - 30)} ${f1(x2)} ${f1(y2 - 4)}`, class: "fl1b-f" }, fib); links.push(e); } };
+    buildLinks();
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; kk.textContent = v === "ladder" ? "THE LADDER" : "THE FLEET"; tt.textContent = v === "ladder" ? "one cluster per rung, ×10 per rung" : "the same gigawatts, many sites"; }, "ladder");
+    K.raf(fr, dt => {
+      k += ((mode === "fleet" ? 1 : 0) - k) * Math.min(1, dt / 700);
+      parts.forEach((c, i) => { const [sx, sy, ss] = scat[i], e = E.io(k), j = (i % 10) / 10 * .25; c.x = c.x0 + (sx - c.x0) * e; c.y = c.y0 + (sy - c.y0) * e; c.s = c.s0 + (ss - c.s0) * e; c.g.style.opacity = (k < .02 ? (i === 0 || i === 10 ? 1 : 0) : 1).toFixed(2); });
+      cubes.slice().sort((a, b) => a.y - b.y).forEach(c => { cg.appendChild(c.g); place(c); });
+      fib.style.opacity = Math.max(0, k * 1.2 - .2).toFixed(2);
+    });
+  } };
+const BLD = [["Feb ’25", .25], ["May ’25", 1.0], ["Aug ’25", 2.1], ["Nov ’25", 4.1], ["Feb ’26", 5.5], ["May ’26", 13.7], ["Aug ’26", 20.2]];
+A["builders-1b"] = { html: () => {
+    const G = 240, PX = 8, X0 = 150, W = 86, DX = 22, DY = -11, r = K.rng(12);
+    let city = "", x = 0; while (x < 460) { const w = 16 + r() * 28, h = 14 + r() * 46; if (x + w < X0 - 8 || x > X0 + W + DX + 70) city += `<rect x="${f1(x)}" y="${f1(G - h)}" width="${f1(w)}" height="${f1(h)}" class="bd1b-cty"/>`; x += w + 3; }
+    let stars = ""; for (let i = 0; i < 34; i++) stars += `<circle cx="${f1(r() * 460)}" cy="${f1(44 + r() * 120)}" r="${f1(.4 + r() * .7)}" class="oo1b-star"/>`;
+    let ax = ""; [0, 5, 10, 15, 20].forEach(v => ax += `<path d="M${X0 - 6} ${G - v * PX} h-4" class="bd1b-tk"/><text x="${X0 - 12}" y="${G - v * PX + 3}" text-anchor="end" font-size="7.5" class="bd1b-ax">$${v}B</text>`);
+    return `<div class="k-col bd1b" data-m="build">
+      <svg viewBox="0 0 460 262" class="k-svg bd1b-svg" aria-label="A tower built filing by filing: Aschenbrenner's fund's disclosed US positions, from $0.25 billion in its first filing to $20.2 billion in August 2026, led by memory makers SanDisk and Micron with builders like Bloom Energy, CoreWeave and IREN. In the bust view, margin calls in the July 2026 sell-off force a sale of most of the portfolio to Citadel, and the next filing shows $1.6 billion, mostly options.">
+        <defs><linearGradient id="bd1bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101d"/><stop offset="1" stop-color="#0c2035"/></linearGradient></defs>
+        <rect x="0" y="38" width="460" height="${G - 38}" fill="url(#bd1bSky)"/>${stars}${city}
+        <rect x="0" y="${G}" width="460" height="${262 - G}" class="bd1b-gnd"/>
+        <text x="14" y="18" font-size="13" class="t-strong">The thesis held up. The leverage didn’t.</text>
+        <text x="14" y="33" font-size="10.5">Aschenbrenner’s fund, built filing by filing: the US positions in each 13F.</text>
+        ${ax}
+        <g id="bd1bT"></g>
+        <g class="bd1b-crane"><path d="M432 ${G} V56 M170 62 H448 M432 56 L170 62 M432 56 L448 62" class="mast"/><rect x="438" y="62" width="10" height="10" class="cw"/><path d="M0 0" id="bd1bCab" class="cab"/><rect id="bd1bHook" width="16" height="6" class="hk"/></g>
+        <g id="bd1bLab"></g>
+        <g id="bd1bBolt" class="bd1b-bolt"><path d="M340 44 L322 82 L336 82 L316 124 L348 74 L334 74 L350 44 Z"/></g>
+        <text x="398" y="112" text-anchor="middle" font-size="8.5" class="bd1b-warn" id="bd1bWarn">July 2026: margin calls</text>
+        <g transform="translate(348 4)"><rect width="104" height="46" rx="6" class="bd1b-box"/><text x="52" y="13" text-anchor="middle" font-size="8" class="bd1b-k" id="bd1bK">AT THE PEAK</text>
+          <text x="52" y="34" text-anchor="middle" font-size="18" class="bd1b-big" id="bd1bBig">81×</text><text x="52" y="43" text-anchor="middle" font-size="7.5" id="bd1bSub">the first filing</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="build">The build</button><button type="button" class="k-b" data-v="bust">The bust</button></div>
+      <p class="cf1-say" id="bd1bSay"></p>
+    </div>${capLS("US positions disclosed in each 13F filing, by filing date. Not total assets; shorts and non-US holdings aren’t shown.", "Situational Awareness LP 13F filings, 2025–2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".bd1b"), say = $(fr, "#bd1bSay"), tg = $(fr, "#bd1bT"), lab = $(fr, "#bd1bLab"), hook = $(fr, "#bd1bHook"), cab = $(fr, "#bd1bCab"), bolt = $(fr, "#bd1bBolt");
+    const G = 240, PX = 8, X0 = 150, W = 86, DX = 22, DY = -11;
+    const SAY = {
+      build: "<b>The build:</b> if AI keeps scaling, someone has to build it. The fund’s disclosed US positions went from $255 million in its first filing to about $20 billion in August 2026, led by memory makers SanDisk and Micron, with builders like Bloom Energy, CoreWeave and IREN. By August its big semiconductor hedges were gone.",
+      bust: "<b>The bust:</b> then leverage caught up with it. After margin calls in the July 2026 AI sell-off, the fund sold most of its stock portfolio to Citadel on July 30. Its next filing showed $1.6 billion, mostly options. The builders kept building; the fund had to sell."
+    };
+    const K2 = { build: ["AT THE PEAK", "81×", "the first filing"], bust: ["AUG ’26 TO NOV ’26", "−92%", "$20.2B to $1.6B"] };
+    const floors = []; let prev = 0;
+    BLD.forEach(([d, v], i) => {
+      const h = (v - prev) * PX, y = G - v * PX, g = S("g", { class: "bd1b-fl" + (i >= 5 ? " big" : "") }, tg);
+      S("rect", { x: X0, y: f1(y), width: W, height: f1(h), class: "fr" }, g); S("path", { d: `M${X0 + W} ${f1(y)} l${DX} ${DY} v${f1(h)} l${-DX} ${-DY} Z`, class: "sd" }, g);
+      for (let yy = y + 3; yy < y + h - 3; yy += 5) for (let k = 0; k < 7; k++) S("rect", { x: X0 + 5 + k * 11.5, y: f1(yy), width: 6, height: 2.6, class: "win", style: `--o:${(.25 + ((k * 13 + yy) % 7) / 10).toFixed(2)}` }, g);
+      if (i >= 5) S("rect", { x: X0 + 6, y: f1(y + h / 2 - 6), width: W - 12, height: 12, rx: 2, class: "bd1b-pl" }, g);
+      if (i === 5) { const t = S("text", { x: X0 + W / 2, y: f1(y + h / 2 + 3), "text-anchor": "middle", "font-size": 8, class: "bd1b-sg" }, g); t.textContent = "SanDisk · Micron"; }
+      if (i === 6) { const t = S("text", { x: X0 + W / 2, y: f1(y + h / 2 + 3), "text-anchor": "middle", "font-size": 8, class: "bd1b-sg" }, g); t.textContent = "Bloom · CoreWeave · IREN"; }
+      floors.push({ g, y, h, v, d }); prev = v;
+    });
+    const roof = S("path", { d: "", class: "bd1b-roof" }, tg);
+    const stub = S("g", { class: "bd1b-stub" }, tg); S("rect", { x: X0, y: G - 1.6 * PX, width: W, height: 1.6 * PX, class: "fr" }, stub); S("path", { d: `M${X0 + W} ${G - 1.6 * PX} l${DX} ${DY} v${1.6 * PX} l${-DX} ${-DY} Z`, class: "sd" }, stub);
+    let ly = 999; const labs = floors.map(f => { const y = Math.min(f.y + 4, ly - 11); ly = y; const g = S("g", { class: "bd1b-lb" }, lab); S("path", { d: `M${X0 + W + DX + 2} ${f1(f.y)} L${X0 + W + DX + 12} ${f1(y - 3)} H262`, class: "ld" }, g); const t = S("text", { x: 264, y: f1(y), "font-size": 7.5 }, g); t.innerHTML = `${f.d} <tspan class="v">$${f.v < 1 ? f.v : f.v.toFixed(1)}B</tspan>`; return g; });
+    const nl = S("g", { class: "bd1b-lb nov" }, lab); { const y = G - 1.6 * PX; S("path", { d: `M${X0 + W + DX + 2} ${y} L${X0 + W + DX + 12} ${y + 6} H262`, class: "ld" }, nl); const t = S("text", { x: 264, y: y + 9, "font-size": 7.5 }, nl); t.innerHTML = `Nov ’26 <tspan class="v">$1.6B, mostly options</tspan>`; }
+    let mode = "build", n = 0, t = 0, fall = 0;
+    const show = () => { floors.forEach((f, i) => { const on = i < n; f.g.style.opacity = on ? 1 : 0; labs[i].style.opacity = on ? 1 : 0; }); const top = n ? floors[n - 1].y : G; roof.setAttribute("d", n ? `M${X0} ${f1(top)} l${DX} ${DY} h${W} l${-DX} ${-DY} Z` : ""); };
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; ["#bd1bK", "#bd1bBig", "#bd1bSub"].forEach((s, i) => $(fr, s).textContent = K2[v][i]); t = 0; fall = 0; if (v === "build") { n = 0; floors.forEach(f => { f.g.removeAttribute("transform"); }); } else { n = 7; ping(bolt, "go"); } show(); }, "build");
+    K.onEnter(fr, () => { if (mode === "build") { n = 0; t = 0; show(); } });
+    K.raf(fr, dt => {
+      t += dt;
+      if (mode === "build") {
+        if (n < 7) {
+          const f = floors[n], k = Math.min(1, t / 900), hx = X0 + W / 2 - 8, hy0 = G - 8, hy = f.y - 12 - 8;
+          const x = 380 + (hx - 380) * E.io(Math.min(1, k * 1.6)), y = k < .4 ? hy0 + (hy - 40 - hy0) * E.out(k / .4) : hy - 40 + 40 * E.io((k - .4) / .6);
+          hook.setAttribute("x", f1(x)); hook.setAttribute("y", f1(Math.min(y, G - 8))); cab.setAttribute("d", `M${f1(x + 8)} 62 V${f1(Math.min(y, G - 8))}`);
+          if (k >= 1) { n++; t = 0; show(); }
+        } else { hook.setAttribute("x", 372); hook.setAttribute("y", 92); cab.setAttribute("d", "M380 62 V92"); }
+      } else {
+        fall = Math.min(1, t / 1800); hook.setAttribute("x", 372); hook.setAttribute("y", 92); cab.setAttribute("d", "M380 62 V92");
+        floors.forEach((f, i) => { const d = Math.max(0, fall * 1.6 - (6 - i) * .1); f.g.setAttribute("transform", `translate(${f1(d * d * 14 * (i % 2 ? 1 : -1))} ${f1(d * d * 140)}) rotate(${f1(d * 8 * (i % 2 ? 1 : -1))} ${X0 + W / 2} ${f1(f.y)})`); f.g.style.opacity = Math.max(0, 1 - d).toFixed(2); labs[i].style.opacity = Math.max(0, 1 - fall * 2).toFixed(2); });
+        roof.style.opacity = Math.max(0, 1 - fall * 3).toFixed(2);
+      }
+    });
+  } };
+A["paycheck-1e"] = { html: () => `<div class="k-col pc1e" data-m="pay">
+      <svg viewBox="0 0 460 262" class="k-svg pc1e-svg" aria-label="A stretchy grid like space-time. With free trading, the dip in the middle is shallow and a card, savings, investing and retirement drift past without being caught. When the paycheck lands by direct deposit, the dip deepens and everything else falls into orbit around it. Robinhood Banking holds nearly $5 billion from more than 350,000 customers, about 40% of them on direct deposit.">
+        <defs><radialGradient id="pc1eGl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".6"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Trades went free. Now everyone wants the paycheck.</text>
+        <text x="14" y="33" font-size="10.5">Whoever gets the direct deposit becomes the center everything else orbits.</text>
+        <g id="pc1eMesh"></g>
+        <ellipse cx="196" cy="166" rx="30" ry="12" fill="url(#pc1eGl)" id="pc1eGlow"/>
+        <g id="pc1eObj"></g>
+        <g id="pc1ePay" class="pc1e-pay"><rect x="-13" y="-8" width="26" height="16" rx="2"/><path d="M-13 -8 L0 2 L13 -8"/><text x="0" y="22" text-anchor="middle" font-size="8">paycheck</text></g>
+        <g transform="translate(348 46)"><rect width="104" height="58" rx="6" class="pc1e-box"/><text x="52" y="13" text-anchor="middle" font-size="7.5" class="pc1e-k" id="pc1eK">ROBINHOOD BANKING</text>
+          <text x="52" y="35" text-anchor="middle" font-size="19" class="pc1e-big" id="pc1eBig">~$5B</text><text x="52" y="45" text-anchor="middle" font-size="7.5" id="pc1eS1">350,000+ customers</text><text x="52" y="54" text-anchor="middle" font-size="7.5" id="pc1eS2">~40% on direct deposit</text></g>
+        <g transform="translate(348 112)"><rect width="104" height="40" rx="6" class="pc1e-box"/><text x="52" y="13" text-anchor="middle" font-size="7.5" class="pc1e-k">EVERY ROBINHOOD ACCOUNT</text><text x="52" y="27" text-anchor="middle" font-size="11" class="t-strong">$396B</text><text x="52" y="36" text-anchor="middle" font-size="7.5">28.7M funded customers</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="free">Trades went free</button><button type="button" class="k-b" data-v="pay">The paycheck lands</button></div>
+      <p class="cf1-say" id="pc1eSay"></p>
+    </div>${capLS("Trade costs: Fortune and AAII averages; today’s fee pages. Robinhood’s Q3 2026 results. Vlad Tenev on Uncapped with Jack Altman, episode 33 (Nov 2025). The well is a metaphor.", "Robinhood Q3 2026; Uncapped, Nov 2025.")}`,
+  init: fr => {
+    const col = $(fr, ".pc1e"), say = $(fr, "#pc1eSay"), mesh = $(fr, "#pc1eMesh"), og = $(fr, "#pc1eObj"), pay = $(fr, "#pc1ePay"), glow = $(fr, "#pc1eGlow");
+    const CX = 196, CY = 156, SX = 14, SY = 8, NU = 12, NV = 7;
+    const lines = []; for (let v = -NV; v <= NV; v++) lines.push(S("path", { class: "pc1e-ln" + (v === 0 ? " c" : "") }, mesh)); for (let u = -NU; u <= NU; u++) lines.push(S("path", { class: "pc1e-ln" + (u === 0 ? " c" : "") }, mesh));
+    const OB = [["card", 0], ["savings", 1.57], ["investing", 3.14], ["retirement", 4.71]];
+    const obs = OB.map(([n, a], i) => { const g = S("g", { class: "pc1e-ob" }, og); S("circle", { r: 6.5 }, g); const t = S("text", { y: -10, "text-anchor": "middle", "font-size": 8 }, g); t.textContent = n; return { g, a, i, dx: -170 - i * 90 }; });
+    const TX = { free: ["ONE ONLINE STOCK TRADE", "$20 → $0", "1998 to today", "at Robinhood, Schwab, Fidelity"], pay: ["ROBINHOOD BANKING", "~$5B", "350,000+ customers", "~40% on direct deposit"] };
+    const SAY = {
+      free: "<b>Trades went free.</b> An online stock trade cost about $20 in 1998. Today it costs nothing at Robinhood, Schwab or Fidelity. Free trading brings people in, but a trading app sits at the edge of their money: the paycheck, the bills and the savings orbit somewhere else.",
+      pay: "<b>The paycheck lands.</b> “We wanna be your primary and your secondary financial account,” Vlad Tenev said. Once the direct deposit arrives, the card, the savings and the investing fall into its orbit, and the money is Robinhood’s to lose."
+    };
+    let mode = "pay", D = 60, a = 0, pt = 0;
+    const depth = (u, v) => D * Math.exp(-(u * u + v * v * 2.2) / 14);
+    const P = (u, v) => [CX + u * SX + v * 4, CY + v * SY + depth(u, v)];
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; ["#pc1eK", "#pc1eBig", "#pc1eS1", "#pc1eS2"].forEach((s, i) => $(fr, s).textContent = TX[v][i]); pt = 0; }, "pay");
+    K.raf(fr, dt => {
+      const tgt = mode === "pay" ? 62 : 12; D += (tgt - D) * Math.min(1, dt / 600);
+      let k = 0;
+      for (let v = -NV; v <= NV; v++, k++) { let d = ""; for (let u = -NU; u <= NU; u += .5) { const [x, y] = P(u, v); d += (u === -NU ? "M" : "L") + f1(x) + " " + f1(y); } lines[k].setAttribute("d", d); }
+      for (let u = -NU; u <= NU; u++, k++) { let d = ""; for (let v = -NV; v <= NV; v += .5) { const [x, y] = P(u, v); d += (v === -NV ? "M" : "L") + f1(x) + " " + f1(y); } lines[k].setAttribute("d", d); }
+      a += dt / 1000 * (mode === "pay" ? .9 : 0);
+      obs.forEach(o => {
+        let u, v;
+        if (mode === "pay") { const r = 3.6 + o.i * 1.6, th = a * (1.3 - o.i * .2) + o.a * 1.3; u = r * Math.cos(th); v = r * .62 * Math.sin(th); }
+        else { o.dx += dt / 1000 * 26; if (o.dx > 200) o.dx -= 360; u = o.dx / SX; v = -4.5 + o.i * 3; }
+        const [x, y] = P(u, v); o.g.setAttribute("transform", `translate(${f1(x)} ${f1(y - 4)})`);
+      });
+      pt += dt; const k2 = (pt % 3600) / 3600, py = k2 < .5 ? 50 + (CY + D - 16 - 50) * E.in(k2 / .5) : CY + D - 16;
+      pay.setAttribute("transform", `translate(${CX} ${f1(py)})`); pay.style.opacity = mode === "pay" ? (k2 < .85 ? 1 : (1 - (k2 - .85) / .15)).toFixed(2) : 0;
+      if (mode === "pay" && k2 >= .5 && k2 - dt / 3600 < .5) ping(glow, "on");
+      glow.setAttribute("cy", f1(CY + D)); glow.setAttribute("rx", f1(20 + D * .3));
+    });
+  } };
+A["screentime-1a"] = { html: () => {
+    const cx = 150, cy = 150; let ticks = "";
+    for (let m = 0; m < 60; m++) { const a = (m / 60 * 360 - 90) * Math.PI / 180, r1 = m % 5 ? 101 : 97; ticks += `<line x1="${f1(cx + r1 * Math.cos(a))}" y1="${f1(cy + r1 * Math.sin(a))}" x2="${f1(cx + 105 * Math.cos(a))}" y2="${f1(cy + 105 * Math.sin(a))}" class="sc1a-tk"/>`; }
+    return `<div class="k-col sc1a" data-m="y20">
+      <svg viewBox="0 0 460 262" class="k-svg sc1a-svg" aria-label="A round table seen from above, with a clock around it. Each seat stands for ten minutes a day with friends in person. In 2003, six seats were full: about an hour a day. In 2020, only two were left: about 20 minutes, and the empty seats glow with phone screens. For 15 to 24 year olds the drop was about 70%.">
+        <defs><radialGradient id="sc1aLamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7d6" stop-opacity=".22"/><stop offset="1" stop-color="#ffe7d6" stop-opacity="0"/></radialGradient>
+          <pattern id="sc1aH" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#0c1a2b"/><line x1="0" y1="0" x2="0" y2="5" stroke="#f4977a" stroke-opacity=".45" stroke-width="1.4"/></pattern></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">An hour with friends, down to twenty minutes</text>
+        <text x="14" y="33" font-size="10.5">Each seat is ten minutes a day with friends in person, in the US.</text>
+        <circle cx="${cx}" cy="${cy}" r="118" fill="url(#sc1aLamp)" id="sc1aLamp"/>
+        <circle cx="${cx}" cy="${cy}" r="104" class="sc1a-ring"/>
+        <circle cx="${cx}" cy="${cy}" r="104" class="sc1a-lost" stroke="url(#sc1aH)"/>
+        <circle cx="${cx}" cy="${cy}" r="104" class="sc1a-arc" id="sc1aArc" transform="rotate(-90 ${cx} ${cy})"/>
+        ${ticks}
+        <circle cx="${cx}" cy="${cy}" r="48" class="sc1a-table"/><circle cx="${cx}" cy="${cy}" r="42" class="sc1a-wood"/>
+        <g id="sc1aSeats"></g>
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="24" class="sc1a-big" id="sc1aMin">20</text><text x="${cx}" y="${cy + 10}" text-anchor="middle" font-size="8.5">minutes a day</text><text x="${cx}" y="${cy + 21}" text-anchor="middle" font-size="8.5" class="sc1a-yr" id="sc1aYr">2020</text>
+        <g transform="translate(286 62)">
+          <text x="0" y="0" font-size="8" class="sc1a-k">IN-PERSON TIME WITH FRIENDS</text>
+          <text x="0" y="34" font-size="30" class="sc1a-n">60<tspan class="ar" dx="6">→</tspan><tspan class="b" dx="6" id="sc1aTo">20</tspan></text>
+          <text x="0" y="48" font-size="8.5">minutes a day, 2003 → 2020</text>
+          <g transform="translate(0 66)"><circle cx="5" cy="-3" r="4" class="sc1a-lg p"/><text x="14" y="0" font-size="8.5">a friend at the table</text>
+            <rect x="2" y="9" width="6" height="9" rx="1.2" class="sc1a-lg ph"/><text x="14" y="16" font-size="8.5">an empty seat, a screen</text>
+            <rect x="0" y="25" width="10" height="7" class="sc1a-lg h"/><text x="14" y="32" font-size="8.5">time that went</text></g>
+          <text x="0" y="128" font-size="11" class="sc1a-young">Ages 15 to 24:</text><text x="0" y="142" font-size="11" class="sc1a-young">down about 70%</text>
+          <text x="0" y="170" font-size="8.5" class="sc1a-q">If AI hands people hours back,</text><text x="0" y="181" font-size="8.5" class="sc1a-q">where do those hours go?</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="y03">2003</button><button type="button" class="k-b" data-v="y20">2020</button><button type="button" class="k-b" data-v="yng">Ages 15–24</button></div>
+      <p class="cf1-say" id="sc1aSay"></p>
+    </div>${capLS("Average daily time with friends in person, U.S. (Surgeon General’s advisory, 2023). Seats are illustrative: one per ten minutes; the 15–24 view shows the share that remained.", "U.S. Surgeon General’s advisory, 2023.")}`; },
+  init: fr => {
+    const col = $(fr, ".sc1a"), say = $(fr, "#sc1aSay"), sg = $(fr, "#sc1aSeats"), arc = $(fr, "#sc1aArc"), mEl = $(fr, "#sc1aMin"), yEl = $(fr, "#sc1aYr"), lamp = $(fr, "#sc1aLamp");
+    const cx = 150, cy = 150, C = 2 * Math.PI * 104;
+    const seats = [...Array(6)].map((_, i) => {
+      const a = (i / 6 * 360 - 90 + 30) * Math.PI / 180, x = cx + 66 * Math.cos(a), y = cy + 66 * Math.sin(a);
+      const g = S("g", { class: "sc1a-seat", transform: `translate(${f1(x)} ${f1(y)}) rotate(${f1(a * 180 / Math.PI + 90)})` }, sg);
+      S("rect", { x: -11, y: -4, width: 22, height: 14, rx: 4, class: "ch" }, g);
+      const p = S("g", { class: "pp" }, g); S("path", { d: "M-10 9 Q0 -1 10 9 Z", class: "sh" }, p); S("circle", { cx: 0, cy: 0, r: 6.5, class: "hd" }, p);
+      const ph = S("rect", { x: -3.5, y: -16, width: 7, height: 11, rx: 1.5, class: "ph" }, g);
+      return { g, p, ph };
+    });
+    const SAY = {
+      y03: "<b>2003:</b> Americans spent about an hour a day with friends in person. Six seats at the table, all full.",
+      y20: "<b>2020:</b> about 20 minutes. Two of every three seats emptied out, mostly into screens. If the other theses on this page are right, AI is about to hand people a lot of hours back. The question is where those hours go.",
+      yng: "<b>Ages 15 to 24:</b> the drop was about 70%. This view shows what was left of their 2003 time: fewer than two seats in six. The people with the most to gain from time together lost the most of it."
+    };
+    const ST = { y03: [60, "2003", 1], y20: [20, "2020", 1 / 3], yng: [18, "15–24", .3] };
+    let mode = "y20", frac = 1 / 3, show = 20;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; yEl.textContent = ST[v][1]; }, "y20");
+    K.raf(fr, dt => {
+      const tf = ST[mode][2]; frac += (tf - frac) * Math.min(1, dt / 500);
+      arc.style.strokeDasharray = `${(C * frac).toFixed(1)} ${C.toFixed(1)}`;
+      const mins = mode === "yng" ? Math.round(frac * 100) : Math.round(frac * 60); mEl.textContent = mode === "yng" ? mins + "%" : mins;
+      seats.forEach((s, i) => { const on = (i + .5) / 6 < frac; s.p.style.opacity = on ? 1 : .0; s.ph.style.opacity = on ? 0 : 1; s.g.classList.toggle("off", !on); });
+      lamp.style.opacity = (.35 + .65 * frac).toFixed(2);
+    });
+  } };
+A["heat-1b"] = { html: () => {
+    const cx = 168, cy = 132, a = 11.5, b = 5.75, NI = 10, NJ = 6;
+    const P = (i, j, z) => [cx + (i - j) * a, cy + (i + j) * b - z];
+    const quad = (i0, j0, i1, j1, z) => { const p = [P(i0, j0, z), P(i1, j0, z), P(i1, j1, z), P(i0, j1, z)]; return "M" + p.map(q => f1(q[0]) + " " + f1(q[1])).join(" L") + " Z"; };
+    const slab = (i0, j0, i1, j1, z0, z1, cls) => { const t = quad(i0, j0, i1, j1, z1); const A1 = P(i1, j0, z1), B1 = P(i1, j1, z1), C1 = P(i0, j1, z1); const A0 = P(i1, j0, z0), B0 = P(i1, j1, z0), C0 = P(i0, j1, z0);
+      return `<path d="M${f1(A1[0])} ${f1(A1[1])} L${f1(B1[0])} ${f1(B1[1])} L${f1(B0[0])} ${f1(B0[1])} L${f1(A0[0])} ${f1(A0[1])} Z" class="${cls} r"/><path d="M${f1(B1[0])} ${f1(B1[1])} L${f1(C1[0])} ${f1(C1[1])} L${f1(C0[0])} ${f1(C0[1])} L${f1(B0[0])} ${f1(B0[1])} Z" class="${cls} l"/><path d="${t}" class="${cls} t"/>`; };
+    let cells = ""; for (let j = 0; j < NJ; j++) for (let i = 0; i < NI; i++) cells += `<path d="${quad(i + .1, j + .1, i + .9, j + .9, 0)}" class="he1b-c" data-i="${i}" data-j="${j}"/>`;
+    let fins = ""; for (let i = 0; i <= NI; i += 1) { const p1 = P(i - .5, -.5, 55), p2 = P(i - .5, NJ + .5, 55), p3 = P(i - .5, NJ + .5, 82), p4 = P(i - .5, -.5, 82); fins += `<path d="M${f1(p1[0])} ${f1(p1[1])} L${f1(p2[0])} ${f1(p2[1])} L${f1(p3[0])} ${f1(p3[1])} L${f1(p4[0])} ${f1(p4[1])} Z" class="he1b-fin"/>`; }
+    const lbl = (x, y, tx, t1, t2) => { x = +x; y = +y; return `<path d="M${x} ${y} H${tx - 4}" class="he1b-ld"/><text x="${tx}" y="${y - 1}" font-size="8.5" class="t-strong">${t1}</text><text x="${tx}" y="${y + 9}" font-size="7.5">${t2}</text>`; };
+    const [sx, sy] = P(NI + .5, -.5, 68), [dx, dy] = P(NI, 0, -2), [kx, ky] = P(NI + .9, -.9, -14);
+    return `<div class="k-col he1b">
+      <svg viewBox="0 0 460 262" class="k-svg he1b-svg" aria-label="An exploded flat chip seen at an angle. One layer of transistors glows with heat in a thermal-camera palette; each hot spot's heat rises straight up, a short path with nothing in the way, into the heat sink's fins. A thermometer reads cool. Gordon Moore, 1965: a surface available for cooling close to each center of heat generation.">
+        <defs><linearGradient id="he1bTh" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3fd6c8"/><stop offset=".6" stop-color="#f4977a"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">One flat layer: every hot spot right under the cooling</text>
+        <text x="14" y="33" font-size="10.5">Moore’s 1965 point, exploded. Tap a hot spot.</text>
+        ${slab(-1, -1, NI + 1, NJ + 1, -16, -8, "he1b-pkg")}
+        ${slab(-.3, -.3, NI + .3, NJ + .3, -6, 0, "he1b-die")}
+        ${cells}
+        <g id="he1bP"></g>
+        ${slab(-.5, -.5, NI + .5, NJ + .5, 48, 55, "he1b-sink")}${fins}
+        ${slab(-.5, -.5, NI + .5, NJ + .5, 40, 43, "he1b-tim")}
+        ${lbl(f1(sx + 4), f1(sy), 318, "heat sink", "the cooling surface")}
+        ${lbl(f1(dx + 6), f1(dy), 318, "one layer of transistors", "every hot spot is near the top")}
+        ${lbl(f1(kx + 4), f1(ky + 16), 318, "package", "wires out the bottom")}
+        <g transform="translate(428 56)"><rect x="-7" y="0" width="14" height="98" rx="7" class="he1b-tb"/><rect x="-3.5" y="58" width="7" height="36" rx="3.5" fill="url(#he1bTh)" id="he1bTq"/><circle cy="104" r="11" class="he1b-bulb"/><text y="128" text-anchor="middle" font-size="8.5" id="he1bTt">cool</text></g>
+      </svg>
+    </div>${capLS("Moore, 1965: flat chips keep a cooling surface close to every source of heat. Drawn exploded, not to scale.", "Moore, Electronics, 1965.")}`; },
+  init: fr => {
+    const cx = 168, cy = 132, a = 11.5, b = 5.75, P = (i, j, z) => [cx + (i - j) * a, cy + (i + j) * b - z];
+    const cells = $$(fr, ".he1b-c"), pg = $(fr, "#he1bP"), tq = $(fr, "#he1bTq"), heat = cells.map(() => rnd() * .6);
+    let ps = [], acc = 0, burst = 0;
+    cells.forEach((c, k) => c.addEventListener("click", () => { heat[k] = 1.6; burst = 1; for (let n = 0; n < 8; n++) ps.push({ i: +c.dataset.i + .2 + rnd() * .6, j: +c.dataset.j + .2 + rnd() * .6, z: 0, v: .05 + rnd() * .03, e: S("circle", { r: 1.6, class: "he1b-p hot" }, pg) }); }));
+    K.raf(fr, (dt, now) => {
+      cells.forEach((c, k) => { heat[k] = Math.max(.15, heat[k] - dt / 2600) ; const h = Math.min(1, heat[k] * (.75 + .25 * Math.sin(now / 420 + k * 1.7))); c.style.setProperty("--h", h.toFixed(2)); });
+      acc += dt; while (acc > 45) { acc -= 45; const k = Math.floor(rnd() * cells.length); heat[k] = Math.min(1.2, heat[k] + .35); const c = cells[k]; ps.push({ i: +c.dataset.i + .2 + rnd() * .6, j: +c.dataset.j + .2 + rnd() * .6, z: 0, v: .045 + rnd() * .03, e: S("circle", { r: 1.5, class: "he1b-p" }, pg) }); }
+      ps = ps.filter(p => { p.z += dt * p.v; const [x, y] = P(p.i, p.j, p.z); p.e.setAttribute("cx", f1(x)); p.e.setAttribute("cy", f1(y)); p.e.style.opacity = Math.max(0, 1 - p.z / 44).toFixed(2); if (p.z > 40) { p.e.remove(); return false; } return true; });
+      burst = Math.max(0, burst - dt / 1500); tq.setAttribute("y", f1(58 - burst * 18)); tq.setAttribute("height", f1(36 + burst * 18));
+    });
+  } };
+const STEPS = [["28 nm", 2011], ["16/14 nm", 2014], ["7 nm", 2018], ["5 nm", 2020], ["3 nm", 2022], ["2 nm", 2025]];
+const CLIMB = [
+  ["TSMC", "#3fd6c8", [2011, 2015, 2018, 2020, 2022, 2025], null],
+  ["Samsung", "#6aa8ff", [2011, 2015, 2019, 2021, 2022, 2025], null],
+  ["Intel", "#eef4f8", [2011, 2014, 2019, 2023, 2024, 2025], "late, but still climbing"],
+  ["SMIC", "#f4977a", [2015, 2019, 2022], "7 nm class without EUV", 2023.5],
+  ["GlobalFoundries", "#c9a3ff", [2011, 2015], "quit 7 nm in 2018", 2018],
+  ["UMC", "#9fb3c4", [2013, 2017], "stopped at 14 nm", 2018.4]
+];
+A["moat-1b"] = { html: () => {
+    const R = [14, 18, 22, 27, 32, 38], X = k => 26 + k * 66, Gr = 240; let y = Gr, steps = "";
+    const TOP = R.map(r => (y -= r));
+    STEPS.forEach(([n, yr], k) => { const x = X(k), t = TOP[k]; steps += `<g class="mo1b-st" data-k="${k}"><path d="M${x} ${t} h62 l10 -6 h-62 Z" class="mtp"/><rect x="${x}" y="${t}" width="62" height="${Gr - t}" class="fr"/><path d="M${x + 62} ${t} l10 -6 V${Gr - 6} l-10 6 Z" class="sd"/><text x="${x + 31}" y="${t + 14}" text-anchor="middle" font-size="9" class="t-strong">${n}</text><text x="${x + 31}" y="${t + 24}" text-anchor="middle" font-size="7.5">${yr}</text></g>`; });
+    return `<div class="k-col mo1b">
+      <svg viewBox="0 0 460 262" class="k-svg mo1b-svg" aria-label="A staircase of leading-edge chip nodes from 28 nanometers in 2011 to 2 nanometers in 2025, each step taller than the last. Six chipmakers start climbing. GlobalFoundries quit 7 nanometers in 2018 and UMC stopped at 14. SMIC reached a 7 nanometer class without EUV machines. TSMC, Samsung and, late, Intel reach the top. One company, ASML, sells the EUV machines every top step needs.">
+        <text x="14" y="18" font-size="13" class="t-strong">Every step got taller, and fewer climbers made it</text>
+        <text x="14" y="33" font-size="10.5">Leading-edge chip nodes as Moore’s law slowed. “3 nm” is a name now, not a size.</text>
+        <path d="M0 ${Gr} H460" class="mo1b-gr"/>
+        ${steps}
+        <g id="mo1bNote"></g><g id="mo1bC"></g>
+        <g transform="translate(14 46)" class="mo1b-leg">${CLIMB.map(([n, c], i) => `<g transform="translate(${(i % 3) * 82} ${Math.floor(i / 3) * 12})"><circle cx="4" cy="-3" r="3.6" fill="${c}"/><text x="11" y="0" font-size="8">${n}</text></g>`).join("")}</g>
+        <g transform="translate(14 76)"><rect width="104" height="52" rx="6" class="mo1b-box"/><text x="52" y="13" text-anchor="middle" font-size="7.5" class="mo1b-k">STILL CLIMBING</text>
+          <text x="52" y="35" text-anchor="middle" font-size="20" class="mo1b-big" id="mo1bN">6</text><text x="52" y="46" text-anchor="middle" font-size="7.5" id="mo1bY">chipmakers, 2011</text></g>
+        <text x="${X(5) + 36}" y="${TOP[5] - 16}" text-anchor="middle" font-size="7.5" class="mo1b-asml">EUV: one seller, ASML</text>
+      </svg>
+    </div>${capLS("Simplified: one step per node family, dated to volume production; node names don’t line up exactly across companies. Exits: GlobalFoundries (2018), UMC (2018). SMIC: 7 nm class with older DUV tools under export controls. EUV: ASML.", "Company announcements; Miller, Chip War (2022).")}`; },
+  init: fr => {
+    const R = [14, 18, 22, 27, 32, 38], X = k => 26 + k * 66, Gr = 240; let y = Gr; const TOP = R.map(r => (y -= r));
+    const cg = $(fr, "#mo1bC"), ng = $(fr, "#mo1bNote"), nEl = $(fr, "#mo1bN"), yEl = $(fr, "#mo1bY"), stp = $$(fr, ".mo1b-st");
+    const cl = CLIMB.map(([n, c, ys, note, quit], i) => { const e = S("circle", { r: 4, fill: c, class: "mo1b-dot" }, cg); return { n, c, ys, note, quit, e, i, x: 8, y: Gr, k: -1, noted: false }; });
+    let yr = 2010.6, hold = 0;
+    const spot = (o, k) => [X(k) + 8 + o.i * 9, TOP[k] - 4];
+    const NOTE = { GlobalFoundries: ["end", 128, 190], UMC: ["end", 128, 176], SMIC: ["end", 186, 160], Intel: ["start", 192, 140] };
+    K.onEnter(fr, () => { yr = 2010.6; hold = 0; ng.innerHTML = ""; cl.forEach(o => { o.k = -1; o.noted = false; o.x = 8 + o.i * 5; o.y = Gr - 4; o.e.classList.remove("out"); }); });
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) { yr = 2010.6; ng.innerHTML = ""; cl.forEach(o => { o.k = -1; o.noted = false; o.e.classList.remove("out"); }); } }
+      else yr = Math.min(2026, yr + dt / 1000 * 1.25);
+      if (yr >= 2026 && hold <= 0) hold = 4000;
+      let top = -1; cl.forEach(o => { while (o.k + 1 < o.ys.length && yr >= o.ys[o.k + 1]) o.k++; top = Math.max(top, o.k); });
+      cl.forEach(o => {
+        const [tx, ty] = o.k < 0 ? [8 + o.i * 5, Gr - 4] : spot(o, o.k);
+        const hop = Math.abs(tx - o.x) > .5 ? -Math.sin(Math.min(1, Math.abs(tx - o.x) / 66) * Math.PI) * 10 : 0;
+        o.x += (tx - o.x) * Math.min(1, dt / 260); o.y += (ty - o.y) * Math.min(1, dt / 260);
+        o.e.setAttribute("cx", f1(o.x)); o.e.setAttribute("cy", f1(o.y + hop * .3));
+        const stuck = !!o.quit && yr >= o.quit;
+        if (stuck) o.e.classList.add("out");
+        if (o.note && !o.noted && ((o.n === "Intel" && yr >= 2019.5 && yr < 2023) || stuck)) {
+          o.noted = true; const [x, yy] = spot(o, o.k), g = S("g", { class: "mo1b-n" }, ng), [an, lx, ly] = NOTE[o.n];
+          S("path", { d: `M${f1(x)} ${f1(yy - 5)} V${f1(ly)} H${f1(an === "end" ? lx + 3 : lx - 3)}`, stroke: o.c, fill: "none" }, g); const t = S("text", { x: lx, y: ly + 3, "text-anchor": an, "font-size": 7.5, fill: o.c }, g); t.textContent = `${o.n}: ${o.note}`; ping(g, "in");
+        }
+      });
+      const at = cl.filter(o => !o.e.classList.contains("out")).length;
+      nEl.textContent = at; yEl.textContent = `of 6 chipmakers, ${Math.max(2011, Math.floor(yr))}`;
+      stp.forEach((s, k) => s.classList.toggle("on", k <= top));
+    });
+  } };
+A["agent-1b"] = { html: () => {
+    const body = `<ellipse cx="132" cy="62" rx="15" ry="17"/><rect x="126" y="78" width="12" height="9" rx="2"/>
+      <path d="M104 90 Q132 83 160 90 L156 156 Q154 167 149 170 L115 170 Q110 167 108 156 Z"/>
+      <path d="M101 92 L93 104 L84 166 Q88 171 93 169 L102 118 Z"/><path d="M163 92 L171 104 L180 166 Q176 171 171 169 L162 118 Z"/>
+      <path d="M114 172 L130 172 L128 250 L117 250 Z"/><path d="M134 172 L150 172 L147 250 L136 250 Z"/>`;
+    const r = K.rng(17); let net = "", nodes = [];
+    for (let i = 0; i < 16; i++) { const a = r() * 6.28, d = Math.sqrt(r()) * 11; nodes.push([132 + d * Math.cos(a), 60 + d * 1.15 * Math.sin(a)]); }
+    nodes.forEach((p, i) => { const q = nodes[(i * 5 + 3) % 16]; net += `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(q[0])} ${f1(q[1])}" class="ag1b-syn"/>`; });
+    nodes.forEach(p => net += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="1.5" class="ag1b-neu"/>`);
+    const part = (id, x, y, icon, lx, ly, anchor, t1, t2) => `<g class="ag1b-pt" id="${id}"><circle cx="${x}" cy="${y}" r="8" class="ring"/>${icon}</g><path d="M${x + (anchor === "end" ? -9 : 9)} ${y} L${lx + (anchor === "end" ? 4 : -4)} ${ly - 3}" class="ag1b-ld"/><text x="${lx}" y="${ly - 2}" text-anchor="${anchor}" font-size="9" class="t-strong">${t1}</text><text x="${lx}" y="${ly + 8}" text-anchor="${anchor}" font-size="7.5">${t2}</text>`;
+    return `<div class="k-col ag1b" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1b-svg" aria-label="A figure drawn as a hologram. The brain in its head is the model, a network of firing neurons. The body is the harness: tools in one hand, payments in the other, a permissions badge on the chest and memory in a notebook at the hip. Signals run from the brain down the nerves to each part and back, and finished actions appear in a log. With the body switched off, the brain keeps deciding but nothing happens.">
+        <defs><pattern id="ag1bDot" width="3.6" height="3.6" patternUnits="userSpaceOnUse"><circle cx="1.8" cy="1.8" r=".7" fill="#6aa8ff"/></pattern>
+          <radialGradient id="ag1bBr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8de8df" stop-opacity=".7"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The model is the brain. The harness is the body.</text>
+        <text x="14" y="33" font-size="10.5">A brain decides. A body is how the decision reaches the world.</text>
+        <ellipse cx="132" cy="252" rx="66" ry="8" class="ag1b-pad"/>
+        <g class="ag1b-body"><g fill="url(#ag1bDot)" class="fill">${body}</g><g class="line">${body}</g></g>
+        <path id="ag1bN0" d="M132 74 V140 Q120 142 96 156 L90 162" class="ag1b-nv"/><path id="ag1bN1" d="M132 74 V140 Q144 142 168 156 L174 162" class="ag1b-nv"/>
+        <path id="ag1bN2" d="M132 74 V112" class="ag1b-nv"/><path id="ag1bN3" d="M132 74 V150 Q140 156 152 160" class="ag1b-nv"/>
+        <circle cx="132" cy="60" r="22" fill="url(#ag1bBr)" class="ag1b-glow"/>${net}
+        ${part("ag1bT", 88, 170, `<path d="M84 173 L92 165 M90 163 a3 3 0 1 0 4 4" class="ic"/>`, 26, 178, "start", "TOOLS", "search, browse, run code")}
+        ${part("ag1bP", 176, 170, `<rect x="171" y="166" width="10" height="7" rx="1" class="ic"/><path d="M171 169 H181" class="ic"/>`, 238, 178, "end", "PAYMENTS", "a mandate to buy")}
+        ${part("ag1bB", 132, 116, `<rect x="128" y="111" width="8" height="10" rx="1.5" class="ic"/><circle cx="132" cy="115" r="1.6" class="ic"/>`, 26, 118, "start", "PERMISSIONS", "what it may touch")}
+        ${part("ag1bM", 154, 160, `<rect x="150" y="155" width="8" height="10" rx="1" class="ic"/><path d="M152 158 H156 M152 161 H156" class="ic"/>`, 238, 136, "end", "MEMORY", "notes between sessions")}
+        <text x="164" y="52" font-size="9" class="t-strong">MODEL</text><text x="164" y="62" font-size="7.5">the brain</text><path d="M148 58 H161" class="ag1b-ld"/>
+        <g id="ag1bSig"></g>
+        <g transform="translate(266 46)"><rect width="186" height="150" rx="7" class="ag1b-log"/><text x="10" y="15" font-size="8" class="ag1b-k" id="ag1bLk">WHAT GOT DONE</text><g id="ag1bL"></g></g>
+        <g id="ag1bTh"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="brain">Brain only</button><button type="button" class="k-b" data-v="body">Brain with a body</button></div>
+      <p class="cf1-say" id="ag1bSay"></p>
+    </div>${capLS("Schematic. The definition is Anthropic’s, “Building effective agents” (December 2024); the four parts of the body follow its guide to harnesses for long-running agents (November 2025).", "Anthropic, 2024–2025.")}`; },
+  init: fr => {
+    const col = $(fr, ".ag1b"), say = $(fr, "#ag1bSay"), sg = $(fr, "#ag1bSig"), log = $(fr, "#ag1bL"), th = $(fr, "#ag1bTh"), lk = $(fr, "#ag1bLk");
+    const N = [0, 1, 2, 3].map(i => $(fr, "#ag1bN" + i)), PT = ["#ag1bT", "#ag1bP", "#ag1bB", "#ag1bM"].map(s => $(fr, s)), neu = $$(fr, ".ag1b-neu");
+    const ACT = [[0, "searched three campsites"], [3, "saved notes on what you liked"], [2, "checked: may it book?"], [0, "found the tent you own"], [1, "bought the fuel, under $40"], [3, "wrote tomorrow’s checklist"], [0, "ran the tests, all pass"], [2, "asked before emailing anyone"], [1, "paid the site fee, with your OK"]];
+    const THINK = ["I’d book the 9:40 site", "the tent needs stakes", "buy fuel before Friday", "email the group", "check the forecast"];
+    const SAY = {
+      brain: "<b>Brain only:</b> ask any frontier model what to pack for a camping trip and you’ll get a good list. Buying it is the hard part. Without a body, the model keeps deciding, and nothing happens.",
+      body: "<b>Brain with a body:</b> Anthropic defines agents as “systems where LLMs dynamically direct their own processes and tool usage.” The model decides. The harness, with its tools, memory, permissions and payments, carries each decision out and brings the result back."
+    };
+    let mode = "body", t = 0, idx = 0, sig = null, rows = [], thinks = [];
+    const addRow = s => { rows.unshift(s); rows = rows.slice(0, 6); log.innerHTML = rows.map((r, i) => `<g transform="translate(10 ${32 + i * 19})" opacity="${(1 - i * .14).toFixed(2)}"><circle cx="3" cy="-3" r="2.6" class="ag1b-ok"/><text x="10" y="0" font-size="8.5">${r}</text></g>`).join(""); };
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; lk.textContent = v === "body" ? "WHAT GOT DONE" : "WHAT GOT DONE: NOTHING"; rows = []; log.innerHTML = ""; thinks.forEach(x => x.e.remove()); thinks = []; t = 0; if (sig) { sig.e.remove(); sig = null; } }, "body");
+    K.raf(fr, (dt, now) => {
+      neu.forEach((n, i) => n.style.opacity = (.35 + .65 * Math.max(0, Math.sin(now / 190 + i * 2.3))).toFixed(2));
+      t += dt;
+      if (mode === "body") {
+        if (!sig && t > 500) { t = 0; const [p, txt] = ACT[idx % ACT.length]; idx++; sig = { p, txt, e: S("circle", { r: 3, class: "ag1b-s" }, sg), k: 0, back: false }; }
+        if (sig) {
+          sig.k += dt / 650; const path = N[sig.p], L = path.getTotalLength(), k = Math.min(1, sig.k), pt = path.getPointAtLength(L * (sig.back ? 1 - k : k));
+          sig.e.setAttribute("cx", f1(pt.x)); sig.e.setAttribute("cy", f1(pt.y));
+          if (k >= 1) { if (!sig.back) { sig.back = true; sig.k = 0; ping(PT[sig.p], "fire"); addRow(sig.txt); sig.e.setAttribute("class", "ag1b-s back"); } else { sig.e.remove(); sig = null; t = 0; } }
+        }
+      } else {
+        if (t > 1300) { t = 0; const s = THINK[idx++ % THINK.length], g = S("g", { class: "ag1b-th" }, th); const w = s.length * 4.3 + 12; S("rect", { x: -w / 2, y: -9, width: w, height: 13, rx: 6.5 }, g); const tx = S("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = s; thinks.push({ e: g, x: 132 + (rnd() - .5) * 60, y: 40, t: 0 }); }
+        thinks = thinks.filter(o => { o.t += dt / 5200; o.e.setAttribute("transform", `translate(${f1(o.x)} ${f1(104 - o.t * 64)})`); o.e.style.opacity = Math.min(1, Math.max(0, 1 - o.t) * 2).toFixed(2); if (o.t >= 1) { o.e.remove(); return false; } return true; });
+      }
+    });
+  } };
+})();
+(() => { const A = window.AX, { S, $, $$, tween, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(77); const cl = v => Math.max(0, Math.min(1, v));
+const CIRC_CAP = capLS("Schematic. Deals, debt and equity: the IMF’s count via the Congressional Research Service (Nov 2026). Lucent’s vendor loans around 2000. Anthropic’s revenue: the first nine months of 2026.", "IMF via CRS, Nov 2026; Anthropic, 2026.");
+const CIRC_SAY = {
+  now: "<b>2026:</b> the loop has an on-ramp and an exit. Chipmakers invest in the labs that buy their chips, but outside money keeps coming in: Anthropic’s revenue hit $33.2 billion in 2026’s first nine months, up from $2.5 billion a year earlier. Money that comes in can go out to repay the loans.",
+  then: "<b>2000:</b> Lucent lent young carriers about $8.1 billion to buy its gear, roughly a quarter of its revenue. The subscribers meant to repay it hadn’t arrived, so the only money in the loop was borrowed, and it had no way out."
+};
+A["circular-1c"] = { html: () => {
+    const CX = 200, CY = 162, r = K.rng(8); let blocks = "";
+    [[14, 44, 70, 50], [14, 196, 90, 60], [300, 190, 40, 60], [96, 228, 70, 30]].forEach(([x, y, w, h]) => { for (let i = 0; i < 6; i++) { const bx = x + r() * (w - 14), by = y + r() * (h - 12); blocks += `<rect x="${f1(bx)}" y="${f1(by)}" width="${f1(10 + r() * 8)}" height="${f1(8 + r() * 6)}" rx="1" class="ci1c-bk"/>`; } });
+    const st = (a, name, who) => { const x = CX + 104 * Math.cos(a * Math.PI / 180), y = CY + 92 * Math.sin(a * Math.PI / 180); return `<g transform="translate(${f1(x)} ${f1(y)})" class="ci1c-st"><rect x="-34" y="-12" width="68" height="24" rx="3"/><text y="-1" text-anchor="middle" font-size="9" class="t-strong">${name}</text><text y="8" text-anchor="middle" font-size="7">${who}</text></g>`; };
+    return `<div class="k-col ci1c" data-m="now">
+      <svg viewBox="0 0 460 262" class="k-svg ci1c-svg" aria-label="A roundabout at night, seen from above. Money circles clockwise from chipmakers to AI labs to clouds and back to chipmakers. Borrowed money enters from one ramp. In 2026 a second ramp brings in paying customers and an exit lets money out to repay lenders, so traffic flows. In 2000 the customer ramp and the exit were blocked, so the borrowed money had nowhere to go and the circle jammed.">
+        <defs><radialGradient id="ci1cL" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7d6" stop-opacity=".14"/><stop offset="1" stop-color="#ffe7d6" stop-opacity="0"/></radialGradient></defs>
+        ${blocks}
+        <text x="14" y="18" font-size="13" class="t-strong">Money can go round and round. Look for the exit.</text>
+        <text x="14" y="33" font-size="10.5">Chipmakers fund labs, labs pay clouds, clouds buy chips. Watch the ramps.</text>
+        <path d="M0 ${CY} H${CX - 64}" class="ci1c-rd"/><path d="M${CX + 64} ${CY} H350" class="ci1c-rd"/><path d="M92 50 L${f1(CX + 64 * Math.cos(-2.2))} ${f1(CY + 64 * Math.sin(-2.2))}" class="ci1c-rd"/>
+        <circle cx="${CX}" cy="${CY}" r="64" class="ci1c-ring"/><circle cx="${CX}" cy="${CY}" r="64" class="ci1c-lane"/>
+        <circle cx="${CX}" cy="${CY}" r="44" class="ci1c-isl"/><circle cx="${CX}" cy="${CY}" r="38" fill="url(#ci1cL)"/>
+        <path d="M0 ${CY} H${CX - 64}" class="ci1c-ln"/><path d="M${CX + 64} ${CY} H350" class="ci1c-ln"/>
+        <text x="${CX}" y="${CY - 4}" text-anchor="middle" font-size="8" class="ci1c-k">THE LOOP</text><text x="${CX}" y="${CY + 9}" text-anchor="middle" font-size="12" class="ci1c-big" id="ci1cN">$1.4T</text><text x="${CX}" y="${CY + 19}" text-anchor="middle" font-size="7">promised, 14 deals</text>
+        ${st(-90, "CHIPMAKERS", "Nvidia, AMD")}${st(32, "AI LABS", "OpenAI, Anthropic")}${st(148, "CLOUDS", "Oracle, neoclouds")}
+        <g class="ci1c-bar in" transform="translate(70 ${CY})"><rect x="-2" y="-12" width="4" height="24" rx="1"/></g>
+        <g class="ci1c-bar out" transform="translate(300 ${CY})"><rect x="-2" y="-12" width="4" height="24" rx="1"/></g>
+        <text x="8" y="${CY - 14}" font-size="8" class="ci1c-k c">PAYING CUSTOMERS</text><text x="8" y="${CY + 22}" font-size="7.5" id="ci1cIn">Anthropic: $33.2B in 9 months</text>
+        <text x="84" y="44" font-size="8" class="ci1c-k b">BORROWED MONEY</text><text x="84" y="54" font-size="7" class="ci1c-sm">$650B debt · $300B equity</text>
+        <text x="${CX + 72}" y="${CY - 14}" font-size="8" class="ci1c-k c">THE EXIT</text><text x="${CX + 72}" y="${CY + 22}" font-size="7.5" id="ci1cOut">loans get repaid</text>
+        <g id="ci1cCars"></g>
+        <g transform="translate(356 46)"><rect width="96" height="74" rx="6" class="ci1c-box"/><text x="48" y="14" text-anchor="middle" font-size="7.5" class="ci1c-k">CARS ON THE LOOP</text>
+          <text x="48" y="40" text-anchor="middle" font-size="22" class="ci1c-big" id="ci1cCnt">0</text><text x="48" y="54" text-anchor="middle" font-size="7.5" id="ci1cFlow">flowing</text><text x="48" y="65" text-anchor="middle" font-size="7" class="ci1c-sm">each car is money</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="then">2000: no way out</button><button type="button" class="k-b" data-v="now">2026: customers pay</button></div>
+      <p class="cf1-say" id="ci1cSay"></p>
+    </div>${CIRC_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".ci1c"), say = $(fr, "#ci1cSay"), cg = $(fr, "#ci1cCars"), cnt = $(fr, "#ci1cCnt"), flow = $(fr, "#ci1cFlow");
+    const CX = 200, CY = 162, R = 64, BA = -2.2, TX = { now: ["$1.4T", "Anthropic: $33.2B in 9 months", "loans get repaid"], then: ["$8.1B", "the subscribers hadn’t arrived", "nothing to repay with"] };
+    let mode = "now", cars = [], accC = 0, accB = 0;
+    const car = cls => { const e = S("line", { class: "ci1c-car " + cls }, cg); return e; };
+    const put = (c, x, y) => { const dx = x - (c.px ?? x), dy = y - (c.py ?? y), d = Math.hypot(dx, dy); if (d > .01) { c.ux = dx / d; c.uy = dy / d; } c.px = x; c.py = y; c.e.setAttribute("x1", f1(x - (c.ux || 0) * 6)); c.e.setAttribute("y1", f1(y - (c.uy || 0) * 6)); c.e.setAttribute("x2", f1(x)); c.e.setAttribute("y2", f1(y)); };
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = CIRC_SAY[v]; ["#ci1cN", "#ci1cIn", "#ci1cOut"].forEach((s, i) => $(fr, s).textContent = TX[v][i]); cars.forEach(c => c.e.remove()); cars = []; }, "now");
+    K.raf(fr, dt => {
+      const ring = cars.filter(c => c.st === "ring").length, jam = mode === "then" ? Math.min(1, ring / 26) : Math.min(.4, ring / 60);
+      accC += dt; accB += dt;
+      if (mode === "now" && accC > 520) { accC = 0; cars.push({ e: car("c"), st: "in", x: -6, y: CY, cls: "c" }); }
+      if (accB > (mode === "now" ? 1300 : 300) && ring < 34) { accB = 0; cars.push({ e: car("b"), st: "inb", k: 0, cls: "b" }); }
+      const w = (1.25 - 1.05 * jam) * dt / 1000;
+      cars = cars.filter(c => {
+        if (c.st === "in") { c.x += dt / 1000 * 80; if (c.x >= CX - R) { c.st = "ring"; c.a = Math.PI; c.go = 0; } else put(c, c.x, CY); }
+        if (c.st === "inb") { c.k += dt / 1400; const sx = 92, sy = 50, ex = CX + R * Math.cos(BA), ey = CY + R * Math.sin(BA); if (c.k >= 1) { c.st = "ring"; c.a = BA; c.go = 0; } else put(c, sx + (ex - sx) * c.k, sy + (ey - sy) * c.k); }
+        if (c.st === "ring") {
+          const a0 = c.a; c.a += w; c.go += w;
+          const crossed = Math.floor((a0) / (2 * Math.PI)) !== Math.floor(c.a / (2 * Math.PI));
+          if (mode === "now" && crossed && c.go > 1.2 && rnd() < .55) { c.st = "out"; c.x = CX + R; }
+          else put(c, CX + R * Math.cos(c.a), CY + R * Math.sin(c.a));
+        }
+        if (c.st === "out") { c.x += dt / 1000 * 80; put(c, c.x, CY); if (c.x > 352) { c.e.remove(); return false; } }
+        c.e.classList.toggle("jam", mode === "then" && c.st === "ring" && jam > .35);
+        return true;
+      });
+      cnt.textContent = ring; flow.textContent = mode === "now" ? "flowing in and out" : jam > .8 ? "gridlock" : "piling up";
+    });
+  } };
+A["circular-1d"] = { html: () => {
+    const CX = 222, CY = 150, RX = 140, RY = 64; let ties = "";
+    for (let k = 0; k < 64; k++) { const a = k / 64 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); ties += `<path d="M${f1(CX + (RX - 6) * c)} ${f1(CY + (RY - 5) * s)} L${f1(CX + (RX + 6) * c)} ${f1(CY + (RY + 5) * s)}" class="ci1d-tie"/>`; }
+    const st = (x, y, name, who) => `<g transform="translate(${x} ${y})" class="ci1d-st"><path d="M-30 -11 l30 -8 l30 8" class="roof"/><rect x="-30" y="-11" width="60" height="24" rx="2"/><text y="0" text-anchor="middle" font-size="7.5" class="t-strong">${name}</text><text y="9" text-anchor="middle" font-size="6.5">${who}</text></g>`;
+    return `<div class="k-col ci1d" data-m="now">
+      <svg viewBox="0 0 460 262" class="k-svg ci1d-svg" aria-label="A train loop with three stations: chipmakers, AI labs and clouds. The train carries money around the loop, and its fuel is borrowed money. In 2026 passengers board at a junction from the paying-customers town, so the cars fill and the train keeps running, dropping repayments at the exit. In 2000 nobody boarded: the borrowed fuel ran down and the train stopped. Early US railroads worked the same way, paying their iron makers partly in railroad bonds.">
+        <defs><radialGradient id="ci1dT" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7d6" stop-opacity=".25"/><stop offset="1" stop-color="#ffe7d6" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The loop runs as long as someone gets on</text>
+        <text x="14" y="33" font-size="10.5">Early railroads paid their iron makers in railroad bonds. The train only paid off with passengers.</text>
+        <g class="ci1d-town"><circle cx="30" cy="236" r="40" fill="url(#ci1dT)" id="ci1dGlow"/>${[[6, 228], [20, 222], [34, 230], [10, 242], [28, 244], [44, 240]].map(([x, y]) => `<path d="M${x} ${y} l6 -6 l6 6 v8 h-12 Z" class="hs"/><rect x="${x + 4}" y="${y + 2}" width="3" height="3" class="wn"/>`).join("")}<text x="6" y="214" font-size="8" class="ci1d-k c">PAYING CUSTOMERS</text></g>
+        <path d="M60 232 Q100 230 ${f1(CX - RX * .707)} ${f1(CY + RY * .707)}" class="ci1d-spur" id="ci1dSpur"/>
+        <ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" class="ci1d-bed"/>${ties}
+        <ellipse cx="${CX}" cy="${CY}" rx="${RX - 3}" ry="${RY - 2.5}" class="ci1d-rail"/><ellipse cx="${CX}" cy="${CY}" rx="${RX + 3}" ry="${RY + 2.5}" class="ci1d-rail"/>
+        ${st(222, 66, "CHIPMAKERS", "Nvidia, AMD")}${st(330, 232, "AI LABS", "OpenAI, Anthropic")}${st(44, 140, "CLOUDS", "Oracle, neoclouds")}
+        <g id="ci1dPax"></g><g id="ci1dTrain"></g>
+        <g transform="translate(${CX} ${CY})" class="ci1d-mid"><text y="-6" text-anchor="middle" font-size="8" class="ci1d-k">PROMISED IN LOOPS</text><text y="12" text-anchor="middle" font-size="18" class="ci1d-big" id="ci1dBig">$1.4T</text><text y="23" text-anchor="middle" font-size="7.5" id="ci1dSub">14 deals since 2023</text></g>
+        <g transform="translate(374 42)"><rect width="80" height="64" rx="6" class="ci1d-box"/><text x="40" y="13" text-anchor="middle" font-size="7.5" class="ci1d-k">FUEL: BORROWED</text>
+          <rect x="10" y="20" width="60" height="7" rx="3.5" class="ci1d-gt"/><rect x="10" y="20" width="60" height="7" rx="3.5" class="ci1d-gf" id="ci1dFuel"/>
+          <text x="40" y="40" text-anchor="middle" font-size="7.5">$650B debt</text><text x="40" y="50" text-anchor="middle" font-size="7.5">$300B equity</text><text x="40" y="60" text-anchor="middle" font-size="7.5" class="ci1d-warn" id="ci1dWarn">running on empty</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="then">2000: nobody boarding</button><button type="button" class="k-b" data-v="now">2026: passengers on board</button></div>
+      <p class="cf1-say" id="ci1dSay"></p>
+    </div>${capLS("Schematic. Railroad bonds: the thesis’s first take. Deals, debt and equity: the IMF’s count via the Congressional Research Service (Nov 2026). Lucent’s vendor loans around 2000. Anthropic’s revenue: the first nine months of 2026.", "IMF via CRS, Nov 2026; Anthropic, 2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".ci1d"), say = $(fr, "#ci1dSay"), tg = $(fr, "#ci1dTrain"), pg = $(fr, "#ci1dPax"), fuel = $(fr, "#ci1dFuel"), glow = $(fr, "#ci1dGlow");
+    const CX = 222, CY = 150, RX = 140, RY = 64, NC = 6, JA = Math.PI * .75;
+    const TX = { now: ["$1.4T", "14 deals since 2023"], then: ["$8.1B", "Lucent’s vendor loans"] };
+    const cars = [...Array(NC)].map((_, i) => { const g = S("g", { class: "ci1d-car" + (i === 0 ? " loco" : "") }, tg); S("rect", { x: -9, y: -4.5, width: 18, height: 9, rx: i === 0 ? 3.5 : 1.6 }, g); if (i) S("rect", { x: -6, y: -2, width: 12, height: 4, rx: 1, class: "load" }, g); else S("circle", { cx: 6, cy: 0, r: 1.8, class: "lamp" }, g); return { g, fill: .6 }; });
+    let mode = "now", th = 0, v = .55, fl = 1, pax = [], acc = 0;
+    K.tabs(fr, ".k-b", m => { mode = m; col.dataset.m = m; say.innerHTML = CIRC_SAY[m]; $(fr, "#ci1dBig").textContent = TX[m][0]; $(fr, "#ci1dSub").textContent = TX[m][1]; if (m === "then") { fl = 1; v = .55; cars.forEach(c => c.fill = .15); } else { fl = 1; v = .55; } }, "now");
+    K.raf(fr, dt => {
+      if (mode === "then") { fl = Math.max(0, fl - dt / 7000); v += (.55 * Math.sqrt(fl) - v) * Math.min(1, dt / 600); }
+      else { fl = Math.min(1, fl + dt / 3000); v += (.55 - v) * Math.min(1, dt / 600); }
+      fuel.style.transform = `scaleX(${fl.toFixed(3)})`;
+      th += v * dt / 1000;
+      cars.forEach((c, i) => { const a = th - i * .13, x = CX + RX * Math.cos(a), y = CY + RY * Math.sin(a), ang = Math.atan2(RY * Math.cos(a), -RX * Math.sin(a)) * 180 / Math.PI; c.g.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) rotate(${ang.toFixed(0)})`); if (i) { c.fill = Math.max(.12, c.fill - dt / 26000); c.g.style.setProperty("--f", c.fill.toFixed(2)); } });
+      const near = ((th % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), atJ = Math.abs(near - JA) < .5;
+      acc += dt; if (mode === "now" && acc > 260) { acc = 0; pax.push({ e: S("circle", { r: 1.6, class: "ci1d-px" }, pg), k: 0 }); }
+      const spur = $(fr, "#ci1dSpur"), L = spur.getTotalLength();
+      pax = pax.filter(p => { p.k += dt / 2200; const pt = spur.getPointAtLength(L * Math.min(1, p.k)); p.e.setAttribute("cx", f1(pt.x)); p.e.setAttribute("cy", f1(pt.y)); if (p.k >= 1) { if (atJ) { const c = cars[1 + Math.floor(rnd() * (NC - 1))]; c.fill = Math.min(1, c.fill + .2); p.e.remove(); return false; } p.k = 1; } return true; });
+      if (pax.length > 18) { pax.shift().e.remove(); }
+      glow.style.opacity = mode === "now" ? 1 : .25;
+    });
+  } };
+A["circular-1e"] = { html: () => {
+    const P = "M70 78 H340 V222 H70 Z";
+    const led = (x, y, name, who, rot) => `<g class="ci1e-led" transform="translate(${x} ${y}) rotate(${rot})"><circle r="15" class="halo"/><path d="M-7 -7 L7 0 L-7 7 Z" class="d"/><path d="M7 -7 V7" class="k"/></g><text x="${x}" y="${y + (rot ? 0 : -22)}" dx="${rot ? 20 : 0}" text-anchor="${rot ? "start" : "middle"}" font-size="8.5" class="t-strong">${name}</text><text x="${x}" y="${y + (rot ? 10 : -13)}" dx="${rot ? 20 : 0}" text-anchor="${rot ? "start" : "middle"}" font-size="7">${who}</text>`;
+    let pcb = ""; for (let x = 14; x < 460; x += 18) pcb += `<path d="M${x} 40 V262" class="ci1e-g"/>`; for (let y = 40; y < 262; y += 18) pcb += `<path d="M0 ${y} H460" class="ci1e-g"/>`;
+    return `<div class="k-col ci1e" data-m="now">
+      <svg viewBox="0 0 460 262" class="k-svg ci1e-svg" aria-label="Circular finance drawn as an electric circuit. Money is current running around a loop through three lights: chipmakers, AI labs and clouds. Borrowed money, $650 billion of debt and $300 billion of equity, is a capacitor. Paying customers are a generator. In 2026 the generator is connected, current keeps flowing, the lights stay bright and some current leaves through the exit to repay loans. In 2000 the switch was open: the capacitor ran down and the lights went dark.">
+        ${pcb}
+        <text x="14" y="18" font-size="13" class="t-strong">A loop needs a power source</text>
+        <text x="14" y="33" font-size="10.5">Money is the current. Borrowed money only stores charge. Customers generate it.</text>
+        <path d="${P}" class="ci1e-tr"/><path d="${P}" class="ci1e-cur" id="ci1eCur"/>
+        ${led(150, 78, "CHIPMAKERS", "Nvidia, AMD", 0)}${led(262, 78, "AI LABS", "OpenAI, Anthropic", 0)}${led(340, 150, "CLOUDS", "Oracle, neoclouds", 90)}
+        <g transform="translate(70 150)" class="ci1e-cap"><rect x="-14" y="-12" width="28" height="24" class="bg"/><path d="M-10 -3 H10 M-10 3 H10" class="pl"/><path d="M0 -12 V-3 M0 3 V12" class="ld"/></g>
+        <text x="62" y="128" text-anchor="end" font-size="8.5" class="t-strong">BORROWED</text><text x="62" y="138" text-anchor="end" font-size="7">$650B debt</text><text x="62" y="147" text-anchor="end" font-size="7">$300B equity</text>
+        <rect x="8" y="158" width="48" height="6" rx="3" class="ci1e-bt"/><rect x="8" y="158" width="48" height="6" rx="3" class="ci1e-bf" id="ci1eQ"/><text x="8" y="174" font-size="7" class="ci1e-sm">charge left</text>
+        <g transform="translate(160 222)" class="ci1e-gen"><circle r="15" class="bg"/><path d="M-8 0 q4 -8 8 0 t8 0" class="w"/></g>
+        <text x="160" y="250" text-anchor="middle" font-size="8.5" class="t-strong">PAYING CUSTOMERS</text><text x="160" y="259" text-anchor="middle" font-size="7" id="ci1eIn">Anthropic: $33.2B in nine months</text>
+        <g class="ci1e-sw" id="ci1eSw"><circle cx="196" cy="222" r="2.4"/><circle cx="222" cy="222" r="2.4"/><path d="M196 222 L222 222" class="arm" id="ci1eArm"/></g>
+        <rect x="192" y="214" width="34" height="16" class="ci1e-gap"/>
+        <path d="M340 190 H392 V214" class="ci1e-tr"/><path d="M340 190 H392 V214" class="ci1e-cur ex" id="ci1eEx"/>
+        <path d="M384 214 H400 M387 219 H397 M390 224 H394" class="ci1e-gnd"/><text x="404" y="186" font-size="8.5" class="t-strong">THE EXIT</text><text x="404" y="196" font-size="7" id="ci1eOut">loans repaid</text>
+        <g transform="translate(406 92)" class="ci1e-amm"><circle r="26" class="bg"/><path d="M-20 4 A21 21 0 0 1 20 4" class="sc"/><path d="M0 4 L0 -16" class="nd" id="ci1eNd"/><circle r="2.4" class="hub"/><text y="17" text-anchor="middle" font-size="9" class="t-strong">A</text></g>
+        <text x="406" y="132" text-anchor="middle" font-size="7.5" class="ci1e-k">CURRENT</text><text x="406" y="58" text-anchor="middle" font-size="7.5" class="ci1e-k" id="ci1eK">$1.4T PROMISED</text>
+        <g id="ci1eE"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="then">2000: switch open</button><button type="button" class="k-b" data-v="now">2026: customers connected</button></div>
+      <p class="cf1-say" id="ci1eSay"></p>
+    </div>${CIRC_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".ci1e"), say = $(fr, "#ci1eSay"), eg = $(fr, "#ci1eE"), path = $(fr, "#ci1eCur"), L = path.getTotalLength(), q = $(fr, "#ci1eQ"), nd = $(fr, "#ci1eNd"), arm = $(fr, "#ci1eArm"), leds = $$(fr, ".ci1e-led");
+    const TX = { now: ["Anthropic: $33.2B in nine months", "loans repaid", "$1.4T PROMISED"], then: ["the subscribers hadn’t arrived", "nothing to repay with", "LUCENT: $8.1B LENT"] };
+    const els = [...Array(26)].map((_, i) => ({ e: S("circle", { r: 1.9, class: "ci1e-el" }, eg), d: i / 26 * L }));
+    let mode = "now", I = 1, chg = 1;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = CIRC_SAY[v]; ["#ci1eIn", "#ci1eOut", "#ci1eK"].forEach((s, i) => $(fr, s).textContent = TX[v][i]); if (v === "then") chg = 1; arm.setAttribute("d", v === "now" ? "M196 222 L222 222" : "M196 222 L218 208"); }, "now");
+    K.raf(fr, dt => {
+      if (mode === "then") { chg = Math.max(0, chg - dt / 6500); I += (chg - I) * Math.min(1, dt / 400); } else { chg = Math.min(1, chg + dt / 2500); I += (1 - I) * Math.min(1, dt / 400); }
+      q.style.transform = `scaleX(${chg.toFixed(3)})`; col.style.setProperty("--i", I.toFixed(3));
+      nd.setAttribute("transform", `rotate(${(-70 + 140 * I).toFixed(1)})`);
+      els.forEach(o => { o.d = (o.d + dt / 1000 * 70 * I) % L; const p = path.getPointAtLength(o.d); o.e.setAttribute("cx", f1(p.x)); o.e.setAttribute("cy", f1(p.y)); o.e.style.opacity = (.15 + .85 * I).toFixed(2); });
+      leds.forEach(l => l.style.setProperty("--i", I.toFixed(3)));
+    });
+  } };
+const PAY_CAP = capLS("Robinhood’s Q3 2026 results. Vlad Tenev on Uncapped with Jack Altman, episode 33 (Nov 2025). Bill split and amounts are illustrative.", "Robinhood Q3 2026; Uncapped, Nov 2025.");
+const PAY_SAY = {
+  app: "<b>A trading app:</b> trades went free, so the app earns little from them, and the paycheck lands at a bank. The bank pays the rent and the card, and only what’s left over trickles across to invest. The app sees the end of the month, not the start.",
+  pay: "<b>The primary account:</b> “We wanna be your primary and your secondary financial account,” Vlad Tenev said. Once the paycheck lands at Robinhood, the rent, the card, the savings and the investing all flow from there, and the money is Robinhood’s to lose. About 40% of Robinhood Banking’s 350,000+ customers have moved their direct deposit."
+};
+const PAY_BOX = `<g transform="translate(352 46)"><rect width="100" height="60" rx="6" class="pc1f-box"/><text x="50" y="13" text-anchor="middle" font-size="7.5" class="pc1f-k">ROBINHOOD BANKING</text>
+  <text x="50" y="35" text-anchor="middle" font-size="19" class="pc1f-big">~$5B</text><text x="50" y="46" text-anchor="middle" font-size="7.5">350,000+ customers</text><text x="50" y="56" text-anchor="middle" font-size="7.5">~40% on direct deposit</text></g>`;
+A["paycheck-1f"] = { html: () => {
+    const BILLS = [["rent", 60], ["card", 118], ["savings", 176], ["investing", 234]];
+    return `<div class="k-col pc1f" data-m="pay">
+      <svg viewBox="0 0 460 262" class="k-svg pc1f-svg" aria-label="Payday drawn as plumbing. The paycheck flows from the employer through a valve, the direct-deposit switch, into the first tank it reaches. From that tank, pipes pay rent, the card, savings and investing. With a trading app, the valve points at a bank and only a trickle of leftovers reaches the app. As the primary account, the valve points at Robinhood and every pipe runs from its tank.">
+        <text x="14" y="18" font-size="13" class="t-strong">Whoever the paycheck reaches first pays for everything after</text>
+        <text x="14" y="33" font-size="10.5">Payday as plumbing. The valve is the direct-deposit switch.</text>
+        <g class="pc1f-emp"><rect x="14" y="50" width="40" height="34" rx="2"/>${[0, 1, 2].map(i => [0, 1, 2].map(j => `<rect x="${19 + i * 12}" y="${55 + j * 9}" width="6" height="5" class="w"/>`).join("")).join("")}</g>
+        <text x="34" y="96" text-anchor="middle" font-size="7.5" class="pc1f-k">EMPLOYER</text>
+        <path d="M54 66 H186" class="pc1f-p"/><path d="M54 66 H186" class="pc1f-w on" id="pc1fMain"/>
+        <path d="M200 80 V96 Q200 104 192 104 H106 Q98 104 98 112 V118" class="pc1f-p"/><path d="M200 80 V96 Q200 104 192 104 H106 Q98 104 98 112 V118" class="pc1f-w" id="pc1fToA"/>
+        <path d="M214 66 H286 Q294 66 294 74 V118" class="pc1f-p"/><path d="M214 66 H286 Q294 66 294 74 V118" class="pc1f-w" id="pc1fToB"/>
+        <g class="pc1f-valve"><circle cx="200" cy="66" r="14" class="b"/><g id="pc1fV"><path d="M200 66 L214 66 M200 66 L200 80" class="h"/></g><circle cx="200" cy="66" r="3" class="c"/></g>
+        <text x="200" y="46" text-anchor="middle" font-size="7.5" class="pc1f-k c">DIRECT DEPOSIT</text>
+        <g class="pc1f-tank a"><rect x="66" y="118" width="64" height="74" rx="6" class="gl"/><rect x="69" y="121" width="58" height="68" rx="4" class="wt" id="pc1fLA"/><text x="60" y="158" text-anchor="end" font-size="8.5" class="t-strong">YOUR</text><text x="60" y="168" text-anchor="end" font-size="8.5" class="t-strong">BANK</text></g>
+        <g class="pc1f-tank b"><rect x="262" y="118" width="64" height="74" rx="6" class="gl"/><rect x="265" y="121" width="58" height="68" rx="4" class="wt" id="pc1fLB"/><text x="332" y="174" font-size="8.5" class="t-strong">ROBINHOOD</text></g>
+        <path d="M130 170 H262" class="pc1f-p thin"/><path d="M130 170 H262" class="pc1f-w tr" id="pc1fTr"/><text x="196" y="164" text-anchor="middle" font-size="7" id="pc1fTrL">leftovers, if any</text>
+        ${BILLS.map(([n, x], i) => `<g class="pc1f-bill" data-i="${i}"><path d="M98 192 V214 H${x} V226" class="pc1f-p bA"/><path d="M98 192 V214 H${x} V226" class="pc1f-w bA" id="pc1fBA${i}"/><path d="M294 192 V214 H${x} V226" class="pc1f-p bB"/><path d="M294 192 V214 H${x} V226" class="pc1f-w bB" id="pc1fBB${i}"/><rect x="${x - 20}" y="226" width="40" height="18" rx="3" class="cup"/><text x="${x}" y="239" text-anchor="middle" font-size="8">${n}</text></g>`).join("")}
+        ${PAY_BOX}
+        <g transform="translate(352 114)"><rect width="100" height="40" rx="6" class="pc1f-box"/><text x="50" y="13" text-anchor="middle" font-size="7.5" class="pc1f-k">EVERY ACCOUNT</text><text x="50" y="27" text-anchor="middle" font-size="11" class="t-strong">$396B</text><text x="50" y="36" text-anchor="middle" font-size="7.5">28.7M funded customers</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="app">A trading app</button><button type="button" class="k-b" data-v="pay">The primary account</button></div>
+      <p class="cf1-say" id="pc1fSay"></p>
+    </div>${PAY_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".pc1f"), say = $(fr, "#pc1fSay"), V = $(fr, "#pc1fV"), LA = $(fr, "#pc1fLA"), LB = $(fr, "#pc1fLB");
+    const on = (id, b) => $(fr, id).classList.toggle("on", b);
+    let mode = "pay", t = 0, la = .2, lb = .6, ang = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = PAY_SAY[v]; t = 0; }, "pay");
+    K.raf(fr, dt => {
+      ang += ((mode === "pay" ? 0 : 90) - ang) * Math.min(1, dt / 300); V.setAttribute("transform", `rotate(${ang.toFixed(1)} 200 66)`);
+      t = (t + dt) % 4200; const fill = t < 1200, pay = t >= 1200 && t < 3400;
+      on("#pc1fMain", fill); on("#pc1fToA", fill && mode === "app"); on("#pc1fToB", fill && mode === "pay");
+      const pA = mode === "app", k = dt / 1200;
+      if (pA) { if (fill) la = Math.min(1, la + k * .8); if (pay) la = Math.max(.08, la - k * .32); lb += ((t > 3000 && t < 3800 ? .2 : lb) - lb) * .02; if (t > 3000 && t < 3800) lb = Math.min(.25, lb + k * .1); else lb = Math.max(.06, lb - k * .02); }
+      else { if (fill) lb = Math.min(1, lb + k * .8); if (pay) lb = Math.max(.1, lb - k * .3); la = Math.max(.04, la - k * .2); }
+      on("#pc1fTr", pA && t > 3000 && t < 3800);
+      for (let i = 0; i < 4; i++) { on("#pc1fBA" + i, pA && pay && i < 3); on("#pc1fBB" + i, (!pA && pay) || (pA && i === 3 && t > 3400)); }
+      const set = (el, l) => { const h = 68 * l; el.setAttribute("y", f1(121 + 68 - h)); el.setAttribute("height", f1(h)); };
+      set(LA, la); set(LB, lb);
+    });
+  } };
+A["paycheck-1g"] = { html: () => {
+    const N = [["rent", 70, 132], ["card", 82, 212], ["savings", 330, 128], ["investing", 336, 206], ["retirement", 206, 246]];
+    const heart = "M0 18 C-30 -2 -32 -26 -14 -30 C-5 -32 0 -24 0 -18 C0 -24 5 -32 14 -30 C32 -26 30 -2 0 18 Z";
+    return `<div class="k-col pc1g" data-m="pay">
+      <svg viewBox="0 0 460 262" class="k-svg pc1g-svg" aria-label="The paycheck drawn as a heartbeat. A monitor shows a spike every payday. Whoever holds the account is the heart: on every beat it pumps money out to rent, the card, savings, investing and retirement. With a trading app, the heart is your bank and only a faint pulse reaches investing at Robinhood. As the primary account, Robinhood is the heart and every vessel runs from it.">
+        <defs><radialGradient id="pc1gG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".45"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>
+          <clipPath id="pc1gM"><rect x="14" y="42" width="330" height="40"/></clipPath></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The paycheck is the heartbeat of your money</text>
+        <text x="14" y="33" font-size="10.5">It lands every two weeks. Whoever holds it feels every beat.</text>
+        <rect x="14" y="42" width="330" height="40" rx="5" class="pc1g-mon"/><g clip-path="url(#pc1gM)"><path id="pc1gEcg" class="pc1g-ecg"/></g><text x="20" y="53" font-size="7" class="pc1g-k">PAYDAYS</text>
+        ${N.map(([n, x, y], i) => `<path d="M206 ${i === 4 ? 176 : 158} Q${f1((206 + x) / 2)} ${f1((158 + y) / 2 + (i % 2 ? 26 : -26))} ${x} ${y}" class="pc1g-v" id="pc1gV${i}"/>`).join("")}
+        <circle cx="206" cy="158" r="58" fill="url(#pc1gG)" class="pc1g-glow" id="pc1gGlow"/>
+        <g transform="translate(206 160)" id="pc1gH"><path d="${heart}" class="pc1g-heart" transform="scale(1.35)"/></g>
+        <text x="206" y="157" text-anchor="middle" font-size="8.5" class="pc1g-who" id="pc1gWho">ROBINHOOD</text><text x="206" y="167" text-anchor="middle" font-size="6.5" class="pc1g-sm">primary account</text>
+        ${N.map(([n, x, y], i) => `<g class="pc1g-n" data-i="${i}" transform="translate(${x} ${y})"><circle r="15" class="o"/><text y="3" text-anchor="middle" font-size="7.5">${n}</text><text y="${y > 220 ? -20 : 26}" text-anchor="middle" font-size="6.5" class="own">Robinhood</text></g>`).join("")}
+        <g id="pc1gP"></g>
+        ${PAY_BOX}
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="app">A trading app</button><button type="button" class="k-b" data-v="pay">The primary account</button></div>
+      <p class="cf1-say" id="pc1gSay"></p>
+    </div>${PAY_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".pc1g"), say = $(fr, "#pc1gSay"), ecg = $(fr, "#pc1gEcg"), H = $(fr, "#pc1gH"), glow = $(fr, "#pc1gGlow"), who = $(fr, "#pc1gWho"), pg = $(fr, "#pc1gP");
+    const V = [0, 1, 2, 3, 4].map(i => $(fr, "#pc1gV" + i)), nodes = $$(fr, ".pc1g-n");
+    let mode = "pay", t = 0, off = 0, ps = [];
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = PAY_SAY[v]; who.textContent = v === "pay" ? "ROBINHOOD" : "YOUR BANK"; nodes.forEach((n, i) => n.classList.toggle("rh", v === "pay" || i === 3)); }, "pay");
+    nodes.forEach(n => n.classList.add("rh"));
+    K.raf(fr, dt => {
+      off = (off + dt / 1000 * 60) % 110;
+      let d = ""; for (let x = -110; x < 360; x += 110) { const b = 14 + x - off; d += `${x === -110 ? "M" : "L"}${f1(b)} 66 H${f1(b + 70)} L${f1(b + 74)} 60 L${f1(b + 78)} 66 L${f1(b + 81)} 70 L${f1(b + 85)} 46 L${f1(b + 89)} 78 L${f1(b + 92)} 66 H${f1(b + 110)}`; }
+      ecg.setAttribute("d", d);
+      t += dt; const beat = t > 1833; if (beat) { t = 0; ping(H, "beat"); ping(glow, "beat");
+        V.forEach((v, i) => { const weak = mode === "app" && i !== 3 ? false : mode === "app" && i === 3; const n = mode === "app" ? (i === 3 ? 1 : 3) : 4; for (let k = 0; k < n; k++) ps.push({ v, L: v.getTotalLength(), k: -k * .12, e: S("circle", { r: weak ? 1.4 : 2.4, class: "pc1g-pk" + (mode === "pay" || i === 3 ? " rh" : "") + (weak ? " weak" : "") }, pg) }); }); }
+      ps = ps.filter(p => { p.k += dt / 900; if (p.k < 0) { p.e.style.opacity = 0; return true; } const pt = p.v.getPointAtLength(p.L * Math.min(1, p.k)); p.e.setAttribute("cx", f1(pt.x)); p.e.setAttribute("cy", f1(pt.y)); p.e.style.opacity = (1 - Math.max(0, p.k - .7) / .3).toFixed(2); if (p.k >= 1) { p.e.remove(); return false; } return true; });
+    });
+  } };
+A["paycheck-1h"] = { html: () => {
+    const T = [["rent", 118], ["bills", 160], ["card", 202], ["savings", 244], ["investing", 290]];
+    const ry = x => 96 + (x - 84) * .22;
+    return `<div class="k-col pc1h" data-m="pay">
+      <svg viewBox="0 0 460 262" class="k-svg pc1h-svg" aria-label="A coin sorter. On payday the paycheck pours in as coins, which roll down a rail and drop into tubes for rent, bills, the card, savings and investing. With a trading app, the machine belongs to your bank and only the leftover coins reach investing at Robinhood. As the primary account, the machine is Robinhood's and every tube is its product.">
+        <text x="14" y="18" font-size="13" class="t-strong">The paycheck goes into one machine. It sorts everything else.</text>
+        <text x="14" y="33" font-size="10.5">Whoever owns the machine touches every dollar on its way out.</text>
+        <g class="pc1h-env" id="pc1hEnv"><rect x="40" y="46" width="34" height="22" rx="2"/><path d="M40 46 L57 58 L74 46"/><text x="36" y="60" text-anchor="end" font-size="7.5" class="pc1h-k">PAYCHECK</text></g>
+        <path d="M66 74 L100 74 L92 92 L74 92 Z" class="pc1h-hop"/>
+        <rect x="70" y="84" width="270" height="164" rx="10" class="pc1h-body"/>
+        <path d="M84 ${ry(84)} L330 ${f1(ry(330))}" class="pc1h-rail"/>
+        ${T.map(([n, x], i) => `<rect x="${x - 6}" y="${f1(ry(x) - 1)}" width="12" height="4" class="pc1h-hole"/><g class="pc1h-tube" data-i="${i}"><rect x="${x - 13}" y="${f1(ry(x) + 10)}" width="26" height="${f1(222 - ry(x) - 10)}" rx="4" class="g"/><rect x="${x - 11}" y="220" width="22" height="0" class="st" id="pc1hS${i}"/><text x="${x}" y="236" text-anchor="middle" font-size="7.5">${n}</text></g>`).join("")}
+        <g class="pc1h-plate"><rect x="132" y="240" width="146" height="16" rx="3"/><text x="205" y="251.5" text-anchor="middle" font-size="8.5" id="pc1hOwn">ROBINHOOD</text></g>
+        <g id="pc1hC"></g>
+        ${PAY_BOX}
+        <text x="354" y="128" font-size="8" class="pc1h-leg l1">● tubes your bank runs</text><text x="354" y="141" font-size="8" class="pc1h-leg l2">● tubes Robinhood runs</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="app">A trading app</button><button type="button" class="k-b" data-v="pay">The primary account</button></div>
+      <p class="cf1-say" id="pc1hSay"></p>
+    </div>${PAY_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".pc1h"), say = $(fr, "#pc1hSay"), cg = $(fr, "#pc1hC"), own = $(fr, "#pc1hOwn"), env = $(fr, "#pc1hEnv"), tubes = $$(fr, ".pc1h-tube");
+    const TX = [118, 160, 202, 244, 290], ry = x => 96 + (x - 84) * .22, ST = [0, 1, 2, 3, 4].map(i => $(fr, "#pc1hS" + i)), W = [.34, .2, .2, .16, .1];
+    let mode = "pay", coins = [], acc = 0, burst = 0, h = [0, 0, 0, 0, 0], t = 0;
+    const setOwn = () => tubes.forEach((g, i) => g.classList.toggle("rh", mode === "pay" || i === 4));
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = PAY_SAY[v]; own.textContent = v === "pay" ? "ROBINHOOD" : "YOUR BANK"; h = [0, 0, 0, 0, 0]; setOwn(); }, "pay");
+    setOwn();
+    K.raf(fr, dt => {
+      t += dt; if (t > 3600) { t = 0; burst = 30; ping(env, "go"); }
+      acc += dt; if (burst > 0 && acc > 70) { acc = 0; burst--; let u = rnd(), tgt = 0; for (let i = 0; i < 5; i++) { if (u < W[i]) { tgt = i; break; } u -= W[i]; tgt = i; }
+        if (mode === "app" && tgt === 4 && rnd() < .5) tgt = 3;
+        coins.push({ e: S("circle", { r: 3.2 + (4 - tgt) * .3, class: "pc1h-coin" }, cg), x: 84, st: "roll", tgt, vy: 0 }); }
+      coins = coins.filter(c => {
+        if (c.st === "roll") { c.x += dt / 1000 * 95; c.y = ry(c.x) - 4; if (c.x >= TX[c.tgt]) { c.st = "drop"; c.x = TX[c.tgt]; } }
+        else { c.vy += dt / 1000 * 420; c.y += c.vy * dt / 1000; const top = 220 - h[c.tgt]; if (c.y >= top - 3) { h[c.tgt] = Math.min(96, h[c.tgt] + 4.2); c.e.remove(); return false; } }
+        c.e.setAttribute("cx", f1(c.x)); c.e.setAttribute("cy", f1(c.y)); c.e.classList.toggle("rh", mode === "pay" || c.tgt === 4); return true;
+      });
+      h = h.map(v => Math.max(0, v - dt / 1000 * 4));
+      ST.forEach((s, i) => { s.setAttribute("y", f1(220 - h[i])); s.setAttribute("height", f1(h[i])); });
+    });
+  } };
+const AG_CAP = capLS("Schematic. Definition: Anthropic, “Building effective agents” (December 2024); the body follows its guide to harnesses for long-running agents (November 2025). Payment mandates: Google’s AP2.", "Anthropic, 2024–2025; Google AP2.");
+A["agent-1c"] = { html: () => {
+    const tip = "M196 96 L204 72 L214 58 L222 48 L232 58 L241 68 L252 96 Z";
+    const body = "M150 96 L120 136 L98 186 L88 240 L96 296 L122 344 L170 378 L250 386 L320 362 L358 316 L372 262 L362 200 L334 146 L296 110 L262 96 Z";
+    const r = K.rng(5); let stars = ""; for (let i = 0; i < 30; i++) stars += `<circle cx="${f1(r() * 460)}" cy="${f1(40 + r() * 50)}" r="${f1(.4 + r() * .6)}" class="oo1b-star"/>`;
+    const L = [[150, "TOOLS", "search, browse, run code"], [196, "MEMORY", "progress notes, git, a checklist"], [242, "PERMISSIONS", "what it may touch"], [288, "PAYMENTS", "a signed mandate to buy"], [334, "THE LOOP", "decide, act, check, repeat"]];
+    return `<div class="k-col ag1c" data-m="top">
+      <svg viewBox="0 0 460 262" class="k-svg ag1c-svg" aria-label="An iceberg at night. Above the waterline is the small tip you talk to: the model, which decides. Below is the much larger mass that lets it act: tools to search, browse and run code; memory built from progress notes, git and a checklist; permissions for what it may touch; payments through a signed mandate to buy; and the loop that ties them together.">
+        <defs><linearGradient id="ag1cW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2a40"/><stop offset="1" stop-color="#040a14"/></linearGradient>
+          <linearGradient id="ag1cI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8de8df" stop-opacity=".45"/><stop offset="1" stop-color="#1d5f63" stop-opacity=".25"/></linearGradient>
+          <clipPath id="ag1cB"><path d="${body}"/></clipPath><clipPath id="ag1cV"><rect width="460" height="262"/></clipPath></defs>
+        <g clip-path="url(#ag1cV)"><g id="ag1cScene">
+          <rect x="0" y="0" width="460" height="96" fill="#07101d"/>${stars}
+          <rect x="0" y="96" width="460" height="340" fill="url(#ag1cW)"/>
+          ${[120, 210, 300].map(x => `<path d="M${x} 96 L${x - 40} 430 H${x + 30} Z" class="ag1c-ray"/>`).join("")}
+          <path d="${body}" fill="url(#ag1cI)" class="ag1c-body"/>
+          <g clip-path="url(#ag1cB)">${L.map(([y], i) => `<rect x="60" y="${y - 22}" width="340" height="44" class="ag1c-band" data-i="${i}"/>`).join("")}</g>
+          ${L.map(([y, a, b], i) => `<g class="ag1c-lb" data-i="${i}"><text x="228" y="${y - 2}" text-anchor="middle" font-size="10" class="t-strong">${a}</text><text x="228" y="${y + 10}" text-anchor="middle" font-size="8">${b}</text></g>`).join("")}
+          <rect x="0" y="99" width="460" height="340" class="ag1c-murk" id="ag1cMurk"/>
+          <path d="${tip}" class="ag1c-tip"/><circle cx="222" cy="72" r="10" class="ag1c-brain"/>
+          <path id="ag1cWave" class="ag1c-wave"/>
+          <g class="ag1c-chat"><rect x="18" y="52" width="140" height="17" rx="8" class="q"/><text x="88" y="63.5" text-anchor="middle" font-size="7.5">“What should I pack for camping?”</text>
+            <rect x="262" y="46" width="118" height="17" rx="8" class="a"/><text x="321" y="57.5" text-anchor="middle" font-size="7.5">“A tent, a stove and fuel.”</text></g>
+          <text x="262" y="78" font-size="9" class="t-strong">THE MODEL</text><text x="262" y="88" font-size="7.5">the tip: it decides</text>
+          <g id="ag1cBub"></g>
+        </g></g>
+        <rect x="0" y="0" width="460" height="38" fill="#07101d" opacity=".85"/>
+        <text x="14" y="18" font-size="13" class="t-strong">The model is the tip. The harness is everything below.</text>
+        <text x="14" y="33" font-size="10.5">Even Anthropic’s guide to long-running agents is mostly about the body.</text>
+        <g transform="translate(412 60)" class="ag1c-depth"><rect x="-3" y="0" width="6" height="170" rx="3" class="t"/><circle cy="0" r="5" class="d" id="ag1cD"/><text x="0" y="186" text-anchor="middle" font-size="7.5" class="ag1c-k" id="ag1cDl">SURFACE</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="top">What you talk to</button><button type="button" class="k-b" data-v="deep">What it takes to act</button></div>
+      <p class="cf1-say" id="ag1cSay"></p>
+    </div>${AG_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1c"), say = $(fr, "#ag1cSay"), sc = $(fr, "#ag1cScene"), wave = $(fr, "#ag1cWave"), bub = $(fr, "#ag1cBub"), D = $(fr, "#ag1cD"), Dl = $(fr, "#ag1cDl"), bands = $$(fr, ".ag1c-band"), labs = $$(fr, ".ag1c-lb");
+    const SAY = {
+      top: "<b>What you talk to:</b> the model, the part above the water. Ask any frontier model what to pack for a camping trip and you’ll get a good list. Buying the gear is the hard part, and that happens below the waterline.",
+      deep: "<b>What it takes to act:</b> the harness. Tools to search, browse and run code; memory, which Anthropic’s guide builds from progress notes, git and a checklist so each session knows what the last one did; permissions for what it may touch; and payments, like Google’s AP2 mandates, so it can buy what you approved."
+    };
+    let mode = "top", k = 0, t = 0, bs = [], acc = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; }, "top");
+    K.raf(fr, (dt, now) => {
+      k += ((mode === "deep" ? 1 : 0) - k) * Math.min(1, dt / 700);
+      sc.setAttribute("transform", `translate(0 ${f1(-98 * E.io(k))})`);
+      D.setAttribute("cy", f1(170 * k)); Dl.textContent = k > .5 ? "BELOW" : "SURFACE";
+      let d = "M0 96"; for (let x = 0; x <= 460; x += 10) d += ` L${x} ${f1(96 + 1.6 * Math.sin(x / 22 + now / 500))}`; wave.setAttribute("d", d);
+      t += dt; const act = Math.floor(t / 900) % 5;
+      bands.forEach((b, i) => b.classList.toggle("on", mode === "deep" && i === act)); labs.forEach((b, i) => b.classList.toggle("on", mode === "deep" && i === act));
+      acc += dt; if (acc > 300) { acc = 0; bs.push({ e: S("circle", { r: f1(.8 + rnd() * 1.6), class: "ag1c-bb" }, bub), x: 60 + rnd() * 340, y: 430, v: 14 + rnd() * 20 }); }
+      bs = bs.filter(b => { b.y -= b.v * dt / 1000; b.e.setAttribute("cx", f1(b.x + 3 * Math.sin(b.y / 12))); b.e.setAttribute("cy", f1(b.y)); if (b.y < 100) { b.e.remove(); return false; } return true; });
+    });
+  } };
+A["agent-1d"] = { html: () => {
+    const r = K.rng(21); let net = "", nodes = [];
+    for (let i = 0; i < 14; i++) { const a = r() * 6.28, d = Math.sqrt(r()) * 16; nodes.push([150 + d * Math.cos(a), 88 + d * 1.2 * Math.sin(a)]); }
+    nodes.forEach((p, i) => { const q = nodes[(i * 5 + 3) % 14]; net += `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(q[0])} ${f1(q[1])}" class="ag1b-syn"/>`; }); nodes.forEach(p => net += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="1.5" class="ag1b-neu"/>`);
+    const lab = (x, y, a, t1, t2) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="9" class="t-strong">${t1}</text><text x="${x}" y="${y + 10}" text-anchor="${a}" font-size="7.5">${t2}</text>`;
+    return `<div class="k-col ag1d" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1d-svg" aria-label="An octopus. Its head holds the brain, the model, which decides. Its arms are the harness, each reaching a different part of the world: one types in a terminal for tools, one writes in a notebook for memory, one shows a badge at a gate for permissions, and one taps a card reader for payments. With the arms curled up, the brain can only think.">
+        <defs><radialGradient id="ag1dG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8de8df" stop-opacity=".6"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">One brain, many arms</text>
+        <text x="14" y="33" font-size="10.5">The model decides. Each arm of the harness reaches a different part of the world.</text>
+        <g class="ag1d-term" id="ag1dT0"><rect x="312" y="50" width="84" height="48" rx="4"/><rect x="312" y="50" width="84" height="9" rx="4" class="bar"/><g id="ag1dTl"></g></g>${lab(354, 112, "middle", "TOOLS", "search, browse, run code")}
+        <g class="ag1d-book" id="ag1dT1"><rect x="332" y="134" width="60" height="44" rx="3"/><path d="M362 134 V178" class="sp"/><g id="ag1dBl"></g></g>${lab(362, 192, "middle", "MEMORY", "notes, git, a checklist")}
+        <g class="ag1d-card" id="ag1dT2"><rect x="244" y="200" width="40" height="44" rx="5"/><rect x="250" y="206" width="28" height="12" rx="1.5" class="scr"/><text x="264" y="215" text-anchor="middle" font-size="6" id="ag1dCs">ready</text></g>${lab(292, 230, "start", "PAYMENTS", "a mandate to buy")}
+        <g class="ag1d-gate" id="ag1dT3"><rect x="40" y="196" width="40" height="46" rx="3"/><path d="M52 214 v-6 a8 8 0 0 1 16 0 v6" class="sh" id="ag1dSh"/><rect x="49" y="213" width="22" height="16" rx="2" class="lk"/></g>${lab(60, 256, "middle", "PERMISSIONS", "")}<text x="88" y="226" font-size="7.5">what it may touch</text>
+        <g id="ag1dArms"></g>
+        <path d="M118 108 Q114 56 150 50 Q186 56 182 108 Q182 130 150 134 Q118 130 118 108 Z" class="ag1d-head"/>
+        <circle cx="150" cy="88" r="24" fill="url(#ag1dG)" class="ag1b-glow"/>${net}
+        <ellipse cx="138" cy="114" rx="4" ry="5" class="ag1d-eye"/><ellipse cx="162" cy="114" rx="4" ry="5" class="ag1d-eye"/>
+        ${lab(194, 62, "start", "MODEL", "the brain")}
+        <g id="ag1dTh"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="brain">Arms curled: brain only</button><button type="button" class="k-b" data-v="body">Arms out: brain with a body</button></div>
+      <p class="cf1-say" id="ag1dSay"></p>
+    </div>${AG_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1d"), say = $(fr, "#ag1dSay"), ag = $(fr, "#ag1dArms"), tl = $(fr, "#ag1dTl"), bl = $(fr, "#ag1dBl"), cs = $(fr, "#ag1dCs"), sh = $(fr, "#ag1dSh"), th = $(fr, "#ag1dTh"), T = [0, 1, 2, 3].map(i => $(fr, "#ag1dT" + i));
+    const ENDS = [[312, 82], [332, 150], [250, 212], [80, 214]], BASE = [138, 146, 154, 162];
+    const arms = ENDS.map((e, i) => { const g = S("g", { class: "ag1d-arm" }, ag); const o = S("path", { class: "o" }, g), n = S("path", { class: "n" }, g); const su = [...Array(8)].map(() => S("circle", { r: 1.6, class: "su" }, g)); return { o, n, su, i }; });
+    const SAY = {
+      brain: "<b>Arms curled:</b> the brain alone. Ask any frontier model what to pack for a camping trip and you’ll get a good list, but it can’t open a terminal, remember last week, pass a gate or pay for anything.",
+      body: "<b>Arms out:</b> Anthropic calls agents “systems where LLMs dynamically direct their own processes and tool usage.” One brain decides; the harness reaches the world through tools, memory, permissions and payments, and brings the results back."
+    };
+    const LINES = ["$ search campsites", "$ npm test ✓", "$ open tide chart"], NOTES = ["likes site 14", "packed: tent ✓", "next: buy fuel"];
+    let mode = "body", k = 1, sig = null, idx = 0, wait = 400, thinks = [], acc = 0, tn = 0, bn = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; sig = null; }, "body");
+    K.raf(fr, (dt, now) => {
+      k += ((mode === "body" ? 1 : 0) - k) * Math.min(1, dt / 600);
+      arms.forEach(a => {
+        const bx = BASE[a.i], by = 130, [ex0, ey0] = [bx + (a.i - 1.5) * 16, 166], [ex1, ey1] = ENDS[a.i], e = E.io(k);
+        const ex = ex0 + (ex1 - ex0) * e, ey = ey0 + (ey1 - ey0) * e, w = 9 * Math.sin(now / 520 + a.i * 1.7);
+        const c1x = bx + (ex - bx) * .15 + w, c1y = by + 46 - 20 * e, c2x = ex - (ex - bx) * .35 - w * .6, c2y = ey + 30 * (1 - e) + w * .5;
+        const d = `M${bx} ${by} C${f1(c1x)} ${f1(c1y)} ${f1(c2x)} ${f1(c2y)} ${f1(ex)} ${f1(ey)}`; a.o.setAttribute("d", d); a.n.setAttribute("d", d);
+        const L = a.o.getTotalLength(); a.su.forEach((s, j) => { const p = a.o.getPointAtLength(L * (.18 + j * .1)); s.setAttribute("cx", f1(p.x)); s.setAttribute("cy", f1(p.y)); s.classList.toggle("lit", !!sig && sig.i === a.i && Math.abs(sig.k - (.18 + j * .1)) < .08); });
+      });
+      if (mode === "body" && k > .9) {
+        if (!sig) { wait -= dt; if (wait <= 0) { sig = { i: idx++ % 4, k: 0 }; } }
+        else { sig.k += dt / 700; if (sig.k >= 1) { const i = sig.i; ping(T[i], "hit");
+          if (i === 0) { const tx = S("text", { x: 318, y: 70 + (tn % 3) * 9, "font-size": 6.5, class: "ag1d-ln" }, tl); tx.textContent = LINES[tn % 3]; if (tl.childNodes.length > 3) tl.firstChild.remove(); [...tl.childNodes].forEach((c, j) => c.setAttribute("y", 70 + j * 9)); tn++; }
+          if (i === 1) { const tx = S("text", { x: 336, y: 146, "font-size": 6, class: "ag1d-ln" }, bl); tx.textContent = NOTES[bn % 3]; if (bl.childNodes.length > 3) bl.firstChild.remove(); [...bl.childNodes].forEach((c, j) => c.setAttribute("y", 146 + j * 9)); bn++; }
+          if (i === 2) { cs.textContent = "approved ✓"; setTimeout(() => cs.textContent = "ready", 900); }
+          if (i === 3) { sh.classList.add("open"); setTimeout(() => sh.classList.remove("open"), 900); }
+          sig = null; wait = 350; } }
+      }
+      acc += dt; if (mode === "brain" && acc > 1400) { acc = 0; const s = ["book site 14?", "need stakes", "buy fuel Friday", "email the group"][idx++ % 4], g = S("g", { class: "ag1b-th" }, th); const w = s.length * 4.3 + 12; S("rect", { x: -w / 2, y: -9, width: w, height: 13, rx: 6.5 }, g); const tx = S("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = s; thinks.push({ e: g, x: 66, t: 0 }); if (thinks.length > 3) { thinks[0].e.remove(); thinks.shift(); } }
+      thinks.forEach((o, i) => o.y = 76 + (i - thinks.length + 1) * 17 + 34);
+      thinks = thinks.filter(o => { o.t += dt / 5600; o.e.setAttribute("transform", `translate(${f1(o.x)} ${f1(o.y)})`); o.e.style.opacity = Math.min(1, (1 - o.t) * 2).toFixed(2); if (o.t >= 1 || mode !== "brain") { o.e.remove(); return false; } return true; });
+    });
+  } };
+A["agent-1e"] = { html: () => {
+    const r = K.rng(33); let net = "", nodes = [];
+    for (let i = 0; i < 14; i++) { const a = r() * 6.28, d = Math.sqrt(r()) * 14; nodes.push([196 + d * Math.cos(a), 118 + d * Math.sin(a)]); }
+    nodes.forEach((p, i) => { const q = nodes[(i * 5 + 3) % 14]; net += `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(q[0])} ${f1(q[1])}" class="ag1b-syn"/>`; }); nodes.forEach(p => net += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="1.5" class="ag1b-neu"/>`);
+    const TASK = [["found a campsite", "tools"], ["saved what you liked", "memory"], ["checked it may book", "permissions"], ["bought fuel, with your OK", "payments"]];
+    return `<div class="k-col ag1e" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1e-svg" aria-label="A brain in a glass jar on a lab bench: the model. Alone, it can only talk. Give it a body and the parts lock on one by one: arms that use tools, a pack that holds memory, a badge for permissions and a card for payments. Then the task list starts ticking: found a campsite, saved what you liked, checked it may book, bought fuel with your OK.">
+        <defs><radialGradient id="ag1eG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8de8df" stop-opacity=".55"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">A brain in a jar can only talk</text>
+        <text x="14" y="33" font-size="10.5">The model is the brain. Bolt on the harness and it can act.</text>
+        <path d="M14 240 H300" class="ag1e-bench"/>
+        <g class="ag1e-p" data-p="legs"><rect x="182" y="198" width="11" height="40" rx="3"/><rect x="199" y="198" width="11" height="40" rx="3"/><rect x="178" y="234" width="17" height="5" rx="2"/><rect x="197" y="234" width="17" height="5" rx="2"/></g>
+        <g class="ag1e-p" data-p="torso"><rect x="174" y="152" width="44" height="48" rx="6"/><g class="part" data-k="2"><rect x="189" y="160" width="14" height="16" rx="2" class="badge"/><circle cx="196" cy="166" r="2.4" class="badge-i"/></g></g>
+        <g class="ag1e-p" data-p="pack"><g class="part" data-k="1"><rect x="150" y="150" width="20" height="34" rx="3" class="pack"/><path d="M154 158 h12 M154 164 h12 M154 170 h8" class="lines"/></g></g>
+        <g class="ag1e-p" data-p="armL"><path d="M176 160 L156 188 L150 206" class="arm"/><g class="part" data-k="0"><circle cx="150" cy="210" r="7" class="tool"/><path d="M146 210 h8 M150 206 v8" class="tool-i"/></g></g>
+        <g class="ag1e-p" data-p="armR"><path d="M216 160 L236 188 L242 206" class="arm"/><g class="part" data-k="3"><rect x="234" y="204" width="18" height="12" rx="2" class="card"/><path d="M234 208 h18" class="card-i"/></g></g>
+        <g class="ag1e-jar"><rect x="172" y="92" width="48" height="58" rx="10" class="gl"/><rect x="168" y="86" width="56" height="8" rx="3" class="lid"/><circle cx="196" cy="120" r="22" fill="url(#ag1eG)" class="ag1b-glow"/>${net}<path d="M178 100 v40" class="hl"/></g>
+        <g id="ag1eSay2" class="ag1e-bub"><rect x="40" y="70" width="118" height="30" rx="8"/><path d="M150 100 l12 8 l-2 -10" class="tail"/><text x="99" y="83" text-anchor="middle" font-size="7.5">“You’ll need a tent,</text><text x="99" y="93" text-anchor="middle" font-size="7.5">a stove and fuel.”</text></g>
+        <g class="ag1e-labs">
+          <text x="132" y="214" text-anchor="end" font-size="8.5" class="t-strong">TOOLS</text><text x="132" y="223" text-anchor="end" font-size="7">search, browse, run code</text>
+          <text x="140" y="148" text-anchor="end" font-size="8.5" class="t-strong">MEMORY</text><text x="140" y="157" text-anchor="end" font-size="7">notes, git, a checklist</text>
+          <text x="226" y="150" font-size="8.5" class="t-strong">PERMISSIONS</text><text x="226" y="159" font-size="7">what it may touch</text>
+          <text x="258" y="214" font-size="8.5" class="t-strong">PAYMENTS</text><text x="258" y="223" font-size="7">a mandate to buy</text></g>
+        <text x="236" y="108" font-size="9" class="t-strong">MODEL</text><text x="236" y="118" font-size="7.5">the brain in the jar</text>
+        <g transform="translate(316 50)"><rect width="136" height="122" rx="7" class="ag1b-log"/><text x="10" y="15" font-size="8" class="ag1b-k">TASK: A CAMPING TRIP</text>
+          ${TASK.map(([a, b], i) => `<g class="ag1e-t" data-i="${i}" transform="translate(10 ${34 + i * 22})"><rect x="0" y="-8" width="10" height="10" rx="2" class="bx"/><path d="M2 -3 l3 3 l5 -7" class="ck"/><text x="16" y="0" font-size="8">${a}</text><text x="16" y="9" font-size="6.5" class="by">${b}</text></g>`).join("")}</g>
+        <text x="384" y="190" text-anchor="middle" font-size="8" class="ag1e-st" id="ag1eSt">no hands: nothing ticks</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="jar">Brain in a jar</button><button type="button" class="k-b" data-v="body">Give it a body</button></div>
+      <p class="cf1-say" id="ag1eSay"></p>
+    </div>${AG_CAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1e"), say = $(fr, "#ag1eSay"), parts = $$(fr, ".ag1e-p"), tasks = $$(fr, ".ag1e-t"), st = $(fr, "#ag1eSt"), pk = $$(fr, ".ag1e-p .part");
+    const OFF = { legs: [0, 90], torso: [-260, 0], pack: [-200, -60], armL: [-160, 90], armR: [280, 40] }, ORDER = ["legs", "torso", "pack", "armL", "armR"];
+    const SAY = {
+      jar: "<b>Brain in a jar:</b> ask any frontier model what to pack for a camping trip and you’ll get a good list. Buying it is the hard part: OpenAI launched in-chat checkout in September 2025 and retired it in March 2026. Without a body, nothing on the list gets done.",
+      body: "<b>Give it a body:</b> Anthropic defines agents as “systems where LLMs dynamically direct their own processes and tool usage.” The model stays the brain. The harness bolts on tools, memory, permissions and payments, and the task list starts ticking."
+    };
+    let mode = "body", k = 1, t = 0, done = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; t = 0; done = 0; tasks.forEach(x => x.classList.remove("on")); st.textContent = v === "jar" ? "no hands: nothing ticks" : ""; if (v === "body") k = 0; }, "body");
+    K.raf(fr, dt => {
+      k = mode === "body" ? Math.min(1, k + dt / 2200) : Math.max(0, k - dt / 600);
+      parts.forEach(p => { const n = ORDER.indexOf(p.dataset.p), e = E.out(cl((k * 1.6 - n * .15) / .6)), [dx, dy] = OFF[p.dataset.p]; p.setAttribute("transform", `translate(${f1(dx * (1 - e))} ${f1(dy * (1 - e))})`); p.style.opacity = e.toFixed(2); });
+      if (mode === "body" && k >= 1) { t += dt; if (t > 1200) { t = 0; if (done >= 4) { done = 0; tasks.forEach(x => x.classList.remove("on")); } else { tasks[done].classList.add("on"); ping(pk.find(p => +p.dataset.k === done), "hit"); done++; } } }
+    });
+  } };
+})();
+(() => { const A = window.AX, { S, $, $$, tween, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(91); const cl = v => Math.max(0, Math.min(1, v));
+const PE = [
+  ["1974", 100, "$100s", "by phone, to a broker", "<b>Before May 1, 1975:</b> commissions are fixed by the exchange, as they have been for 183 years. A retail trade can run a few hundred dollars."],
+  ["1975", 70, "$70.00", "by phone, discounter", "<b>After May Day 1975:</b> rates go free, and discounters like Schwab charge about $70 a trade."],
+  ["1995", 40, "$40.00", "online, over dial-up", "<b>1995:</b> the average minimum online commission is about $40."],
+  ["1998", 20, "$20.00", "online, price war", "<b>1998:</b> online competition halves it, to about $20."],
+  ["2005", 17.5, "$17.50", "in a browser", "<b>2005:</b> the average online trade is $17.50."],
+  ["2013", 8.5, "$7–10", "in a browser", "<b>2013:</b> still $7 to $10 a trade when Robinhood starts. Its app launches at $0 in 2015."],
+  ["2019", 4.95, "$4.95", "in an app", "<b>Mid-2019:</b> about $4.95 at the big online brokers."],
+  ["Today", 0, "$0.00", "in an app, any time", "<b>October 2019 on:</b> Schwab goes to $0, and TD Ameritrade and E*Trade follow within a day. With trades free, the prize is the paycheck: “We wanna be your primary and your secondary financial account,” Vlad Tenev said. Robinhood Banking now holds nearly $5 billion, about 40% of its customers on direct deposit, and 29% of Robinhood’s revenue is interest on what customers keep."]
+];
+const PCAP = capLS("One retail stock trade: Fortune (1975, 1990s, 2019), AAII averages (1995–2005), Vlad Tenev on Uncapped (2013). Today: Robinhood, Schwab and Fidelity fee pages; Robinhood’s Q3 2026 results. The well is a metaphor.", "Fortune; AAII; Robinhood Q3 2026; Uncapped.");
+const PBOX = (x, y) => `<g transform="translate(${x} ${y})"><rect width="100" height="58" rx="6" class="pc1f-box"/><text x="50" y="13" text-anchor="middle" font-size="7.5" class="pc1f-k">ROBINHOOD BANKING</text><text x="50" y="34" text-anchor="middle" font-size="18" class="pc1f-big">~$5B</text><text x="50" y="44" text-anchor="middle" font-size="7.5">350,000+ customers</text><text x="50" y="53" text-anchor="middle" font-size="7.5">~40% on direct deposit</text></g>`;
+const TICKS = (y, x0, dx, id) => `<path d="M${x0} ${y} H${x0 + dx * 7}" class="pcx-tl"/><g id="${id}">${PE.map((e, i) => `<g class="pcx-tk" data-i="${i}" transform="translate(${x0 + i * dx} ${y})"><circle r="4.5" class="c"/><text y="15" text-anchor="middle" font-size="7.5">${e[0]}</text><rect x="-${dx / 2}" y="-10" width="${dx}" height="30" class="hit"/></g>`).join("")}</g>`;
+const mesh = (g, cx, cy, sx, sy, nu, nv) => { const L = []; for (let v = -nv; v <= nv; v++) L.push(S("path", { class: "pc1e-ln" + (v === 0 ? " c" : "") }, g)); for (let u = -nu; u <= nu; u++) L.push(S("path", { class: "pc1e-ln" + (u === 0 ? " c" : "") }, g));
+  const P = (u, v, dep) => [cx + u * sx + v * 3.5, cy + v * sy + dep(u, v)];
+  return { P, draw(dep) { let k = 0; for (let v = -nv; v <= nv; v++, k++) { let d = ""; for (let u = -nu; u <= nu; u += .5) { const [x, y] = P(u, v, dep); d += (u === -nu ? "M" : "L") + f1(x) + " " + f1(y); } L[k].setAttribute("d", d); } for (let u = -nu; u <= nu; u++, k++) { let d = ""; for (let v = -nv; v <= nv; v += .5) { const [x, y] = P(u, v, dep); d += (v === -nv ? "M" : "L") + f1(x) + " " + f1(y); } L[k].setAttribute("d", d); } } };
+};
+const stepper = (fr, sel, onSet, ms = 1500) => {
+  let e = 0, auto = true, t = 0; const tks = $$(fr, sel);
+  const set = i => { e = i; tks.forEach((k, j) => { k.classList.toggle("on", j === i); k.classList.toggle("past", j < i); }); onSet(i); };
+  tks.forEach(k => k.addEventListener("click", () => { auto = false; set(+k.dataset.i); }));
+  set(7);
+  K.onEnter(fr, () => { auto = !K.paused(); t = 0; set(auto ? 0 : 7); });
+  return { tick(dt) { if (!auto) return; t += dt; if (t > ms && e < 7) { t = 0; set(e + 1); } }, get e() { return e; } };
+};
+const ORB = ["card", "savings", "investing", "retirement"];
+const orbiters = (g) => ORB.map((n, i) => { const o = S("g", { class: "pc1e-ob" }, g); S("circle", { r: 6 }, o); const t = S("text", { y: -9, "text-anchor": "middle", "font-size": 7.5 }, o); t.textContent = n; return { g: o, i }; });
+A["paycheck-1i"] = { html: () => `<div class="k-col pc1i">
+      <svg viewBox="0 0 460 262" class="k-svg pc1i-svg" aria-label="Fifty years of one stock trade, and a stretchy grid like space-time. From 1974 to 2019 the commission, $100s falling to $4.95, sits in a shallow dip at the center. Today the trade is free, the paycheck lands by direct deposit in its place, the dip deepens and the card, savings, investing and retirement fall into orbit around it.">
+        <text x="14" y="18" font-size="13" class="t-strong">Trades went free. The center of gravity moved.</text>
+        <text x="14" y="33" font-size="10.5">Fifty years of one stock trade, and what sits at the center of your money now.</text>
+        <text x="14" y="62" font-size="8" class="pc1f-k">ONE STOCK TRADE</text>
+        <text x="14" y="92" font-size="30" class="pcx-yr" id="pc1iY">2019</text><text x="14" y="116" font-size="22" class="pcx-px" id="pc1iP">$4.95</text><text x="14" y="130" font-size="8" id="pc1iV">in an app</text>
+        <g id="pc1iM"></g><ellipse cx="270" cy="160" rx="26" ry="10" fill="url(#pc1iGr)" id="pc1iGl"/>
+        <defs><radialGradient id="pc1iGr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".6"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <g id="pc1iO"></g>
+        <g id="pc1iCoin" class="pcx-coin"><ellipse rx="10" ry="4" class="f"/><ellipse rx="10" ry="4" cy="-2" class="t"/></g><text x="270" y="120" text-anchor="middle" font-size="8" class="pcx-cl" id="pc1iCl">the commission</text>
+        <g id="pc1iPay" class="pc1e-pay"><rect x="-13" y="-8" width="26" height="16" rx="2"/><path d="M-13 -8 L0 2 L13 -8"/><text x="0" y="22" text-anchor="middle" font-size="8">paycheck</text></g>
+        ${PBOX(352, 40)}
+        ${TICKS(232, 34, 56, "pc1iT")}
+      </svg>
+      <p class="cf1-say" id="pc1iSay"></p>
+    </div>${PCAP}`,
+  init: fr => {
+    const m = mesh($(fr, "#pc1iM"), 270, 150, 12, 7, 11, 6), og = $(fr, "#pc1iO"), coin = $(fr, "#pc1iCoin"), pay = $(fr, "#pc1iPay"), gl = $(fr, "#pc1iGl"), say = $(fr, "#pc1iSay"), obs = orbiters(og);
+    let D = 60, cap = 1, a = 0, pt = 0, cs = 1;
+    const st = stepper(fr, "#pc1iT .pcx-tk", i => { const e = PE[i]; $(fr, "#pc1iY").textContent = e[0]; $(fr, "#pc1iP").textContent = e[2]; $(fr, "#pc1iV").textContent = e[3]; say.innerHTML = e[4]; pt = 0; });
+    K.raf(fr, (dt, now) => {
+      st.tick(dt); const e = st.e, today = e === 7, usd = PE[e][1];
+      D += ((today ? 60 : 6 + Math.sqrt(usd) * 1.4) - D) * Math.min(1, dt / 500); cap += ((today ? 1 : 0) - cap) * Math.min(1, dt / 700); cs += ((today ? 0 : 3 + usd / 9) - cs) * Math.min(1, dt / 400);
+      const dep = (u, v) => D * Math.exp(-(u * u + v * v * 2.2) / 12); m.draw(dep);
+      coin.setAttribute("transform", `translate(270 ${f1(150 + D - 3)}) scale(${(Math.max(.01, cs) / 10).toFixed(2)})`); coin.style.opacity = cs > .4 ? 1 : 0; const cl2 = $(fr, "#pc1iCl"); cl2.setAttribute("y", f1(150 + D - 10 - cs * 1.2)); cl2.style.opacity = today ? 0 : 1;
+      a += dt / 1000 * .9 * cap;
+      obs.forEach(o => { const r = 3.6 + o.i * 1.5, th = a * (1.3 - o.i * .2) + o.i * 1.6, u = (1 - cap) * (-9 + o.i * 5.6 + .5 * Math.sin(now / 900 + o.i)) + cap * r * Math.cos(th), v = (1 - cap) * (-5 + .3 * Math.cos(now / 1100 + o.i)) + cap * r * .62 * Math.sin(th), [x, y] = m.P(u, v, dep); o.g.setAttribute("transform", `translate(${f1(x)} ${f1(y - 4)})`); o.g.classList.toggle("cap", cap > .5); });
+      pt += dt; const k = cl(pt / 900); pay.setAttribute("transform", `translate(270 ${f1(60 + (150 + D - 14 - 60) * E.in(k))})`); pay.style.opacity = today ? 1 : 0;
+      gl.setAttribute("cy", f1(150 + D)); gl.style.opacity = (.2 + .8 * cap).toFixed(2);
+    });
+  } };
+A["paycheck-1j"] = { html: () => `<div class="k-col pc1j">
+      <svg viewBox="0 0 460 262" class="k-svg pc1j-svg" aria-label="One stretchy grid with two dips. The left dip is the trade: it is deep when a commission costs $100s in 1974 and shrinks to nothing as trades go free. The right dip is the paycheck: it barely exists until Robinhood adds banking, then deepens Today, when the card, savings, investing and retirement move into its orbit.">
+        <defs><radialGradient id="pc1jG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".6"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Two pulls on your money. One faded, one grew.</text>
+        <text x="14" y="33" font-size="10.5">The trade’s pull shrank with every price cut. The paycheck’s pull is the new prize.</text>
+        <g id="pc1jM"></g><ellipse cx="300" cy="160" rx="26" ry="10" fill="url(#pc1jG)" id="pc1jGl"/>
+        <g id="pc1jO"></g>
+        <g transform="translate(150 66)" class="pcx-lab"><text text-anchor="middle" font-size="8.5" class="pc1f-k">THE TRADE</text><text y="18" text-anchor="middle" font-size="18" class="pcx-px" id="pc1jP">$4.95</text><text y="30" text-anchor="middle" font-size="7.5" id="pc1jV">in an app</text></g>
+        <g transform="translate(300 66)" class="pcx-lab"><text text-anchor="middle" font-size="8.5" class="pc1f-k c">THE PAYCHECK</text><text y="18" text-anchor="middle" font-size="18" class="pcx-px c" id="pc1jQ">—</text><text y="30" text-anchor="middle" font-size="7.5" id="pc1jW">lands at a bank</text></g>
+        <text x="14" y="62" font-size="30" class="pcx-yr" id="pc1jY">2019</text>
+        ${TICKS(232, 34, 56, "pc1jT")}
+      </svg>
+      <p class="cf1-say" id="pc1jSay"></p>
+    </div>${PCAP}`,
+  init: fr => {
+    const m = mesh($(fr, "#pc1jM"), 226, 150, 12.5, 7, 13, 6), og = $(fr, "#pc1jO"), say = $(fr, "#pc1jSay"), gl = $(fr, "#pc1jGl"), obs = orbiters(og);
+    let Dt = 20, Dp = 4, cap = 0, a = 0;
+    const st = stepper(fr, "#pc1jT .pcx-tk", i => { const e = PE[i]; $(fr, "#pc1jY").textContent = e[0]; $(fr, "#pc1jP").textContent = e[2]; $(fr, "#pc1jV").textContent = e[3]; $(fr, "#pc1jQ").textContent = i === 7 ? "~$5B" : "—"; $(fr, "#pc1jW").textContent = i === 7 ? "Robinhood Banking, ~40% direct deposit" : i >= 5 ? "Robinhood is only a broker" : "lands at a bank"; say.innerHTML = e[4]; });
+    K.raf(fr, dt => {
+      st.tick(dt); const e = st.e, usd = PE[e][1];
+      Dt += (Math.sqrt(usd) * 4.6 - Dt) * Math.min(1, dt / 500); Dp += ((e === 7 ? 58 : e >= 5 ? 8 : 2) - Dp) * Math.min(1, dt / 500); cap += ((e === 7 ? 1 : 0) - cap) * Math.min(1, dt / 800);
+      const dep = (u, v) => Dt * Math.exp(-((u + 6) ** 2 + v * v * 2.2) / 9) + Dp * Math.exp(-((u - 6) ** 2 + v * v * 2.2) / 9); m.draw(dep);
+      a += dt / 1000 * .9;
+      obs.forEach(o => { const r = 2.6 + o.i * 1.1, th = a * (1.3 - o.i * .2) + o.i * 1.6, cx = -6 + 12 * cap, rr = o.i === 2 || cap > .5 ? r : r + 4, u = cx + rr * Math.cos(th), v = rr * .6 * Math.sin(th), [x, y] = m.P(u, v, dep); o.g.setAttribute("transform", `translate(${f1(x)} ${f1(y - 4)})`); o.g.style.opacity = cap > .5 || o.i === 2 ? 1 : .35; o.g.classList.toggle("cap", cap > .5); });
+      gl.setAttribute("cy", f1(150 + Dp)); gl.style.opacity = (.15 + .85 * cap).toFixed(2);
+    });
+  } };
+A["paycheck-1k"] = { html: () => `<div class="k-col pc1k">
+      <svg viewBox="0 0 460 262" class="k-svg pc1k-svg" aria-label="Left, a trade confirmation for 100 shares, its commission falling across fifty years from $100s in 1974 to $70, $40, $20, $17.50, $7 to $10, $4.95 and, today, free. Right, a stretchy grid. When the commission reads free, the receipt prints a direct deposit, the paycheck drops into the grid and the card, savings, investing and retirement fall into orbit around it.">
+        <defs><radialGradient id="pc1kG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".6"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">When the trade hit $0, the fight moved to your paycheck</text>
+        <text x="14" y="33" font-size="10.5">One stock trade’s receipt, fifty years running. Then what replaced it.</text>
+        <g class="pc1k-rc"><path d="M18 46 H150 V196 ${[...Array(11)].map(() => "l-6 -5 l-6 5").join(" ")} Z" class="pp"/>
+          <text x="84" y="60" text-anchor="middle" font-size="7.5" class="pc1f-k">TRADE CONFIRMATION</text><path d="M26 66 H142" class="dl"/>
+          <text x="26" y="80" font-size="8" class="mono">BUY 100 SH ACME</text><text x="26" y="92" font-size="7.5" class="mono" id="pc1kV">in an app</text>
+          <text x="26" y="110" font-size="7" class="pc1f-k">COMMISSION · <tspan id="pc1kY">2019</tspan></text><text x="142" y="134" text-anchor="end" font-size="24" class="pcx-px" id="pc1kP">$4.95</text>
+          <g id="pc1kFree" class="pc1k-free"><rect x="34" y="117" width="44" height="17" rx="3" transform="rotate(-8 56 125)"/><text x="56" y="129" text-anchor="middle" font-size="10" transform="rotate(-8 56 125)">FREE</text></g>
+          <path d="M26 144 H142" class="dl"/><g id="pc1kDD" class="pc1k-dd"><text x="26" y="158" font-size="7.5" class="mono">DIRECT DEPOSIT</text><text x="142" y="158" text-anchor="end" font-size="7.5" class="mono">→ here</text><text x="26" y="172" font-size="7" class="mono">primary account</text></g></g>
+        <g id="pc1kM"></g><ellipse cx="318" cy="166" rx="24" ry="9" fill="url(#pc1kG)" id="pc1kGl"/>
+        <g id="pc1kO"></g>
+        <g id="pc1kPay" class="pc1e-pay"><rect x="-13" y="-8" width="26" height="16" rx="2"/><path d="M-13 -8 L0 2 L13 -8"/><text x="0" y="22" text-anchor="middle" font-size="8">paycheck</text></g>
+        ${PBOX(352, 40)}
+        ${TICKS(232, 34, 56, "pc1kT")}
+      </svg>
+      <p class="cf1-say" id="pc1kSay"></p>
+    </div>${PCAP}`,
+  init: fr => {
+    const m = mesh($(fr, "#pc1kM"), 318, 156, 9.5, 6.5, 10, 6), og = $(fr, "#pc1kO"), say = $(fr, "#pc1kSay"), pay = $(fr, "#pc1kPay"), gl = $(fr, "#pc1kGl"), fre = $(fr, "#pc1kFree"), dd = $(fr, "#pc1kDD"), obs = orbiters(og);
+    let D = 50, cap = 1, a = 0, pt = 0;
+    const st = stepper(fr, "#pc1kT .pcx-tk", i => { const e = PE[i]; $(fr, "#pc1kY").textContent = e[0]; $(fr, "#pc1kP").textContent = e[2]; $(fr, "#pc1kV").textContent = e[3]; say.innerHTML = e[4]; fre.classList.toggle("on", i === 7); dd.classList.toggle("on", i === 7); pt = 0; ping($(fr, ".pc1k-rc"), "pr"); });
+    K.raf(fr, dt => {
+      st.tick(dt); const today = st.e === 7;
+      D += ((today ? 50 : 4) - D) * Math.min(1, dt / 600); cap += ((today ? 1 : 0) - cap) * Math.min(1, dt / 800);
+      const dep = (u, v) => D * Math.exp(-(u * u + v * v * 2.2) / 11); m.draw(dep);
+      a += dt / 1000 * .9 * cap;
+      obs.forEach(o => { const r = 3.2 + o.i * 1.3, th = a * (1.3 - o.i * .2) + o.i * 1.6, u = (1 - cap) * (-9 + o.i * 5) + cap * r * Math.cos(th), v = (1 - cap) * -5 + cap * r * .62 * Math.sin(th), [x, y] = m.P(u, v, dep); o.g.setAttribute("transform", `translate(${f1(x)} ${f1(y - 4)})`); o.g.style.opacity = (.35 + .65 * cap).toFixed(2); o.g.classList.toggle("cap", cap > .5); });
+      pt += dt; const k = cl((pt - 500) / 900), x = 150 + (318 - 150) * E.io(k), y = 160 + (156 + D - 14 - 160) * E.io(k) - Math.sin(k * Math.PI) * 60;
+      pay.setAttribute("transform", `translate(${f1(x)} ${f1(y)})`); pay.style.opacity = today && pt > 500 ? 1 : 0;
+      gl.setAttribute("cy", f1(156 + D)); gl.style.opacity = (.15 + .85 * cap).toFixed(2);
+    });
+  } };
+A["paycheck-1l"] = { html: () => {
+    const CX = 214, CY = 132, R = 176, sp = t => { const r = 1 - .9 * t, a = -Math.PI / 2 + t * Math.PI * 3.5; return [CX + R * r * Math.cos(a), CY + R * r * .36 * Math.sin(a) + (1 - r) ** 1.6 * 70, r]; };
+    let rings = ""; for (let k = 0; k <= 7; k++) { const r = 1 - k / 8; rings += `<ellipse cx="${CX}" cy="${f1(CY + (1 - r) ** 1.6 * 70)}" rx="${f1(R * r)}" ry="${f1(R * r * .36)}" class="pc1l-ring"/>`; }
+    let path = ""; for (let t = 0; t <= 1.0001; t += .005) { const [x, y] = sp(t); path += (t ? "L" : "M") + f1(x) + " " + f1(y); }
+    const TS = PE.map((_, i) => i / 7 * .94);
+    const marks = PE.map((e, i) => { const [x, y] = sp(TS[i]), left = x < CX; return i === 7 ? `<g class="pc1l-mk" data-i="7"><circle cx="${f1(x)}" cy="${f1(y)}" r="2.6" class="d"/></g>` : `<g class="pc1l-mk" data-i="${i}"><circle cx="${f1(x)}" cy="${f1(y)}" r="2.6" class="d"/><text x="${f1(x + (left ? -6 : 6))}" y="${f1(y - 5)}" text-anchor="${left ? "end" : "start"}" font-size="8" class="t-strong">${e[0]}</text><text x="${f1(x + (left ? -6 : 6))}" y="${f1(y + 5)}" text-anchor="${left ? "end" : "start"}" font-size="7.5" class="pr">${e[2]}</text></g>`; }).join("");
+    return `<div class="k-col pc1l">
+      <svg viewBox="0 0 460 262" class="k-svg pc1l-svg" aria-label="A coin funnel, like the ones in science museums. One stock trade's commission rolls down a spiral that runs through fifty years: $100s in 1974, $70 in 1975, $40 in 1995, $20 in 1998, $17.50 in 2005, $7 to $10 in 2013, $4.95 in 2019. The coin shrinks as it goes and vanishes at $0. At the center of the funnel lands the paycheck, and the card, savings, investing and retirement circle it.">
+        <defs><radialGradient id="pc1lG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".7"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pc1lF" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#07101d"/><stop offset="1" stop-color="#14283f"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Fifty years of commissions, spiraling down to $0</text>
+        <text x="14" y="33" font-size="10.5">One trade’s fee rolls down the funnel. At the bottom, the new prize: your paycheck.</text>
+        <ellipse cx="${CX}" cy="${CY}" rx="${R}" ry="${f1(R * .36)}" fill="url(#pc1lF)" class="pc1l-rim"/>${rings}
+        <path d="${path}" class="pc1l-sp"/>${marks}
+        <ellipse cx="${CX}" cy="${f1(CY + 66)}" rx="34" ry="12" fill="url(#pc1lG)" id="pc1lGl"/>
+        <g id="pc1lO"></g>
+        <g id="pc1lCoin" class="pcx-coin"><ellipse rx="10" ry="4" class="f"/><ellipse rx="10" ry="4" cy="-2" class="t"/></g>
+        <g id="pc1lPay" class="pc1e-pay"><rect x="-13" y="-8" width="26" height="16" rx="2"/><path d="M-13 -8 L0 2 L13 -8"/><text x="0" y="22" text-anchor="middle" font-size="8">paycheck</text></g>
+        ${PBOX(352, 196)}
+        <text x="14" y="230" font-size="30" class="pcx-yr" id="pc1lY">1974</text><text x="14" y="250" font-size="9" id="pc1lV">by phone, to a broker</text>
+      </svg>
+      <p class="cf1-say" id="pc1lSay"></p>
+    </div>${PCAP}`; },
+  init: fr => {
+    const CX = 214, CY = 132, R = 176, sp = t => { const r = 1 - .9 * t, a = -Math.PI / 2 + t * Math.PI * 3.5; return [CX + R * r * Math.cos(a), CY + R * r * .36 * Math.sin(a) + (1 - r) ** 1.6 * 70, r]; };
+    const TS = PE.map((_, i) => i / 7 * .94), coin = $(fr, "#pc1lCoin"), pay = $(fr, "#pc1lPay"), gl = $(fr, "#pc1lGl"), say = $(fr, "#pc1lSay"), mk = $$(fr, ".pc1l-mk"), og = $(fr, "#pc1lO"), obs = orbiters(og);
+    let t = 0, hold = 0, e = -1, cap = 0, a = 0, pt = 0;
+    K.onEnter(fr, () => { t = 0; hold = 0; e = -1; cap = 0; });
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) { t = 0; e = -1; cap = 0; } }
+      else { t = Math.min(1, t + dt / 1000 * (.05 + .1 * t)); if (t >= 1) hold = 6500; }
+      let ne = 0; TS.forEach((s, i) => { if (t >= s - .001) ne = i; });
+      if (ne !== e) { e = ne; const p = PE[e]; $(fr, "#pc1lY").textContent = p[0]; $(fr, "#pc1lV").textContent = p[3]; say.innerHTML = p[4]; mk.forEach((m, i) => { m.classList.toggle("on", i === e); m.classList.toggle("past", i < e); }); if (e === 7) pt = 0; }
+      const i0 = Math.min(6, e), f = cl((t - TS[i0]) / (TS[i0 + 1] - TS[i0])), usd = PE[i0][1] + (PE[i0 + 1][1] - PE[i0][1]) * f;
+      const [x, y, r] = sp(Math.min(t, .94)), s = Math.max(0, (3 + Math.sqrt(usd) * 1.1) / 10) * (.5 + .5 * r);
+      coin.setAttribute("transform", `translate(${f1(x)} ${f1(y - 2)}) scale(${f1(s)})`); coin.style.opacity = e === 7 && t > .95 ? 0 : 1;
+      cap += ((e === 7 ? 1 : 0) - cap) * Math.min(1, dt / 800); a += dt / 1000 * .9;
+      pt += dt; const k = cl(pt / 900); pay.setAttribute("transform", `translate(${CX} ${f1(40 + (CY + 60 - 40) * E.in(k))})`); pay.style.opacity = e === 7 ? 1 : 0;
+      obs.forEach(o => { const rr = 34 + o.i * 26, th = a * (1.5 - o.i * .25) + o.i * 1.6, rn = rr / R; o.g.setAttribute("transform", `translate(${f1(CX + rr * Math.cos(th))} ${f1(CY + (1 - rn) ** 1.6 * 70 + rr * .36 * Math.sin(th) - 4)})`); o.g.style.opacity = cap.toFixed(2); o.g.classList.add("cap"); });
+      gl.style.opacity = (.15 + .85 * cap).toFixed(2); mk.forEach(m => m.style.opacity = (1 - .55 * cap).toFixed(2));
+    });
+  } };
+const ACAP = capLS("Schematic. Definition: Anthropic, “Building effective agents” (December 2024); the body follows its guide to harnesses for long-running agents (November 2025). Checkout: OpenAI (Sept 2025, retired March 2026). Pulse: OpenAI. Mandates: Google’s AP2.", "Anthropic, 2024–2025; OpenAI; Google AP2.");
+const NET = (cx, cy, rx, ry, n, seed) => { const r = K.rng(seed), p = []; for (let i = 0; i < n; i++) { const a = r() * 6.28, d = Math.sqrt(r()); p.push([cx + rx * d * Math.cos(a), cy + ry * d * Math.sin(a)]); } let s = ""; p.forEach((q, i) => { const w = p[(i * 5 + 3) % n]; s += `<path d="M${f1(q[0])} ${f1(q[1])} L${f1(w[0])} ${f1(w[1])}" class="ag1b-syn"/>`; }); p.forEach(q => s += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="1.5" class="ag1b-neu"/>`); return s; };
+const FLICK = fr => { const n = $$(fr, ".ag1b-neu"); return now => n.forEach((c, i) => c.style.opacity = (.35 + .65 * Math.max(0, Math.sin(now / 190 + i * 2.3))).toFixed(2)); };
+const JAR = (cx, cy, s = 1, id = "") => `<g class="ag1e-jar" transform="translate(${cx} ${cy}) scale(${s})"${id ? ` id="${id}"` : ""}><rect x="-24" y="-28" width="48" height="58" rx="10" class="gl"/><rect x="-28" y="-34" width="56" height="8" rx="3" class="lid"/><circle cx="0" cy="0" r="21" fill="url(#agxG)" class="ag1b-glow"/>${NET(0, 0, 14, 14, 13, 7)}<path d="M-18 -20 v40" class="hl"/></g>`;
+const GLOW = `<radialGradient id="agxG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8de8df" stop-opacity=".55"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>`;
+const BODY = { legs: `<rect x="-14" y="76" width="11" height="40" rx="3"/><rect x="3" y="76" width="11" height="40" rx="3"/><rect x="-18" y="112" width="17" height="5" rx="2"/><rect x="1" y="112" width="17" height="5" rx="2"/>`,
+  torso: `<rect x="-22" y="30" width="44" height="48" rx="6"/><g class="part" data-k="2"><rect x="-7" y="38" width="14" height="16" rx="2" class="badge"/><circle cx="0" cy="44" r="2.4" class="badge-i"/></g>`,
+  pack: `<g class="part" data-k="1"><rect x="-46" y="28" width="20" height="34" rx="3" class="pack"/><path d="M-42 36 h12 M-42 42 h12 M-42 48 h8" class="lines"/></g>`,
+  armL: `<path d="M-20 38 L-40 66 L-46 84" class="arm"/><g class="part" data-k="0"><circle cx="-46" cy="88" r="7" class="tool"/><path d="M-50 88 h8 M-46 84 v8" class="tool-i"/></g>`,
+  armR: `<path d="M20 38 L40 66 L46 84" class="arm"/><g class="part" data-k="3"><rect x="38" y="82" width="18" height="12" rx="2" class="card"/><path d="M38 86 h18" class="card-i"/></g>` };
+const BODYSVG = (cls = "") => Object.entries(BODY).map(([k, s]) => `<g class="ag1e-p ${cls}" data-p="${k}">${s}</g>`).join("");
+const TASK = [["found a campsite", "tools"], ["saved what you liked", "memory"], ["checked it may book", "permissions"], ["bought fuel, with your OK", "payments"]];
+const TASKBOX = (x, y, id) => `<g transform="translate(${x} ${y})" id="${id}"><rect width="136" height="118" rx="7" class="ag1b-log"/><text x="10" y="15" font-size="8" class="ag1b-k">TASK: A CAMPING TRIP</text>${TASK.map(([a, b], i) => `<g class="ag1e-t" data-i="${i}" transform="translate(10 ${34 + i * 22})"><rect x="0" y="-8" width="10" height="10" rx="2" class="bx"/><path d="M2 -3 l3 3 l5 -7" class="ck"/><text x="16" y="0" font-size="8">${a}</text><text x="16" y="9" font-size="6.5" class="by">${b}</text></g>`).join("")}</g>`;
+const ticker = (tasks, parts) => { let t = 0, d = 0; return { reset() { t = 0; d = 0; tasks.forEach(x => x.classList.remove("on")); }, tick(dt) { t += dt; if (t > 1200) { t = 0; if (d >= 4) { d = 0; tasks.forEach(x => x.classList.remove("on")); } else { tasks[d].classList.add("on"); const p = parts.find(q => +q.dataset.k === d); p && ping(p, "hit"); d++; } } } }; };
+const JSAY = {
+  jar: "<b>Brain in a jar:</b> ask any frontier model what to pack for a camping trip and you’ll get a good list. Buying it is the hard part: OpenAI launched in-chat checkout in September 2025 and retired it in March 2026. Without a body, nothing on the list gets done.",
+  body: "<b>With a body:</b> Anthropic defines agents as “systems where LLMs dynamically direct their own processes and tool usage.” The model stays the brain. The harness adds tools, memory, permissions and payments, and the task list starts ticking."
+};
+A["agent-1f"] = { html: () => `<div class="k-col ag1f" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1f-svg" aria-label="A factory assembly line. A brain in a glass jar, the model, sits on a turntable. A gantry crane carries each part of the harness from a parts rack and bolts it on with a shower of sparks: legs, a torso with a permissions badge, a memory pack, an arm with tools and an arm with a payment card. Once it's built, the camping-trip task list starts ticking.">
+        <defs>${GLOW}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The model ships as a brain. The harness is built around it.</text>
+        <text x="14" y="33" font-size="10.5">An assembly line for an agent: one part of the body at a time.</text>
+        <path d="M20 50 H300" class="ag1f-rail"/><path d="M20 46 V54 M300 46 V54" class="ag1f-rail"/>
+        <g id="ag1fCar"><rect x="-10" y="44" width="20" height="10" rx="2" class="ag1f-cart"/><path id="ag1fCab" class="ag1f-cab"/><g id="ag1fHook"><path d="M-5 0 h10 M0 0 v5" class="ag1f-hk"/></g></g>
+        <g class="ag1f-rack"><rect x="246" y="112" width="52" height="124" rx="3"/>${[134, 160, 186, 212].map(y => `<path d="M246 ${y} H298"/>`).join("")}<text x="272" y="106" text-anchor="middle" font-size="7.5" class="ag1b-k">PARTS</text></g>
+        <ellipse cx="160" cy="238" rx="70" ry="9" class="ag1f-tt"/><path d="M14 240 H300" class="ag1e-bench"/>
+        <g transform="translate(160 118)" id="ag1fBody">${BODYSVG()}${JAR(0, 0)}</g>
+        <g id="ag1fSp"></g>
+        <text x="14" y="70" font-size="9" class="t-strong" id="ag1fNow">BOLTING ON: LEGS</text><text x="14" y="80" font-size="7.5" id="ag1fNow2">the loop that carries it</text>
+        ${TASKBOX(316, 60, "ag1fTask")}
+        <text x="384" y="196" text-anchor="middle" font-size="8" class="ag1e-st" id="ag1fSt"></text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="jar">Brain in a jar</button><button type="button" class="k-b" data-v="body">Build the body</button></div>
+      <p class="cf1-say" id="ag1fSay"></p>
+    </div>${ACAP}`,
+  init: fr => {
+    const col = $(fr, ".ag1f"), say = $(fr, "#ag1fSay"), car = $(fr, "#ag1fCar"), cab = $(fr, "#ag1fCab"), hook = $(fr, "#ag1fHook"), sp = $(fr, "#ag1fSp"), now1 = $(fr, "#ag1fNow"), now2 = $(fr, "#ag1fNow2"), st = $(fr, "#ag1fSt"), fl = FLICK(fr);
+    const ORDER = [["legs", "LEGS", "the loop that carries it", 196, 52], ["torso", "TORSO + BADGE", "permissions: what it may touch", 156, 30], ["pack", "MEMORY PACK", "notes, git, a checklist", 182, 22], ["armL", "LEFT ARM", "tools: search, browse, run code", 208, 60], ["armR", "RIGHT ARM", "payments: a mandate to buy", 134, 60]];
+    const P = Object.fromEntries($$(fr, ".ag1e-p").map(p => [p.dataset.p, p])), tk = ticker($$(fr, ".ag1e-t"), $$(fr, ".part"));
+    let mode = "body", step = 0, t = 0, sparks = [];
+    const reset = () => { step = 0; t = 0; tk.reset(); Object.values(P).forEach(p => { p.style.opacity = 0; }); };
+    K.onEnter(fr, () => { if (mode === "body") reset(); });
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = JSAY[v]; reset(); st.textContent = v === "jar" ? "no hands: nothing ticks" : ""; now1.textContent = v === "jar" ? "JUST THE MODEL" : "BOLTING ON: LEGS"; now2.textContent = v === "jar" ? "it can answer, not act" : "the loop that carries it"; }, "body");
+    K.raf(fr, (dt, nowt) => {
+      fl(nowt);
+      if (mode === "jar") { car.setAttribute("transform", "translate(272 0)"); cab.setAttribute("d", "M0 54 V70"); hook.setAttribute("transform", "translate(0 70)"); return; }
+      if (step < 5) {
+        const [k, n1, n2, , ty] = ORDER[step], p = P[k]; t += dt; const T = 1700, q = t / T;
+        let cx, hy; const x0 = 272, y0 = [140, 166, 192, 218, 218][step] - 6, x1 = 160;
+        if (q < .25) { cx = x0; hy = 70 + (y0 - 70) * E.io(q / .25); }
+        else if (q < .45) { cx = x0; hy = y0 - (y0 - 60) * E.io((q - .25) / .2); }
+        else if (q < .7) { cx = x0 + (x1 - x0) * E.io((q - .45) / .25); hy = 60; }
+        else { cx = x1; hy = 60 + (118 + ty - 60) * E.io(Math.min(1, (q - .7) / .2)); }
+        car.setAttribute("transform", `translate(${f1(cx)} 0)`); cab.setAttribute("d", `M0 54 V${f1(hy)}`); hook.setAttribute("transform", `translate(0 ${f1(hy)})`);
+        p.style.opacity = q > .25 ? 1 : 0; p.setAttribute("transform", q < .9 ? `translate(${f1(cx - 160)} ${f1(hy - 118 - ty)})` : "");
+        now1.textContent = "BOLTING ON: " + n1; now2.textContent = n2;
+        if (q >= 1) { for (let i = 0; i < 14; i++) sparks.push({ e: S("circle", { r: 1.2, class: "ag1f-spk" }, sp), x: 160, y: 118 + ty, vx: (rnd() - .5) * 120, vy: -40 - rnd() * 80, t: 0 }); step++; t = 0; if (step === 5) { now1.textContent = "BUILT"; now2.textContent = "now it can act"; } }
+      } else { car.setAttribute("transform", "translate(272 0)"); cab.setAttribute("d", "M0 54 V70"); hook.setAttribute("transform", "translate(0 70)"); tk.tick(dt); }
+      sparks = sparks.filter(s => { s.t += dt / 700; s.vy += 220 * dt / 1000; s.x += s.vx * dt / 1000; s.y += s.vy * dt / 1000; s.e.setAttribute("cx", f1(s.x)); s.e.setAttribute("cy", f1(s.y)); s.e.style.opacity = (1 - s.t).toFixed(2); if (s.t >= 1) { s.e.remove(); return false; } return true; });
+    });
+  } };
+A["agent-1g"] = { html: () => {
+    const EX = { legs: [0, 30], torso: [0, 16], pack: [-58, 0], armL: [-46, 30], armR: [52, 30] };
+    const CO = [["1", "MODEL", "the brain: decides", 34, -28], ["2", "TOOLS", "search, browse, run code", -112, 102], ["3", "MEMORY", "notes, git, a checklist", -94, 16], ["4", "PERMISSIONS", "what it may touch", 32, 52], ["5", "PAYMENTS", "a signed mandate to buy", 118, 104], ["6", "THE LOOP", "decide, act, check, repeat", 28, 128]];
+    let grid = ""; for (let x = 0; x <= 460; x += 20) grid += `<path d="M${x} 40 V262" class="${x % 100 ? "ag1g-g" : "ag1g-g b"}"/>`; for (let y = 40; y <= 262; y += 20) grid += `<path d="M0 ${y} H460" class="${(y - 40) % 100 ? "ag1g-g" : "ag1g-g b"}"/>`;
+    return `<div class="k-col ag1g" data-m="ex">
+      <svg viewBox="0 0 460 262" class="k-svg ag1g-svg" aria-label="An engineering blueprint of an agent, drawn as an exploded view with numbered callouts and a parts list. 1, the model: the brain in a jar, which decides. 2, tools: an arm that searches, browses and runs code. 3, memory: a pack of progress notes, git and a checklist. 4, permissions: a badge for what it may touch. 5, payments: a card for a signed mandate to buy. 6, the loop: legs that carry it through decide, act, check, repeat.">
+        <defs>${GLOW}</defs>
+        <rect x="0" y="38" width="460" height="224" class="ag1g-bg"/>${grid}
+        <text x="14" y="18" font-size="13" class="t-strong">The parts list of an agent</text>
+        <text x="14" y="33" font-size="10.5">One part decides. Five parts let it act.</text>
+        <g transform="translate(150 96)" class="ag1g-fig">${Object.entries(BODY).map(([k, s]) => `<g class="ag1e-p ag1g-p" data-p="${k}" data-ex="${EX[k].join(",")}">${s}</g>`).join("")}${JAR(0, 0)}
+          ${CO.map(([n, , , x, y], i) => `<g class="ag1g-co" data-i="${i}"><circle cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-size="8">${n}</text></g>`).join("")}</g>
+        <g transform="translate(286 48)" class="ag1g-bom"><rect width="166" height="152" rx="3"/><text x="8" y="14" font-size="7.5" class="hd">PARTS LIST · AGENT, REV. 2026</text><path d="M4 19 H162"/>
+          ${CO.map(([n, a, b], i) => `<g class="ag1g-row" data-i="${i}" transform="translate(0 ${32 + i * 21})"><rect x="3" y="-11" width="160" height="19" rx="2" class="hl"/><text x="12" y="0" text-anchor="middle" font-size="8">${n}</text><text x="24" y="0" font-size="8.5" class="t-strong">${a}</text><text x="24" y="7.5" font-size="6.5">${b}</text></g>`).join("")}</g>
+        <text x="286" y="216" font-size="7" class="ag1g-tb">DRAWN TO EXPLAIN, NOT TO SCALE</text><text x="286" y="226" font-size="7" class="ag1g-tb">SHEET 1 OF 1</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="ex">Exploded view</button><button type="button" class="k-b" data-v="as">Assembled</button></div>
+      <p class="cf1-say" id="ag1gSay"></p>
+    </div>${ACAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1g"), say = $(fr, "#ag1gSay"), parts = $$(fr, ".ag1g-p"), co = $$(fr, ".ag1g-co"), rows = $$(fr, ".ag1g-row"), fl = FLICK(fr);
+    const SAY = {
+      ex: "<b>Exploded view:</b> the model is one part. Anthropic defines agents as “systems where LLMs dynamically direct their own processes and tool usage,” and the rest of the parts list is what lets the decision happen: tools, memory, permissions, payments, and the loop that runs them.",
+      as: "<b>Assembled:</b> put together, the brain can carry a task from start to finish. Even Anthropic’s guide to long-running agents is mostly about these other parts: progress notes, git and a checklist so each session knows what the last one did."
+    };
+    let mode = "ex", k = 1, t = 0, hi = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; }, "ex");
+    const MAP = { 1: "armL", 2: "pack", 3: "torso", 4: "armR", 5: "legs" };
+    K.raf(fr, (dt, now) => {
+      fl(now); k += ((mode === "ex" ? 1 : 0) - k) * Math.min(1, dt / 500);
+      parts.forEach(p => { const [dx, dy] = p.dataset.ex.split(",").map(Number); p.setAttribute("transform", `translate(${f1(dx * k)} ${f1(dy * k)})`); p.classList.toggle("hi", MAP[hi] === p.dataset.p); });
+      co.forEach(c => c.style.opacity = k.toFixed(2));
+      t += dt; if (t > 1300) { t = 0; hi = (hi + 1) % 6; }
+      rows.forEach((r, i) => r.classList.toggle("on", i === hi)); co.forEach((c, i) => c.classList.toggle("on", i === hi));
+      $(fr, ".ag1g-fig .ag1e-jar").classList.toggle("hi", hi === 0);
+    });
+  } };
+A["agent-1h"] = { html: () => `<div class="k-col ag1h">
+      <svg viewBox="0 0 460 262" class="k-svg ag1h-svg" aria-label="Two identical brains in jars get the same task. The one on the left has no body: it keeps answering in speech bubbles, and its done counter stays at zero. The one on the right has a body, with tools, memory, permissions and payments: it works through the task list and its done counter climbs.">
+        <defs>${GLOW}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Same brain, same task. Only one has a body.</text>
+        <text x="14" y="33" font-size="10.5">The model on the left can only answer. The one on the right can act.</text>
+        <path d="M230 44 V256" class="ag1h-div"/>
+        <g transform="translate(14 46)" class="ag1h-task"><rect width="432" height="18" rx="4"/><text x="8" y="12.5" font-size="8" class="ag1b-k">TASK</text><text x="40" y="12.5" font-size="8.5" id="ag1hTask">Plan a camping trip for next weekend</text></g>
+        <text x="115" y="80" text-anchor="middle" font-size="8.5" class="ag1b-k">BRAIN ONLY</text><text x="345" y="80" text-anchor="middle" font-size="8.5" class="ag1b-k c">BRAIN + HARNESS</text>
+        ${JAR(115, 168)}<path d="M70 202 H160" class="ag1e-bench"/>
+        <g transform="translate(345 118) scale(.82)">${BODYSVG()}${JAR(0, 0)}</g><path d="M300 216 H392" class="ag1e-bench"/>
+        <g id="ag1hBub"></g>
+        <g class="ag1h-steps" transform="translate(240 226)">${["search", "remember", "check", "pay"].map((s, i) => `<g class="ag1h-s" data-i="${i}" transform="translate(${i * 52} 0)"><rect width="46" height="16" rx="3"/><rect width="46" height="16" rx="3" class="f"/><text x="23" y="11" text-anchor="middle" font-size="7.5">${s}</text></g>`).join("")}</g>
+        <g transform="translate(30 222)"><text font-size="8" class="ag1b-k">ANSWERS</text><text y="22" font-size="20" class="ag1h-n" id="ag1hA">0</text><text x="82" font-size="8" class="ag1b-k">DONE</text><text x="82" y="22" font-size="20" class="ag1h-n z">0</text></g>
+        <g transform="translate(420 110)"><text text-anchor="middle" font-size="8" class="ag1b-k">DONE</text><text y="24" text-anchor="middle" font-size="22" class="ag1h-n c" id="ag1hD">0</text></g>
+      </svg>
+      <p class="cf1-say">The same model sits in both jars. Ask it to plan a camping trip and it gives a good answer either way. Only the one on the right has a harness, Anthropic’s word for the tools, memory, permissions and payments around a model, so only it can search, remember, check and pay. OpenAI launched in-chat checkout in September 2025 and retired it in March 2026: the body is the hard part.</p>
+    </div>${ACAP}`,
+  init: fr => {
+    const bub = $(fr, "#ag1hBub"), aEl = $(fr, "#ag1hA"), dEl = $(fr, "#ag1hD"), task = $(fr, "#ag1hTask"), steps = $$(fr, ".ag1h-s"), fl = FLICK(fr);
+    const TASKS = ["Plan a camping trip for next weekend", "Fix the failing test and open a pull request", "Pay the campsite fee, under $40"];
+    const ANS = ["Try site 14, near the lake.", "You’ll need a tent and fuel.", "The test fails on line 42.", "Change the date check.", "The fee is $35.", "Pay it on the park’s site."];
+    let t = 0, a = 0, d = 0, s = 0, ti = 0, bs = [], bt = 0, sf = 0;
+    K.onEnter(fr, () => { t = 0; s = 0; sf = 0; steps.forEach(x => x.classList.remove("on", "go")); });
+    K.raf(fr, (dt, now) => {
+      fl(now);
+      bt += dt; if (bt > 1500) { bt = 0; a++; aEl.textContent = a; const txt = ANS[a % ANS.length], g = S("g", { class: "ag1h-b" }, bub); const w = txt.length * 4.2 + 14; S("rect", { x: -w / 2, y: -9, width: w, height: 14, rx: 7 }, g); const tx = S("text", { x: 0, y: 1, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = txt; bs.push({ g, t: 0 }); if (bs.length > 3) bs.shift().g.remove(); }
+      bs.forEach((b, i) => { b.t += dt / 6000; b.g.setAttribute("transform", `translate(115 ${f1(124 - (bs.length - 1 - i) * 15)})`); b.g.style.opacity = (1 - (bs.length - 1 - i) * .3).toFixed(2); });
+      t += dt; sf += dt / 900;
+      steps.forEach((x, i) => { x.classList.toggle("on", i < s); x.classList.toggle("go", i === s); x.querySelector(".f").style.transform = `scaleX(${i < s ? 1 : i === s ? Math.min(1, sf).toFixed(2) : 0})`; });
+      if (sf >= 1) { sf = 0; s++; if (s >= 4) { d++; dEl.textContent = d; ping(dEl, "pop"); s = 0; ti = (ti + 1) % 3; task.textContent = TASKS[ti]; } }
+    });
+  } };
+A["agent-1i"] = { html: () => {
+    const r = K.rng(4); let stars = "", trees = "";
+    for (let i = 0; i < 40; i++) stars += `<circle cx="${f1(r() * 460)}" cy="${f1(40 + r() * 80)}" r="${f1(.4 + r() * .7)}" class="oo1b-star"/>`;
+    for (let i = 0; i < 16; i++) { const x = r() * 460, h = 18 + r() * 26; trees += `<path d="M${f1(x)} ${f1(200 - h)} l${f1(h * .28)} ${f1(h)} h${f1(-h * .56)} Z" class="ag1i-tr"/>`; }
+    const STOP = [[130, "SEARCH", "tools: found site 14"], [210, "NOTES", "memory: you like the lake"], [290, "RANGER GATE", "permissions: may it book? yes"], [366, "STORE", "payments: fuel, with your OK"]];
+    return `<div class="k-col ag1i" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1i-svg" aria-label="A trail at night, from a house to a campsite. With only a brain, the model sits in a jar in the house window, thinking about the trip. With a body, it walks the trail and stops four times: a signpost where it searches with its tools, a notebook where it remembers what you liked, a ranger gate where it checks it's allowed to book, and a store where it pays for fuel with your approval. Then the tent goes up.">
+        <defs>${GLOW}<linearGradient id="ag1iS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101d"/><stop offset="1" stop-color="#10263c"/></linearGradient></defs>
+        <rect x="0" y="38" width="460" height="224" fill="url(#ag1iS)"/>${stars}<circle cx="404" cy="62" r="11" class="ag1i-moon"/>
+        <path d="M0 176 L60 120 L110 160 L170 104 L240 166 L300 118 L360 164 L420 112 L460 140 V262 H0 Z" class="ag1i-mt"/>${trees}
+        <rect x="0" y="200" width="460" height="62" class="ag1i-gr"/><path d="M40 222 Q120 214 200 222 T360 220 T440 222" class="ag1i-path"/>
+        <g class="ag1i-house"><path d="M14 222 V186 L40 168 L66 186 V222 Z"/><rect x="28" y="190" width="24" height="18" class="win"/></g>
+        ${STOP.map(([x, a, b], i) => `<g class="ag1i-st" data-i="${i}" transform="translate(${x} 222)"><path d="M0 0 V-90" class="pole"/><rect x="-26" y="-104" width="52" height="16" rx="3" class="sign"/><text y="-93" text-anchor="middle" font-size="7" class="t-strong">${a}</text><text y="14" text-anchor="middle" font-size="6.8" class="scap">${b}</text></g>`).join("")}
+        <g class="ag1i-camp"><path d="M412 222 l18 -24 l18 24 Z" class="tent" id="ag1iTent"/><path d="M402 222 l4 -8 l4 8 Z" class="fire" id="ag1iFire"/></g>
+        <g id="ag1iBot" class="ag1i-bot"><g class="body">${BODYSVG()}</g>${JAR(0, 0)}</g>
+        <g id="ag1iTh"></g>
+        <text x="14" y="60" font-size="9" class="t-strong" id="ag1iN">CAMPING TRIP</text><text x="14" y="70" font-size="7.5" id="ag1iN2">four steps, one brain</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="jar">Brain in a jar</button><button type="button" class="k-b" data-v="body">With a body</button></div>
+      <p class="cf1-say" id="ag1iSay"></p>
+    </div>${ACAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1i"), say = $(fr, "#ag1iSay"), bot = $(fr, "#ag1iBot"), th = $(fr, "#ag1iTh"), sts = $$(fr, ".ag1i-st"), tent = $(fr, "#ag1iTent"), legs = $(fr, '#ag1iBot [data-p="legs"]'), n1 = $(fr, "#ag1iN"), fl = FLICK(fr);
+    const XS = [130, 210, 290, 366];
+    let mode = "body", x = 40, wait = 0, si = 0, thinks = [], acc = 0, wi = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = JSAY[v]; x = 40; si = 0; wait = 0; sts.forEach(s => s.classList.remove("on")); tent.classList.remove("on"); n1.textContent = v === "jar" ? "STUCK AT HOME" : "CAMPING TRIP"; }, "body");
+    K.raf(fr, (dt, now) => {
+      fl(now);
+      if (mode === "jar") { bot.setAttribute("transform", "translate(40 196) scale(.42)"); acc += dt; if (acc > 1500) { acc = 0; const s = ["site 14 looks good", "need fuel", "is booking OK?", "pack the tent"][wi++ % 4], g = S("g", { class: "ag1b-th" }, th); const w = s.length * 4.3 + 12; S("rect", { x: -w / 2, y: -9, width: w, height: 13, rx: 6.5 }, g); const tx = S("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = s; thinks.push({ e: g, t: 0, x: 70 + rnd() * 60 }); }
+        thinks = thinks.filter(o => { o.t += dt / 4200; o.e.setAttribute("transform", `translate(${f1(o.x)} ${f1(164 - o.t * 70)})`); o.e.style.opacity = Math.min(1, (1 - o.t) * 2).toFixed(2); if (o.t >= 1) { o.e.remove(); return false; } return true; }); return; }
+      thinks.forEach(o => o.e.remove()); thinks = [];
+      if (wait > 0) { wait -= dt; } else if (si < 4 && x >= XS[si] - 4) { sts[si].classList.add("on"); ping(sts[si], "hit"); si++; wait = 900; } else if (x < 440) { x += dt / 1000 * 34; } else { tent.classList.add("on"); x += 0; if ((wait -= dt) < -2600) { x = 40; si = 0; sts.forEach(s => s.classList.remove("on")); tent.classList.remove("on"); wait = 0; } }
+      const walk = wait <= 0 && x < 440, sw = walk ? Math.sin(now / 120) : 0;
+      bot.setAttribute("transform", `translate(${f1(Math.min(x, 420))} ${f1(158 - Math.abs(sw) * 1.5)}) scale(.55)`);
+      legs.setAttribute("transform", `rotate(${f1(sw * 8)} 0 76)`);
+    });
+  } };
+const OHEAD = (cx, cy, s = 1) => `<g transform="translate(${cx} ${cy}) scale(${s})" class="agxo-head"><path d="M-32 10 Q-36 -42 0 -48 Q36 -42 32 10 Q32 32 0 36 Q-32 32 -32 10 Z" class="ag1d-head"/><circle cx="0" cy="-10" r="24" fill="url(#agxG)" class="ag1b-glow"/>${NET(0, -12, 16, 18, 14, 21)}<ellipse cx="-12" cy="16" rx="4" ry="5" class="ag1d-eye"/><ellipse cx="12" cy="16" rx="4" ry="5" class="ag1d-eye"/></g>`;
+const arms = (g, n) => [...Array(n)].map((_, i) => { const a = S("g", { class: "ag1d-arm" }, g); return { o: S("path", { class: "o" }, a), n: S("path", { class: "n" }, a), su: [...Array(7)].map(() => S("circle", { r: 1.5, class: "su" }, a)), i }; });
+const drawArm = (a, bx, by, ex, ey, now, sig, wob = 9) => {
+  const w = wob * Math.sin(now / 520 + a.i * 1.7), c1x = bx + (ex - bx) * .15 + w, c1y = by + 36, c2x = ex - (ex - bx) * .35 - w * .6, c2y = ey + w * .5;
+  const d = `M${f1(bx)} ${f1(by)} C${f1(c1x)} ${f1(c1y)} ${f1(c2x)} ${f1(c2y)} ${f1(ex)} ${f1(ey)}`; a.o.setAttribute("d", d); a.n.setAttribute("d", d);
+  const L = a.o.getTotalLength(); a.su.forEach((s, j) => { const p = a.o.getPointAtLength(L * (.2 + j * .11)); s.setAttribute("cx", f1(p.x)); s.setAttribute("cy", f1(p.y)); s.classList.toggle("lit", sig != null && Math.abs(sig - (.2 + j * .11)) < .08); });
+};
+const OSAY = {
+  brain: "<b>Arms curled:</b> the brain alone. Ask any frontier model what to pack for a camping trip and you’ll get a good list, but it can’t reach anything to act on it.",
+  body: "<b>Arms out:</b> Anthropic calls agents “systems where LLMs dynamically direct their own processes and tool usage.” One brain decides; the harness, with its tools, memory, permissions and payments, is the set of arms that reach the world."
+};
+A["agent-1j"] = { html: () => {
+    const T = [[56, 150, "BROWSER", "searched campsites"], [124, 196, "CALENDAR", "checked next weekend"], [316, 196, "STORE", "bought fuel, your OK"], [384, 150, "NOTES", "saved: likes the lake"]];
+    let ray = ""; [80, 200, 320].forEach(x => ray += `<path d="M${x} 38 L${x - 50} 262 H${x + 40} Z" class="ag1c-ray"/>`);
+    let coral = ""; const r = K.rng(12); for (let i = 0; i < 18; i++) { const x = r() * 460, h = 8 + r() * 18; coral += `<path d="M${f1(x)} 244 q${f1(-4 - r() * 4)} ${f1(-h / 2)} 0 ${f1(-h)} q${f1(4 + r() * 4)} ${f1(h / 2)} 0 ${f1(h)}" class="ag1j-sw"/>`; }
+    const icon = i => [`<circle r="9" class="ic"/><path d="M-9 0 H9 M0 -9 Q6 0 0 9 Q-6 0 0 -9" class="ic"/>`, `<rect x="-9" y="-8" width="18" height="16" rx="2" class="ic"/><path d="M-9 -3 H9 M-3 -3 V8 M3 -3 V8" class="ic"/>`, `<path d="M-9 -6 h3 l3 10 h10 l3 -7 h-15" class="ic"/><circle cx="-1" cy="7" r="1.6" class="ic"/><circle cx="7" cy="7" r="1.6" class="ic"/>`, `<rect x="-8" y="-9" width="16" height="18" rx="1.5" class="ic"/><path d="M-4 -4 h8 M-4 0 h8 M-4 4 h5" class="ic"/>`][i];
+    return `<div class="k-col ag1j" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1j-svg" aria-label="An octopus on a reef where every coral is an app: a browser, a calendar, a store and a notebook. Its head holds the brain, the model. In turn, each arm reaches into one app and brings back what the camping trip needs: campsites from the browser, a free weekend from the calendar, fuel from the store with your approval, and a note of what you liked. Curl the arms and the brain can only think.">
+        <defs>${GLOW}<linearGradient id="ag1jW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2a40"/><stop offset="1" stop-color="#040a14"/></linearGradient></defs>
+        <rect x="0" y="38" width="460" height="224" fill="url(#ag1jW)"/>${ray}
+        <path d="M0 238 Q60 226 120 236 T240 234 T360 238 T460 232 V262 H0 Z" class="ag1j-sand"/>${coral}
+        <text x="14" y="18" font-size="13" class="t-strong">One brain, and an arm in every app</text>
+        <text x="14" y="33" font-size="10.5">A reef where each coral is a tool. The arms bring back what the task needs.</text>
+        ${T.map(([x, y, a, b], i) => `<g class="ag1j-app" data-i="${i}" transform="translate(${x} ${y})"><path d="M-22 22 Q-26 0 -14 -16 Q0 -26 14 -16 Q26 0 22 22 Z" class="cor"/>${icon(i)}<text y="36" text-anchor="middle" font-size="8" class="t-strong">${a}</text><text y="46" text-anchor="middle" font-size="7" class="res">${b}</text></g>`).join("")}
+        <g id="ag1jArms"></g>${OHEAD(220, 110)}
+        <g id="ag1jBag" class="ag1j-bag" transform="translate(220 176)"><path d="M-16 0 h32 l-4 20 h-24 Z"/><text y="32" text-anchor="middle" font-size="7" class="ag1b-k">BROUGHT BACK</text><g id="ag1jIn"></g></g>
+        <g id="ag1jTh"></g><g id="ag1jBub"></g>
+        <text x="262" y="100" font-size="9" class="t-strong">MODEL</text><text x="262" y="110" font-size="7.5">the brain</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="brain">Arms curled</button><button type="button" class="k-b" data-v="body">Arms out</button></div>
+      <p class="cf1-say" id="ag1jSay"></p>
+    </div>${ACAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1j"), say = $(fr, "#ag1jSay"), A4 = arms($(fr, "#ag1jArms"), 4), apps = $$(fr, ".ag1j-app"), bin = $(fr, "#ag1jIn"), th = $(fr, "#ag1jTh"), bub = $(fr, "#ag1jBub"), fl = FLICK(fr);
+    const T = [[78, 142], [140, 182], [300, 182], [362, 142]], B = [[204, 138], [214, 144], [226, 144], [236, 138]];
+    let mode = "body", k = 1, cur = 0, ph = 0, items = [], bs = [], acc = 0, wi = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = OSAY[v]; }, "body");
+    K.raf(fr, (dt, now) => {
+      fl(now); k += ((mode === "body" ? 1 : 0) - k) * Math.min(1, dt / 600);
+      ph += dt / 1600; if (ph >= 1) { ph = 0; if (mode === "body") { ping(apps[cur], "hit"); const it = S("circle", { r: 3, class: "ag1j-it" }, bin); items.push({ e: it, t: 0, i: cur }); if (items.length > 6) items.shift().e.remove(); } cur = (cur + 1) % 4; }
+      A4.forEach((a, i) => { const [bx, by] = B[i], [tx, ty] = T[i], reach = i === cur ? Math.sin(Math.min(1, ph * 1.2) * Math.PI) : .25, rk = k * (.55 + .45 * reach), ex = bx + (tx - bx) * rk, ey = by + 20 * (1 - k) + (ty - by) * rk; drawArm(a, bx, by, ex, ey, now, i === cur && mode === "body" ? ph : null, 8); });
+      items.forEach((o, j) => { o.e.setAttribute("cx", f1(-10 + (j % 6) * 4)); o.e.setAttribute("cy", f1(10 - (j % 2) * 3)); });
+      acc += dt; if (mode === "brain" && acc > 1400) { acc = 0; const s = ["site 14?", "need fuel", "free Saturday?", "likes the lake"][wi++ % 4], g = S("g", { class: "ag1b-th" }, th); const w = s.length * 4.3 + 12; S("rect", { x: -w / 2, y: -9, width: w, height: 13, rx: 6.5 }, g); const tx = S("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = s; bs.push({ e: g, t: 0, x: 160 + rnd() * 120 }); }
+      bs = bs.filter(o => { o.t += dt / 4200; o.e.setAttribute("transform", `translate(${f1(o.x)} ${f1(70 - o.t * 22)})`); o.e.style.opacity = Math.min(1, (1 - o.t) * 2).toFixed(2); if (o.t >= 1 || mode !== "brain") { o.e.remove(); return false; } return true; });
+    });
+  } };
+A["agent-1k"] = { html: () => {
+    const D = [[40, 92, "browser"], [90, 66, "calendar"], [318, 66, "terminal"], [370, 92, "notes"], [52, 178, "keyboard"], [112, 200, "card reader"], [300, 200, "badge"], [362, 178, "phone"]];
+    const dev = (x, y, n, i) => `<g class="ag1k-dev" data-i="${i}" transform="translate(${x} ${y})"><rect x="-22" y="-14" width="44" height="28" rx="4" class="bx"/><rect x="-18" y="-10" width="36" height="20" rx="2" class="sc"/><g class="ln">${[0, 1, 2].map(j => `<rect x="-15" y="${-7 + j * 6}" width="${16 + ((i + j) * 7) % 14}" height="2.4" rx="1"/>`).join("")}</g><text y="24" text-anchor="middle" font-size="7.5">${n}</text></g>`;
+    return `<div class="k-col ag1k" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1k-svg" aria-label="An octopus at a control desk with eight devices: a browser, a calendar, a terminal, notes, a keyboard, a card reader, a badge reader and a phone. Its head holds the brain, the model. With its arms out, it works all eight at once and a counter of finished actions climbs. With its arms curled, the brain can only think.">
+        <defs>${GLOW}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">One brain, eight arms, all at once</text>
+        <text x="14" y="33" font-size="10.5">The model decides. The harness lets it work every tool in parallel.</text>
+        <rect x="14" y="44" width="432" height="96" rx="6" class="ag1k-wall"/><rect x="40" y="214" width="380" height="40" rx="4" class="ag1k-desk"/>
+        ${D.map(([x, y, n], i) => dev(x, y, n, i)).join("")}
+        <g id="ag1kArms"></g>${OHEAD(205, 120, .9)}
+        <g transform="translate(205 242)"><text text-anchor="middle" font-size="8" class="ag1b-k">ACTIONS FINISHED</text><text y="14" text-anchor="middle" font-size="14" class="ag1h-n c" id="ag1kN">0</text></g>
+        <g id="ag1kTh"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="brain">Arms curled</button><button type="button" class="k-b" data-v="body">Arms out</button></div>
+      <p class="cf1-say" id="ag1kSay"></p>
+    </div>${ACAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1k"), say = $(fr, "#ag1kSay"), A8 = arms($(fr, "#ag1kArms"), 8), devs = $$(fr, ".ag1k-dev"), nEl = $(fr, "#ag1kN"), th = $(fr, "#ag1kTh"), fl = FLICK(fr);
+    const T = [[56, 100], [100, 80], [310, 80], [354, 100], [68, 172], [118, 190], [294, 190], [346, 172]];
+    const ph = A8.map((_, i) => i * .37 % 1);
+    let mode = "body", k = 1, n = 0, bs = [], acc = 0, wi = 0;
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = OSAY[v]; }, "body");
+    K.raf(fr, (dt, now) => {
+      fl(now); k += ((mode === "body" ? 1 : 0) - k) * Math.min(1, dt / 600);
+      A8.forEach((a, i) => { const bx = 188 + (i % 4) * 11, by = 146; ph[i] += dt / (1400 + i * 170); if (ph[i] >= 1) { ph[i] = 0; if (mode === "body") { n++; nEl.textContent = n; ping(devs[i], "hit"); } }
+        const [tx, ty] = T[i], rk = k * (.85 + .15 * Math.sin(ph[i] * Math.PI)), ex = bx + (tx - bx) * rk, ey = by + 18 * (1 - k) + (ty - by) * rk; drawArm(a, bx, by, ex, ey, now, mode === "body" ? ph[i] : null, 5); });
+      acc += dt; if (mode === "brain" && acc > 1400) { acc = 0; const s = ["open the terminal?", "check Saturday", "pay the fee?", "text the group"][wi++ % 4], g = S("g", { class: "ag1b-th" }, th); const w = s.length * 4.3 + 12; S("rect", { x: -w / 2, y: -9, width: w, height: 13, rx: 6.5 }, g); const tx = S("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 7.5 }, g); tx.textContent = s; bs.push({ e: g, t: 0, x: [168, 244, 206][wi % 3] }); }
+      bs = bs.filter(o => { o.t += dt / 4200; o.e.setAttribute("transform", `translate(${f1(o.x)} ${f1(74 - o.t * 20)})`); o.e.style.opacity = Math.min(1, (1 - o.t) * 2).toFixed(2); if (o.t >= 1 || mode !== "brain") { o.e.remove(); return false; } return true; });
+    });
+  } };
+A["agent-1l"] = { html: () => `<div class="k-col ag1l" data-m="body">
+      <svg viewBox="0 0 460 262" class="k-svg ag1l-svg" aria-label="An octopus inside a chat window on a laptop screen: the model, which talks. Inside the window it can only type answers. With a harness, its arms reach out of the screen into the room: to a calendar on the wall for memory, a filing cabinet for notes, a door lock for permissions and a shopping cart for payments.">
+        <defs>${GLOW}<clipPath id="ag1lC"><rect x="150" y="66" width="160" height="104" rx="3"/></clipPath></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The model lives in a chat box. The harness lets it out.</text>
+        <text x="14" y="33" font-size="10.5">Inside the window it can only answer. Outside, it can act.</text>
+        <rect x="0" y="40" width="460" height="222" class="ag1l-room"/><path d="M0 214 H460" class="ag1l-floor"/>
+        <g class="ag1l-obj" data-i="0" transform="translate(56 92)"><rect x="-26" y="-24" width="52" height="46" rx="3" class="bx"/><rect x="-26" y="-24" width="52" height="10" rx="3" class="hd"/>${[0, 1, 2, 3].map(j => [0, 1, 2, 3, 4].map(i => `<rect x="${-22 + i * 9}" y="${-10 + j * 8}" width="6" height="5" class="c"/>`).join("")).join("")}<text y="34" text-anchor="middle" font-size="8" class="t-strong">CALENDAR</text><text y="43" text-anchor="middle" font-size="7">tools: is Saturday free?</text></g>
+        <g class="ag1l-obj" data-i="1" transform="translate(404 92)"><rect x="-22" y="-30" width="44" height="56" rx="2" class="bx"/><path d="M-22 -11 H22 M-22 8 H22" class="c2"/><rect x="-5" y="-22" width="10" height="3" class="c"/><rect x="-5" y="-3" width="10" height="3" class="c"/><rect x="-5" y="16" width="10" height="3" class="c"/><text y="38" text-anchor="middle" font-size="8" class="t-strong">FILES</text><text y="47" text-anchor="middle" font-size="7">memory: notes, git</text></g>
+        <g class="ag1l-obj" data-i="2" transform="translate(56 172)"><rect x="-14" y="-28" width="28" height="56" rx="2" class="bx"/><rect x="-6" y="-6" width="12" height="16" rx="2" class="c"/><path d="M-4 -6 v-5 a4 4 0 0 1 8 0 v5" class="sh"/><text y="40" text-anchor="middle" font-size="8" class="t-strong">DOOR LOCK</text><text y="49" text-anchor="middle" font-size="7">permissions</text></g>
+        <g class="ag1l-obj" data-i="3" transform="translate(400 182)"><path d="M-22 -16 h6 l5 20 h24 l6 -14 h-32" class="sh"/><circle cx="-7" cy="10" r="3" class="c"/><circle cx="12" cy="10" r="3" class="c"/><text y="30" text-anchor="middle" font-size="8" class="t-strong">CART</text><text y="39" text-anchor="middle" font-size="7">payments, your OK</text></g>
+        <path d="M134 176 H326 L340 196 H120 Z" class="ag1l-base"/><rect x="140" y="56" width="180" height="122" rx="7" class="ag1l-bezel"/><rect x="150" y="66" width="160" height="104" rx="3" class="ag1l-scr"/>
+        <g clip-path="url(#ag1lC)"><g id="ag1lChat"></g>${OHEAD(230, 146, .5)}</g>
+        <g id="ag1lArms"></g>
+        <text x="230" y="208" text-anchor="middle" font-size="8" class="ag1b-k">THE MODEL, IN A CHAT WINDOW</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="brain">Inside the chat</button><button type="button" class="k-b" data-v="body">Out in the world</button></div>
+      <p class="cf1-say" id="ag1lSay"></p>
+    </div>${ACAP}`,
+  init: fr => {
+    const col = $(fr, ".ag1l"), say = $(fr, "#ag1lSay"), A4 = arms($(fr, "#ag1lArms"), 4), objs = $$(fr, ".ag1l-obj"), chat = $(fr, "#ag1lChat"), fl = FLICK(fr);
+    const T = [[82, 96], [382, 92], [70, 178], [378, 180]], B = [[222, 158], [238, 158], [226, 162], [234, 162]];
+    const SAY = {
+      brain: "<b>Inside the chat:</b> the model can answer anything you type, and stops at the edge of the window. Ask what to pack for a camping trip and you’ll get a good list; buying it is the hard part.",
+      body: "<b>Out in the world:</b> the harness is how the model’s decisions leave the window: tools to check a calendar, memory in notes and git, permissions for what it may open, and payments with your approval. Anthropic calls that combination an agent."
+    };
+    let mode = "body", k = 1, cur = 0, ph = 0, msgs = [], mt = 0, mi = 0;
+    const MSG = ["What should I pack?", "A tent, a stove, fuel.", "Is Saturday free?", "I can’t see your calendar."];
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; }, "body");
+    K.raf(fr, (dt, now) => {
+      fl(now); k += ((mode === "body" ? 1 : 0) - k) * Math.min(1, dt / 700);
+      ph += dt / 1500; if (ph >= 1) { ph = 0; if (mode === "body") ping(objs[cur], "hit"); cur = (cur + 1) % 4; }
+      A4.forEach((a, i) => { const [bx, by] = B[i], [tx, ty] = T[i], reach = i === cur ? Math.sin(Math.min(1, ph * 1.2) * Math.PI) : .3, rk = k * (.6 + .4 * reach), ex = bx + (tx - bx) * rk, ey = by + 14 * (1 - k) + (ty - by) * rk; drawArm(a, bx, by, ex, ey, now, i === cur && mode === "body" ? ph : null, 7); a.o.parentNode.style.opacity = (.15 + .85 * k).toFixed(2); });
+      mt += dt; if (mt > 1400) { mt = 0; const s = MSG[mi % 4], me = mi % 2 === 0, g = S("g", { class: "ag1l-msg" + (me ? " me" : "") }, chat); const w = s.length * 4 + 12; S("rect", { x: me ? 304 - w : 156, y: -9, width: w, height: 13, rx: 6 }, g); const tx = S("text", { x: me ? 304 - w / 2 : 156 + w / 2, y: 0, "text-anchor": "middle", "font-size": 7 }, g); tx.textContent = s; msgs.push(g); mi++; if (msgs.length > 3) msgs.shift().remove(); }
+      msgs.forEach((g, i) => g.setAttribute("transform", `translate(0 ${104 + (i - msgs.length + 1) * 15})`));
+    });
+  } };
+A["agent-1m"] = { html: () => {
+    const ST = [["ASK", "Say “camping next weekend” and it plans. A search arm is enough.", "tools: search"], ["ANTICIPATE", "ChatGPT Pulse can read a connected calendar overnight and suggest what to do before a trip.", "memory + calendar"], ["ACT", "It buys, and you approve. Google’s AP2 turns that approval into a signed mandate, like tickets under a price limit.", "permissions + payments"]];
+    const T = [[96, 92, "SEARCH", "tools"], [86, 196, "CALENDAR", "anticipates"], [348, 196, "MANDATE", "permissions"], [356, 104, "CHECKOUT", "payments"]];
+    return `<div class="k-col ag1m" data-m="2">
+      <svg viewBox="0 0 460 262" class="k-svg ag1m-svg" aria-label="An octopus whose arms grow in three steps. Ask: one arm, a search tool, and it plans when you say camping next weekend. Anticipate: a second arm reaches a calendar, the way ChatGPT Pulse reads a connected calendar overnight and suggests what to do before a trip. Act: two more arms, a signed mandate and a checkout, so it buys what you approved, the way Google's AP2 works.">
+        <defs>${GLOW}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The body grows in three steps: ask, anticipate, act</text>
+        <text x="14" y="33" font-size="10.5">Each step adds arms to the same brain.</text>
+        ${T.map(([x, y, a, b], i) => `<g class="ag1m-t" data-i="${i}" transform="translate(${x} ${y})"><rect x="-30" y="-16" width="60" height="32" rx="5" class="bx"/><text y="-1" text-anchor="middle" font-size="8" class="t-strong">${a}</text><text y="9" text-anchor="middle" font-size="7">${b}</text></g>`).join("")}
+        <g id="ag1mArms"></g>${OHEAD(224, 120)}
+        <g transform="translate(150 236)" class="ag1m-stage">${ST.map(([a], i) => `<g class="ag1m-s" data-i="${i}" transform="translate(${i * 54} 0)"><circle r="6" class="c"/><text y="16" text-anchor="middle" font-size="7.5">${a}</text></g>`).join("")}<path d="M6 0 H48 M60 0 H102" class="ln"/></g>
+        <g transform="translate(316 34)"><rect width="136" height="44" rx="6" class="ag1b-log"/><text x="8" y="13" font-size="7.5" class="ag1b-k" id="ag1mK">STEP 3 · ACT</text><text x="8" y="26" font-size="7.5" id="ag1mT1"></text><text x="8" y="36" font-size="7.5" id="ag1mT2"></text></g>
+      </svg>
+      <div class="k-seg">${ST.map(([a], i) => `<button type="button" class="k-b" data-v="${i}">${["1 · Ask", "2 · Anticipate", "3 · Act"][i]}</button>`).join("")}</div>
+      <p class="cf1-say" id="ag1mSay"></p>
+    </div>${ACAP}`; },
+  init: fr => {
+    const col = $(fr, ".ag1m"), say = $(fr, "#ag1mSay"), A4 = arms($(fr, "#ag1mArms"), 4), tg = $$(fr, ".ag1m-t"), sg = $$(fr, ".ag1m-s"),  kk = $(fr, "#ag1mK"), fl = FLICK(fr);
+    const T = [[126, 96], [116, 190], [318, 190], [326, 106]], B = [[208, 150], [216, 154], [232, 154], [240, 150]], NEED = [0, 1, 3, 3];
+    const STX = [["Say “camping next weekend”", "and it plans the trip."], ["Pulse reads your calendar", "overnight, before the trip."], ["It buys. You approve", "a signed mandate first."]];
+    const SAY = ["<b>Ask:</b> say “camping next weekend” and it plans. That works today, with one arm: a tool to search. Ask any frontier model what to pack and you’ll get a good list.", "<b>Anticipate:</b> a second arm reaches your calendar and memory. ChatGPT Pulse can already read a connected calendar overnight and suggest what to do before an upcoming trip.", "<b>Act:</b> the last arms carry permissions and payments. It buys, and you approve: Google’s AP2 turns approval into a signed “mandate” for the exact cart, or rules set ahead of time, like buying tickets the moment they go on sale under a price limit."];
+    let st = 2, gr = [1, 1, 1, 1], cur = 0, ph = 0;
+    K.tabs(fr, ".k-b", v => { st = +v; col.dataset.m = v; say.innerHTML = SAY[st]; $(fr, "#ag1mT1").textContent = STX[st][0]; $(fr, "#ag1mT2").textContent = STX[st][1]; kk.textContent = `STEP ${st + 1} · ${["ASK", "ANTICIPATE", "ACT"][st]}`; sg.forEach((s, i) => s.classList.toggle("on", i <= st)); }, "2");
+    K.raf(fr, (dt, now) => {
+      fl(now);
+      gr = gr.map((g, i) => g + ((i <= NEED[st] ? 1 : 0) - g) * Math.min(1, dt / 500));
+      ph += dt / 1400; if (ph >= 1) { ph = 0; let n = 0; do { cur = (cur + 1) % 4; n++; } while (gr[cur] < .5 && n < 5); if (gr[cur] > .5) ping(tg[cur], "hit"); }
+      A4.forEach((a, i) => { const [bx, by] = B[i], [tx2, ty] = T[i], g = gr[i], ex = bx + (tx2 - bx) * g * (.9 + .1 * Math.sin(ph * Math.PI)), ey = by + (ty - by) * g; drawArm(a, bx, by, ex, ey, now, i === cur && g > .5 ? ph : null, 7 * g); a.o.parentNode.style.opacity = Math.min(1, g * 1.5).toFixed(2); tg[i].classList.toggle("on", g > .5); });
+    });
+  } };
+})();
+(() => { const A = window.AX, { S, $, $$, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(77); const cl = v => Math.max(0, Math.min(1, v));
+const autoTabs = (fr, fn, init, ms) => { const bs = $$(fr, ".k-b"); let man = false, t = 0, i = Math.max(0, bs.findIndex(b => b.dataset.v === String(init))); const set = K.tabs(fr, ".k-b", fn, init); bs.forEach(b => b.addEventListener("click", () => { man = true; i = bs.indexOf(b); })); K.onEnter(fr, () => { man = false; t = 0; }); return dt => { if (man) return; t += dt; if (t > ms) { t = 0; i = (i + 1) % bs.length; set(bs[i]); } }; };
+const usd = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? "$" + (v / 1e3).toFixed(1) + "K" : "$" + Math.round(v);
+const cnt = v => Math.round(v).toLocaleString("en-US");
+const along = (x0, y0, x1, y1, t) => [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t];
+A["cuda-1n"] = { html: () => {
+    const r = K.rng(5); let huts = "", n = 0, g = 0;
+    while (n < 24 && g++ < 900) { const a = r() * 6.28, d = .3 + r() * .62, x = 176 + 92 * d * Math.cos(a), y = 140 + 38 * d * Math.sin(a); if (x > 218 || (Math.abs(x - 154) < 34 && Math.abs(y - 132) < 24)) continue; huts += `<g class="cu1n-hut" data-x="${f1(x)}" data-y="${f1(y)}" transform="translate(${f1(x)} ${f1(y)})"><path d="M-4 0 V-4 L0 -7.5 L4 -4 V0 Z"/></g>`; n++; }
+    const camp = (x, y) => `<g class="cu1n-camp" transform="translate(${x} ${y})"><circle r="16" class="ring"/>${[[-8, 3], [0, -4], [8, 3]].map(([a, b]) => `<path d="M${a - 7} ${b + 5} L${a} ${b - 8} L${a + 7} ${b + 5} Z"/>`).join("")}<circle cy="9" r="1.8" class="fire"/></g>`;
+    const ISL = [[392, 80, "Google TPU"], [410, 140, "AMD"], [392, 200, "Trainium"]], BR = [[256, 110, 354, 82], [272, 140, 372, 140], [256, 170, 354, 198]];
+    return `<div class="k-col cu1n">
+      <svg viewBox="0 0 460 262" class="k-svg cu1n-svg" aria-label="A map. Nvidia's CUDA is an island with a castle, ringed by a moat. Its buyers live on the island: three big camps, the top three buyers with 44% of Nvidia's sales, and many small huts, everyone else. Bridges off the island to Google TPU, AMD and Trainium cost about $500 million to build, the same for everyone. The big camps have built theirs and traffic crosses. When a small hut tries, its plank breaks: for a buyer spending $100 million a year, the bridge is five years of its compute.">
+        <defs><radialGradient id="cu1nSea" cx="40%" cy="50%" r="70%"><stop offset="0" stop-color="#0d2a40"/><stop offset="1" stop-color="#06111f"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Same bridge. Very different armies.</text>
+        <text x="14" y="33" font-size="10.5">Leaving CUDA costs about the same at any size. Only the biggest buyers can pay it.</text>
+        <rect x="0" y="40" width="460" height="176" fill="url(#cu1nSea)"/>
+        <ellipse cx="176" cy="140" rx="128" ry="66" class="cu1n-moat"/><ellipse cx="176" cy="140" rx="114" ry="57" class="cu1n-sh"/><ellipse cx="176" cy="140" rx="122" ry="62" class="cu1n-sh b"/>
+        <ellipse cx="176" cy="140" rx="100" ry="47" class="cu1n-land"/>
+        ${ISL.map(([x, y, l]) => `<g class="cu1n-isl" transform="translate(${x} ${y})"><ellipse rx="42" ry="16" class="l"/><rect x="-26" y="-6" width="11" height="11" rx="1.5" class="chip"/><path d="M-24 -8 v-2 M-20.5 -8 v-2 M-17 -8 v-2 M-24 7 v2 M-20.5 7 v2 M-17 7 v2" class="pin"/><text x="-10" y="3.5" font-size="8.5" class="t-strong">${l}</text></g>`).join("")}
+        <g id="cu1nBr">${BR.map(([a, b, c, d]) => `<g class="cu1n-br"><path d="M${a} ${b} L${c} ${d}" class="pl"/><path d="M${a} ${b} L${c} ${d}" class="ties"/></g>`).join("")}</g>
+        <g class="cu1n-keep" transform="translate(154 136)"><rect x="-22" y="-12" width="44" height="16"/><rect x="-27" y="-22" width="10" height="26"/><rect x="17" y="-22" width="10" height="26"/><rect x="-7" y="-31" width="14" height="35" class="k"/><path d="M-27 -22 v-3 h3 v3 h4 v-3 h3 v3 M17 -22 v-3 h3 v3 h4 v-3 h3 v3 M-7 -31 v-3 h3 v3 h3 v-3 h2 v3 h3 v-3 h3 v3" class="cr"/><path d="M0 -34 V-44 l9 3 l-9 3" class="flag"/><path d="M-4 4 v-6 a4 4 0 0 1 8 0 v6" class="door"/><text y="16" text-anchor="middle" font-size="8" class="t-strong">NVIDIA · CUDA</text></g>
+        ${huts}${BR.map(([a, b]) => camp(a - 14, b)).join("")}
+        <g id="cu1nAtt"></g><g id="cu1nCar"></g>
+        <g transform="translate(14 54)" class="cu1n-leg"><path d="M0 0 l4 -7 l4 7 Z" class="cp"/><text x="12" y="0" font-size="7.5">Top 3 buyers · 44% of sales</text><path d="M0 12 V8 L4 5 L8 8 V12 Z" class="hp"/><text x="12" y="12" font-size="7.5">Everyone else · 56%</text></g>
+        <g transform="translate(14 228)"><text font-size="7.5" class="nx-k">BUYER’S COMPUTE A YEAR</text><text y="26" font-size="22" class="nx-big p" id="cu1nV">$100M</text></g>
+        <g transform="translate(150 228)"><text font-size="7.5" class="nx-k">LEAVING CUDA ≈ $500M</text><text y="26" font-size="22" class="nx-big co" id="cu1nY">5 years</text></g>
+        <g transform="translate(296 236)"><text font-size="8.5" class="t-strong" id="cu1nW1"></text><text y="13" font-size="8.5" id="cu1nW2"></text></g>
+      </svg>
+      <div class="k-seg">${["$10M", "$100M", "$1B", "$10B", "$50B"].map((l, i) => `<button type="button" class="k-b" data-v="${i}">${l}</button>`).join("")}</div>
+      <p class="cf1-say" id="cu1nSay"></p>
+    </div>${capLS("Illustrative: switching priced at about $500M of rewrites, retraining and one risky run, at any size. The 44% is The Information’s count from Nvidia’s filings, first half of fiscal 2027.", "Illustrative; 44%: The Information.")}`; },
+  init: fr => {
+    const SZ = [["$10M", "50 years", "of its compute, just to leave.", "Fatal.", 0], ["$100M", "5 years", "of its compute, just to leave.", "Fatal.", 0], ["$1B", "half a year", "of its compute.", "Painful, and slow.", 1], ["$10B", "5%", "of a year’s compute.", "A rounding error.", 2], ["$50B", "1%", "of a year’s compute.", "About four days. Already crossing.", 2]];
+    const SAY = ["<b>A $10 million startup:</b> rewriting kernels, retraining engineers and de-risking one big run costs about the same as it does for anyone. For this buyer that’s fifty years of compute. It stays on the island.",
+      "<b>$100 million a year:</b> the bridge costs five years of its compute just to leave. The moat is deepest where the money isn’t.",
+      "<b>$1 billion a year:</b> half a year of compute. Possible, but slow and painful, and the payoff is small at this size.",
+      "<b>$10 billion a year:</b> the same bridge is 5% of a year. And the payoff, a second supplier and leverage on price, grows with the spend.",
+      "<b>The top three buyers, 44% of Nvidia’s sales:</b> at tens of billions a year the bridge is a rounding error. In 2026 they crossed: Meta reportedly rented Google’s TPUs, OpenAI brought its first AMD racks online, and Gemini 3 and Claude Opus 4.5 trained mostly off Nvidia."];
+    const huts = $$(fr, ".cu1n-hut"), camps = $$(fr, ".cu1n-camp"), att = $(fr, "#cu1nAtt"), car = $(fr, "#cu1nCar"), pls = $$(fr, ".cu1n-br path"), say = $(fr, "#cu1nSay");
+    const BR = [[256, 110, 354, 82], [272, 140, 372, 140], [256, 170, 354, 198]];
+    let si = 1, at = null, cars = [], ct = 0, bk = 0;
+    const startAtt = () => { att.innerHTML = ""; at = null; huts.forEach(h => h.classList.remove("on")); if (SZ[si][4] === 2) return;
+      const h = huts[(si * 9 + 4) % huts.length], x = +h.dataset.x, y = +h.dataset.y; h.classList.add("on"); let dx = x - 176, dy = (y - 140) * 2.2; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+      let sx = x, sy = y; for (let k = 0; k < 80 && ((sx - 176) / 100) ** 2 + ((sy - 140) / 47) ** 2 < 1; k++) { sx += dx; sy += dy * .5; }
+      const pk = S("line", { x1: f1(sx), y1: f1(sy), x2: f1(sx), y2: f1(sy), class: "cu1n-pk" }, att), sp = S("ellipse", { cx: 0, cy: 0, rx: 0, ry: 0, class: "cu1n-spl" }, att);
+      at = { pk, sp, sx, sy, dx, dy: dy * .5, t: 0, kind: SZ[si][4] }; };
+    const tick = autoTabs(fr, v => { si = +v; const s = SZ[si]; $(fr, "#cu1nV").textContent = s[0]; $(fr, "#cu1nY").textContent = s[1]; $(fr, "#cu1nY").classList.toggle("co", s[4] < 2); $(fr, "#cu1nW1").textContent = s[2]; $(fr, "#cu1nW2").textContent = s[3]; say.innerHTML = SAY[si]; camps.forEach(c => c.classList.toggle("on", s[4] === 2)); startAtt(); }, 1, 4200);
+    K.onEnter(fr, () => { bk = 0; });
+    pls.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = `${f1(L)} ${f1(L)}`; p.dataset.l = L; });
+    K.raf(fr, dt => {
+      tick(dt); bk = Math.min(1, bk + dt / 1800);
+      pls.forEach((p, i) => { const k = cl(bk * 3 - Math.floor(i / 2)); p.style.strokeDashoffset = f1(+p.dataset.l * (1 - E.out(k))); });
+      if (at) { at.t += dt; const L = 46, T = at.kind === 1 ? 4000 : 1500, k = cl(at.t / T);
+        if (at.kind === 0) { const grow = Math.min(k / .6, 1) * L * .62, ex = at.sx + at.dx * grow, ey = at.sy + at.dy * grow; at.pk.setAttribute("x2", f1(ex)); at.pk.setAttribute("y2", f1(ey));
+          if (k > .6) { const f = (k - .6) / .4; at.pk.setAttribute("transform", `translate(0 ${f1(f * 8)})`); at.pk.style.opacity = (1 - f).toFixed(2); at.sp.setAttribute("cx", f1(ex)); at.sp.setAttribute("cy", f1(ey + 6)); at.sp.setAttribute("rx", f1(f * 12)); at.sp.setAttribute("ry", f1(f * 4)); at.sp.style.opacity = (1 - f).toFixed(2); }
+          if (at.t > 2100) { at.t = 0; at.pk.removeAttribute("transform"); at.pk.style.opacity = 1; at.sp.style.opacity = 0; } }
+        else { const grow = E.out(k) * L * .7 + Math.sin(at.t / 120) * .6; at.pk.setAttribute("x2", f1(at.sx + at.dx * grow)); at.pk.setAttribute("y2", f1(at.sy + at.dy * grow)); } }
+      ct += dt; const every = SZ[si][4] === 2 ? 160 : 420;
+      if (bk >= 1 && ct > every) { ct = 0; const b = (rnd() * 3) | 0, rev = rnd() < .35; cars.push({ e: S("circle", { r: 1.7, class: "cu1n-car" + (rev ? " back" : "") }, car), b, rev, t: 0, v: .00045 + rnd() * .0003 }); }
+      cars = cars.filter(c => { c.t += dt * c.v * (SZ[si][4] === 2 ? 1.8 : 1); const [a, b2, x1, y1] = BR[c.b], k = c.rev ? 1 - c.t : c.t, [x, y] = along(a, b2, x1, y1, k); c.e.setAttribute("cx", f1(x)); c.e.setAttribute("cy", f1(y)); if (c.t >= 1) { c.e.remove(); return false; } return true; });
+    });
+  } };
+A["cuda-2n"] = { html: () => {
+    const D = [[392, 66, "GOOGLE TPU"], [410, 128, "AMAZON TRAINIUM"], [392, 190, "AMD"]];
+    const route = (x, y) => `M104 118 Q${f1((104 + x) / 2)} ${f1(Math.min(118, y) - 46)} ${x - 30} ${y}`;
+    return `<div class="k-col cu2n">
+      <svg viewBox="0 0 460 262" class="k-svg cu2n-svg" aria-label="A flight map with a departures board. Workloads take off from the Nvidia CUDA hub for Google TPU, Amazon Trainium and AMD. Google, Gemini 3 training, to TPU, departed in 2025. Anthropic, Claude, to TPU and Trainium, departed in 2025. Meta, model training, to rented TPUs, boarding February 2026. Meta, up to $60 billion, to AMD, boarding February 2026. OpenAI, its first gigawatt, to AMD MI450, boarding second half of 2026. Smaller planes keep landing at the Nvidia hub, because these buyers still buy Nvidia too.">
+        <defs><radialGradient id="cu2nG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".45"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Departures from the CUDA hub</text>
+        <text x="14" y="33" font-size="10.5">The few who can afford the ticket are already flying out. They still fly home, too.</text>
+        <g class="cu2n-grid">${[...Array(12)].map((_, i) => `<path d="M${i * 40} 40 V200"/>`).join("")}${[...Array(5)].map((_, i) => `<path d="M0 ${48 + i * 38} H460"/>`).join("")}</g>
+        ${D.map(([x, y], i) => `<path d="${route(x, y)}" class="cu2n-rt" id="cu2nR${i}"/>`).join("")}
+        <g class="cu2n-hub" transform="translate(66 124)"><circle r="34" fill="url(#cu2nG)"/><path d="M-40 26 L44 18" class="rw"/><path d="M-40 26 L44 18" class="rwd"/><rect x="-30" y="-6" width="60" height="16" rx="3" class="t"/><rect x="-4" y="-30" width="8" height="24" class="tw"/><rect x="-9" y="-37" width="18" height="8" rx="2" class="cab"/><text y="44" text-anchor="middle" font-size="8.5" class="t-strong">NVIDIA HUB</text><text y="53" text-anchor="middle" font-size="7">CUDA</text></g>
+        ${D.map(([x, y, l], i) => `<g class="cu2n-ap" data-i="${i}" transform="translate(${x} ${y})"><path d="M-34 6 L18 0" class="rw"/><circle cx="-8" cy="3" r="16" class="glow"/><text x="-34" y="-8" font-size="8" class="t-strong">${l}</text><g class="park"></g></g>`).join("")}
+        <g id="cu2nPl"></g>
+        <g transform="translate(14 206)" class="cu2n-board"><rect width="432" height="50" rx="5" class="bd"/>
+          <text x="10" y="13" font-size="7" class="nx-k">WHEN</text><text x="62" y="13" font-size="7" class="nx-k">BUYER</text><text x="168" y="13" font-size="7" class="nx-k">TO</text><text x="318" y="13" font-size="7" class="nx-k">STATUS</text>
+          <text x="10" y="31" font-size="11" class="fl" id="cu2nF0"></text><text x="62" y="31" font-size="11" class="fl" id="cu2nF1"></text><text x="168" y="31" font-size="11" class="fl" id="cu2nF2"></text><text x="318" y="31" font-size="11" class="fl st" id="cu2nF3"></text>
+          <text x="62" y="43" font-size="7.5" id="cu2nF4"></text></g>
+      </svg>
+      <p class="cf1-say" id="cu2nSay"></p>
+    </div>${capLS("Departures are workloads moving off Nvidia, not buyers leaving it: Meta and OpenAI still buy Nvidia too. Sources: VentureBeat, SemiAnalysis, Reuters, SiliconANGLE, OpenAI, AIM.", "VentureBeat; SemiAnalysis; Reuters; OpenAI.")}`; },
+  init: fr => {
+    const FL = [["2025", "GOOGLE", "TPU", "DEPARTED", [0], "Gemini 3 training", "<b>Google</b> trained Gemini 3 on its own TPUs, not Nvidia GPUs."],
+      ["2025", "ANTHROPIC", "TPU · TRAINIUM", "DEPARTED", [0, 1], "Claude", "<b>Anthropic</b> hired former Google TPU and compiler engineers, and now trains and serves across TPUs, Amazon’s Trainium and GPUs. Its deal covers up to a million TPUs."],
+      ["FEB 26", "META", "TPU, RENTED", "BOARDING", [0], "model training", "<b>Meta,</b> one of Nvidia’s biggest buyers, reportedly signed in February 2026 to rent TPUs for training."],
+      ["FEB 26", "META", "AMD", "BOARDING", [2], "up to $60B of chips", "<b>The same week,</b> AMD said it would sell Meta up to $60 billion of chips."],
+      ["2H 26", "OPENAI", "AMD MI450", "BOARDING", [2], "first gigawatt of six", "<b>OpenAI’s</b> 6-gigawatt AMD deal starts with a gigawatt in the second half of 2026. On November 3, AMD said OpenAI and Anthropic were among the first to bring its Helios racks online."]];
+    const END = "<b>Jensen Huang’s retort:</b> TPU growth is “100% Anthropic.” That’s the point. One buyer with the right engineers is enough to make a second ecosystem real.";
+    const pl = $(fr, "#cu2nPl"), say = $(fr, "#cu2nSay"), RT = [0, 1, 2].map(i => $(fr, "#cu2nR" + i)), park = $$(fr, ".cu2n-ap .park"), aps = $$(fr, ".cu2n-ap"), F = [0, 1, 2, 3, 4].map(i => $(fr, "#cu2nF" + i));
+    const plane = cls => { const g = S("g", { class: "cu2n-pl " + cls }, pl); S("path", { d: "M8 0 L-6 -1.6 L-7 0 L-6 1.6 Z M2 0 L-3 -8 L-1 -8 L5 0 L-1 8 L-3 8 Z M-5 0 L-8 -3.5 L-7 -3.5 L-4 0 L-7 3.5 L-8 3.5 Z" }, g); return g; };
+    const CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let fi = -1, ph = 0, flips = [], flying = [], inb = [], it = 0, hold = 0;
+    const flip = (el, txt) => flips.push({ el, txt, t: 0 });
+    const next = () => { fi++; if (fi >= FL.length) { fi = -1; hold = 3200; say.innerHTML = END; return; } const f = FL[fi]; [f[0], f[1], f[2], f[3]].forEach((v, i) => flip(F[i], v)); F[4].textContent = f[5]; F[3].classList.toggle("dep", f[3] === "DEPARTED"); say.innerHTML = f[6]; ph = 0;
+      f[4].forEach((d, j) => flying.push({ g: plane(f[3] === "DEPARTED" ? "dep" : "brd"), d, t: -j * .25 - (f[3] === "DEPARTED" ? .15 : .45), lab: f[1] })); };
+    const reset = () => { park.forEach(p => p.innerHTML = ""); flying.forEach(f => f.g.remove()); flying = []; fi = -1; hold = 0; next(); };
+    K.onEnter(fr, reset); reset();
+    K.raf(fr, (dt, now) => {
+      flips = flips.filter(f => { f.t += dt; if (f.t < 420) { f.el.textContent = f.txt.replace(/[A-Z0-9]/g, () => CH[(rnd() * CH.length) | 0]); return true; } f.el.textContent = f.txt; return false; });
+      if (hold > 0) { hold -= dt; if (hold <= 0) reset(); }
+      else { ph += dt; if (ph > 3000 && !flying.some(f => f.t < 1)) next(); }
+      flying = flying.filter(f => { f.t += dt / 1700; const k = cl(f.t), p = RT[f.d], L = p.getTotalLength(), a = p.getPointAtLength(L * E.io(k)), b = p.getPointAtLength(Math.min(L, L * E.io(k) + 1)), ang = Math.atan2(b.y - a.y, b.x - a.x) * 57.3;
+        f.g.setAttribute("transform", `translate(${f1(a.x)} ${f1(a.y)}) rotate(${f1(ang)}) scale(${f1(.7 + .3 * Math.sin(k * Math.PI))})`); f.g.style.opacity = f.t < 0 ? 0 : 1;
+        if (f.t >= 1) { f.g.remove(); const pk = park[f.d], n = pk.childNodes.length, g = S("g", { transform: `translate(${-20 + n * 14} 12) rotate(-90) scale(.6)`, class: "cu2n-pk" }, pk); S("path", { d: "M8 0 L-6 -1.6 L-7 0 L-6 1.6 Z M2 0 L-3 -8 L-1 -8 L5 0 L-1 8 L-3 8 Z M-5 0 L-8 -3.5 L-7 -3.5 L-4 0 L-7 3.5 L-8 3.5 Z" }, g); ping(aps[f.d], "nx-hit"); return false; } return true; });
+      it += dt; if (it > 1900) { it = 0; inb.push({ g: plane("in"), t: 0, y: 64 + rnd() * 30 }); }
+      inb = inb.filter(o => { o.t += dt / 2600; const x = -10 + 70 * o.t, y = o.y + (130 - o.y) * o.t; o.g.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) rotate(${f1(Math.atan2(130 - o.y, 70) * 57.3)}) scale(.6)`); o.g.style.opacity = (Math.min(1, o.t * 4) * (1 - Math.max(0, o.t - .8) * 5)).toFixed(2); if (o.t >= 1) { o.g.remove(); return false; } return true; });
+    });
+  } };
+A["cuda-3n"] = { html: () => {
+    const SK = [["Nvidia", "sq"], ["Google TPU", "rd"], ["AMD", "tri"], ["Trainium", "y"]];
+    const hole = (k, x) => k === "sq" ? `<rect x="${x - 3.5}" y="-4.5" width="7" height="9" rx="1"/>` : k === "rd" ? `<circle cx="${x}" r="4"/>` : k === "tri" ? `<path d="M${x - 4.5} 4 L${x} -4.5 L${x + 4.5} 4 Z"/>` : `<path d="M${x} 5 V0 M${x} 0 L${x - 4.5} -4.5 M${x} 0 L${x + 4.5} -4.5" class="yk"/>`;
+    return `<div class="k-col cu3n" data-m="tr">
+      <svg viewBox="0 0 460 262" class="k-svg cu3n-svg" aria-label="A model cartridge written for CUDA, with square pins, tries four chip sockets: Nvidia with square holes, Google TPU with round ones, AMD with triangles and Trainium with forks. Written for CUDA, it only fits Nvidia; the others reject it. With a translator, kernel agents, compilers and inference runtimes, clipped underneath, the pins reshape to fit each socket, and the model runs on all four.">
+        <text x="14" y="18" font-size="13" class="t-strong">The next CUDA is a translator</text>
+        <text x="14" y="33" font-size="10.5">One model in. Any chip out. The home socket stays open; the others open too.</text>
+        <path d="M30 70 H430" class="cu3n-rail"/>
+        <g id="cu3nCart" class="cu3n-cart"><rect x="-38" y="-30" width="76" height="34" rx="5" class="b"/><text y="-17" text-anchor="middle" font-size="8" class="t-strong">YOUR MODEL</text><text y="-6" text-anchor="middle" font-size="7">written for CUDA</text>
+          <g id="cu3nAd" class="cu3n-ad"><rect x="-34" y="4" width="68" height="14" rx="2"/><text y="13.5" text-anchor="middle" font-size="6.8">TRANSLATOR</text></g>
+          <g id="cu3nPins" class="cu3n-pins"></g></g>
+        ${SK.map(([l, k], i) => { const x = 80 + i * 100; return `<g class="cu3n-sk" data-i="${i}" transform="translate(${x} 196)"><rect x="-36" y="-14" width="72" height="40" rx="4" class="pkg"/>${[...Array(9)].map((_, j) => `<path d="M${-32 + j * 8} 26 v5" class="pin"/>`).join("")}<rect x="-28" y="-10" width="56" height="18" rx="2" class="sock"/><g class="holes">${[-14, 0, 14].map(dx => hole(k, dx)).join("")}</g><text y="20" text-anchor="middle" font-size="8.5" class="t-strong">${l}</text><text y="44" text-anchor="middle" font-size="8" class="st"></text><circle r="30" cy="0" class="halo"/></g>`; }).join("")}
+        <g transform="translate(320 50)" class="cu3n-in"><text font-size="7" class="nx-k">INSIDE THE TRANSLATOR</text><text y="11" font-size="7.5">kernel agents · compilers</text><text y="21" font-size="7.5">inference runtimes</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="cu">Written for CUDA</button><button type="button" class="k-b" data-v="tr">With a translator</button></div>
+      <p class="cf1-say" id="cu3nSay"></p>
+    </div>${capLS("Schematic. Examples: Google’s TPU stack and MaxKernel, AMD’s GEAK kernel agents, a Claude Code port to ROCm (Jan 2026), Anthropic’s mix of TPUs, Trainium and GPUs.", "Schematic; Google, AMD, Anthropic examples.")}`; },
+  init: fr => {
+    const K4 = ["sq", "rd", "tri", "y"], col = $(fr, ".cu3n"), cart = $(fr, "#cu3nCart"), pins = $(fr, "#cu3nPins"), sks = $$(fr, ".cu3n-sk"), say = $(fr, "#cu3nSay");
+    const SAY = { cu: "<b>Written for CUDA:</b> the model only fits the socket it was built for. Moving it means rewriting kernels by hand, retraining the team and risking the run.",
+      tr: "<b>With a translator:</b> kernel agents, compilers and inference runtimes reshape the same model for each chip. Back what makes chips interchangeable: they sell the many what the few built in-house. Be wary of startups whose only edge is knowing one vendor’s stack best." };
+    const pin = (k, x) => k === "sq" ? `<rect x="${x - 3}" y="20" width="6" height="8" rx="1"/>` : k === "rd" ? `<circle cx="${x}" cy="24" r="3.5"/>` : k === "tri" ? `<path d="M${x - 4} 28 L${x} 20 L${x + 4} 28 Z"/>` : `<path d="M${x} 29 V24 M${x} 24 L${x - 4} 20 M${x} 24 L${x + 4} 20" class="yk"/>`;
+    let mode = "tr", i = 0, t = 0, shape = "sq", passes = 0;
+    const setPins = k => { if (k === shape && pins.innerHTML) return; shape = k; pins.innerHTML = [-14, 0, 14].map(dx => pin(k, dx)).join(""); ping(pins, "mo"); };
+    const bs = $$(fr, ".k-b"); let man = false;
+    const set = K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; i = 0; t = 0; sks.forEach(s => { s.classList.remove("ok", "no"); $(s, ".st").textContent = ""; }); setPins("sq"); }, "cu");
+    bs.forEach(b => b.addEventListener("click", () => man = true));
+    K.onEnter(fr, () => { man = false; passes = 0; set(bs[0]); });
+    setPins("sq");
+    K.raf(fr, dt => {
+      if (!man && mode === "cu" && passes >= 1) { passes = 0; set(bs[1]); }
+      t += dt; const T = 2300, q = t / T, x = 80 + i * 100, px = i === 0 ? 80 : 80 + (i - 1) * 100;
+      const fits = mode === "tr" || i === 0, target = mode === "tr" ? K4[i] : "sq";
+      let cx, cy = 98;
+      if (q < .25) cx = px + (x - px) * E.io(q / .25); else cx = x;
+      if (q > .25 && mode === "tr") setPins(target);
+      if (q >= .3 && q < .55) cy = 98 + (fits ? 66 : 54) * E.in((q - .3) / .25);
+      else if (q >= .55 && q < .75) cy = fits ? 164 : 152 - Math.sin((q - .55) / .2 * Math.PI) * 10;
+      else if (q >= .75) cy = (fits ? 164 : 152) - (fits ? 66 : 54) * E.io((q - .75) / .25);
+      const s = sks[i];
+      if (q >= .55 && !s.classList.contains("ok") && !s.classList.contains("no")) { s.classList.add(fits ? "ok" : "no"); $(s, ".st").textContent = fits ? "runs ✓" : "won’t run ✕"; ping(s, "nx-hit"); }
+      cart.setAttribute("transform", `translate(${f1(cx)} ${f1(cy)})`);
+      if (q >= 1) { t = 0; i++; if (i > 3) { i = 0; passes++; sks.forEach(z => { z.classList.remove("ok", "no"); $(z, ".st").textContent = ""; }); if (mode === "tr") setPins("sq"); } }
+    });
+  } };
+A["saas-1n"] = { html: () => {
+    const r = K.rng(31); let b = "", x = 20; const BL = [];
+    for (let i = 0; i < 13; i++) { const w = 22 + r() * 12, h = 50 + r() * 42; BL.push([x, w, h]); x += w + 6 + r() * 4; }
+    const sc = 418 / (x - 20);
+    BL.forEach(([bx, w, h], i) => { const X = 20 + (bx - 20) * sc, W = w * sc; let win = ""; for (let yy = 8; yy < 150; yy += 9) for (let xx = 4; xx < W - 5; xx += 7) win += `<rect x="${f1(xx)}" y="${-yy - 5}" width="3.5" height="4.5" class="w"/>`;
+      b += `<g class="sa1n-b" data-h="${f1(h)}" data-i="${i}" transform="translate(${f1(X)} 200)"><rect x="0" y="${f1(-h)}" width="${f1(W)}" height="${f1(h)}" class="ghost"/><g class="body"><rect x="0" y="-150" width="${f1(W)}" height="150" class="f"/>${win}</g></g>`; });
+    return `<div class="k-col sa1n">
+      <svg viewBox="0 0 460 262" class="k-svg sa1n-svg" aria-label="A city skyline of software companies, drawn to follow the S&P 500 software and services index through 2026. In late January Anthropic's plug-ins let its Claude Cowork agent do legal, sales and data work, and the skyline starts to sink. On February 3 Thomson Reuters falls as much as 18% and RELX has its biggest drop since 1988. By April the index is down more than 26% from late January. Then the buildings climb back, and on October 6 they pass their late-January outlines: the index's highest level since November 2025.">
+        <defs><linearGradient id="sa1nSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101d"/><stop offset="1" stop-color="#12273d"/></linearGradient><clipPath id="sa1nC"><rect x="0" y="40" width="460" height="160"/></clipPath></defs>
+        <rect x="0" y="40" width="460" height="160" fill="url(#sa1nSky)"/>
+        <text x="14" y="18" font-size="13" class="t-strong">The SaaSpocalypse, as a skyline</text>
+        <text x="14" y="33" font-size="10.5">Each building follows the software index. Dashed outlines mark the late-January level.</text>
+        <g clip-path="url(#sa1nC)"><g id="sa1nB">${b}</g><g id="sa1nFx"></g></g>
+        <path d="M0 200 H460" class="sa1n-gr"/>
+        <g transform="translate(446 56)" text-anchor="end"><text font-size="7" class="nx-k">S&amp;P 500 SOFTWARE &amp; SERVICES</text><text y="22" font-size="22" class="nx-big co" id="sa1nI">0%</text><text y="33" font-size="7.5">vs late January</text></g>
+        <g id="sa1nEv" class="sa1n-ev" transform="translate(14 54)"><rect width="196" height="30" rx="5" class="bx"/><text x="8" y="12" font-size="7" class="nx-k" id="sa1nEk"></text><text x="8" y="24" font-size="8.5" class="t-strong" id="sa1nEt"></text></g>
+        <g transform="translate(0 206)">${["J", "F", "M", "A", "M", "J", "J", "A", "S", "O"].map((m, i) => `<text x="${30 + i * 42}" y="10" text-anchor="middle" font-size="8" class="sa1n-m">${m}</text>`).join("")}<path d="M30 18 H408" class="sa1n-tl"/><circle r="4" cy="18" class="sa1n-ph" id="sa1nPh"/>
+          ${[[1.07, "Feb 3"], [3.1, "April low"], [9.15, "Oct 6"]].map(([t, l]) => `<g transform="translate(${f1(30 + t * 42)} 18)"><circle r="2.2" class="sa1n-ev-d"/><text y="14" text-anchor="middle" font-size="7">${l}</text></g>`).join("")}</g>
+      </svg>
+      <p class="cf1-say" id="sa1nSay"></p>
+    </div>${capLS("Schematic: the S&P 500 software and services index in 2026, drawn from Reuters figures. Building heights are illustrative and move with the index.", "Schematic from Reuters figures.")}`; },
+  init: fr => {
+    const P = [[.8, 100], [1.07, 89], [1.5, 86], [2.2, 80], [3.1, 73.5], [4, 79], [5, 84], [6, 89], [7, 93], [8, 98], [9.15, 103.5]];
+    const idx = t => { if (t <= P[0][0]) return 100; for (let i = 1; i < P.length; i++) if (t <= P[i][0]) { const [a, va] = P[i - 1], [b, vb] = P[i], k = (t - a) / (b - a); return va + (vb - va) * (.5 - .5 * Math.cos(k * Math.PI)); } return P[P.length - 1][1]; };
+    const EV = [[.8, "LATE JANUARY", "Plug-ins let Claude Cowork do legal, sales, data", "<b>Late January 2026:</b> Anthropic released plug-ins that let its Claude Cowork agent do legal, sales and data work, and a sell-off in software stocks deepened."],
+      [1.07, "FEBRUARY 3", "Thomson Reuters −18%, RELX worst since 1988", "<b>February 3:</b> Thomson Reuters fell as much as 18% in its worst day on record, and RELX had its biggest drop since 1988."],
+      [2.4, "APRIL", "Down more than 26%: the SaaSpocalypse", "<b>By April,</b> the S&P 500 software and services index was down more than 26% from late January. Wall Street called it the SaaSpocalypse."],
+      [4.2, "SUMMER", "The skyline climbs back", "<b>Then the buildings climbed back.</b> The seats were in danger. The software, it turned out, mostly wasn’t."],
+      [9.1, "OCTOBER 6", "Highest level since November 2025", "<b>October 6, 2026:</b> the same index hit its highest level since November 2025."]];
+    const bs = $$(fr, ".sa1n-b"), fx = $(fr, "#sa1nFx"), ph = $(fr, "#sa1nPh"), say = $(fr, "#sa1nSay"), iEl = $(fr, "#sa1nI");
+    const BODY = bs.map(b => ({ g: $(b, ".body"), h: +b.dataset.h, w: $$(b, ".w"), j: .9 + rnd() * .2 }));
+    let t = .8, hold = 0, ev = -1, wt = 999;
+    K.onEnter(fr, () => { t = .8; hold = 0; ev = -1; });
+    K.raf(fr, (dt, now) => {
+      wt += dt;
+      if (hold > 0) { hold -= dt; if (hold <= 0) { t = .8; ev = -1; } } else { t += dt / 1000 * .95; if (t >= 9.6) { t = 9.6; hold = 3800; } }
+      const v = idx(t), dv = v - 100;
+      BODY.forEach((b, i) => { let k = (v - 52) / 48; if ((i === 3 || i === 8) && t > 1.0 && t < 1.6) k -= .18 * Math.sin((t - 1) / .6 * Math.PI); const h = b.h * Math.max(.1, 1 + (k - 1) * b.j); b.g.setAttribute("transform", `translate(0 ${f1(150 - h)})`);
+        if (wt > 300) b.w.forEach((w, j) => { const on = Math.sin(now / 900 + j * 1.7 + i) > (v < 90 ? .55 : .1); w.classList.toggle("on", on); }); }); if (wt > 300) wt = 0;
+      iEl.textContent = (dv >= 0 ? "+" : "−") + Math.abs(dv).toFixed(0) + "%"; iEl.classList.toggle("co", dv < 0);
+      ph.setAttribute("cx", f1(30 + t * 42));
+      let ne = 0; EV.forEach((e, i) => { if (t >= e[0]) ne = i; });
+      if (ne !== ev) { ev = ne; $(fr, "#sa1nEk").textContent = EV[ev][1]; $(fr, "#sa1nEt").textContent = EV[ev][2]; say.innerHTML = EV[ev][3]; ping($(fr, "#sa1nEv"), "nx-hit");
+        if (ev === 0) { const g = S("circle", { cx: 230, cy: 40, r: 2, class: "sa1n-shock" }, fx); let k = 0; const step = () => { k += .03; g.setAttribute("r", f1(2 + k * 260)); g.style.opacity = (1 - k).toFixed(2); if (k < 1) requestAnimationFrame(step); else g.remove(); }; requestAnimationFrame(step); } }
+    });
+  } };
+A["saas-2n"] = { html: () => `<div class="k-col sa2n" data-m="ag">
+      <svg viewBox="0 0 460 262" class="k-svg sa2n-svg" aria-label="A building cut open, floor by floor. On the roof, the model, sold per token. Below it, the agent, which decides and acts. Next, the screen: menus and forms built for people clicking. Then the rules: permission, approval and audit gates. At the bottom, the system of record vault: customers, contracts and who can approve, billed per outcome. With people, a few walk across the screen floor clicking forms on their way down. With agents, the screen floor collapses and agents drop straight through it, but every one still passes the three rule gates and lands in the record vault, far more often than people did.">
+        <text x="14" y="18" font-size="13" class="t-strong">The screen collapses. The record doesn’t.</text>
+        <text x="14" y="33" font-size="10.5">Agents skip the menus. They hit the rules and the record more than people ever did.</text>
+        <g class="sa2n-tw">
+          <path d="M150 74 L240 46 L330 74 Z" class="roof"/><path d="M240 46 V36 M234 40 h12" class="ant"/>
+          <rect x="150" y="76" width="180" height="30" class="fl"/><rect x="150" y="108" width="180" height="30" class="fl scr-bg"/><g id="sa2nScr" class="scr">${[0, 1, 2, 3, 4, 5].map(i => `<g class="pc" data-i="${i}"><rect x="${150 + i * 30}" y="108" width="30" height="30" class="slab"/><rect x="${156 + i * 30}" y="114" width="18" height="8" rx="1" class="form"/><rect x="${156 + i * 30}" y="125" width="12" height="5" rx="1" class="form"/></g>`).join("")}</g>
+          <rect x="150" y="140" width="180" height="32" class="fl"/>
+          ${[["permission", 186], ["approval", 240], ["audit", 294]].map(([l, x]) => `<g class="sa2n-gate" transform="translate(${x} 156)"><rect x="-17" y="-11" width="34" height="22" rx="3"/><path d="M-17 0 H17" class="bar"/><text y="22" text-anchor="middle" font-size="6.8">${l}</text></g>`).join("")}
+          <rect x="150" y="174" width="180" height="42" class="vault"/><circle cx="240" cy="195" r="14" class="vd"/><path d="M240 183 V207 M228 195 H252 M231.5 186.5 L248.5 203.5 M248.5 186.5 L231.5 203.5" class="vs"/>
+        </g>
+        <g class="sa2n-lab" text-anchor="end">
+          <text x="142" y="64" font-size="8" class="t-strong">MODEL</text><text x="142" y="73" font-size="6.8">$ per token</text>
+          <text x="142" y="90" font-size="8" class="t-strong">AGENT</text><text x="142" y="99" font-size="6.8">decides and acts</text>
+          <text x="142" y="122" font-size="8" class="t-strong scrl">SCREEN</text><text x="142" y="131" font-size="6.8" id="sa2nSl">menus and forms</text>
+          <text x="142" y="154" font-size="8" class="t-strong">RULES</text><text x="142" y="163" font-size="6.8">who may do what</text>
+          <text x="142" y="190" font-size="8" class="t-strong">SYSTEM OF RECORD</text><text x="142" y="199" font-size="6.8">customers, contracts,</text><text x="142" y="208" font-size="6.8">who can approve</text></g>
+        <g id="sa2nP"></g><g id="sa2nDeb"></g>
+        <g transform="translate(346 86)"><text font-size="7" class="nx-k">RECORD HITS</text><text y="22" font-size="22" class="nx-big p" id="sa2nH">0</text><text y="44" font-size="7" class="nx-k">OUTCOMES BILLED</text><text y="66" font-size="22" class="nx-big" id="sa2nO">0</text><text y="80" font-size="7.5">$ per outcome</text><text y="104" font-size="7.5" id="sa2nR" class="sa2n-rate"></text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="pp">People clicking</button><button type="button" class="k-b" data-v="ag">Agents acting</button></div>
+      <p class="cf1-say" id="sa2nSay"></p>
+    </div>${capLS("Schematic. Nadella’s half: agents skip the screen. My half: they hit the record and its rules far more often than people ever did. Counts are illustrative.", "Schematic; counts illustrative.")}`,
+  init: fr => {
+    const col = $(fr, ".sa2n"), P = $(fr, "#sa2nP"), deb = $(fr, "#sa2nDeb"), pcs = $$(fr, "#sa2nScr .pc"), gates = $$(fr, ".sa2n-gate"), say = $(fr, "#sa2nSay"), hEl = $(fr, "#sa2nH"), oEl = $(fr, "#sa2nO"), rEl = $(fr, "#sa2nR"), vd = $(fr, ".sa2n-tw .vd");
+    const SAY = { pp: "<b>People clicking:</b> a person walks the screens, fills the forms, and only then touches the record. Software that was mostly a screen sold one seat per person.",
+      ag: "<b>Agents acting:</b> agents don’t need menus and forms, so the screen floor goes. But every action still passes permissions, approvals and audit, and lands in the record: who the customer is, what was promised, who can approve a discount. Klarna’s CEO: “we did not replace SaaS with an LLM.”" };
+    let mode = "ag", gone = 0, us = [], st = 0, hits = 0, outs = 0, fall = [];
+    const collapse = () => { pcs.forEach((p, i) => { fall.push({ e: p, vx: (i - 2.5) * 6 + (rnd() - .5) * 8, vy: -20 - rnd() * 20, r: (rnd() - .5) * 120, t: 0 }); }); };
+    const restore = () => { fall = []; pcs.forEach(p => { p.removeAttribute("transform"); p.style.opacity = 1; }); };
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; us.forEach(u => u.e.remove()); us = []; if (v === "ag") { restore(); collapse(); } else restore(); $(fr, "#sa2nSl").textContent = v === "ag" ? "✕ collapses" : "menus and forms"; rEl.textContent = v === "ag" ? "every action still checked" : "one person, one seat"; }, "pp", 5200);
+    K.raf(fr, dt => {
+      tick(dt);
+      fall = fall.filter(f => { f.t += dt / 1000; const x = f.vx * f.t, y = f.vy * f.t + 260 * f.t * f.t; f.e.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) rotate(${f1(f.r * f.t)} ${f1(165 + +f.e.dataset.i * 30)} 123)`); f.e.style.opacity = Math.max(0, 1 - f.t * .9).toFixed(2); return f.t < 1.3; });
+      st += dt; const every = mode === "ag" ? 210 : 1500;
+      if (st > every) { st = 0; const u = { t: 0, x: mode === "ag" ? 186 + ((rnd() * 3) | 0) * 54 : 158, k: mode }; u.e = S("g", { class: "sa2n-u " + mode }, P); if (mode === "ag") S("circle", { r: 2.6 }, u.e); else { S("circle", { r: 2.4, cy: -6 }, u.e); S("path", { d: "M0 -3.5 V3 M-3 6 L0 3 L3 6 M-3 -1 H3" }, u.e); } us.push(u); }
+      us = us.filter(u => { u.t += dt;
+        let x, y;
+        if (u.k === "ag") { const k = u.t / 900; x = u.x; y = 92 + k * 104; if (y > 156 && !u.g) { u.g = 1; const gi = Math.round((u.x - 186) / 54); ping(gates[gi], "hit"); } }
+        else { const k = u.t / 5200; if (k < .65) { x = 158 + (k / .65) * 160; y = 134; const pi = Math.min(5, ((x - 150) / 30) | 0); if (pi !== u.pi) { u.pi = pi; ping(pcs[pi], "hit"); } } else { const q = (k - .65) / .35; x = 318 - q * 78; y = 134 + q * 62; } }
+        u.e.setAttribute("transform", `translate(${f1(x)} ${f1(y)})`);
+        if (y >= 194) { hits++; hEl.textContent = cnt(hits); ping(vd, "hit"); if (u.k === "ag") { outs++; oEl.textContent = cnt(outs); } u.e.remove(); return false; } return true; });
+    });
+    K.onEnter(fr, () => { hits = 0; outs = 0; hEl.textContent = "0"; oEl.textContent = "0"; });
+  } };
+A["saas-3n"] = { html: () => `<div class="k-col sa3n">
+      <svg viewBox="0 0 460 262" class="k-svg sa3n-svg" aria-label="One support team of 100 people, each handling 1,000 conversations a month, drawn as 100 desks. As agents resolve a share of the conversations, desks empty out. On seats alone at $85 a seat a month, the vendor's bill falls from $8,500 to $5,100 when agents resolve 40%. Charging $0.99 per outcome as well, the bill rises to $44,700, because 40,000 conversations were finished by agents.">
+        <text x="14" y="18" font-size="13" class="t-strong">The meter moves from seats to work</text>
+        <text x="14" y="33" font-size="10.5">One support team, one month. Fewer seats. Far more billed.</text>
+        <g id="sa3nD" transform="translate(22 52)">${[...Array(100)].map((_, i) => `<g class="sa3n-d" transform="translate(${(i % 10) * 18} ${((i / 10) | 0) * 15})"><rect width="13" height="7" rx="1.5" class="t"/><circle cx="6.5" cy="-2" r="2.6" class="p"/></g>`).join("")}</g>
+        <g transform="translate(216 104)" class="sa3n-ag"><path d="M0 -14 L12 -7 L12 7 L0 14 L-12 7 L-12 -7 Z" class="hx"/><circle r="4" class="c"/><text y="26" text-anchor="middle" font-size="7.5" class="t-strong">AGENTS</text></g>
+        <g id="sa3nB"></g>
+        <g transform="translate(250 52)">
+          <rect width="196" height="64" rx="6" class="nx-box"/><text x="10" y="14" font-size="7" class="nx-k">SEATS ONLY · $85 A SEAT A MONTH</text><text x="10" y="40" font-size="24" class="nx-big p" id="sa3nS">$8.5K</text><text x="10" y="54" font-size="7.5" id="sa3nSf">100 seats × $85</text>
+          <rect y="72" width="196" height="76" rx="6" class="nx-box hi"/><text x="10" y="86" font-size="7" class="nx-k c">SEATS + $0.99 PER OUTCOME</text><text x="10" y="114" font-size="26" class="nx-big" id="sa3nT">$8.5K</text><text x="10" y="128" font-size="7.5" id="sa3nTf">+ 0 outcomes × $0.99</text>
+          <rect x="10" y="136" width="176" height="5" rx="2" class="sa3n-tr"/><rect x="10" y="136" width="0" height="5" rx="2" class="sa3n-fl" id="sa3nBar"/></g>
+        <text x="22" y="214" font-size="7.5" id="sa3nL" class="sa3n-l"></text>
+      </svg>
+      <label class="k-row"><span>Agents resolve</span><input type="range" id="sa3nR" min="0" max="80" step="5" value="40"><b id="sa3nRv">40%</b></label>
+      <p class="cf1-say">The real risk to SaaS is that one agent does the work of ten people who each had a license. So vendors charge for the work: Fin, formerly Intercom, lists $85 a seat a month and from $0.99 per outcome. At 40%, the seat bill falls to $5,100 but the bill with outcomes is $44,700. In September 2026 Salesforce closed a $3.6 billion deal to buy Fin.</p>
+    </div>${capLS("Illustrative: 100 people, 1,000 conversations each. Fin (formerly Intercom) list prices: $85 a seat a month, from $0.99 per outcome.", "Illustrative; Fin list prices.")}`,
+  init: fr => {
+    const ds = $$(fr, ".sa3n-d"), rr = $(fr, "#sa3nR"), bub = $(fr, "#sa3nB"), ag = $(fr, ".sa3n-ag");
+    let p = 0, tgt = .4, man = false, bs = [], bt = 0, shown = -1;
+    const draw = () => { const seats = Math.round(100 * (1 - p)), out = Math.round(p * 100000), s = seats * 85, tot = s + out * .99;
+      ds.forEach((d, i) => d.classList.toggle("off", i >= seats));
+      $(fr, "#sa3nS").textContent = usd(s); $(fr, "#sa3nSf").textContent = `${seats} seats × $85`; $(fr, "#sa3nT").textContent = usd(tot); $(fr, "#sa3nTf").textContent = `+ ${cnt(out)} outcomes × $0.99`;
+      $(fr, "#sa3nBar").setAttribute("width", f1(176 * Math.min(1, tot / 80000))); $(fr, "#sa3nL").textContent = `${seats} people at desks · agents finish ${Math.round(p * 100)}% of 100,000 conversations`; $(fr, "#sa3nRv").textContent = Math.round(p * 100) + "%"; };
+    rr.addEventListener("input", () => { man = true; tgt = +rr.value / 100; });
+    K.onEnter(fr, () => { if (!man) { p = 0; tgt = .4; } });
+    K.raf(fr, dt => {
+      const np = p + (tgt - p) * Math.min(1, dt / (man ? 120 : 900)); if (Math.abs(np - p) > .0005 || shown < 0) { p = np; draw(); shown = 1; if (!man) rr.value = Math.round(p * 20) * 5; }
+      bt += dt; if (bt > 110) { bt = 0; const toAg = rnd() < p, seats = Math.round(100 * (1 - p)); let tx, ty; if (toAg || !seats) { tx = 216; ty = 104; } else { const i = (rnd() * seats) | 0; tx = 22 + (i % 10) * 18 + 6; ty = 52 + ((i / 10) | 0) * 15; }
+        bs.push({ e: S("rect", { width: 5, height: 3.5, rx: 1.2, class: "sa3n-bb" + (toAg ? " a" : "") }, bub), x0: 4, y0: 60 + rnd() * 140, tx, ty, t: 0, a: toAg }); }
+      bs = bs.filter(b => { b.t += dt / 900; const k = E.io(cl(b.t)); b.e.setAttribute("x", f1(b.x0 + (b.tx - b.x0) * k)); b.e.setAttribute("y", f1(b.y0 + (b.ty - b.y0) * k)); b.e.style.opacity = (1 - Math.max(0, b.t - .85) * 6).toFixed(2); if (b.t >= 1) { if (b.a) ping(ag, "nx-hit"); b.e.remove(); return false; } return true; });
+    });
+  } };
+A["neocloud-1n"] = { html: () => {
+    const r = K.rng(8); let stars = ""; for (let i = 0; i < 34; i++) stars += `<circle cx="${f1(r() * 460)}" cy="${f1(42 + r() * 70)}" r="${f1(.4 + r() * .7)}" class="oo1b-star"/>`;
+    let racks = ""; for (let f = 0; f < 3; f++) for (let i = 0; i < 9; i++) racks += `<g transform="translate(${160 + i * 18} ${120 + f * 22})" class="nc1n-rk"><rect width="13" height="17" rx="1"/>${[0, 1, 2, 3].map(j => `<circle cx="3.5" cy="${3.5 + j * 3.6}" r="1" class="led"/><path d="M6 ${3.5 + j * 3.6} h5" class="sl"/>`).join("")}</g>`;
+    return `<div class="k-col nc1n">
+      <svg viewBox="0 0 460 262" class="k-svg nc1n-svg" aria-label="A data center building at night, cut open. The ground floor is the landlord: land, shell and power, fed by a power line. The middle floors are the neocloud: racks of GPUs, networking and software. On the roof sit two tenants, Microsoft and Meta, renting. GPU-hours rise up through the building to the tenants and dollars flow back down. Microsoft agreed in September 2025 to pay Nebius $17.4 billion over five years, up to $19.4 billion; Meta signed in March 2026 for up to $27 billion.">
+        <defs><linearGradient id="nc1nS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050c17"/><stop offset="1" stop-color="#10233a"/></linearGradient></defs>
+        <rect x="0" y="40" width="460" height="186" fill="url(#nc1nS)"/>${stars}
+        <text x="14" y="18" font-size="13" class="t-strong">The biggest clouds moved in upstairs</text>
+        <text x="14" y="33" font-size="10.5">Microsoft and Meta rent GPU floors from Nebius: tenants on the roof, not landlords.</text>
+        <path d="M0 226 H460" class="nc1n-gr"/>
+        <g class="nc1n-py" transform="translate(64 226)"><path d="M-14 0 L-4 -84 L4 -84 L14 0 M-9 -40 H9 M-11 -20 H11 M-6 -62 H6 M-4 -84 L4 -62 M4 -84 L-4 -62 M-9 -40 L6 -62 M9 -40 L-6 -62" /><path d="M-22 -76 H22 M-18 -56 H18"/></g>
+        <path d="M86 150 Q118 158 152 196" class="nc1n-wire"/><path d="M82 170 Q118 178 152 206" class="nc1n-wire"/>
+        <path d="M86 150 Q118 158 152 196" class="nc1n-wire z"/>
+        <rect x="150" y="112" width="180" height="72" class="nc1n-mid"/>${racks}
+        <rect x="150" y="186" width="180" height="40" class="nc1n-gnd"/><rect x="162" y="194" width="26" height="22" rx="2" class="nc1n-tf"/><path d="M168 205 l5 -7 v5 h4 l-5 7 v-5 h-4 Z" class="nc1n-bolt"/>
+        <text x="240" y="203" text-anchor="middle" font-size="8" class="t-strong">LANDLORD</text><text x="240" y="214" text-anchor="middle" font-size="7">land, shell, power · owned or leased</text>
+        <text x="338" y="146" font-size="8" class="t-strong">NEOCLOUD</text><text x="338" y="156" font-size="7">GPUs, network, software</text><text x="338" y="166" font-size="7">sells the GPU-hour</text>
+        <g class="nc1n-roof"><rect x="148" y="108" width="184" height="5" class="slab"/>
+          <g transform="translate(156 76)" class="ten ms"><rect width="78" height="32" rx="3"/><rect x="5" y="5" width="16" height="16" class="logo"/><text x="27" y="13" font-size="8.5" class="t-strong">Microsoft</text><text x="27" y="23" font-size="6.5">$17.4B · 5 yrs</text><text x="5" y="29" font-size="5.8" class="tn">TENANT · Vineland, NJ</text></g>
+          <g transform="translate(246 76)" class="ten mt"><rect width="78" height="32" rx="3"/><circle cx="13" cy="13" r="8" class="logo"/><text x="27" y="13" font-size="8.5" class="t-strong">Meta</text><text x="27" y="23" font-size="6.5">up to $27B</text><text x="5" y="29" font-size="5.8" class="tn">TENANT · March 2026</text></g></g>
+        <g class="nc1n-ann"><text x="338" y="84" font-size="7" class="nx-k">ON THE ROOF</text><text x="338" y="95" font-size="7.5">hyperscalers, renting</text></g>
+        <g id="nc1nF"></g>
+        <g transform="translate(14 238)" class="nc1n-leg"><circle cx="3" cy="-3" r="2.4" class="u"/><text x="10" font-size="7.5">GPU-hours go up</text><text x="96" font-size="7.5" class="nx-co">$</text><text x="104" font-size="7.5">comes down</text></g>
+      </svg>
+      <p class="cf1-say">In September 2025, Microsoft, which runs the world’s second-largest cloud, agreed to pay Nebius $17.4 billion over five years, up to $19.4 billion, for dedicated GPU capacity at a new data center in Vineland, New Jersey. In March 2026, Meta signed with Nebius for up to $27 billion. The hyperscalers aren’t only competing with the neoclouds. They’re renting from them.</p>
+    </div>${capLS("How a neocloud stacks up. Microsoft and Meta sit on the roof as tenants, not landlords. Contracts: Nebius and Microsoft (Sept 2025), Meta (March 2026).", "Nebius contracts, 2025–2026.")}`; },
+  init: fr => {
+    const F = $(fr, "#nc1nF"), leds = $$(fr, ".nc1n-rk .led"), tens = $$(fr, ".nc1n-roof .ten"), wz = $(fr, ".nc1n-wire.z");
+    let ps = [], t = 0, w = 0;
+    K.raf(fr, (dt, now) => {
+      leds.forEach((l, i) => l.classList.toggle("on", Math.sin(now / 160 + i * 2.7) > .2));
+      w += dt; wz.style.strokeDashoffset = f1(-w / 30);
+      t += dt; if (t > 140) { t = 0; const up = rnd() < .62, ti = (rnd() * 2) | 0, x = 166 + rnd() * 150;
+        const e = up ? S("circle", { r: 1.8, class: "nc1n-u" }, F) : S("text", { "font-size": 8, class: "nc1n-d", "text-anchor": "middle" }, F); if (!up) e.textContent = "$";
+        ps.push({ e, up, x, tx: ti ? 285 : 195, t: 0, ti }); }
+      ps = ps.filter(p => { p.t += dt / 1700; const k = cl(p.t); let x, y;
+        if (p.up) { x = p.x + (p.tx - p.x) * E.in(k); y = 220 - k * 122; } else { x = p.tx + (p.x - p.tx) * E.out(k); y = 100 + k * 112; }
+        p.e.setAttribute(p.up ? "cx" : "x", f1(x)); p.e.setAttribute(p.up ? "cy" : "y", f1(y)); p.e.style.opacity = (Math.sin(k * Math.PI)).toFixed(2);
+        if (p.t >= 1) { if (p.up) ping(tens[p.ti], "nx-hit"); p.e.remove(); return false; } return true; });
+    });
+  } };
+A["neocloud-2n"] = { html: () => {
+    const PU = [["AWS", "on demand", 6.88, "co"], ["Nebius", "Oct 2026", 4.5, "bl"], ["Nebius", "May 2026", 2.95, "bl"], ["Neocloud avg", "Silicon Data", 3.06, "am"]];
+    return `<div class="k-col nc2n">
+      <svg viewBox="0 0 460 262" class="k-svg nc2n-svg" aria-label="Four fuel pumps for GPU time, each filling the same order: 1,000 H100s for 30 days, 720,000 GPU-hours. AWS on demand at $6.88 an hour comes to about $5.0 million. Nebius at $4.50 in October 2026 comes to $3.2 million. Nebius at $2.95 in May 2026 comes to $2.1 million. The neocloud average of $3.06 from Silicon Data comes to $2.2 million, saving $2.8 million against AWS on demand, 56% off.">
+        <text x="14" y="18" font-size="13" class="t-strong">Fill up 1,000 H100s for a month</text>
+        <text x="14" y="33" font-size="10.5">Same order at four pumps: 720,000 GPU-hours. Watch the totals run.</text>
+        <g transform="translate(446 18)" text-anchor="end"><text font-size="7" class="nx-k">DAY</text><text y="20" font-size="20" class="nx-big p"><tspan id="nc2nDay">0</tspan><tspan font-size="10" class="nx-d"> / 30</tspan></text></g>
+        ${PU.map(([a, b, p, c], i) => { const x = 18 + i * 110; return `<g class="nc2n-pu ${c}" data-i="${i}" transform="translate(${x} 46)">
+          <rect x="0" y="14" width="74" height="142" rx="6" class="body"/><rect x="-3" y="0" width="80" height="20" rx="4" class="sign"/><text x="37" y="14.5" text-anchor="middle" font-size="12" class="pr">$${p.toFixed(2)}/hr</text>
+          <text x="8" y="34" font-size="8.5" class="t-strong">${a}</text><text x="8" y="44" font-size="7">${b}</text>
+          <rect x="6" y="52" width="62" height="48" rx="3" class="disp"/><text x="11" y="62" font-size="6" class="dk">TOTAL</text><text x="63" y="80" text-anchor="end" font-size="15" class="dv" id="nc2nT${i}">$0</text><text x="11" y="94" font-size="6" class="dk">GPU-HRS</text><text x="63" y="94" text-anchor="end" font-size="7" class="dh" id="nc2nH${i}">0</text>
+          <rect x="22" y="110" width="30" height="16" rx="2" class="noz"/><path d="M74 118 C94 118 92 150 98 160" class="hose"/><path d="M74 118 C94 118 92 150 98 160" class="flow"/>
+          <rect x="88" y="160" width="18" height="30" rx="2" class="rack"/>${[0, 1, 2, 3].map(j => `<path d="M91 ${166 + j * 6} h12" class="rl"/>`).join("")}
+          <rect x="0" y="160" width="74" height="30" rx="3" class="base"/><text x="37" y="179" text-anchor="middle" font-size="7" class="sv" id="nc2nV${i}"></text></g>`; }).join("")}
+        <g id="nc2nBan" class="nc2n-ban" transform="translate(14 242)"><text font-size="9.5" class="t-strong">Neocloud average saves <tspan class="nx-am">$2.8M</tspan> against AWS on demand: <tspan class="nx-am">56% off</tspan>.</text></g>
+      </svg>
+      <p class="cf1-say">AWS lists an H100 at about $6.88 an hour on demand. Silicon Data’s index of what neoclouds actually charge read $3.06 on November 10, 2026, less than half. Nebius runs at the premium end: $2.95 in early May 2026, then $4.50 from October as demand outran supply, still about a third below AWS. A cloud built only for GPUs carries less overhead into the price.</p>
+    </div>${capLS("Per H100-hour. AWS and Nebius list prices; neocloud average from Silicon Data (Nov 10, 2026). Contracts get discounts.", "AWS, Nebius list prices; Silicon Data.")}`; },
+  init: fr => {
+    const PR = [6.88, 4.5, 2.95, 3.06], pus = $$(fr, ".nc2n-pu"), flows = $$(fr, ".nc2n-pu .flow"), ban = $(fr, "#nc2nBan"), dEl = $(fr, "#nc2nDay");
+    let d = 0, hold = 0, w = 0;
+    K.onEnter(fr, () => { d = 0; hold = 0; });
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) d = 0; } else { d = Math.min(30, d + dt / 1000 * 4.4); if (d >= 30) hold = 5200; }
+      const hrs = 1000 * 24 * d; dEl.textContent = Math.floor(d);
+      PR.forEach((p, i) => { $(fr, "#nc2nT" + i).textContent = usd(p * hrs); $(fr, "#nc2nH" + i).textContent = cnt(hrs); $(fr, "#nc2nV" + i).textContent = d >= 30 && i ? `${Math.round((1 - p / PR[0]) * 100)}% below AWS` : d >= 30 ? "the list price" : ""; });
+      w += dt; const pumping = d < 30; flows.forEach(f => { f.style.strokeDashoffset = f1(-w / 20); f.style.opacity = pumping ? 1 : .15; });
+      ban.style.opacity = d >= 30 ? 1 : 0; pus.forEach((p, i) => p.classList.toggle("win", d >= 30 && i === 3));
+    });
+  } };
+A["neocloud-3n"] = { html: () => `<div class="k-col nc3n">
+      <svg viewBox="0 0 460 262" class="k-svg nc3n-svg" aria-label="Two buyer towers, Microsoft and Meta, are piped to Nebius. Their GPU use rises and falls, but the dollars flowing through the pipes stay steady, because the contracts are take-or-pay. In the middle, Nebius's more than $40 billion of contracted revenue is stacked: Microsoft $17.4 to $19.4 billion over five years, Meta $3 billion then $12 billion firm, up to $27 billion, and everyone else, about 20%. Two buyers are about 80%. On the right, a power line to Nebius's next target: 5 gigawatts of contracted power by the end of 2026.">
+        <text x="14" y="18" font-size="13" class="t-strong">Take-or-pay: the usage swings, the rent doesn’t</text>
+        <text x="14" y="33" font-size="10.5">Nebius’s contracted revenue, and the buyers paying whether or not they use it.</text>
+        ${[["Microsoft", 64, "$17.4–19.4B · 5 yrs"], ["Meta", 132, "$3B, then $12B firm"]].map(([l, y, s], i) => `<g class="nc3n-by" data-i="${i}" transform="translate(16 ${y})"><rect width="64" height="46" rx="3" class="tw"/><text x="6" y="12" font-size="8.5" class="t-strong">${l}</text><text x="6" y="21" font-size="6.2">${s}</text><text x="6" y="33" font-size="6" class="nx-k">USING</text><rect x="6" y="36" width="52" height="5" rx="2" class="tr"/><rect x="6" y="36" width="30" height="5" rx="2" class="use"/><text x="58" y="33" text-anchor="end" font-size="6.5" class="pc">60%</text></g>`).join("")}
+        <path d="M80 87 C120 87 130 100 172 100" class="nc3n-pipe"/><path d="M80 155 C120 155 130 150 172 150" class="nc3n-pipe"/>
+        <g class="nc3n-stamp" transform="translate(126 122) rotate(-8)"><rect x="-34" y="-8" width="68" height="16" rx="2"/><text y="4" text-anchor="middle" font-size="8">TAKE-OR-PAY</text></g>
+        <g id="nc3nC"></g>
+        <g transform="translate(172 52)" class="nc3n-col"><text x="44" y="-2" text-anchor="middle" font-size="7" class="nx-k">NEBIUS · CONTRACTED</text>
+          <rect y="4" width="88" height="80" class="ms"/><text x="44" y="40" text-anchor="middle" font-size="9" class="t-strong">Microsoft</text><text x="44" y="51" text-anchor="middle" font-size="7">$17.4–19.4B</text>
+          <rect y="86" width="88" height="62" class="mt"/><text x="44" y="114" text-anchor="middle" font-size="9" class="t-strong">Meta</text><text x="44" y="125" text-anchor="middle" font-size="7">$3B + $12B firm</text>
+          <rect y="150" width="88" height="34" class="ot"/><text x="44" y="166" text-anchor="middle" font-size="8">Everyone else</text><text x="44" y="176" text-anchor="middle" font-size="7">~20%</text>
+          <path d="M94 4 h6 v144 h-6" class="br"/><text x="104" y="74" font-size="16" class="nx-big">80%</text><text x="104" y="84" font-size="7">from two buyers</text>
+          <text x="44" y="198" text-anchor="middle" font-size="12" class="nx-big p">$40B+</text></g>
+        <g transform="translate(372 60)" class="nc3n-pw"><path d="M-12 120 L-4 30 L4 30 L12 120 M-8 66 H8 M-10 94 H10 M-4 30 L6 66 M4 30 L-6 66 M-8 66 L8 94 M8 66 L-8 94" class="py"/><path d="M-20 38 H20" class="py"/>
+          <path d="M-20 38 Q-50 60 -64 100" class="wr"/><path d="M-20 38 Q-50 60 -64 100" class="wf"/>
+          <text x="22" y="10" font-size="7" class="nx-k">NEXT TARGET</text><text x="22" y="32" font-size="22" class="nx-big">5 GW</text><text x="22" y="43" font-size="7">contracted power,</text><text x="22" y="52" font-size="7">end of 2026</text></g>
+      </svg>
+      <p class="cf1-say">Microsoft and Meta account for about $32 billion of Nebius’s $40 billion-plus in contracted revenue, and Microsoft pays whether or not it uses the capacity. That is what makes a neocloud a wholesale layer instead of a bet on spot prices. Back the ones with take-or-pay contracts from investment-grade buyers and their own power pipeline.</p>
+    </div>${capLS("Firm commitments only, approximate, from Motley Fool’s read of Nebius filings (Oct 2026). Usage meters are illustrative.", "Motley Fool on Nebius filings; usage illustrative.")}`,
+  init: fr => {
+    const C = $(fr, "#nc3nC"), bys = $$(fr, ".nc3n-by"), wf = $(fr, ".nc3n-pw .wf"), PIPES = [[80, 87, 120, 87, 130, 100, 172, 100], [80, 155, 120, 155, 130, 150, 172, 150]];
+    const bz = (p, t) => { const [x0, y0, x1, y1, x2, y2, x3, y3] = p, u = 1 - t; return [u * u * u * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3, u * u * u * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3]; };
+    let cs = [], ct = [0, 0], w = 0;
+    K.raf(fr, (dt, now) => {
+      bys.forEach((b, i) => { const u = .55 + .4 * Math.sin(now / (1300 + i * 500) + i * 2) * Math.sin(now / 3100 + i); $(b, ".use").setAttribute("width", f1(52 * cl(u))); $(b, ".pc").textContent = Math.round(cl(u) * 100) + "%"; });
+      [0, 1].forEach(i => { ct[i] += dt; if (ct[i] > 380) { ct[i] = 0; const e = S("text", { "font-size": 8, class: "nc3n-coin", "text-anchor": "middle" }, C); e.textContent = "$"; cs.push({ e, i, t: 0 }); } });
+      cs = cs.filter(c => { c.t += dt / 1600; const [x, y] = bz(PIPES[c.i], cl(c.t)); c.e.setAttribute("x", f1(x)); c.e.setAttribute("y", f1(y + 3)); if (c.t >= 1) { c.e.remove(); return false; } return true; });
+      w += dt; wf.style.strokeDashoffset = f1(-w / 25);
+    });
+  } };
+})();
+(() => { const A = window.AX, { S, $, $$, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(123); const cl = v => Math.max(0, Math.min(1, v));
+const autoTabs = (fr, fn, init, ms) => { const bs = $$(fr, ".k-b"); let man = false, t = 0, i = Math.max(0, bs.findIndex(b => b.dataset.v === String(init))); const set = K.tabs(fr, ".k-b", fn, init); bs.forEach(b => b.addEventListener("click", () => { man = true; i = bs.indexOf(b); })); K.onEnter(fr, () => { man = false; t = 0; }); return dt => { if (man) return; t += dt; if (t > ms) { t = 0; i = (i + 1) % bs.length; set(bs[i]); } }; };
+const cnt = v => Math.round(v).toLocaleString("en-US");
+const big = v => v >= 1e15 ? (v / 1e15).toFixed(2) + " quadrillion" : v >= 1e12 ? (v / 1e12).toFixed(1) + " trillion" : v >= 1e9 ? (v / 1e9).toFixed(1) + " billion" : v >= 1e6 ? (v / 1e6).toFixed(1) + " million" : cnt(v);
+A["quantum-1n"] = { html: () => {
+    const X = q => 40 + Math.log10(q) / 7 * 380;
+    return `<div class="k-col qu1n" data-m="ph">
+      <svg viewBox="0 0 460 262" class="k-svg qu1n-svg" aria-label="A vise closing on a padlock, the 256-bit key behind Bitcoin and Ethereum, on a log scale where each step is 10 times more qubits. The left jaw is the best machine: Google Willow, 105 physical qubits that compute with error correction, and a ghost jaw at Caltech's 6,100 qubits, held but not yet computing. The right jaw is what breaking a key needs: earlier estimates were millions, and in March 2026 Google said fewer than 500,000, about 20 times fewer. The gap left is about 5,000 times. For error-corrected logical qubits, machines have 48 at Quantinuum's Helios and 96 at QuEra, IBM aims for 200 by 2029, and about 1,200 would break a key: about 12 times.">
+        <text x="14" y="18" font-size="13" class="t-strong">A vise closing on a key, from both ends</text>
+        <text x="14" y="33" font-size="10.5" id="qu1nSub">Qubits needed to break a Bitcoin key, against the best machines. Log scale.</text>
+        <g class="qu1n-ax">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${f1(X(10 ** i))} 196 v5"/><text x="${f1(X(10 ** i))}" y="212" text-anchor="middle" font-size="7.5">${["1", "10", "100", "1K", "10K", "100K", "1M", "10M"][i]}</text>`).join("")}<path d="M40 196 H420"/></g>
+        <rect x="30" y="176" width="400" height="20" rx="3" class="qu1n-bed"/>
+        <g id="qu1nGL" class="qu1n-ghost"><rect x="-14" y="74" width="14" height="102"/><text x="-7" y="66" text-anchor="middle" font-size="7" id="qu1nGLt"></text></g>
+        <g id="qu1nGL2" class="qu1n-ghost"><rect x="-14" y="74" width="14" height="102"/><text x="-7" y="58" text-anchor="middle" font-size="7" id="qu1nGL2t"></text></g>
+        <g id="qu1nGR" class="qu1n-ghost r"><rect x="0" y="74" width="14" height="102"/><text x="7" y="66" text-anchor="middle" font-size="7" id="qu1nGRt"></text></g>
+        <g id="qu1nL" class="qu1n-jaw"><rect x="-150" y="80" width="150" height="96" rx="3" class="b"/><rect x="-10" y="74" width="10" height="108" class="face"/>${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M-10 ${84 + i * 14} h10" class="tooth"/>`).join("")}<text x="-16" y="100" text-anchor="end" font-size="8.5" class="t-strong" id="qu1nLn"></text><text x="-16" y="111" text-anchor="end" font-size="7" id="qu1nLs"></text><text x="-16" y="138" text-anchor="end" font-size="20" class="nx-big bl" id="qu1nLv"></text></g>
+        <g id="qu1nR" class="qu1n-jaw r"><rect x="0" y="80" width="150" height="96" rx="3" class="b"/><rect x="0" y="74" width="10" height="108" class="face"/>${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M0 ${84 + i * 14} h10" class="tooth"/>`).join("")}<text x="16" y="100" font-size="8.5" class="t-strong" id="qu1nRn"></text><text x="16" y="111" font-size="7" id="qu1nRs"></text><text x="16" y="138" font-size="20" class="nx-big co" id="qu1nRv"></text><path d="M150 128 H190" class="screw"/><circle cx="196" cy="128" r="6" class="knob"/></g>
+        <g id="qu1nLock" class="qu1n-lock"><path d="M-9 -2 V-10 a9 9 0 0 1 18 0 V-2" class="sh"/><rect x="-13" y="-3" width="26" height="22" rx="3" class="bd"/><circle cy="6" r="3" class="kh"/><path d="M0 8 v5" class="kh2"/></g>
+        <g id="qu1nGap" class="qu1n-gap"><path d="M0 0 H10" class="ar" id="qu1nGa"/><text y="-6" text-anchor="middle" font-size="16" class="nx-big p" id="qu1nGv"></text><text y="6" text-anchor="middle" font-size="7" id="qu1nGs">gap left</text></g>
+        <text x="230" y="230" text-anchor="middle" font-size="7.5" class="qu1n-key">the lock: a 256-bit elliptic-curve key, the kind that secures Bitcoin and Ethereum</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="ph">Physical qubits</button><button type="button" class="k-b" data-v="lg">Error-corrected qubits</button></div>
+      <p class="cf1-say" id="qu1nSay"></p>
+    </div>${capLS("Physical qubits are the hardware; logical qubits are error-corrected ones built from many physical qubits. Google (Mar 2026), Caltech (Sept 2025), Quantinuum and QuEra, IBM roadmap.", "Google; Caltech; Quantinuum; QuEra; IBM.")}`; },
+  init: fr => {
+    const X = q => 40 + Math.log10(q) / 7 * 380, col = $(fr, ".qu1n"), L = $(fr, "#qu1nL"), R = $(fr, "#qu1nR"), lock = $(fr, "#qu1nLock"), say = $(fr, "#qu1nSay");
+    const M = { ph: { l: 105, ln: "Google Willow", ls: "computes, error-corrected", lv: "105", g: [6100, "Caltech: 6,100, held"], g2: null, r0: 1e7, r: 5e5, rn: "Needed: under 500K", rs: "Google, March 2026", rv: "<500K", gr: "earlier: millions", gap: "~5,000×",
+        say: "<b>Physical qubits:</b> on March 31, 2026, Google Quantum AI said fewer than 500,000 physical qubits could break the 256-bit keys that secure Bitcoin and Ethereum, in a few minutes per key. That’s about 20 times fewer than earlier estimates. Google’s best chip, Willow, has 105. Caltech has held 6,100 atoms, but they don’t compute yet. The gap is about 5,000×, and it’s closing from both ends." },
+      lg: { l: 96, ln: "QuEra", ls: "Quantinuum Helios: 48", lv: "96", g: [200, "IBM, 2029 goal: 200"], g2: null, r0: 1200, r: 1200, rn: "Needed: ~1,200", rs: "logical qubits to break a key", rv: "~1,200", gr: "", gap: "~12×",
+        say: "<b>Error-corrected qubits:</b> logical qubits are built from many physical ones, and they’re what a key-breaking run needs: about 1,200. Quantinuum’s Helios runs 48 and QuEra 96; IBM aims for 200 by 2029. By that count the gap is only about 12×." } };
+    let mode = "ph", t = 0, xl = X(105), xr = X(1e7);
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; const m = M[v]; t = 0; say.innerHTML = m.say; $(fr, "#qu1nLn").textContent = m.ln; $(fr, "#qu1nLs").textContent = m.ls; $(fr, "#qu1nLv").textContent = m.lv; $(fr, "#qu1nRn").textContent = m.rn; $(fr, "#qu1nRs").textContent = m.rs; $(fr, "#qu1nRv").textContent = m.rv; $(fr, "#qu1nGv").textContent = m.gap;
+      $(fr, "#qu1nGL").setAttribute("transform", `translate(${f1(X(m.g[0]))} 0)`); $(fr, "#qu1nGLt").textContent = m.g[1];
+      $(fr, "#qu1nGL2").style.display = m.g2 ? "" : "none"; if (m.g2) { $(fr, "#qu1nGL2").setAttribute("transform", `translate(${f1(X(m.g2[0]))} 0)`); $(fr, "#qu1nGL2t").textContent = m.g2[1]; }
+      $(fr, "#qu1nGR").style.display = m.gr ? "" : "none"; $(fr, "#qu1nGR").setAttribute("transform", `translate(${f1(X(1e7) - 14)} 0)`); $(fr, "#qu1nGRt").textContent = m.gr; xr = X(m.r0); }, "ph", 7000);
+    K.onEnter(fr, () => { t = 0; xr = X(M[mode].r0); });
+    K.raf(fr, (dt, now) => {
+      tick(dt); t += dt; const m = M[mode];
+      xl += (X(m.l) - xl) * Math.min(1, dt / 300);
+      const k = cl((t - 800) / 1800), tr = X(m.r0) + (X(m.r) - X(m.r0)) * E.io(k); xr += (tr - xr) * Math.min(1, dt / 200);
+      L.setAttribute("transform", `translate(${f1(xl)} 0)`); R.setAttribute("transform", `translate(${f1(xr)} 0)`);
+      const mid = (xl + xr) / 2, gap = xr - xl, s = Math.min(1.2, Math.max(.55, gap / 90)), sq = 1 + .04 * Math.sin(now / 160) * (gap < 120 ? 1 : 0);
+      lock.setAttribute("transform", `translate(${f1(mid)} 132) scale(${f1(s * sq)} ${f1(s / sq)})`);
+      $(fr, "#qu1nGap").setAttribute("transform", `translate(${f1(mid)} 92)`); $(fr, "#qu1nGa").setAttribute("d", `M${f1(-gap / 2 + 6)} 2 H${f1(gap / 2 - 6)}`);
+    });
+  } };
+A["quantum-3n"] = { html: () => {
+    const X = m => 70 + m / 30 * 360;
+    return `<div class="k-col qu3n">
+      <svg viewBox="0 0 460 262" class="k-svg qu3n-svg" aria-label="A race run over and over. Spending bitcoin reveals your public key, and a quantum thief needs about 9 minutes to break it. Your transaction is safe once the next block confirms it, and blocks arrive at random, about every 10 minutes. Each run draws a random block time and drops a dot onto a histogram: teal if the block came before 9 minutes, coral if the thief got there first. The coral share settles near 41%. Separately, 6.26 million bitcoin, 31%, need no race at all because their public keys are already on-chain.">
+        <text x="14" y="18" font-size="13" class="t-strong">Can a quantum thief beat your transaction?</text>
+        <text x="14" y="33" font-size="10.5">Spending bitcoin reveals your key. The thief needs ~9 minutes. Blocks arrive at random.</text>
+        <g class="qu3n-lane" transform="translate(0 52)"><text x="14" y="11" font-size="8" class="t-strong">Next block</text><text x="14" y="20" font-size="6.8">confirms you</text><rect x="70" y="4" width="360" height="12" rx="6" class="tr"/><rect x="70" y="4" width="0" height="12" rx="6" class="fb" id="qu3nB"/><g id="qu3nBk" class="qu3n-blk"><rect x="-6" y="-1" width="12" height="12" rx="1.5"/><path d="M-6 3 h12 M-2 -1 v12" /></g></g>
+        <g class="qu3n-lane" transform="translate(0 76)"><text x="14" y="11" font-size="8" class="t-strong nx-co">Thief</text><text x="14" y="20" font-size="6.8">breaks your key</text><rect x="70" y="4" width="360" height="12" rx="6" class="tr"/><rect x="70" y="4" width="0" height="12" rx="6" class="ft" id="qu3nT"/></g>
+        <path d="M${f1(X(9))} 52 V198" class="qu3n-nine"/><text x="${f1(X(9)) + 4}" y="104" font-size="7" class="nx-co">9 min</text>
+        <path d="M${f1(X(10))} 112 V198" class="qu3n-ten"/><text x="${f1(X(10)) + 4}" y="120" font-size="7">avg. block: 10 min</text>
+        <g id="qu3nH"></g>
+        <path d="M70 198 H430" class="qu3n-ax"/>${[0, 5, 10, 15, 20, 25, 30].map(m => `<text x="${f1(X(m))}" y="208" text-anchor="middle" font-size="7" class="qu3n-tk">${m}</text>`).join("")}<text x="430" y="218" text-anchor="end" font-size="7" class="qu3n-tk">minutes until the next block</text>
+        <g transform="translate(330 128)"><rect width="116" height="52" rx="6" class="nx-box hi"/><text x="8" y="13" font-size="7" class="nx-k">THIEF GOT THERE FIRST</text><text x="8" y="38" font-size="24" class="nx-big co" id="qu3nP">—</text><text x="108" y="38" text-anchor="end" font-size="7" id="qu3nN">0 races</text><text x="8" y="48" font-size="6.5">math: about 41%</text></g>
+        <g transform="translate(14 230)"><rect x="0" y="-9" width="10" height="10" rx="2" class="qu3n-ex"/><text x="16" font-size="8"><tspan class="t-strong">6.26M BTC (31%)</tspan> need no race at all: their public keys are already on-chain.</text></g>
+      </svg>
+      <p class="cf1-say">Blocks arrive at random, about every 10 minutes, so the thief wins whenever the key breaks before the first confirmation. Google says a key takes “a few minutes”; Forbes reports about 9, which gives the thief about 41% odds. Quantum’s first trillion-dollar consequence is a migration, not a computer: back the post-quantum switchover.</p>
+    </div>${capLS("Simulated: block times drawn at random with a 10-minute average. Google says “a few minutes” per key; Forbes reports about 9, with the same ~41% odds. Exposed coins: Glassnode (Oct 2026).", "Simulated; Google; Forbes; Glassnode.")}`; },
+  init: fr => {
+    const X = m => 70 + m / 30 * 360, H = $(fr, "#qu3nH"), bB = $(fr, "#qu3nB"), bT = $(fr, "#qu3nT"), bk = $(fr, "#qu3nBk"), pEl = $(fr, "#qu3nP"), nEl = $(fr, "#qu3nN");
+    let bins = Array(31).fill(0), n = 0, w = 0, cur = null;
+    const BR = bins.map((_, b) => S("rect", { x: f1(X(b) + 1), y: 198, width: f1(360 / 30 - 2), height: 0, rx: 1, class: "qu3n-d" + (b >= 9 ? " th" : "") }, H));
+    const drawBars = () => { const mx = Math.max(6, ...bins); BR.forEach((r, b) => { const h = bins[b] / mx * 76; r.setAttribute("y", f1(198 - h)); r.setAttribute("height", f1(h)); }); };
+    const reset = () => { bins.fill(0); n = 0; w = 0; drawBars(); pEl.textContent = "—"; nEl.textContent = "0 races"; };
+    const race = () => { let T = -10 * Math.log(1 - rnd()); cur = { T, t: 0, dur: 520 }; };
+    K.onEnter(fr, () => { reset(); race(); }); race();
+    K.raf(fr, dt => {
+      if (!cur) return; cur.t += dt; const k = cl(cur.t / cur.dur), m = 30 * k, Tc = Math.min(cur.T, 30);
+      bB.setAttribute("width", f1(Math.min(m, Tc) / 30 * 360)); bT.setAttribute("width", f1(Math.min(m, 9) / 30 * 360)); bk.setAttribute("transform", `translate(${f1(X(Math.min(m, Tc)))} 0)`); bk.style.opacity = m >= Tc ? 1 : .35;
+      if (m >= Math.min(Tc, 9) + .1 || k >= 1) {
+        const thief = cur.T > 9, b = Math.min(30, Math.floor(cur.T)); n++; if (thief) w++;
+        bins[b]++; drawBars(); ping(BR[b], "nx-hit");
+        pEl.textContent = Math.round(w / n * 100) + "%"; nEl.textContent = cnt(n) + " races";
+        if (n >= 400) reset();
+        cur.dur = n < 12 ? 520 : n < 40 ? 260 : 90; race(); cur.dur = n < 12 ? 520 : n < 40 ? 260 : 90;
+      }
+    });
+  } };
+A["factory-1n"] = { html: () => `<div class="k-col fa1n" data-m="a">
+      <svg viewBox="0 0 460 262" class="k-svg fa1n-svg" aria-label="A factory. Three conveyors carry its raw materials in: electricity, chips and a trained model. Out the other side, a belt carries tokens, pieces of words, into a shipped crate, and words drift out of the smokestack. Gauges show throughput, tokens per second, and efficiency, tokens per watt; a better inference engine runs the same factory about three times faster, an illustrative multiple. A counter in the corner runs at Google's average rate of about 1.2 billion tokens a second.">
+        <text x="14" y="18" font-size="13" class="t-strong">In: power, chips, a model. Out: tokens.</text>
+        <text x="14" y="33" font-size="10.5">Measure it like a factory: tokens per second, tokens per watt, a price per token.</text>
+        <g transform="translate(446 50)" text-anchor="end"><text font-size="6.8" class="nx-k">GOOGLE, SINCE THIS OPENED</text><text y="20" font-size="17" class="nx-big" id="fa1nG">0</text><text y="30" font-size="6.8">tokens, at ~1.2 billion a second</text></g>
+        <path d="M0 210 H460" class="fa1n-gr"/>
+        <g class="fa1n-bld"><path d="M150 210 V112 L178 96 V112 L206 96 V112 L234 96 V112 L262 96 V112 L290 96 V210 Z" class="w"/><rect x="262" y="62" width="16" height="44" class="stk"/>
+          ${[0, 1, 2, 3, 4].map(i => `<rect x="${160 + i * 26}" y="124" width="16" height="12" rx="1" class="win"/>`).join("")}<rect x="198" y="176" width="46" height="34" class="door"/>
+          <g transform="translate(176 158)" class="fa1n-g"><circle r="13" class="dial"/><path d="M0 0 L0 -10" class="nd" id="fa1nN1"/><text y="22" text-anchor="middle" font-size="6" class="nx-k">TOKENS/SEC</text></g>
+          <g transform="translate(266 158)" class="fa1n-g"><circle r="13" class="dial"/><path d="M0 0 L0 -10" class="nd" id="fa1nN2"/><text y="22" text-anchor="middle" font-size="6" class="nx-k">PER WATT</text></g></g>
+        <g class="fa1n-in">${[["power", 134], ["chips", 160], ["model", 186]].map(([l, y]) => `<path d="M14 ${y} H150" class="belt"/><path d="M14 ${y} H150" class="belt-d"/><text x="14" y="${y - 5}" font-size="7.5" class="t-strong">${l}</text>`).join("")}</g>
+        <path d="M290 196 H400" class="fa1n-ob"/><path d="M290 196 H400" class="fa1n-ob-d"/>
+        <g transform="translate(404 168)" class="fa1n-crate"><rect width="44" height="34" rx="2"/><path d="M0 10 H44 M14 0 V34 M30 0 V34" class="sl"/><text x="22" y="46" text-anchor="middle" font-size="7" class="nx-k">SHIPPED</text></g>
+        <g id="fa1nP"></g>
+        <text x="300" y="186" font-size="7" class="fa1n-out" id="fa1nOut">answers, code, plans</text>
+        <g transform="translate(14 232)"><text font-size="7" class="nx-k">ENGINE</text><text y="14" font-size="10" class="t-strong" id="fa1nE">Today’s engine</text></g>
+        <g transform="translate(150 232)"><text font-size="7" class="nx-k">THROUGHPUT</text><text y="16" font-size="15" class="nx-big p" id="fa1nT">1×</text></g>
+        <g transform="translate(240 232)"><text font-size="7" class="nx-k">TOKENS PER WATT</text><text y="16" font-size="15" class="nx-big p" id="fa1nW">1×</text></g>
+        <g transform="translate(350 232)"><text font-size="7" class="nx-k">SAME POWER</text><text y="16" font-size="15" class="nx-big p">5 racks</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="a">Today’s engine</button><button type="button" class="k-b" data-v="b">A better inference engine</button></div>
+      <p class="cf1-say" id="fa1nSay"></p>
+    </div>${capLS("Throughput is tokens per second; efficiency is tokens per watt. Multiples are illustrative. Google processed 3.2 quadrillion tokens a month by May 2026, about 1.2 billion a second on average (Google I/O).", "Illustrative; Google I/O 2026.")}`,
+  init: fr => {
+    const col = $(fr, ".fa1n"), P = $(fr, "#fa1nP"), say = $(fr, "#fa1nSay"), gEl = $(fr, "#fa1nG"), belts = $$(fr, ".fa1n-in .belt-d"), ob = $(fr, ".fa1n-ob-d");
+    const WORDS = ["The", "answer", "is", "ready", "here", "fix", "the", "test", "plan", "ship", "it", "code", "a", "draft"];
+    const SAY = { a: "“This is your token factory, this is your AI factory, this is your revenue.” That’s Jensen Huang at GTC, March 16, 2026. A token is a piece of a word, the unit an AI model reads and writes, and Google was processing more than 3.2 quadrillion of them a month by May 2026, up 7× in a year.",
+      b: "<b>A better inference engine:</b> same power, same chips, same model, and the factory ships about three times the tokens. That’s why output per megawatt is the number to watch. At Civo Navigate London in September 2026, I heard the human version: an optimized data center is a mini country full of experts." };
+    let mode = "a", sp = 1, ps = [], st = 0, gt = 0, w = 0, wi = 0;
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; $(fr, "#fa1nE").textContent = v === "a" ? "Today’s engine" : "Better inference engine"; $(fr, "#fa1nT").textContent = v === "a" ? "1×" : "3×"; $(fr, "#fa1nW").textContent = v === "a" ? "1×" : "3×"; }, "a", 6000);
+    K.onEnter(fr, () => { gt = 0; });
+    K.raf(fr, (dt, now) => {
+      tick(dt); sp += ((mode === "a" ? 1 : 3) - sp) * Math.min(1, dt / 500); w += dt * sp;
+      gt += dt; gEl.textContent = cnt(gt / 1000 * 1.2e9);
+      belts.forEach(b => b.style.strokeDashoffset = f1(-w / 40)); ob.style.strokeDashoffset = f1(-w / 25);
+      const a = -60 + (sp - 1) / 2 * 120 + Math.sin(now / 300) * 4; $(fr, "#fa1nN1").setAttribute("transform", `rotate(${f1(a)})`); $(fr, "#fa1nN2").setAttribute("transform", `rotate(${f1(a)})`);
+      st += dt * sp; if (st > 420) { st = 0; const word = WORDS[wi++ % WORDS.length];
+        const g = S("g", { class: "fa1n-tok" }, P); const r = S("rect", { x: -word.length * 2.4 - 4, y: -6, width: word.length * 4.8 + 8, height: 11, rx: 2 }, g); const t = S("text", { "font-size": 7, "text-anchor": "middle", y: 2.5 }, g); t.textContent = word;
+        ps.push({ g, t: 0, k: rnd() < .35 ? "sm" : "belt" }); }
+      ps = ps.filter(p => { p.t += dt * sp / (p.k === "sm" ? 2600 : 2000); let x, y, o = 1;
+        if (p.k === "belt") { x = 296 + p.t * 120; y = 190; o = p.t > .9 ? (1 - p.t) * 10 : 1; } else { x = 270 + Math.sin(p.t * 6 + p.g.childNodes.length) * 8 + p.t * 40; y = 60 - p.t * 30; o = 1 - p.t; }
+        p.g.setAttribute("transform", `translate(${f1(x)} ${f1(y)})`); p.g.style.opacity = o.toFixed(2); if (p.t >= 1) { p.g.remove(); return false; } return true; });
+    });
+  } };
+A["factory-2n"] = { html: () => {
+    let hw = "", cw = ""; for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { hw += `<rect x="${32 + c * 18}" y="${130 + r * 16}" width="11" height="9" rx="1" class="fa2n-hw"/>`; cw += `<rect x="${326 + c * 20}" y="${126 + r * 16}" width="14" height="10" rx="1" class="fa2n-cw"/>`; }
+    return `<div class="k-col fa2n">
+      <svg viewBox="0 0 460 262" class="k-svg fa2n-svg" aria-label="Day turns to night over two buildings. In the office on the left, human experts' windows light up in the day and go dark at night. In the data center on the right, copies of a model work around the clock. Below, a country of figures fills up: copies running at once times their speed gives full-time experts' worth of work. A million copies at 10 times human speed is 10 million experts, 20% of the 50 million geniuses Dario Amodei pictured. At 100 times, it's 100 million.">
+        <defs><linearGradient id="fa2nSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" id="fa2nS0" stop-color="#10263c"/><stop offset="1" id="fa2nS1" stop-color="#1b3550"/></linearGradient></defs>
+        <rect x="0" y="40" width="460" height="152" fill="url(#fa2nSky)" id="fa2nSkyR"/>
+        <clipPath id="fa2nC"><rect x="0" y="40" width="460" height="152"/></clipPath><g clip-path="url(#fa2nC)"><circle r="10" class="fa2n-sun" id="fa2nSun"/><circle r="8" class="fa2n-moon" id="fa2nMoon"/></g>
+        <text x="14" y="18" font-size="13" class="t-strong">A country of experts that never clocks out</text>
+        <text x="14" y="33" font-size="10.5">Copies running at once × speed = full-time experts’ worth of work.</text>
+        <path d="M0 192 H460" class="fa2n-gr"/>
+        <rect x="24" y="118" width="102" height="74" class="fa2n-off"/>${hw}<text x="75" y="112" text-anchor="middle" font-size="8" class="t-strong">HUMANS AT WORK</text>
+        <rect x="318" y="114" width="108" height="78" class="fa2n-dc"/>${cw}<text x="372" y="108" text-anchor="middle" font-size="8" class="t-strong nx-am">COPIES AT WORK</text>
+        <text x="230" y="82" text-anchor="middle" font-size="9" id="fa2nClock" class="fa2n-clock">9:00</text>
+        <g id="fa2nPpl" transform="translate(150 118)"></g>
+        <text x="150" y="182" font-size="7" class="fa2n-ppl-l" id="fa2nPl"></text>
+        <g transform="translate(14 206)"><text font-size="7" class="nx-k">FULL-TIME EXPERTS’ WORTH</text><text y="24" font-size="22" class="nx-big" id="fa2nV">10 million</text></g>
+        <g transform="translate(200 206)"><text font-size="7" class="nx-k">OF AMODEI’S “50 MILLION”</text><text y="24" font-size="22" class="nx-big p" id="fa2nPct">20%</text></g>
+        <g transform="translate(330 214)"><text font-size="7.5" id="fa2nEq">1,000,000 copies × 10</text><text y="12" font-size="7" class="nx-d">each figure = 5 million</text></g>
+      </svg>
+      <label class="k-row"><span>Copies running at once</span><input type="range" id="fa2nR" min="0" max="20" step="1" value="10"><b id="fa2nRv">1,000,000</b></label>
+      <div class="k-seg"><button type="button" class="k-b" data-v="10">10× human speed</button><button type="button" class="k-b" data-v="100">100× human speed</button></div>
+      <p class="cf1-say">Dario Amodei’s version: the cluster that trains a model can then run millions of copies of it, each working at roughly 10× to 100× human speed, a “country of geniuses in a datacenter.” These experts never sleep, can be copied on demand and switch specialties between requests. Every hour they work is metered in tokens, and every token has a power bill.</p>
+    </div>${capLS("Illustrative: copies × speed gives full-time expert equivalents; each figure is 5 million. Amodei expects clusters able to run millions of copies at 10–100× human speed by about 2027, and pictured that country as about 50 million geniuses (Jan 2026).", "Illustrative; Amodei (2024, 2026).")}`; },
+  init: fr => {
+    const rr = $(fr, "#fa2nR"), ppl = $(fr, "#fa2nPpl"), hws = $$(fr, ".fa2n-hw"), cws = $$(fr, ".fa2n-cw");
+    let sp = 10, cp = 1e6, day = .3;
+    for (let i = 0; i < 20; i++) { const g = S("g", { class: "fa2n-fig" + (i < 10 ? " ctry" : ""), transform: `translate(${(i % 10) * 15} ${((i / 10) | 0) * 26})` }, ppl); S("circle", { cy: 2, r: 3.2, class: "h" }, g); S("path", { d: "M-5 16 V10 a5 5 0 0 1 10 0 V16 Z", class: "b" }, g); S("rect", { x: -6, y: -2, width: 12, height: 0, class: "fill" }, g); }
+    const figs = $$(fr, ".fa2n-fig");
+    const draw = () => { const eq = cp * sp, n = eq / 5e6; $(fr, "#fa2nV").textContent = big(eq); $(fr, "#fa2nPct").textContent = Math.round(eq / 5e7 * 100) + "%"; $(fr, "#fa2nEq").textContent = `${cnt(cp)} copies × ${sp}`; $(fr, "#fa2nRv").textContent = cnt(cp);
+      figs.forEach((f, i) => { f.classList.toggle("on", i < Math.floor(n)); f.classList.toggle("part", i === Math.floor(n) && n % 1 > .05); f.style.opacity = i < 10 || i < Math.ceil(n) ? 1 : .15; });
+      $(fr, "#fa2nPl").textContent = n > 10 ? `past Amodei’s country of 50 million (outlined)` : `outlined: Amodei’s country of 50 million`; };
+    const val = v => Math.round(10 ** (5 + v / 10) / 1e4) * 1e4;
+    rr.addEventListener("input", () => { cp = val(+rr.value); draw(); });
+    K.tabs(fr, ".k-b", v => { sp = +v; draw(); }, "10");
+    cp = val(10); draw();
+    K.raf(fr, (dt, now) => {
+      day = (day + dt / 9000) % 1; const a = day * Math.PI * 2, sx = 230 - Math.cos(a) * 200, sy = 150 - Math.sin(a) * 100, lit = Math.sin(a);
+      $(fr, "#fa2nSun").setAttribute("cx", f1(sx)); $(fr, "#fa2nSun").setAttribute("cy", f1(sy)); $(fr, "#fa2nMoon").setAttribute("cx", f1(460 - sx)); $(fr, "#fa2nMoon").setAttribute("cy", f1(300 - sy));
+      $(fr, "#fa2nSkyR").style.opacity = (.35 + .65 * cl(lit + .3)).toFixed(2);
+      const hr = (6 + day * 24) % 24; $(fr, "#fa2nClock").textContent = `${Math.floor(hr)}:${String(Math.floor(hr % 1 * 60)).padStart(2, "0")}`;
+      const work = hr >= 9 && hr < 17; hws.forEach((w, i) => w.classList.toggle("on", work && (i * 7 + Math.floor(hr)) % 9 !== 0));
+      cws.forEach((w, i) => w.classList.toggle("on", Math.sin(now / (60 / Math.sqrt(sp / 10)) + i * 2.3) > -.6));
+    });
+  } };
+A["factory-3n"] = { html: () => `<div class="k-col fa3n" data-m="26">
+      <svg viewBox="0 0 460 262" class="k-svg fa3n-svg" aria-label="An electricity meter for tokens. In May 2025 Google processed about 480 trillion tokens a month and its disc turns slowly; in May 2026 it processed more than 3.2 quadrillion, about 7 times more, and the disc spins 7 times faster. Bars of 100 trillion tokens stack up beside it: about 5 in 2025, 32 in 2026. Below, the Gemini app's monthly users grow from 400 million to more than 900 million.">
+        <text x="14" y="18" font-size="13" class="t-strong">The meter, one year apart</text>
+        <text x="14" y="33" font-size="10.5">Count AI capacity like an economy: how many hours its experts work, in tokens.</text>
+        <g transform="translate(110 132)" class="fa3n-m"><rect x="-80" y="-84" width="160" height="168" rx="18" class="case"/><circle r="70" class="glass"/><text y="-50" text-anchor="middle" font-size="7" class="nx-k">GOOGLE · TOKENS A MONTH</text>
+          <rect x="-58" y="-38" width="116" height="24" rx="3" class="odo"/><text y="-20" text-anchor="middle" font-size="14" class="odv" id="fa3nO">480 trillion</text>
+          <ellipse cy="22" rx="46" ry="7" class="disc"/><path id="fa3nMk" d="M0 0 v0" class="mk"/><text y="50" text-anchor="middle" font-size="7.5" id="fa3nSp">disc speed 1×</text>
+          <text y="78" text-anchor="middle" font-size="12" class="nx-big p" id="fa3nY">May 2025</text></g>
+        <g transform="translate(212 50)"><text font-size="7" class="nx-k">EACH BAR = 100 TRILLION TOKENS</text><g id="fa3nBars" transform="translate(0 8)"></g></g>
+        <g transform="translate(212 196)"><text font-size="7" class="nx-k">GEMINI APP · MONTHLY USERS</text><g id="fa3nU" transform="translate(0 10)"></g><text x="234" y="22" text-anchor="end" font-size="14" class="nx-big" id="fa3nUv">400M</text></g>
+        <text x="446" y="52" text-anchor="end" font-size="15" class="nx-big co" id="fa3nX"></text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="25">May 2025</button><button type="button" class="k-b" data-v="26">May 2026</button></div>
+      <p class="cf1-say">Count AI capacity like an economy, not a server room: how many experts are on staff (agents running at once), how many hours they work (tokens), and how productive they are (tokens per watt). Back what raises output per megawatt: inference engines, smarter routing and caching, smaller distilled models, and in-country token factories for banks, hospitals and governments.</p>
+    </div>${capLS("Google I/O keynotes, May 2025 and May 2026. Bars and figures are rounded.", "Google I/O 2025 and 2026.")}`,
+  init: fr => {
+    const bars = $(fr, "#fa3nBars"), U = $(fr, "#fa3nU"), mk = $(fr, "#fa3nMk");
+    for (let i = 0; i < 32; i++) S("rect", { x: (i % 16) * 14.5, y: ((i / 16) | 0) * 62, width: 10, height: 54, rx: 1.5, class: "fa3n-b" }, bars);
+    for (let i = 0; i < 36; i++) S("circle", { cx: 4 + (i % 18) * 9.6, cy: ((i / 18) | 0) * 9 + 4, r: 3, class: "fa3n-u" }, U);
+    const bs = $$(fr, ".fa3n-b"), us = $$(fr, ".fa3n-u");
+    let yr = 26, sp = 7, a = 0, shown = 0, tgt = 32;
+    const tick = autoTabs(fr, v => { yr = +v; tgt = yr === 25 ? 5 : 32; $(fr, "#fa3nO").textContent = yr === 25 ? "~480 trillion" : "3.2 quadrillion+"; $(fr, "#fa3nY").textContent = yr === 25 ? "May 2025" : "May 2026"; $(fr, "#fa3nSp").textContent = `disc speed ${yr === 25 ? 1 : 7}×`; $(fr, "#fa3nUv").textContent = yr === 25 ? "400M" : "900M+"; $(fr, "#fa3nX").textContent = yr === 25 ? "" : "7× in a year"; us.forEach((u, i) => u.classList.toggle("on", i < (yr === 25 ? 16 : 36))); }, "25", 4200);
+    K.raf(fr, dt => {
+      tick(dt); sp += ((yr === 25 ? 1 : 7) - sp) * Math.min(1, dt / 600); a += dt / 1000 * sp * 1.4;
+      const x = Math.cos(a) * 46, z = Math.sin(a); mk.setAttribute("d", `M${f1(x)} ${f1(22 + z * 7)} v-4`); mk.style.opacity = z > 0 ? 1 : .3;
+      shown += (tgt - shown) * Math.min(1, dt / 500); bs.forEach((b, i) => b.classList.toggle("on", i < Math.round(shown)));
+    });
+  } };
+A["openclaw-1n"] = { html: () => {
+    const r = K.rng(17); let st = ""; for (let i = 0; i < 392; i++) { const x = 16 + r() * 428, y = 44 + r() * 100; st += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(.6 + r() * 1)}" class="oc1n-s" data-i="${i}"/>`; }
+    const TL = [0, .1, .18, .24, 1];
+    return `<div class="k-col oc1n">
+      <svg viewBox="0 0 460 262" class="k-svg oc1n-svg" aria-label="A night sky fills with stars, one dot for every thousand GitHub stars, as a timeline runs from November 24, 2025, when Peter Steinberger released the project as Warelay, through four renames to OpenClaw on January 30, 2026, and his move to OpenAI in February 2026, to 391,800 stars in under a year. Below, the agent runs on your own machine: orders arrive through Signal, Telegram or Discord, and installable skills reach your email, calendar, files and browser.">
+        <defs><linearGradient id="oc1nSk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050c17"/><stop offset="1" stop-color="#0d2236"/></linearGradient></defs>
+        <rect x="0" y="40" width="460" height="110" fill="url(#oc1nSk)"/>${st}
+        <text x="14" y="18" font-size="13" class="t-strong">A side project, and a sky full of stars</text>
+        <text x="14" y="33" font-size="10.5">One dot per 1,000 GitHub stars. Under a year from release to 391,800.</text>
+        <g transform="translate(446 64)" text-anchor="end"><text font-size="7" class="nx-k">GITHUB STARS</text><text y="22" font-size="22" class="nx-big" id="oc1nN">0</text></g>
+        <path d="M16 158 H444" class="oc1n-tl"/><circle r="4" cy="158" class="oc1n-ph" id="oc1nPh"/>
+        ${TL.map(t => `<g transform="translate(${f1(16 + t * 428)} 158)" class="oc1n-m" data-t="${t}"><circle r="2.4"/></g>`).join("")}<text x="16" y="172" font-size="6.8" class="oc1n-e">Nov 2025</text><text x="444" y="172" text-anchor="end" font-size="6.8" class="oc1n-e">Nov 2026</text>
+        <g id="oc1nCap" class="oc1n-cap"><text y="-8" font-size="8" class="t-strong" id="oc1nC1"></text></g>
+        <g class="oc1n-pc" transform="translate(230 216)"><rect x="-42" y="-24" width="84" height="40" rx="4" class="scr"/><path d="M-50 16 H50 L56 24 H-56 Z" class="base"/><text y="-8" text-anchor="middle" font-size="8" class="t-strong">your own machine</text><text y="4" text-anchor="middle" font-size="7" class="nx-am">agent running</text></g>
+        ${["Signal", "Telegram", "Discord"].map((l, i) => `<g class="oc1n-app" transform="translate(${30 + i * 50} ${200 + (i % 2) * 22})"><rect x="-22" y="-9" width="44" height="16" rx="8"/><text y="2.5" text-anchor="middle" font-size="7">${l}</text></g>`).join("")}
+        ${["email", "calendar", "files", "browser"].map((l, i) => `<g class="oc1n-sk" data-i="${i}" transform="translate(${318 + (i % 2) * 64} ${196 + ((i / 2) | 0) * 26})"><rect x="-26" y="-9" width="52" height="16" rx="3"/><text y="2.5" text-anchor="middle" font-size="7">${l}</text></g>`).join("")}
+        <path d="M180 212 H188" class="oc1n-w"/><path d="M272 212 H292" class="oc1n-w"/>
+        <g id="oc1nMsg"></g>
+      </svg>
+      <p class="cf1-say">Peter Steinberger released it as Warelay on November 24, 2025, and renamed it four times, partly after trademark complaints from Anthropic, before settling on OpenClaw on January 30, 2026. It runs on your own machine, takes orders through Signal, Telegram or Discord, and acts on your email, calendar, files and browser through installable “skills.” Steinberger joined OpenAI in February 2026, and a nonprofit foundation now runs the project.</p>
+    </div>${capLS("One dot per 1,000 stars, placed at random; the order they appear in is illustrative, the total is from GitHub. Dates: the project’s own history.", "GitHub; project history.")}`; },
+  init: fr => {
+    const ss = $$(fr, ".oc1n-s"), nEl = $(fr, "#oc1nN"), ph = $(fr, "#oc1nPh"), ms = $$(fr, ".oc1n-m"), sks = $$(fr, ".oc1n-sk"), apps = $$(fr, ".oc1n-app"), M = $(fr, "#oc1nMsg");
+    const curve = t => t < .3 ? .55 * (t / .3) ** 1.6 : .55 + .45 * (1 - (1 - (t - .3) / .7) ** 1.8);
+    let t = 0, hold = 0, mt = 0, msgs = [], mi = 0, ce = -1;
+    const CAPS = [[0, "Nov 24, 2025: released as Warelay"], [.1, "Renamed four times"], [.18, "Jan 30, 2026: settles on OpenClaw"], [.24, "Feb 2026: creator joins OpenAI; a foundation takes over"], [.97, "391,800 stars in under a year"]];
+    K.onEnter(fr, () => { t = 0; hold = 0; });
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) t = 0; } else { t = Math.min(1, t + dt / 9000); if (t >= 1) hold = 4000; }
+      const n = curve(t) * 391800; nEl.textContent = cnt(Math.round(n / 100) * 100); const shown = Math.floor(n / 1000);
+      ss.forEach((s, i) => s.classList.toggle("on", i < shown)); ph.setAttribute("cx", f1(16 + t * 428)); ms.forEach(m => m.classList.toggle("on", t >= +m.dataset.t));
+      let c = 0; CAPS.forEach((x, i) => { if (t >= x[0]) c = i; }); if (c !== ce) { ce = c; $(fr, "#oc1nC1").textContent = CAPS[c][1]; }
+      const cx = 16 + t * 428, w = CAPS[c][1].length * 3.9; $(fr, "#oc1nCap").setAttribute("transform", `translate(${f1(Math.max(16, Math.min(444 - w, cx - w / 2)))} 158)`);
+      mt += dt; if (mt > 1100) { mt = 0; const a = mi % 3, s = mi % 4; mi++; ping(apps[a], "nx-hit"); const e = S("circle", { r: 2.4, class: "oc1n-dot" }, M); msgs.push({ e, a, s, t: 0 }); }
+      msgs = msgs.filter(m => { m.t += dt / 1300; const ax = 30 + m.a * 50, ay = 200 + (m.a % 2) * 22, sx = 318 + (m.s % 2) * 64, sy = 196 + ((m.s / 2) | 0) * 26; let x, y;
+        if (m.t < .5) { const k = m.t / .5; x = ax + (230 - ax) * k; y = ay + (210 - ay) * k; } else { const k = (m.t - .5) / .5; x = 230 + (sx - 230) * k; y = 210 + (sy - 210) * k; }
+        m.e.setAttribute("cx", f1(x)); m.e.setAttribute("cy", f1(y)); if (m.t >= 1) { ping(sks[m.s], "nx-hit"); m.e.remove(); return false; } return true; });
+    });
+  } };
+A["openclaw-2n"] = { html: () => {
+    const CK = [["identity", "who is acting?"], ["sandbox", "what can it break?"], ["approval", "does a person agree?"], ["audit", "can we replay it?"]];
+    return `<div class="k-col oc2n">
+      <svg viewBox="0 0 460 262" class="k-svg oc2n-svg" aria-label="Two lanes, like airport security. In the lean startup's lane, tasks go straight to the agent and out as done, fast, and now and then one carries a malicious skill straight through. In the big company's lane, each task passes four checkpoints: identity, who is acting; sandbox, what can it break; approval, does a person agree; and audit, can we replay it. It is slower, but malicious skills are caught at the sandbox. One audit reportedly found 341 of 2,857 skills on ClawHub, about 12%, were malicious.">
+        <text x="14" y="18" font-size="13" class="t-strong">Same agent, two lanes</text>
+        <text x="14" y="33" font-size="10.5">The startup takes the express lane. The enterprise wants a badge at every step.</text>
+        <g class="oc2n-ln" transform="translate(0 64)"><text x="14" y="-12" font-size="8" class="t-strong">LEAN STARTUP</text><text x="96" y="-12" font-size="7">task → agent → done</text><path d="M30 0 H400" class="road"/><path d="M30 0 H400" class="road-d"/>
+          <g transform="translate(200 0)" class="oc2n-ag"><circle r="11"/><text y="3" text-anchor="middle" font-size="7">agent</text></g></g>
+        <g class="oc2n-ln" transform="translate(0 150)"><text x="14" y="-28" font-size="8" class="t-strong">BIG COMPANY</text><text x="96" y="-28" font-size="7">same agent, with a badge</text><path d="M30 0 H400" class="road"/><path d="M30 0 H400" class="road-d"/>
+          ${CK.map(([a, b], i) => `<g class="oc2n-ck" data-i="${i}" transform="translate(${110 + i * 74} 0)"><rect x="-18" y="-16" width="36" height="32" rx="3" class="bth"/><path d="M-18 -16 V16 M18 -16 V16" class="pst"/>${[`<rect x="-6" y="-7" width="12" height="9" rx="1.5" class="ic"/><circle cx="0" cy="-4" r="1.8" class="ic"/>`, `<rect x="-7" y="-7" width="14" height="12" rx="1" class="ic"/><path d="M-7 -3 H7" class="ic"/>`, `<circle cy="-5" r="3" class="ic"/><path d="M-6 6 a6 6 0 0 1 12 0" class="ic"/>`, `<rect x="-6" y="-8" width="12" height="14" rx="1" class="ic"/><path d="M-3 -4 h6 M-3 -1 h6 M-3 2 h4" class="ic"/>`][i]}<text y="26" text-anchor="middle" font-size="7" class="t-strong">${a}</text><text y="34" text-anchor="middle" font-size="6">${b}</text></g>`).join("")}
+          <g transform="translate(184 -32)" class="oc2n-bin"><rect x="-14" y="-6" width="28" height="12" rx="2"/><text y="2.5" text-anchor="middle" font-size="5.8">quarantine</text></g></g>
+        <g id="oc2nT"></g>
+        <g transform="translate(408 50)" class="oc2n-sc"><text font-size="6.5" class="nx-k">DONE</text><text y="16" font-size="15" class="nx-big p" id="oc2nD0">0</text><text y="30" font-size="6.5" class="nx-k">INCIDENTS</text><text y="44" font-size="15" class="nx-big co" id="oc2nI0">0</text></g>
+        <g transform="translate(408 140)" class="oc2n-sc"><text font-size="6.5" class="nx-k">DONE</text><text y="16" font-size="15" class="nx-big p" id="oc2nD1">0</text><text y="30" font-size="6.5" class="nx-k">CAUGHT</text><text y="44" font-size="15" class="nx-big" id="oc2nI1">0</text></g>
+        <g transform="translate(14 222)"><rect width="432" height="32" rx="5" class="nx-box"/><rect x="8" y="9" width="8" height="8" rx="1.5" class="oc2n-bad"/><text x="22" y="16" font-size="7.5"><tspan class="t-strong">341 of 2,857</tspan> ClawHub skills (~12%) reportedly malicious · <tspan class="t-strong">40,000+</tspan> exposed instances online</text><text x="22" y="26" font-size="7">OpenClaw 2.0 (Aug 30, 2026): sandbox still off by default, stored secrets not encrypted at rest</text></g>
+      </svg>
+      <p class="cf1-say">For a five-person company, it’s a back office for the price of an API key. For a big company, it’s a liability until it has a badge: Satya Nadella called OpenClaw a virus-like security risk in February 2026, yet by May Microsoft was testing an OpenClaw-based desktop internally. Nvidia launched NemoClaw in March to wrap it in guardrails and sandboxing, and on October 27 Red Hat brought Nvidia’s OpenShell sandbox runtime to OpenClaw agents on Kubernetes.</p>
+    </div>${capLS("Illustrative lanes: speeds, and one in eight tasks carrying a bad skill, are drawn from the ClawHub audit’s ~12%. NemoClaw (Nvidia, Mar 2026); OpenShell on Red Hat (Oct 2026).", "Illustrative; ClawHub audit; Nvidia; Red Hat.")}`; },
+  init: fr => {
+    const T = $(fr, "#oc2nT"), cks = $$(fr, ".oc2n-ck"), bin = $(fr, ".oc2n-bin"), ag = $(fr, ".oc2n-ag");
+    let ts = [], st = [0, 0], d = [0, 0], inc = [0, 0];
+    const mk = lane => { const bad = rnd() < .12, g = S("g", { class: "oc2n-t" + (bad ? " bad" : "") }, T); S("rect", { x: -5, y: -5, width: 10, height: 10, rx: 2 }, g); if (bad) S("path", { d: "M-2 -2 L2 2 M2 -2 L-2 2" }, g); ts.push({ g, lane, bad, x: 30, stop: 0, ci: 0 }); };
+    K.onEnter(fr, () => { d = [0, 0]; inc = [0, 0]; [0, 1].forEach(i => { $(fr, "#oc2nD" + i).textContent = 0; $(fr, "#oc2nI" + i).textContent = 0; }); });
+    K.raf(fr, dt => {
+      st[0] += dt; st[1] += dt; if (st[0] > 520) { st[0] = 0; mk(0); } if (st[1] > 1500) { st[1] = 0; mk(1); }
+      ts = ts.filter(t => { const y = t.lane ? 150 : 64;
+        if (t.lane === 0) { t.x += dt * .14; if (t.x > 200 && !t.p) { t.p = 1; ping(ag, "nx-hit"); } }
+        else { if (t.stop > 0) { t.stop -= dt; } else { t.x += dt * .1; const cx = 110 + t.ci * 74; if (t.ci < 4 && t.x >= cx) { t.x = cx; t.stop = 520; ping(cks[t.ci], "nx-hit");
+            if (t.ci === 1 && t.bad) { t.caught = 1; inc[1]++; $(fr, "#oc2nI1").textContent = inc[1]; ping(bin, "nx-hit"); } t.ci++; } } }
+        let yy = y; if (t.caught) { t.ct = (t.ct || 0) + dt / 600; t.x = 184; yy = y - 32 * Math.min(1, t.ct); if (t.ct > 1.4) { t.g.remove(); return false; } }
+        t.g.setAttribute("transform", `translate(${f1(t.x)} ${f1(yy)})`);
+        if (t.x >= 400) { d[t.lane]++; $(fr, "#oc2nD" + t.lane).textContent = d[t.lane]; if (t.lane === 0 && t.bad) { inc[0]++; $(fr, "#oc2nI0").textContent = inc[0]; ping($(fr, "#oc2nI0"), "nx-hit"); } t.g.remove(); return false; } return true; });
+    });
+  } };
+A["molecules-1n"] = { html: () => `<div class="k-col mo1n">
+      <svg viewBox="0 0 460 262" class="k-svg mo1n-svg" aria-label="A cross-section of the ground. Drilling rigs pop up along the surface, and each well bores down to the Marcellus and Utica shale, then turns sideways along it. Gas bubbles rise to a pipeline. Counters climb over twelve months: about 1,200 new wells, enough fuel for 100 gigawatts, in under a year of drilling, as Leopold Aschenbrenner showed in 2024. The gas was never the hard part.">
+        <defs><linearGradient id="mo1nG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2a33"/><stop offset="1" stop-color="#0c1620"/></linearGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Drill the gas: about 1,200 wells</text>
+        <text x="14" y="33" font-size="10.5">Enough fuel for 100 GW, in under a year of drilling. The molecules are easy.</text>
+        <rect x="0" y="98" width="460" height="124" fill="url(#mo1nG)"/>
+        ${[120, 142, 162].map((y, i) => `<path d="M0 ${y} Q115 ${y - 6 + i * 3} 230 ${y + 2} T460 ${y - 2}" class="mo1n-st"/>`).join("")}
+        <rect x="0" y="182" width="460" height="22" class="mo1n-sh"/><text x="446" y="197" text-anchor="end" font-size="7.5" class="mo1n-shl">MARCELLUS &amp; UTICA SHALE</text>
+        <path d="M0 98 H460" class="mo1n-gr"/><path d="M0 92 H460" class="mo1n-pipe"/><path d="M0 92 H460" class="mo1n-pipe-d"/>
+        <g id="mo1nW"></g><g id="mo1nB"></g>
+        <g transform="translate(14 46)"><text font-size="7" class="nx-k">NEW WELLS</text><text y="22" font-size="20" class="nx-big p" id="mo1nN">0</text></g>
+        <g transform="translate(150 46)"><text font-size="7" class="nx-k">FUEL FOR</text><text y="22" font-size="20" class="nx-big" id="mo1nF">0 GW</text></g>
+        <g transform="translate(286 46)"><text font-size="7" class="nx-k">DRILLING</text><text y="22" font-size="20" class="nx-big p" id="mo1nM">month 0</text></g>
+        <text x="230" y="240" text-anchor="middle" font-size="10" class="t-strong mo1n-end" id="mo1nEnd">100 GW of fuel, in under a year. The gas was never the hard part.</text>
+      </svg>
+      <p class="cf1-say">Leopold Aschenbrenner called power the binding constraint on AI, and showed the fuel exists: roughly 1,200 new wells in the Marcellus and Utica shale could power 100 GW, in under a year of drilling. He was right about power. The gas was never the hard part.</p>
+    </div>${capLS("Fuel: about 1,200 new wells, under a year of drilling, could supply 100 GW (Aschenbrenner, Situational Awareness, 2024). One rig drawn per 75 wells; placement illustrative.", "Aschenbrenner (2024); illustrative.")}`,
+  init: fr => {
+    const W = $(fr, "#mo1nW"), B = $(fr, "#mo1nB"), end = $(fr, "#mo1nEnd"), pd = $(fr, ".mo1n-pipe-d");
+    const r = K.rng(9), RX = [...Array(16)].map((_, i) => 22 + ((i * 7) % 16) * 27 + r() * 6).map((x, i) => [x, i % 2 ? -1 : 1, 40 + r() * 46]);
+    let t = 0, hold = 0, rigs = [], bs = [], bt = 0, w = 0;
+    const reset = () => { W.innerHTML = ""; rigs = []; t = 0; hold = 0; };
+    K.onEnter(fr, reset);
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) reset(); } else { t = Math.min(1, t + dt / 9000); if (t >= 1) hold = 4500; }
+      const n = Math.round(t * 16);
+      while (rigs.length < n) { const [x, dir, len] = RX[rigs.length], g = S("g", { class: "mo1n-rig" }, W); S("path", { d: `M${f1(x - 6)} 98 L${f1(x)} 68 L${f1(x + 6)} 98 M${f1(x - 4)} 88 H${f1(x + 4)} M${f1(x - 2)} 78 H${f1(x + 2)} M${f1(x - 4)} 88 L${f1(x + 2)} 78 M${f1(x + 4)} 88 L${f1(x - 2)} 78`, class: "der" }, g); S("circle", { cx: f1(x), cy: 67, r: 1.6, class: "lt" }, g); const bore = S("path", { class: "bore", d: `M${f1(x)} 98` }, g); rigs.push({ x, dir, len, bore, k: 0 }); }
+      rigs.forEach(rg => { if (rg.k < 1) { rg.k = Math.min(1, rg.k + dt / 900); const dn = Math.min(1, rg.k / .6) * 92, lat = Math.max(0, (rg.k - .6) / .4) * rg.len; rg.bore.setAttribute("d", `M${f1(rg.x)} 98 V${f1(98 + dn)}${lat ? ` q0 4 ${f1(rg.dir * 4)} 4 h${f1(rg.dir * lat)}` : ""}`); } });
+      $(fr, "#mo1nN").textContent = cnt(t * 1200); $(fr, "#mo1nF").textContent = Math.round(t * 100) + " GW"; $(fr, "#mo1nM").textContent = "month " + Math.min(12, Math.floor(t * 12 + .0001)); end.style.opacity = t >= 1 ? 1 : 0;
+      w += dt; pd.style.strokeDashoffset = f1(-w / 25);
+      bt += dt; if (bt > 90 && rigs.length) { bt = 0; const rg = rigs[(rnd() * rigs.length) | 0]; if (rg.k >= 1) bs.push({ e: S("circle", { r: 1.4, class: "mo1n-gas" }, B), x: rg.x, t: 0 }); }
+      bs = bs.filter(b => { b.t += dt / 900; b.e.setAttribute("cx", f1(b.x)); b.e.setAttribute("cy", f1(190 - b.t * 98)); if (b.t >= 1) { b.e.remove(); return false; } return true; });
+    });
+  } };
+A["molecules-2n"] = { html: () => {
+    const X = y => 70 + (y - 2026) / 5.4 * 360;
+    return `<div class="k-col mo2n">
+      <svg viewBox="0 0 460 262" class="k-svg mo2n-svg" aria-label="Two lanes on a timeline from 2026 to 2031. A gas well is drilled in months and its bar finishes almost at once. Below it, a line of gas turbines stretches to the horizon: GE Vernova's backlog and slot reservations reached 122 gigawatts in the third quarter of 2026, and it is taking reservations for 2031. The queue inches forward and your slot sits at the far end, about five years away. At the end of the line, a rack of chips waits with its plug hanging, the way Satya Nadella described chips Microsoft couldn't plug in.">
+        <text x="14" y="18" font-size="13" class="t-strong">A well takes months. A turbine slot takes years.</text>
+        <text x="14" y="33" font-size="10.5">The fuel isn’t the constraint. The machine that turns it into power is.</text>
+        ${[2026, 2027, 2028, 2029, 2030, 2031].map(y => `<g transform="translate(${f1(X(y))} 0)"><path d="M0 54 V166" class="mo2n-yr"/><text y="50" text-anchor="middle" font-size="7.5" class="mo2n-yt">${y}</text></g>`).join("")}
+        <g transform="translate(0 70)"><text x="14" y="4" font-size="8" class="t-strong">WELL</text><text x="14" y="13" font-size="6.8">drilled in months</text><rect x="70" y="-4" width="360" height="12" rx="6" class="mo2n-tr"/><rect x="70" y="-4" width="0" height="12" rx="6" class="mo2n-fw" id="mo2nW"/><text x="${f1(X(2026.8)) + 6}" y="5" font-size="7.5" class="nx-am" id="mo2nWd"></text></g>
+        <g transform="translate(0 128)"><text x="14" y="-6" font-size="8" class="t-strong">TURBINE</text><text x="14" y="3" font-size="6.8">in line for a slot</text><path d="M70 22 H430" class="mo2n-belt"/><g id="mo2nQ"></g>
+          <g transform="translate(${f1(X(2031))} -6)" class="mo2n-you"><rect x="-17" y="-8" width="34" height="34" rx="3"/><text y="-12" text-anchor="middle" font-size="7.5" class="t-strong">YOUR SLOT</text><text y="38" text-anchor="middle" font-size="7.5">2031</text></g></g>
+        <g transform="translate(14 176)"><text font-size="7" class="nx-k">GE VERNOVA BACKLOG + SLOTS</text><text y="20" font-size="18" class="nx-big co" id="mo2nGW">122 GW</text><text x="72" y="20" font-size="7">Q3 2026 · 130 GW+ by year end</text></g>
+        <g transform="translate(404 232)" class="mo2n-rack"><rect x="-14" y="-30" width="28" height="34" rx="2"/>${[0, 1, 2, 3].map(j => `<path d="M-10 ${-25 + j * 7} h20"/>`).join("")}<path d="M14 -6 q14 0 14 14 v8" class="plug"/><rect x="24" y="16" width="8" height="6" rx="1" class="plg"/><text x="-20" y="-12" text-anchor="end" font-size="7">chips it can’t</text><text x="-20" y="-3" text-anchor="end" font-size="7">plug in</text></g>
+      </svg>
+      <p class="cf1-say">Gas in the ground does nothing until a turbine, a transformer and a substation turn it into power at the rack. GE Vernova’s gas turbine backlog and slot reservations reached 122 GW in Q3 2026, and it expects at least 130 GW by the end of 2026. It’s taking reservations for 2031 deliveries. In late 2025, Satya Nadella said Microsoft’s problem had shifted from getting enough chips to having chips it couldn’t plug in.</p>
+    </div>${capLS("Machines: GE Vernova’s gas turbine backlog and slot reservations hit 122 GW in Q3 2026, and it’s taking reservations for 2031. Well timing: months. Queue drawn to illustrate.", "GE Vernova Q3 2026; illustrative queue.")}`; },
+  init: fr => {
+    const X = y => 70 + (y - 2026) / 5.4 * 360, Q = $(fr, "#mo2nQ"), wEl = $(fr, "#mo2nW"), gw = $(fr, "#mo2nGW");
+    const tur = x => { const g = S("g", { class: "mo2n-tb" }, Q); S("rect", { x: -11, y: -4, width: 22, height: 26, rx: 3 }, g); S("ellipse", { cx: 0, cy: -4, rx: 11, ry: 3.5, class: "top" }, g); S("path", { d: "M-7 4 h14 M-7 9 h14 M-7 14 h14", class: "fin" }, g); return { g, x }; };
+    let q = [], t = 0, sp = 0, gv = 122;
+    const reset = () => { Q.innerHTML = ""; q = []; for (let x = X(2026.3); x < X(2030.85); x += 26) q.push(tur(x)); t = 0; };
+    K.onEnter(fr, reset); reset();
+    K.raf(fr, dt => {
+      t += dt; const wk = cl(t / 1400); wEl.setAttribute("width", f1((X(2026.8) - 70) * E.out(wk))); $(fr, "#mo2nWd").textContent = wk >= 1 ? "done ✓" : "";
+      q.forEach(o => { o.x -= dt * .004; o.g.setAttribute("transform", `translate(${f1(o.x)} 0)`); o.g.style.opacity = o.x < 82 ? Math.max(0, (o.x - 66) / 16).toFixed(2) : 1; });
+      if (q.length && q[0].x < 66) { q.shift().g.remove(); }
+      if (q.length && q[q.length - 1].x < X(2030.85) - 26) { q.push(tur(q[q.length - 1].x + 26)); }
+      gv = 122 + 8 * cl((t - 2000) / 5000); gw.textContent = Math.round(gv) + " GW";
+    });
+  } };
+A["molecules-3n"] = { html: () => {
+    const ST = [[40, "Gas well", "months"], [130, "Turbine", "~5 yr slot"], [220, "Transformer", "queue"], [310, "Substation", "interconnect"], [404, "Rack", "tokens"]];
+    const ic = i => [`<path d="M-7 10 L0 -10 L7 10 M-4 2 H4 M-5.5 6 H5.5"/>`, `<rect x="-11" y="-8" width="22" height="16" rx="3"/><ellipse cx="-11" rx="3" ry="8"/><path d="M-6 -4 h12 M-6 0 h12 M-6 4 h12"/>`, `<rect x="-8" y="-9" width="16" height="18" rx="2"/><path d="M-4 -12 v3 M4 -12 v3 M-4 -4 h8 M-4 0 h8 M-4 4 h8"/>`, `<path d="M-11 9 V-3 H11 V9 M-11 -3 L-6 -9 H6 L11 -3 M-5 9 V2 H5 V9"/>`, `<rect x="-8" y="-11" width="16" height="22" rx="1.5"/><path d="M-5 -7 h10 M-5 -3 h10 M-5 1 h10 M-5 5 h10"/>`][i];
+    return `<div class="k-col mo3n" data-m="now">
+      <svg viewBox="0 0 460 262" class="k-svg mo3n-svg" aria-label="The path from molecule to rack: gas well, turbine, transformer, substation, rack. Today gas flows freely from the well, then piles up waiting at the turbine, about a five-year slot, and power queues again at the transformer and substation before a trickle reaches the rack. Shorten the path: modular, behind-the-meter generation runs from the well straight to a generator beside the rack, faster interconnection shrinks the grid queue, and better inference squeezes more tokens out of each watt.">
+        <text x="14" y="18" font-size="13" class="t-strong">The queue lives between the molecule and the rack</text>
+        <text x="14" y="33" font-size="10.5">Gas flows in seconds. Power waits in line for years.</text>
+        <path d="M40 120 H404" class="mo3n-pipe"/>
+        <path d="M40 120 C60 196 340 210 384 132" class="mo3n-by" id="mo3nBy"/><g class="mo3n-gen" transform="translate(360 176)"><rect x="-20" y="-11" width="40" height="22" rx="3"/><text y="3" text-anchor="middle" font-size="6.5">on-site gen</text></g><text x="212" y="206" text-anchor="middle" font-size="7.5" class="mo3n-byl">behind the meter: skip the grid queue</text>
+        ${ST.map(([x, a, b], i) => `<g class="mo3n-st" data-i="${i}" transform="translate(${x} 120)"><circle r="20" class="bg"/><g class="ic">${ic(i)}</g><text y="-28" text-anchor="middle" font-size="8" class="t-strong">${a}</text><text y="34" text-anchor="middle" font-size="7" class="lag">${b}</text></g>`).join("")}
+        ${[130, 220, 310].map((x, i) => `<g class="mo3n-q" data-i="${i}" transform="translate(${x - 44} 120)"><g class="pile"></g></g>`).join("")}
+        <g id="mo3nP"></g>
+        <g transform="translate(446 184)" text-anchor="end"><text font-size="7" class="nx-k">TOKENS OUT</text><text y="20" font-size="18" class="nx-big" id="mo3nTk">0</text></g>
+        <g transform="translate(14 228)"><text font-size="7" class="nx-k">WAITING IN LINE</text><text y="18" font-size="16" class="nx-big co" id="mo3nW">0</text></g>
+        <g transform="translate(140 228)" class="mo3n-bets"><text font-size="7.5" class="t-strong">The bets:</text><text x="44" font-size="7.5">modular, behind-the-meter generation</text><text x="44" y="11" font-size="7.5">faster grid interconnection</text><text x="44" y="22" font-size="7.5">more tokens per watt at sites with power</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="now">Today</button><button type="button" class="k-b" data-v="bet">Shorten the path</button></div>
+      <p class="cf1-say" id="mo3nSay"></p>
+    </div>${capLS("Schematic: where the queue lives, between the molecule and the rack. Flows and queue lengths are illustrative.", "Schematic; illustrative.")}`; },
+  init: fr => {
+    const col = $(fr, ".mo3n"), P = $(fr, "#mo3nP"), say = $(fr, "#mo3nSay"), sts = $$(fr, ".mo3n-st"), by = $(fr, "#mo3nBy");
+    const SAY = { now: "<b>Today:</b> the scarcest asset in AI infrastructure is a delivery slot. Gas leaves the well in seconds, then waits years for a turbine, and power waits again at the transformer and the substation.",
+      bet: "<b>Shorten the path:</b> back modular and behind-the-meter generation, faster grid interconnection, and anything that squeezes more tokens per watt out of sites that already have power. I’m wrong if turbine lead times fall under two years by 2028 while AI capex keeps rising." };
+    let mode = "now", ps = [], st = 0, tk = 0, wait = 0;
+    const SLOW = { now: [1, .18, .4, .45], bet: [1, .45, .8, .85] };
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; }, "now", 6500);
+    K.onEnter(fr, () => { ps.forEach(p => p.e.remove()); ps = []; tk = 0; });
+    const BL = by.getTotalLength();
+    K.raf(fr, dt => {
+      tick(dt); st += dt; if (st > 120) { st = 0; const viaBy = mode === "bet" && rnd() < .45; ps.push({ e: S("circle", { r: 2, class: "mo3n-m" }, P), x: 40, seg: 0, wait: 0, by: viaBy, t: 0 }); }
+      const qn = [0, 0, 0]; wait = 0;
+      ps.sort((a, b) => b.x - a.x);
+      ps = ps.filter(p => {
+        if (p.by) { p.t += dt / 2200; const pt = by.getPointAtLength(BL * Math.min(1, p.t)); p.e.setAttribute("cx", f1(pt.x)); p.e.setAttribute("cy", f1(pt.y)); p.e.setAttribute("class", "mo3n-m " + (p.t > .82 ? "pw" : "")); if (p.t >= 1) { tk += 3; ping(sts[4], "nx-hit"); p.e.remove(); return false; } return true; }
+        const gate = [130, 220, 310, 404][p.seg], rate = SLOW[mode][p.seg] || 1;
+        if (p.x < gate - 22) { p.x = Math.min(gate - 22, p.x + dt * .12); }
+        else { p.wait += dt; qn[Math.min(2, p.seg)]++; if (p.seg < 3) wait++; if (p.wait > 900 / rate || p.seg === 3) { p.seg++; p.wait = 0; p.x = gate + 22; if (p.seg >= 4 || p.x > 404) { tk += mode === "bet" ? 3 : 1; ping(sts[4], "nx-hit"); p.e.remove(); return false; } } }
+        const qi = p.seg < 3 && p.x >= gate - 22 ? qn[p.seg] : 0, xx = p.x - (qi ? (qi - 1) % 9 * 4.6 : 0), yy = 120 + (qi ? Math.floor((qi - 1) / 9) * -5 : 0);
+        p.e.setAttribute("cx", f1(xx)); p.e.setAttribute("cy", f1(yy)); p.e.setAttribute("class", "mo3n-m " + (p.seg >= 1 ? "pw" : "")); return true; });
+      $(fr, "#mo3nTk").textContent = cnt(tk); $(fr, "#mo3nW").textContent = wait;
+    });
+  } };
+})();
+(() => { const A = window.AX, { S, $, $$, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(321); const cl = v => Math.max(0, Math.min(1, v));
+const autoTabs = (fr, fn, init, ms) => { const bs = $$(fr, ".k-b"); let man = false, t = 0, i = Math.max(0, bs.findIndex(b => b.dataset.v === String(init))); const set = K.tabs(fr, ".k-b", fn, init); bs.forEach(b => b.addEventListener("click", () => { man = true; i = bs.indexOf(b); })); K.onEnter(fr, () => { man = false; t = 0; }); return { tick: dt => { if (man) return; t += dt; if (t > ms) { t = 0; i = (i + 1) % bs.length; set(bs[i]); } }, set: v => { const b = bs.find(x => x.dataset.v === String(v)); if (b) { i = bs.indexOf(b); set(b); } }, get man() { return man; } }; };
+const cnt = v => Math.round(v).toLocaleString("en-US");
+const usd = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : v >= 1e3 ? "$" + (v / 1e3).toFixed(1) + "K" : "$" + Math.round(v);
+A["ooms-2n"] = { html: () => {
+    let w = "";
+    w += `<g class="oo2n-l0"><rect x="-.5" y="-.5" width="1" height="1" rx=".06" class="chip"/>${[0, 1, 2, 3].map(i => `<path d="M${-.4 + i * .27} -.4 V.4 M-.4 ${-.4 + i * .27} H.4" class="die"/>`).join("")}<rect x="-.18" y="-.18" width=".36" height=".36" class="core"/></g>`;
+    w += `<!--L--><g class="oo2n-l1"><rect x="-.9" y="-1.1" width="6.2" height="3.3" rx=".15" class="board"/>${[...Array(8)].map((_, i) => { const x = (i % 4) * 1.4, y = ((i / 4) | 0) * 1.5; return i ? `<rect x="${x - .5}" y="${y - .5}" width="1" height="1" rx=".06" class="chip"/>` : ""; }).join("")}<path d="M.5 0 H3.7 M.5 1.5 H3.7 M0 .5 V1 M1.4 .5 V1 M2.8 .5 V1 M4.2 .5 V1" class="nvl"/></g>`;
+    w += `<!--L--><g class="oo2n-l2"><rect x="-1.8" y="-2.2" width="8.4" height="38" rx=".3" class="rack"/>${[...Array(8)].map((_, k) => `<rect x="-.9" y="${2.6 + k * 4}" width="6.2" height="3.3" rx=".15" class="tray"/>`).join("")}<path d="M-1.4 -1.8 h7.6" class="nvl"/></g>`;
+    w += `<!--L--><g class="oo2n-l3"><rect x="-6" y="-8" width="226" height="104" rx="2" class="hall"/>${[...Array(40)].map((_, i) => { const x = (i % 20) * 11, y = ((i / 20) | 0) * 50; return i ? `<rect x="${x - 1.8}" y="${y - 2.2}" width="8.4" height="38" rx=".3" class="rk"/>` : ""; }).join("")}<path d="M-2 40 H214 M2.2 36 V44 M101 36 V44 M200 36 V44" class="net"/></g>`;
+    w += `<!--L--><g class="oo2n-l4"><rect x="-60" y="-60" width="1320" height="760" rx="10" class="site"/>${[...Array(8)].map((_, i) => { const x = (i % 4) * 320, y = ((i / 4) | 0) * 330; return i ? `<g transform="translate(${x} ${y})"><rect x="-6" y="-8" width="226" height="104" rx="2" class="hall"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(j => `<path d="M${j * 27} 0 V36 M${j * 27} 50 V86" class="row"/>`).join("")}</g>` : ""; }).join("")}<rect x="1060" y="260" width="140" height="60" rx="4" class="sub"/><path d="M1130 290 L1130 -60 M1060 290 H220 M640 290 V96" class="pw"/></g>`;
+    return `<div class="k-col oo2n">
+      <svg viewBox="0 0 460 262" class="k-svg oo2n-svg" aria-label="A continuous zoom out, powers of ten style. It starts on one GPU chip, about 1 kilowatt. Pull back and it is one of eight GPUs on a server tray, 14.3 kilowatts. Pull back again: one tray in a rack, Nvidia's GB200 NVL72, about 120 kilowatts. Again: one rack in a hall of racks, a cluster of about 120 megawatts, my estimate. Finally: one hall on a campus, Stargate Abilene, planned for 1.2 gigawatts. A power gauge climbs six orders of magnitude.">
+        <defs><clipPath id="oo2nC"><rect x="14" y="44" width="330" height="178" rx="6"/></clipPath></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Zoom out: every OOM has to live somewhere</text>
+        <text x="14" y="33" font-size="10.5">From one chip to a campus is about six orders of magnitude of power.</text>
+        <rect x="14" y="44" width="330" height="178" rx="6" class="oo2n-frame"/>
+        <g clip-path="url(#oo2nC)"><g id="oo2nW" class="oo2n-w">${w.split("<!--L-->").reverse().join("")}</g></g>
+        <rect x="18" y="50" width="118" height="50" rx="5" class="oo2n-lb"/><g transform="translate(24 60)"><text font-size="7" class="nx-k" id="oo2nLv">LEVEL 1 OF 5</text><text y="22" font-size="20" class="nx-big p" id="oo2nN">Chip</text><text y="34" font-size="7.5" id="oo2nD">1 GPU</text></g>
+        <g transform="translate(360 44)"><text font-size="7" class="nx-k">POWER</text><rect x="0" y="8" width="14" height="170" rx="3" class="oo2n-tr"/><rect x="0" y="178" width="14" height="0" rx="3" class="oo2n-fl" id="oo2nP"/>
+          ${[["1 kW", 0], ["10 kW", 1], ["100 kW", 2], ["1 MW", 3], ["10 MW", 4], ["100 MW", 5], ["1 GW", 6]].map(([l, i]) => `<path d="M14 ${f1(178 - i * 26)} h4" class="oo2n-tk"/><text x="22" y="${f1(181 - i * 26)}" font-size="7" class="oo2n-tl">${l}</text>`).join("")}
+          <text x="64" y="${f1(178 - 0 * 26)}" font-size="0" id="oo2nPv"></text></g>
+        <g transform="translate(14 236)" class="oo2n-steps">${["Chip", "Server", "Rack", "Cluster", "Campus"].map((l, i) => `<g class="oo2n-s" data-i="${i}" transform="translate(${i * 66} 0)"><rect width="60" height="18" rx="9"/><text x="30" y="12.5" text-anchor="middle" font-size="8">${l}</text></g>`).join("")}</g>
+        <text x="446" y="244" text-anchor="end" font-size="16" class="nx-big" id="oo2nKw">~1 kW</text>
+      </svg>
+      <p class="cf1-say">Compute comes in five nested levels: a chip (about 1 kW), a server (14.3 kW for eight Blackwell GPUs), a rack (about 120 kW for Nvidia’s GB200 NVL72), a cluster, and a campus (Stargate Abilene is planned for 1.2 GW). Nvidia’s flagship is now a 72-GPU rack, not a chip. The next unit of competition is the building, where networking and power decide how much of the compute is usable.</p>
+    </div>${capLS("Drawings are schematic, and each level is drawn about 6× wider than the last, not to scale. Power: chip ~1 kW, server 14.3 kW, rack ~120 kW, cluster ~120 MW (my estimate), campus 1.2 GW (Abilene, planned).", "Schematic; Nvidia; Abilene (planned).")}`; },
+  init: fr => {
+    const LV = [["Chip", "1 GPU", 1, "~1 kW"], ["Server", "8 Blackwell GPUs", 14.3, "14.3 kW"], ["Rack", "GB200 NVL72, 72 GPUs", 120, "~120 kW"], ["Cluster", "a hall of racks, my estimate", 120000, "~120 MW"], ["Campus", "Stargate Abilene, planned", 1200000, "1.2 GW"]];
+    const C = [[0, 0], [2.2, .55], [2.4, 16.8], [107, 44], [630, 320]], W = $(fr, "#oo2nW"), steps = $$(fr, ".oo2n-s"), pf = $(fr, "#oo2nP");
+    let p = 0, tgt = 0, hold = 0, dir = 1, lv = -1, man = false;
+    steps.forEach((s, i) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { man = true; tgt = i; hold = 1e9; }); });
+    K.onEnter(fr, () => { p = 0; tgt = 0; hold = 1400; dir = 1; man = false; });
+    K.raf(fr, dt => {
+      if (!man && Math.abs(p - tgt) < .001) { hold -= dt; if (hold <= 0) { tgt = tgt === 4 ? 0 : tgt + 1; hold = tgt === 4 ? 3200 : tgt === 0 ? 1800 : 1700; } }
+      const sp = !man && tgt === 0 && p > .001 ? 4 : 1.1; p += Math.sign(tgt - p) * Math.min(Math.abs(tgt - p), dt / 1000 * sp);
+      const i0 = Math.min(3, Math.floor(p)), fk = p - i0, sk = fk * fk * (3 - 2 * fk), cx = C[i0][0] + (C[i0 + 1][0] - C[i0][0]) * sk, cy = C[i0][1] + (C[i0 + 1][1] - C[i0][1]) * sk, Z = 140 * Math.pow(6, -p);
+      W.setAttribute("transform", `translate(${f1(179 - cx * Z)} ${f1(133 - cy * Z)}) scale(${Z.toFixed(5)})`);
+      const L = Math.round(p); if (L !== lv) { lv = L; const l = LV[L]; $(fr, "#oo2nLv").textContent = `LEVEL ${L + 1} OF 5`; $(fr, "#oo2nN").textContent = l[0]; $(fr, "#oo2nD").textContent = l[1]; $(fr, "#oo2nKw").textContent = l[3]; steps.forEach((s, i) => s.classList.toggle("on", i === L)); ping($(fr, "#oo2nN"), "nx-hit"); }
+      const kwL = i => Math.log10(LV[i][2]), kw = kwL(i0) + (kwL(Math.min(4, i0 + 1)) - kwL(i0)) * sk, h = kw / 6.08 * 170; pf.setAttribute("y", f1(178 - h)); pf.setAttribute("height", f1(h));
+    });
+  } };
+A["ooms-3n"] = { html: () => {
+    const LV = [["Chip", "~1 kW", 26], ["Server", "14.3 kW", 36], ["Rack", "~120 kW", 48], ["Cluster", "~120 MW", 62], ["Campus", "1.2 GW", 78]];
+    const GL = [["boards, power delivery", "NVLink between 8 GPUs"], ["NVLink spine", "power shelves, cooling"], ["switches, optical links", "between racks"], ["power delivery, software", "that keeps it all busy"]];
+    let x = 18; const XS = LV.map(l => { const c = x + l[2] / 2; x += l[2] + 36; return c; });
+    return `<div class="k-col oo3n">
+      <svg viewBox="0 0 460 262" class="k-svg oo3n-svg" aria-label="Five boxes in a row, each bigger than the last: chip, server, rack, cluster, campus. Between each pair, bundles of glowing cables carry signals and power: boards, power delivery and NVLink between eight GPUs; then the rack's spine, power and cooling; then switches and optical links between racks; then power delivery and the software that keeps a whole campus busy. The bundles get thicker at each step. Under each box, an illustrative bar of the bill: the share that goes to glue rather than chips grows with each level.">
+        <text x="14" y="18" font-size="13" class="t-strong">Back the glue between levels</text>
+        <text x="14" y="33" font-size="10.5">Each new OOM needs more wiring, power and software to make the chips usable.</text>
+        ${LV.map(([n, kw, s], i) => `<g class="oo3n-b" data-i="${i}" transform="translate(${f1(XS[i])} 112)"><rect x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" rx="4" class="bx"/>${[...Array(Math.min(16, (i + 1) * (i + 1)))].map((_, j, a) => { const g = Math.ceil(Math.sqrt(a.length)), c = s * .7 / g; return `<rect x="${f1(-s * .35 + (j % g) * c + c * .15)}" y="${f1(-s * .35 + ((j / g) | 0) * c + c * .15)}" width="${f1(c * .7)}" height="${f1(c * .7)}" rx="1" class="cell"/>`; }).join("")}<text y="${-s / 2 - 6}" text-anchor="middle" font-size="8" class="t-strong">${n}</text><text y="${s / 2 + 11}" text-anchor="middle" font-size="7">${kw}</text></g>`).join("")}
+        ${GL.map((g, i) => { const a = XS[i] + LV[i][2] / 2, b = XS[i + 1] - LV[i + 1][2] / 2, n = 2 ** i; return `<g class="oo3n-gl" data-i="${i}">${[...Array(n)].map((_, j) => { const dy = (j - (n - 1) / 2) * 3.2; return `<path d="M${f1(a)} ${f1(112 + dy * .5)} C${f1((a + b) / 2)} ${f1(112 + dy * 2.2)} ${f1((a + b) / 2)} ${f1(112 + dy * 2.2)} ${f1(b)} ${f1(112 + dy)}" class="w"/><path d="M${f1(a)} ${f1(112 + dy * .5)} C${f1((a + b) / 2)} ${f1(112 + dy * 2.2)} ${f1((a + b) / 2)} ${f1(112 + dy * 2.2)} ${f1(b)} ${f1(112 + dy)}" class="sig"/>`; }).join("")}</g>`; }).join("")}
+        <g transform="translate(14 54)"><text font-size="7" class="nx-k" id="oo3nGk">CHIP → SERVER</text><text y="12" font-size="8.5" class="t-strong nx-am" id="oo3nGt"></text></g>
+        <g transform="translate(0 188)"><text x="14" y="0" font-size="7" class="nx-k">SHARE OF THE BILL · ILLUSTRATIVE</text>
+          ${LV.map((l, i) => `<g transform="translate(${f1(XS[i] - 16)} 8)" class="oo3n-bar" data-i="${i}"><rect width="32" height="44" rx="2" class="cp"/><rect y="44" width="32" height="0" rx="2" class="gl"/></g>`).join("")}
+          <g transform="translate(14 58)"><rect width="8" height="8" rx="1.5" class="oo3n-k1"/><text x="12" y="7" font-size="7">chips</text><rect x="44" width="8" height="8" rx="1.5" class="oo3n-k2"/><text x="56" y="7" font-size="7">glue: networking, power, software</text></g></g>
+      </svg>
+      <p class="cf1-say">Back the glue between levels: networking and optical interconnect, power delivery inside the building, and software that keeps a whole campus busy. I expect each new OOM to make the glue a bigger share of the bill. I’m wrong if a single rack can train a frontier model by 2028, so the frontier stops climbing levels.</p>
+    </div>${capLS("My bet, drawn schematically: glue shares are illustrative, not measured. Examples of glue are general categories, not picks.", "Schematic; shares illustrative.")}`; },
+  init: fr => {
+    const SH = [.12, .2, .3, .42, .52], bars = $$(fr, ".oo3n-bar"), sigs = $$(fr, ".oo3n-gl .sig"), gls = $$(fr, ".oo3n-gl"), bxs = $$(fr, ".oo3n-b");
+    const GL = [["CHIP → SERVER", "boards, power delivery and NVLink between 8 GPUs"], ["SERVER → RACK", "the NVLink spine, power shelves and cooling"], ["RACK → CLUSTER", "switches and optical links between racks"], ["CLUSTER → CAMPUS", "power delivery, and software that keeps it all busy"]];
+    let t = 0, w = 0, gi = -1;
+    K.onEnter(fr, () => { t = 0; });
+    K.raf(fr, dt => {
+      t += dt; w += dt; const ng = Math.floor(t / 1800) % 4; if (ng !== gi) { gi = ng; $(fr, "#oo3nGk").textContent = GL[gi][0]; $(fr, "#oo3nGt").textContent = GL[gi][1]; gls.forEach((g, i) => g.classList.toggle("on", i === gi)); }
+      bars.forEach((b, i) => { const k = E.out(cl((t - 300 - i * 380) / 900)), h = 44 * SH[i] * k, g = $(b, ".gl"); g.setAttribute("y", f1(44 - h)); g.setAttribute("height", f1(h)); });
+      gls.forEach((g, i) => g.style.opacity = cl((t - 200 - i * 380) / 500).toFixed(2)); bxs.forEach((b, i) => b.style.opacity = cl((t - i * 380) / 400).toFixed(2));
+      sigs.forEach((s, j) => s.style.strokeDashoffset = f1(-w / 18 - j * 7));
+    });
+  } };
+A["gpulife-2n"] = { html: () => {
+    const ST = [["Frontier training", "market price"], ["Frontier serving", "market price"], ["Everyday inference, fine-tuning", "$3.06/hr"], ["Batch, research, second owners", "$1.29/hr"]];
+    return `<div class="k-col gl2n">
+      <svg viewBox="0 0 460 262" class="k-svg gl2n-svg" aria-label="A staircase of jobs, from frontier training at the top, to frontier serving, to everyday inference and fine-tuning at about $3.06 an hour for an H100, to batch jobs, research and second owners at about $1.29 for an A100. Each GPU generation stands on a step: Rubin and Blackwell training, Blackwell and H200 serving, H100 at age three to four, A100 at age six. When the next generation lands at the top, every chip steps down one job, and still gets paid.">
+        <text x="14" y="18" font-size="13" class="t-strong">Old GPUs don’t die. They step down the menu.</text>
+        <text x="14" y="33" font-size="10.5">When a new generation lands, every chip moves to cheaper work, and keeps earning.</text>
+        ${ST.map(([a, b], i) => `<g class="gl2n-st" data-i="${i}" transform="translate(${30 + i * 96} ${80 + i * 36})"><rect x="0" y="0" width="${430 - (30 + i * 96)}" height="${190 - (80 + i * 36)}" class="blk"/><path d="M0 0 H${430 - (30 + i * 96)}" class="edge"/><text x="6" y="14" font-size="7.5" class="t-strong">${a}</text><text x="6" y="24" font-size="7.5" class="${i > 1 ? "pr" : "mp"}">${b}</text></g>`).join("")}
+        <g id="gl2nC"></g>
+        <g class="gl2n-new" id="gl2nNew" transform="translate(70 40)"><text text-anchor="middle" font-size="7.5" class="nx-k c">NEXT GENERATION LANDS</text></g>
+        <g transform="translate(14 206)"><rect width="432" height="48" rx="6" class="nx-box"/>
+          <text x="10" y="14" font-size="7" class="nx-k">H100 RENTAL INDEX</text><text x="10" y="36" font-size="18" class="nx-big">$2.00 → $3.06</text><text x="10" y="45" font-size="6.8">Dec 2025 → Nov 10, 2026: up 53%</text>
+          <text x="160" y="14" font-size="7" class="nx-k">SIX-YEAR-OLD A100</text><text x="160" y="36" font-size="18" class="nx-big p">~$5,000</text><text x="160" y="45" font-size="6.8">each, about flat since late 2025</text>
+          <text x="300" y="14" font-size="7" class="nx-k">COREWEAVE A100 DEAL</text><text x="300" y="36" font-size="18" class="nx-big p">to 2029</text><text x="300" y="45" font-size="6.8">nine years after the chip launched</text></g>
+      </svg>
+      <p class="cf1-say">When the next generation lands, the old one doesn’t go to a landfill. It moves down the menu: from training frontier models, to serving them, to cheaper work like fine-tuning and batch jobs, to a second owner. In late 2025, H100 systems in their third year resold for about 45% of the price of a new one, and SemiAnalysis found some H100 contracts being renewed for four years, through 2028.</p>
+    </div>${capLS("Per GPU-hour, Silicon Data indexes. The newest chips sell at whatever the market bears. Steps are schematic; the next-generation shift is illustrative.", "Silicon Data; SemiAnalysis; CoreWeave.")}`; },
+  init: fr => {
+    const C = $(fr, "#gl2nC"), nw = $(fr, "#gl2nNew"), sts = $$(fr, ".gl2n-st");
+    const POS = (st, j) => [62 + st * 96 + j * 46, 80 + st * 36];
+    const card = (n, cls) => { const g = S("g", { class: "gl2n-chip " + cls }, C); S("rect", { x: -20, y: -26, width: 40, height: 22, rx: 3, class: "b" }, g); [...Array(4)].forEach((_, j) => S("path", { d: `M${-14 + j * 9} -4 v3`, class: "pn" }, g)); const t = S("text", { y: -12, "text-anchor": "middle", "font-size": 7.5 }, g); t.textContent = n; return g; };
+    let cards = [], t = 0, ph = 0;
+    const layout = () => { const by = [[], [], [], []]; cards.forEach(c => by[c.st].push(c)); by.forEach(a => a.forEach((c, j) => { [c.tx, c.ty] = POS(c.st, j); })); };
+    const reset = () => { C.innerHTML = ""; cards = [["Rubin", 0], ["Blackwell", 0], ["Blackwell", 1], ["H200", 1], ["H100", 2], ["A100", 3]].map(([n, st]) => ({ g: card(n, ""), st })); layout(); cards.forEach(c => { c.x = c.tx; c.y = c.ty; }); t = 0; ph = 0; nw.style.opacity = 0; };
+    K.onEnter(fr, reset); reset();
+    K.raf(fr, dt => {
+      t += dt;
+      if (ph === 0 && t > 2600) { ph = 1; t = 0; nw.style.opacity = 1; const c = { g: card("next", "nxt"), st: -1, x: 70, y: 40, tx: 70, ty: 40 }; cards.unshift(c); }
+      if (ph === 1 && t > 900) { ph = 2; t = 0; cards.forEach(c => c.st = Math.min(3, c.st + 1)); layout(); sts.forEach(s => ping(s, "nx-hit")); }
+      if (ph === 2 && t > 4600) reset();
+      cards.forEach(c => { if (c.st === -1) { const k = E.in(cl(t / 900)); c.y = 40 + 40 * k; c.x = 70 + (POS(0, 0)[0] - 70) * k; } else { const k = Math.min(1, dt / 260); c.x += (c.tx - c.x) * k; c.y += (c.ty - c.y) * k; } c.g.setAttribute("transform", `translate(${f1(c.x)} ${f1(c.y)})`); });
+      if (ph === 2) nw.style.opacity = Math.max(0, 1 - t / 800).toFixed(2);
+    });
+  } };
+A["gpulife-3n"] = { html: () => {
+    const R = [["Flagship routes", "frontier training"], ["Regional routes", "serving"], ["Short hops", "inference, fine-tuning"], ["Cargo", "batch, second owners"]];
+    return `<div class="k-col gl3n">
+      <svg viewBox="0 0 460 262" class="k-svg gl3n-svg" aria-label="An airplane's life, used for a GPU's. A jet flies flagship routes, then regional ones, then short hops, then cargo, and earns on every leg. One H100 costs about $35,000 all-in and starts renting at the $3.06 index rate. Each year the rent changes by a rate you set, 25% lower by default, it runs 70% of the time and power and space cost about 40 cents an hour. Coins pile up toward the $35,000 line; at minus 25% a year, it pays back in year three.">
+        <text x="14" y="18" font-size="13" class="t-strong">Treat a GPU like an airplane, not a phone</text>
+        <text x="14" y="33" font-size="10.5">Jets fly flagship routes, then regional, then cargo. One H100, six years of routes.</text>
+        <g class="gl3n-map"><path d="M40 120 Q230 34 420 92" class="rt" id="gl3nRt"/><circle cx="40" cy="120" r="3" class="ap"/><circle cx="420" cy="92" r="3" class="ap"/></g>
+        <g id="gl3nPl" class="gl3n-pl"><path d="M9 0 L-7 -1.8 L-8 0 L-7 1.8 Z M2 0 L-3 -9 L-1 -9 L6 0 L-1 9 L-3 9 Z M-6 0 L-9 -4 L-8 -4 L-5 0 L-8 4 L-9 4 Z"/></g>
+        <text x="230" y="58" text-anchor="middle" font-size="9" class="t-strong" id="gl3nR">Flagship routes</text><text x="230" y="69" text-anchor="middle" font-size="7.5" id="gl3nR2">frontier training</text>
+        <g transform="translate(40 140)">${[0, 1, 2, 3, 4, 5].map(y => `<g class="gl3n-yr" data-i="${y}" transform="translate(${y * 64} 0)"><rect x="4" y="0" width="52" height="66" rx="2" class="slot"/><rect x="4" y="66" width="52" height="0" rx="2" class="cash"/><text x="30" y="80" text-anchor="middle" font-size="7.5">yr ${y + 1}</text><text x="30" y="-4" text-anchor="middle" font-size="7" class="v"></text></g>`).join("")}
+          <path d="M0 0 H384" class="gl3n-cost"/><text x="384" y="-4" text-anchor="end" font-size="7" class="nx-co">cost: $35K</text><g id="gl3nCum"></g></g>
+        <g transform="translate(14 246)"><text font-size="9" class="t-strong" id="gl3nPay">Counting…</text></g>
+      </svg>
+      <label class="k-row"><span>Rent changes</span><input type="range" id="gl3nG" min="-60" max="10" step="1" value="-25"><b id="gl3nGv">−25% a year</b></label>
+      <p class="cf1-say">Treat a GPU like an airplane, not a phone. Lessors price every stage of a jet’s life, and GPUs are getting the same ladder. The neoclouds built to last sign contracts that pay back the chip before the next generation lands, then run it down the menu: Nebius depreciates over five years and signed Microsoft for five. Back the plumbing of a GPU’s second and third lives.</p>
+    </div>${capLS("Illustrative: $35,000 all-in per H100, starting at the $3.06 index rate of November 10, 70% utilized, about 40 cents an hour for power and data-center space. Bars show cumulative net rent; the dashed line is the cost.", "Illustrative; Silicon Data index.")}`; },
+  init: fr => {
+    const yrs = $$(fr, ".gl3n-yr"), pl = $(fr, "#gl3nPl"), rt = $(fr, "#gl3nRt"), RL = rt.getTotalLength(), gi = $(fr, "#gl3nG");
+    const R = [["Flagship routes", "frontier training"], ["Flagship routes", "frontier training"], ["Regional routes", "serving"], ["Short hops", "inference, fine-tuning"], ["Short hops", "inference, fine-tuning"], ["Cargo", "batch jobs, second owners"]];
+    let g = -.25, t = 0, hold = 0, lastY = -1;
+    const calc = () => { const out = []; let cum = 0; for (let y = 0; y < 6; y++) { const r = 3.06 * Math.pow(1 + g, y), net = Math.max(0, r - .4) * 8760 * .7; cum += net; out.push([net, cum, r]); } return out; };
+    gi.addEventListener("input", () => { g = +gi.value / 100; $(fr, "#gl3nGv").textContent = (g >= 0 ? "+" : "−") + Math.abs(+gi.value) + "% a year"; t = 0; hold = 0; lastY = -1; });
+    K.onEnter(fr, () => { t = 0; hold = 0; lastY = -1; });
+    K.raf(fr, (dt, now) => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) { t = 0; lastY = -1; } } else { t += dt / 1000; if (t >= 6) { t = 6; hold = 3500; } }
+      const d = calc(), yi = Math.min(5, Math.floor(t)), fk = t - Math.floor(t), pay = d.findIndex(x => x[1] >= 35000);
+      yrs.forEach((y, i) => { const cum = i < yi ? d[i][1] : i === yi ? (i ? d[i - 1][1] : 0) + d[i][0] * Math.min(1, t >= 6 ? 1 : fk) : 0, h = Math.min(90, cum / 35000 * 66); const c = $(y, ".cash"); c.setAttribute("y", f1(66 - h)); c.setAttribute("height", f1(h)); c.classList.toggle("paid", cum >= 35000); $(y, ".v").textContent = i <= yi ? "$" + d[i][2].toFixed(2) + "/hr" : ""; y.classList.toggle("on", i === yi && t < 6); });
+      const pt = rt.getPointAtLength(RL * (t >= 6 ? 1 : fk)), pt2 = rt.getPointAtLength(Math.min(RL, RL * (t >= 6 ? 1 : fk) + 1)); pl.setAttribute("transform", `translate(${f1(pt.x)} ${f1(pt.y)}) rotate(${f1(Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 57.3)}) scale(${yi >= 5 ? 1.3 : 1})`); pl.classList.toggle("cargo", yi >= 5);
+      if (yi !== lastY) { lastY = yi; $(fr, "#gl3nR").textContent = R[yi][0]; $(fr, "#gl3nR2").textContent = R[yi][1]; }
+      $(fr, "#gl3nPay").textContent = t < 6 && (pay < 0 || yi < pay) ? `Year ${yi + 1}: still paying for the plane…` : pay >= 0 ? `Paid back in year ${pay + 1}. Every leg after that is profit.` : "Never pays back at this rate: the second life was a shortage, not a market.";
+    });
+  } };
+A["automate-2n"] = { html: () => {
+    let ag = ""; for (let i = 0; i < 26; i++) { const a = Math.PI * (.08 + .84 * i / 25), x = 104 - Math.cos(a) * 82, y = 150 - Math.sin(a) * 84; ag += `<g class="au2n-a" data-i="${i}" transform="translate(${f1(x)} ${f1(y)})"><rect x="-5" y="-4" width="10" height="8" rx="1.5"/><circle r="1.4"/></g>`; }
+    return `<div class="k-col au2n">
+      <svg viewBox="0 0 460 262" class="k-svg au2n-svg" aria-label="One human researcher at a desk, ringed by agents. Through one workday the agents write experiments and send them to a queue of GPUs, which is the bottleneck: the jobs pile up waiting. Results come back to the researcher, who judges each one, keeping some and rejecting others. Counters show the day: by evening, OpenAI's research org logged about 3.1 agent-workdays for every human workday, in mid-August 2026.">
+        <text x="14" y="18" font-size="13" class="t-strong">One researcher, a ring of agents, one GPU queue</text>
+        <text x="14" y="33" font-size="10.5">Agent labor is nearly free. Experiment compute sets the pace. Taste picks the winners.</text>
+        ${ag}
+        <g class="au2n-h" transform="translate(104 150)"><path d="M-30 18 H30" class="desk"/><circle cy="-6" r="6" class="hd"/><path d="M-9 16 V6 a9 9 0 0 1 18 0 V16" class="bd"/><path d="M14 -2 l6 -10 M20 -12 h6" class="lamp"/><text y="34" text-anchor="middle" font-size="8" class="t-strong">researcher</text><text y="43" text-anchor="middle" font-size="6.8">sets priorities, judges results</text></g>
+        <g transform="translate(250 58)" class="au2n-q"><text font-size="7" class="nx-k">GPU QUEUE · THE SPEED LIMIT</text><rect y="8" width="190" height="20" rx="3" class="ql"/><g id="au2nQ"></g>
+          ${[0, 1, 2, 3].map(i => `<g class="au2n-gpu" data-i="${i}" transform="translate(${i * 48} 44)"><rect width="42" height="28" rx="3"/><rect x="4" y="22" width="34" height="3" rx="1" class="pg"/><text x="21" y="14" text-anchor="middle" font-size="7">GPU</text></g>`).join("")}</g>
+        <g id="au2nJ"></g>
+        <g transform="translate(250 154)"><text font-size="7" class="nx-k">OPENAI RESEARCH ORG · ONE WORKDAY</text><text x="190" y="0" text-anchor="end" font-size="9" class="au2n-clk" id="au2nClk">9:00</text>
+          <text y="20" font-size="7.5" class="t-strong">human</text><rect x="44" y="12" width="146" height="10" rx="2" class="tr"/><rect x="44" y="12" width="0" height="10" rx="2" class="hf" id="au2nHf"/>
+          <text y="38" font-size="7.5" class="t-strong nx-am">agents</text><g id="au2nAg" transform="translate(44 30)"></g>
+          <text y="62" font-size="18" class="nx-big" id="au2nR">0.0</text><text x="40" y="62" font-size="7.5">agent-workdays per human workday</text></g>
+        <g transform="translate(14 232)" class="au2n-sc"><text font-size="7" class="nx-k">KEPT</text><text x="30" font-size="12" class="nx-big" id="au2nK">0</text><text x="68" font-size="7" class="nx-k">REJECTED</text><text x="118" font-size="12" class="nx-big co" id="au2nX">0</text><text x="158" font-size="7" class="nx-k">WAITING FOR A GPU</text><text x="252" font-size="12" class="nx-big p" id="au2nW">0</text></g>
+      </svg>
+      <p class="cf1-say">Agents already run multi-day, well-scoped research tasks. Aschenbrenner calls limited compute for experiments probably the most important bottleneck; I think it sets the pace. When agent labor is nearly free, every idea gets tried, and the GPU queue becomes the research queue. OpenAI says humans still set priorities and judge results: one researcher with great taste, supervising a hundred agents, is the new unit of a frontier lab.</p>
+    </div>${capLS("OpenAI’s research org, mid-August 2026: 3.1 agent-workdays per human workday. Each block is an eight-hour workday; agent days are machine runtime. Queue and verdicts are illustrative.", "OpenAI, Aug 2026; illustrative queue.")}`; },
+  init: fr => {
+    const ags = $$(fr, ".au2n-a"), Q = $(fr, "#au2nQ"), J = $(fr, "#au2nJ"), gpus = $$(fr, ".au2n-gpu"), AG = $(fr, "#au2nAg"), hd = $(fr, ".au2n-h");
+    for (let i = 0; i < 4; i++) S("rect", { x: i * 37, y: 0, width: 33, height: 10, rx: 2, class: "au2n-ab" }, AG); const abs = $$(fr, ".au2n-ab");
+    let t = 0, hold = 0, q = [], busy = [0, 0, 0, 0], jobs = [], st = 0, kept = 0, rej = 0, back = [];
+    const reset = () => { t = 0; hold = 0; q.forEach(j => j.e.remove()); q = []; jobs.forEach(j => j.e.remove()); jobs = []; back.forEach(b => b.e.remove()); back = []; busy = [0, 0, 0, 0]; kept = 0; rej = 0; };
+    K.onEnter(fr, reset);
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) reset(); } else { t = Math.min(1, t + dt / 12000); if (t >= 1) hold = 4000; }
+      const hr = 9 + t * 8; $(fr, "#au2nClk").textContent = `${Math.floor(hr)}:${String(Math.floor(hr % 1 * 60)).padStart(2, "0")}`;
+      $(fr, "#au2nHf").setAttribute("width", f1(146 * t)); const ad = 3.1 * t; abs.forEach((b, i) => { b.setAttribute("width", f1(33 * cl(ad - i))); }); $(fr, "#au2nR").textContent = ad.toFixed(1);
+      st += dt; if (st > 230 && t < 1) { st = 0; const a = ags[(rnd() * ags.length) | 0], m = a.getAttribute("transform").match(/([\d.]+) ([\d.]+)/); ping(a, "nx-hit"); jobs.push({ e: S("rect", { width: 6, height: 6, rx: 1, class: "au2n-job" }, J), x0: +m[1], y0: +m[2], t: 0 }); }
+      jobs = jobs.filter(j => { j.t += dt / 700; const k = E.io(cl(j.t)), x = j.x0 + (252 + Math.min(q.length, 22) * 8 - j.x0) * k, y = j.y0 + (70 - j.y0) * k; j.e.setAttribute("x", f1(x)); j.e.setAttribute("y", f1(y)); if (j.t >= 1) { j.e.remove(); q.push({ e: S("rect", { width: 6, height: 12, rx: 1, class: "au2n-qj" }, Q) }); return false; } return true; });
+      q.forEach((j, i) => { j.e.setAttribute("x", f1(4 + Math.min(i, 22) * 8)); j.e.setAttribute("y", 12); j.e.style.opacity = i > 22 ? 0 : 1; });
+      gpus.forEach((g, i) => { if (busy[i] > 0) { busy[i] -= dt; $(g, ".pg").setAttribute("width", f1(34 * (1 - busy[i] / 1600))); if (busy[i] <= 0) { const ok = rnd() < .35; back.push({ e: S("circle", { r: 3, class: "au2n-res" }, J), x0: 250 + i * 48 + 21, y0: 102, ok, t: 0 }); } } else if (q.length) { q.shift().e.remove(); busy[i] = 1600; g.classList.add("on"); } else g.classList.remove("on"); });
+      back = back.filter(b => { b.t += dt / 900; const k = E.io(cl(b.t)); b.e.setAttribute("cx", f1(b.x0 + (104 - b.x0) * k)); b.e.setAttribute("cy", f1(b.y0 + (140 - b.y0) * k - Math.sin(k * Math.PI) * 30)); if (b.t >= 1) { if (b.ok) kept++; else rej++; ping(hd, b.ok ? "au2n-ok" : "au2n-no"); b.e.remove(); return false; } return true; });
+      $(fr, "#au2nK").textContent = kept; $(fr, "#au2nX").textContent = rej; $(fr, "#au2nW").textContent = q.length;
+    });
+  } };
+A["automate-3n"] = { html: () => {
+    const X = d => 40 + (d - Date.UTC(2024, 5, 1)) / (Date.UTC(2028, 3, 1) - Date.UTC(2024, 5, 1)) * 380;
+    const SUP = ["experiment schedulers", "evals agents can’t game", "verification at scale"];
+    return `<div class="k-col au3n">
+      <svg viewBox="0 0 460 262" class="k-svg au3n-svg" aria-label="A rocket on a launch pad, labeled automated AI researcher, with a countdown clock ticking toward OpenAI's stated target of March 2028. The gantry holding it up is the tooling to back: experiment schedulers, evals that agents can't game, and verification that lets one person trust a hundred agents' results. Below, a timeline: Situational Awareness in June 2024, OpenAI's automated research intern reached in September 2026, today, and the March 2028 target.">
+        <defs><linearGradient id="au3nSk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050c17"/><stop offset="1" stop-color="#10233a"/></linearGradient></defs>
+        <rect x="0" y="40" width="460" height="160" fill="url(#au3nSk)"/>
+        <text x="14" y="18" font-size="13" class="t-strong">T-minus: the automated AI researcher</text>
+        <text x="14" y="33" font-size="10.5">OpenAI’s stated target is March 2028. The countdown is live.</text>
+        <g class="au3n-pad" transform="translate(40 0)"><path d="M20 200 H200" class="gr"/><rect x="96" y="192" width="68" height="8" class="base"/>
+          <g class="au3n-gan"><path d="M74 192 V64 M90 192 V64 M74 64 H90 ${[0, 1, 2, 3, 4, 5, 6].map(i => `M74 ${80 + i * 16} L90 ${96 + i * 16} M90 ${80 + i * 16} L74 ${96 + i * 16}`).join(" ")}" class="tr"/>${SUP.map((s, i) => `<g transform="translate(90 ${96 + i * 34})" class="au3n-arm" data-i="${i}"><path d="M0 0 H38" class="a"/><text x="-20" y="-4" text-anchor="end" font-size="6.8">${s}</text></g>`).join("")}</g>
+          <g class="au3n-rk" id="au3nRk"><path d="M130 58 C144 76 146 100 146 150 V184 H114 V150 C114 100 116 76 130 58 Z" class="body"/><path d="M114 160 L100 188 H114 Z M146 160 L160 188 H146 Z" class="fin"/><circle cx="130" cy="104" r="7" class="win"/><text x="130" y="140" text-anchor="middle" font-size="5.6" class="lbl" transform="rotate(-90 130 140)">AUTOMATED AI RESEARCHER</text><path d="M120 184 Q130 ${200} 140 184" class="fl" id="au3nFl"/></g></g>
+        <g transform="translate(218 64)"><text font-size="7" class="nx-k">T-MINUS TO MARCH 1, 2028</text>
+          <g class="au3n-clk" transform="translate(0 10)">${[["d", "DAYS", 70], ["h", "HRS", 40], ["m", "MIN", 40], ["s", "SEC", 40]].map(([k, l, w], i) => `<g transform="translate(${[0, 76, 122, 168][i]} 0)"><rect width="${w}" height="38" rx="4" class="cb"/><text x="${w / 2}" y="28" text-anchor="middle" font-size="24" class="cd" id="au3n${k}">0</text><text x="${w / 2}" y="50" text-anchor="middle" font-size="6.5" class="nx-k">${l}</text></g>`).join("")}</g>
+          <text y="88" font-size="8" class="t-strong" id="au3nPct"></text><rect y="94" width="208" height="6" rx="3" class="au3n-tr"/><rect y="94" width="0" height="6" rx="3" class="au3n-fl" id="au3nPf"/></g>
+        <g transform="translate(0 222)"><path d="M40 0 H420" class="au3n-tl"/>
+          ${[[Date.UTC(2024, 5, 4), "Jun 2024", "Situational Awareness"], [Date.UTC(2026, 8, 15), "Sep 2026", "research intern: reached"], [Date.UTC(2028, 2, 1), "Mar 2028", "target"]].map(([d, a, b], i) => `<g transform="translate(${f1(X(d))} 0)" class="au3n-ms m${i}"><circle r="3.5"/><text y="-8" text-anchor="middle" font-size="7.5" class="t-strong">${a}</text><text y="13" text-anchor="middle" font-size="6.8">${b}</text></g>`).join("")}
+          <g id="au3nNow" class="au3n-now"><path d="M0 -12 V8"/><text y="-15" text-anchor="middle" font-size="7" class="nx-am">today</text></g></g>
+      </svg>
+      <p class="cf1-say">On September 6, 2026, OpenAI said it had an automated AI research intern and aims for an automated AI researcher by March 2028. Back the tooling for automated research: experiment schedulers, evals that agents can’t game, and verification that lets one person trust a hundred agents’ results. I’m wrong if agent-workdays grow 10× and the pace of frontier releases doesn’t change.</p>
+    </div>${capLS("OpenAI’s stated milestones, September 6, 2026. The countdown runs to March 1, 2028, from your device’s clock.", "OpenAI, Sept 2026; live countdown.")}`; },
+  init: fr => {
+    const X = d => 40 + (d - Date.UTC(2024, 5, 1)) / (Date.UTC(2028, 3, 1) - Date.UTC(2024, 5, 1)) * 380, T0 = Date.UTC(2026, 8, 6), T1 = Date.UTC(2028, 2, 1), fl = $(fr, "#au3nFl"), arms = $$(fr, ".au3n-arm");
+    let last = -1, t = 0;
+    K.onEnter(fr, () => { t = 0; });
+    K.raf(fr, (dt, now) => {
+      t += dt; const n = Date.now(), left = Math.max(0, T1 - n), s = Math.floor(left / 1000);
+      if (s !== last) { last = s; $(fr, "#au3nd").textContent = Math.floor(s / 86400); $(fr, "#au3nh").textContent = String(Math.floor(s / 3600) % 24).padStart(2, "0"); $(fr, "#au3nm").textContent = String(Math.floor(s / 60) % 60).padStart(2, "0"); ping($(fr, "#au3ns"), "nx-hit"); $(fr, "#au3ns").textContent = String(s % 60).padStart(2, "0"); }
+      const pct = cl((n - T0) / (T1 - T0)); $(fr, "#au3nPct").textContent = `${Math.round(pct * 100)}% of the time from the intern to the target has passed`; $(fr, "#au3nPf").setAttribute("width", f1(208 * pct * E.out(cl(t / 1200))));
+      $(fr, "#au3nNow").setAttribute("transform", `translate(${f1(X(n))} 0)`);
+      fl.setAttribute("d", `M120 184 Q130 ${f1(196 + Math.sin(now / 70) * 4 + Math.sin(now / 37) * 2)} 140 184`);
+      arms.forEach((a, i) => a.style.opacity = cl((t - 300 - i * 400) / 500).toFixed(2));
+    });
+  } };
+A["agent-3n"] = { html: () => {
+    const ST = [["You", "“camping trip”", -90], ["Model", "plans the list", 0], ["Harness", "carts the gear", 90], ["You", "tap confirm", 180]];
+    const P = a => [150 + Math.cos(a * Math.PI / 180) * 92, 138 + Math.sin(a * Math.PI / 180) * 74];
+    return `<div class="k-col ag3n">
+      <svg viewBox="0 0 460 262" class="k-svg ag3n-svg" aria-label="A loop with four stops. You say camping trip. The model plans the list. The harness carts the gear, using its permissions, payment mandate, connectors and memory. Then it comes back to you, and you tap confirm, the big button in the middle. Each confirm places an order and a box ships. You can tap the button yourself. Full circle: the model decides, the harness acts, and you only say yes.">
+        <text x="14" y="18" font-size="13" class="t-strong">Full circle: you only say yes</text>
+        <text x="14" y="33" font-size="10.5">The model decides, the harness acts, and the confirm button stays with you.</text>
+        <ellipse cx="150" cy="138" rx="92" ry="74" class="ag3n-ring"/><ellipse cx="150" cy="138" rx="92" ry="74" class="ag3n-ring-d"/>
+        ${ST.map(([a, b, ang], i) => { const [x, y] = P(ang); return `<g class="ag3n-st" data-i="${i}" transform="translate(${f1(x)} ${f1(y)})"><rect x="-38" y="-14" width="76" height="28" rx="6"/><text y="-2" text-anchor="middle" font-size="8.5" class="t-strong">${a}</text><text y="8" text-anchor="middle" font-size="7">${b}</text></g>`; }).join("")}
+        <g id="ag3nBtn" class="ag3n-btn" transform="translate(150 138)"><circle r="30" class="halo"/><circle r="22" class="b"/><text y="3" text-anchor="middle" font-size="8.5">CONFIRM</text></g>
+        <g id="ag3nFin" class="ag3n-fin"><path d="M0 0 C-2 -8 -2 -16 0 -22 C2 -26 6 -26 7 -22 V-6 L12 -8 C15 -9 17 -6 16 -3 L12 10 H2 Z"/></g>
+        <circle r="5" class="ag3n-tok" id="ag3nTok"/>
+        <g transform="translate(292 52)" class="ag3n-body"><text font-size="7" class="nx-k">THE HARNESS: BACK THE BODY</text>${["permissions and identity", "payment mandates", "connectors: calendars, stores", "memory between sessions"].map((s, i) => `<g class="ag3n-bp" data-i="${i}" transform="translate(0 ${12 + i * 20})"><rect width="154" height="16" rx="3"/><text x="8" y="11" font-size="7.5">${s}</text></g>`).join("")}</g>
+        <g transform="translate(292 156)"><text font-size="7" class="nx-k">ORDERS PLACED</text><text y="26" font-size="24" class="nx-big" id="ag3nN">0</text><g id="ag3nBox"></g></g>
+        <text x="292" y="232" font-size="7.5" class="ag3n-hint">Tap the button to confirm one yourself.</text>
+      </svg>
+      <p class="cf1-say">Back the body. The next wave of agent value is in the harness: permissions and identity for agents, payment mandates, connectors to calendars and stores, and memory that survives between sessions. A better brain makes every body more useful, but only a better body lets it act. I’m wrong if, by 2028, most people still won’t let an agent check out for them, even with a confirm button.</p>
+    </div>${capLS("Full circle: the model decides, the harness acts, and you only say yes. My camping-trip example; Google’s AP2 calls the approval a mandate.", "Schematic; Google AP2.")}`; },
+  init: fr => {
+    const P = a => [150 + Math.cos(a * Math.PI / 180) * 92, 138 + Math.sin(a * Math.PI / 180) * 74], tok = $(fr, "#ag3nTok"), fin = $(fr, "#ag3nFin"), btn = $(fr, "#ag3nBtn"), sts = $$(fr, ".ag3n-st"), bps = $$(fr, ".ag3n-bp"), BOX = $(fr, "#ag3nBox");
+    let a = -90, wait = 0, n = 0, boxes = [], tap = 0, waitingForYou = false, user = false;
+    const order = () => { n++; $(fr, "#ag3nN").textContent = n; ping(btn, "pr"); const g = S("g", { class: "ag3n-pk" }, BOX); S("rect", { x: -7, y: -6, width: 14, height: 12, rx: 1.5 }, g); S("path", { d: "M-7 -1 H7 M0 -6 V6" }, g); boxes.push({ g, t: 0 }); };
+    btn.style.cursor = "pointer"; btn.addEventListener("click", () => { user = true; order(); if (waitingForYou) { waitingForYou = false; wait = 0; a = 180.5; } });
+    K.onEnter(fr, () => { a = -90; wait = 0; n = 0; $(fr, "#ag3nN").textContent = 0; });
+    K.raf(fr, (dt, now) => {
+      if (wait > 0) { wait -= dt; } else { const pa = a; a += dt / 1000 * 70; const hit = [0, 90, 180, 270].find(s => pa < s && a >= s); if (hit !== undefined) { const i = [270, 0, 90, 180].indexOf(hit % 360); ping(sts[i === -1 ? 0 : i], "nx-hit"); wait = 800; if (hit === 90) bps.forEach((b, j) => setTimeout(() => ping(b, "nx-hit"), j * 150)); if (hit === 180) { waitingForYou = true; tap = 0; wait = 1500; } } if (a >= 270) a -= 360; }
+      if (waitingForYou) { tap += dt; if (tap > 900 && !user) { order(); waitingForYou = false; } }
+      const [x, y] = P(a); tok.setAttribute("cx", f1(x)); tok.setAttribute("cy", f1(y));
+      const fk = waitingForYou ? cl(tap / 900) : 0; fin.setAttribute("transform", `translate(${f1(160 + 20 * (1 - fk))} ${f1(160 + 18 * (1 - fk))})`); fin.style.opacity = waitingForYou && !user ? 1 : 0;
+      boxes = boxes.filter(b => { b.t += dt / 1200; b.g.setAttribute("transform", `translate(${f1(48 + b.t * 90)} ${f1(18 - Math.sin(b.t * Math.PI) * 16)})`); b.g.style.opacity = (1 - b.t).toFixed(2); if (b.t >= 1) { b.g.remove(); return false; } return true; });
+    });
+  } };
+A["bloom-2n"] = { html: () => {
+    const X = d => 70 + d / 1900 * 360;
+    return `<div class="k-col bl2n" data-m="dc">
+      <svg viewBox="0 0 460 262" class="k-svg bl2n-svg" aria-label="Two deliveries race on one timeline. A truck carrying fuel cell blocks reaches the data center in 55 days, the time Bloom took to deliver a working system to Oracle, and blocks stack up as more trucks arrive. A gas turbine ordered today waits in line until around 2031, about five years. Below, the power path: the usual route converts to AC and back through transformers and switchgear, which are backlogged; a fuel cell can feed DC straight to the row, which Bloom says cuts non-compute capex for a 1 gigawatt site by $3.6 billion, about 27%.">
+        <text x="14" y="18" font-size="13" class="t-strong">Speed is the product</text>
+        <text x="14" y="33" font-size="10.5">A fuel cell system in 55 days. A turbine ordered today ships around 2031.</text>
+        ${[[0, "today"], [365, "2027"], [730, "2028"], [1095, "2029"], [1460, "2030"], [1825, "2031"]].map(([d, l]) => `<g transform="translate(${f1(X(d))} 0)"><path d="M0 48 V122" class="bl2n-yr"/><text y="130" text-anchor="middle" font-size="7" class="bl2n-yt">${l}</text></g>`).join("")}
+        <g transform="translate(0 62)"><text x="14" y="0" font-size="8" class="t-strong nx-am">Fuel cells</text><text x="14" y="9" font-size="6.8">Bloom → Oracle</text><path d="M70 4 H430" class="bl2n-road"/>
+          <g id="bl2nTr" class="bl2n-truck"><rect x="-22" y="-8" width="26" height="12" rx="1.5" class="bed"/><rect x="4" y="-6" width="10" height="10" rx="2" class="cab"/><circle cx="-14" cy="5" r="2.5" class="wh"/><circle cx="8" cy="5" r="2.5" class="wh"/></g>
+          <g transform="translate(${f1(X(55)) + 18} -14)" class="bl2n-dc"><rect width="60" height="22" rx="2"/><g id="bl2nBlk"></g><text x="30" y="-4" text-anchor="middle" font-size="7" class="nx-am" id="bl2nDay"></text></g></g>
+        <g transform="translate(0 104)"><text x="14" y="0" font-size="8" class="t-strong nx-co">Gas turbine</text><text x="14" y="9" font-size="6.8">ordered today</text><rect x="70" y="-3" width="360" height="10" rx="5" class="bl2n-tq"/><rect x="70" y="-3" width="0" height="10" rx="5" class="bl2n-tf" id="bl2nTf"/><text x="${f1(X(400))}" y="5" font-size="7" class="nx-co" id="bl2nTd"></text><g transform="translate(${f1(X(1825))} 2)" class="bl2n-tb"><rect x="-8" y="-10" width="16" height="18" rx="2"/><text x="-12" y="4" text-anchor="end" font-size="7" class="nx-co">ships ~2031</text></g></g>
+        <g transform="translate(0 150)"><text x="14" y="0" font-size="7" class="nx-k" id="bl2nPk">THE POWER PATH</text>
+          <g class="bl2n-path"><path d="M66 30 H384" class="w ac"/><path d="M66 30 H384" class="f ac"/><path d="M66 30 C140 74 320 74 384 30" class="w dc"/><path d="M66 30 C140 74 320 74 384 30" class="f dc"/>${[["fuel cell", 40], ["inverter", 112], ["transformer", 184], ["switchgear", 256], ["rectifier", 328], ["GPU row", 410]].map(([l, x], i) => `<g class="bl2n-n${i === 0 || i === 5 ? " end" : " mid"}" data-i="${i}" transform="translate(${x} 30)"><rect x="-26" y="-12" width="52" height="24" rx="4"/><text y="3" text-anchor="middle" font-size="7.5">${l}</text><path d="M-20 -14 L20 14 M20 -14 L-20 14" class="x"/></g>`).join("")}
+            <text x="225" y="74" text-anchor="middle" font-size="7.5" class="dcl">800 V DC straight to the row</text></g>
+          <text x="446" y="0" text-anchor="end" font-size="7.5" class="bl2n-sv" id="bl2nSv">Bloom’s math: −$3.6B non-compute capex at 1 GW, ~27%</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="ac">The usual AC path</button><button type="button" class="k-b" data-v="dc">DC from the start</button></div>
+      <p class="cf1-say" id="bl2nSay"></p>
+    </div>${capLS("Oracle delivery per Bloom (Apr 2026). Turbine timing per GE Vernova’s reservations, Utility Dive (July 2026). DC savings are Bloom’s own math. Power path is schematic.", "Bloom; GE Vernova via Utility Dive; schematic.")}`; },
+  init: fr => {
+    const X = d => 70 + d / 1900 * 360, col = $(fr, ".bl2n"), tr = $(fr, "#bl2nTr"), blk = $(fr, "#bl2nBlk"), tf = $(fr, "#bl2nTf"), say = $(fr, "#bl2nSay"), fs = $$(fr, ".bl2n-path .f");
+    const SAY = { ac: "<b>The usual path:</b> power gets converted to AC and back again, through transformers and switchgear that are themselves backlogged. Every box is another delivery slot to wait for.",
+      dc: "<b>DC is the sleeper:</b> a fuel cell can feed DC straight to the row, skipping transformers and switchgear. Bloom says that cuts non-compute capex for a 1 GW site by $3.6 billion, about 27%. That’s the company’s own math, but the direction is right. Oracle has since agreed to buy up to 2.8 GW." };
+    let t = 0, hold = 0, w = 0, nb = 0;
+    const tabs = autoTabs(fr, v => { col.dataset.m = v; say.innerHTML = SAY[v]; }, "ac", 5000);
+    const reset = () => { t = 0; hold = 0; blk.innerHTML = ""; nb = 0; };
+    K.onEnter(fr, reset);
+    K.raf(fr, dt => {
+      tabs.tick(dt); w += dt;
+      if (hold > 0) { hold -= dt; if (hold <= 0) reset(); } else { t += dt; if (t > 9000) hold = 3000; }
+      const k = cl(t / 1600), d = t < 1600 ? 55 * E.out(k) : 55 + (t - 1600) / 7400 * 310; tr.setAttribute("transform", `translate(${f1(16 + (X(55) - 16) * E.out(k))} 0)`); tr.style.opacity = k >= 1 ? Math.max(0, 1 - (t - 1600) / 400).toFixed(2) : 1;
+      $(fr, "#bl2nDay").textContent = k >= 1 ? "running since day 55" : `day ${Math.round(d)}`; $(fr, "#bl2nTd").textContent = `day ${Math.round(Math.min(d, 365))}: still in line`;
+      const want = Math.min(10, Math.floor(Math.max(0, t - 1500) / 700)); while (nb < want) { S("rect", { x: 3 + (nb % 5) * 11.4, y: 3 + ((nb / 5) | 0) * 9, width: 9.4, height: 6.6, rx: 1, class: "bl2n-b" }, blk); nb++; }
+      tf.setAttribute("width", f1(X(Math.min(d, 365)) - 70 + 2));
+      fs.forEach(f => f.style.strokeDashoffset = f1(-w / 25));
+    });
+  } };
+A["bloom-3n"] = { html: () => `<div class="k-col bl3n">
+      <svg viewBox="0 0 460 262" class="k-svg bl3n-svg" aria-label="A site plan for an AI campus you can size with a slider. On the left, a yard of fuel cell blocks, Bloom's 325 kilowatt Energy Servers; on the right, a hall of Nvidia NVL72 racks at about 120 kilowatts each; between them, an 800 volt DC bus with current flowing. At 300 megawatts it takes 924 Energy Servers, about 1.8 months of Bloom's planned output of 2 gigawatts a year, to power about 2,500 racks.">
+        <text x="14" y="18" font-size="13" class="t-strong">Power a campus, shipped like servers</text>
+        <text x="14" y="33" font-size="10.5">Slide the size. Fuel cell blocks on the left, GPU racks on the right, DC in between.</text>
+        <rect x="14" y="44" width="186" height="140" rx="6" class="bl3n-yard"/><text x="22" y="56" font-size="7" class="nx-k">FUEL CELL YARD · 325 kW BLOCKS</text>
+        <rect x="260" y="44" width="186" height="140" rx="6" class="bl3n-hall"/><text x="268" y="56" font-size="7" class="nx-k">DATA HALL · ~120 kW RACKS</text>
+        <g id="bl3nY"></g><g id="bl3nH"></g>
+        <path d="M200 114 H260" class="bl3n-bus"/><path d="M200 114 H260" class="bl3n-bus-f"/><text x="230" y="106" text-anchor="middle" font-size="6.8" class="nx-am">800 V DC</text>
+        <g transform="translate(14 202)"><text font-size="7" class="nx-k">CAMPUS</text><text y="24" font-size="22" class="nx-big p" id="bl3nMW">300 MW</text></g>
+        <g transform="translate(118 202)"><text font-size="7" class="nx-k">ENERGY SERVERS</text><text y="24" font-size="22" class="nx-big" id="bl3nES">924</text></g>
+        <g transform="translate(232 202)"><text font-size="7" class="nx-k">OF PLANNED OUTPUT</text><text y="24" font-size="22" class="nx-big" id="bl3nMo">1.8 mo</text></g>
+        <g transform="translate(346 202)"><text font-size="7" class="nx-k">NVL72 RACKS</text><text y="24" font-size="22" class="nx-big p" id="bl3nRk">2,500</text></g>
+        <text x="14" y="248" font-size="7" class="bl3n-k">Each square is 10 MW: about 31 Energy Servers on the left, about 83 racks on the right.</text>
+      </svg>
+      <label class="k-row"><span>Campus size</span><input type="range" id="bl3nR" min="50" max="960" step="10" value="300"><b id="bl3nRv">300 MW</b></label>
+      <p class="cf1-say">Onsite power stops being a stopgap and becomes how AI campuses are designed: factory-built, modular and DC from the start. Fuel cells are the clearest early winner. Back the DC stack around it: 800 V distribution, solid-state transformers, DC protection, and storage that smooths GPU load swings.</p>
+    </div>${capLS("325 kW per Energy Server; output at Bloom’s planned 2 GW a year; racks at about 120 kW each. Site plan is schematic.", "Bloom specs and plans; schematic.")}`,
+  init: fr => {
+    const Y = $(fr, "#bl3nY"), H = $(fr, "#bl3nH"), rr = $(fr, "#bl3nR"), bus = $(fr, ".bl3n-bus-f");
+    const YB = [...Array(96)].map((_, i) => S("rect", { x: 22 + (i % 8) * 22, y: 62 + ((i / 8) | 0) * 9.6, width: 18, height: 6.6, rx: 1, class: "bl3n-es" }, Y));
+    const HB = [...Array(120)].map((_, i) => S("rect", { x: 268 + (i % 15) * 11.6, y: 62 + ((i / 15) | 0) * 14.6, width: 8, height: 11, rx: 1, class: "bl3n-rk" }, H));
+    let mw = 300, shownY = 0, shownH = 0, w = 0;
+    const draw = () => { const es = Math.round(mw * 1000 / 325), mo = mw / 2000 * 12, rk = Math.round(mw * 1000 / 120 / 100) * 100;
+      $(fr, "#bl3nMW").textContent = mw + " MW"; $(fr, "#bl3nES").textContent = cnt(es); $(fr, "#bl3nMo").textContent = mo.toFixed(1) + " mo"; $(fr, "#bl3nRk").textContent = cnt(rk); $(fr, "#bl3nRv").textContent = mw + " MW"; };
+    rr.addEventListener("input", () => { mw = +rr.value; draw(); }); draw();
+    K.onEnter(fr, () => { shownY = 0; shownH = 0; });
+    K.raf(fr, dt => {
+      const ny = Math.min(96, Math.ceil(mw / 10)), nh = Math.min(120, Math.ceil(mw / 10));
+      shownY += (ny - shownY) * Math.min(1, dt / 500); shownH += (nh - shownH) * Math.min(1, dt / 500);
+      YB.forEach((b, i) => b.classList.toggle("on", i < Math.round(shownY))); HB.forEach((b, i) => b.classList.toggle("on", i < Math.round(shownH)));
+      w += dt; bus.style.strokeDashoffset = f1(-w / 20);
+    });
+  } };
+})();
+(() => { const A = window.AX, { S, $, $$, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(555); const cl = v => Math.max(0, Math.min(1, v));
+const autoTabs = (fr, fn, init, ms) => { const bs = $$(fr, ".k-b"); let man = false, t = 0, i = Math.max(0, bs.findIndex(b => b.dataset.v === String(init))); const set = K.tabs(fr, ".k-b", fn, init); bs.forEach(b => b.addEventListener("click", () => { man = true; i = bs.indexOf(b); })); K.onEnter(fr, () => { man = false; t = 0; }); return dt => { if (man) return; t += dt; if (t > ms) { t = 0; i = (i + 1) % bs.length; set(bs[i]); } }; };
+const cnt = v => Math.round(v).toLocaleString("en-US");
+A["physical-2n"] = { html: () => {
+    const SRC = { tp: [70, 92, "Teleop", "exact motions"], hv: [392, 78, "Human video", "variety"], fl: [392, 176, "Robot fleet", "scale"] };
+    const strip = (k, x, y) => `<path d="M${x + (x < 230 ? 30 : -30)} ${y} C${x < 230 ? 150 : 320} ${y} ${x < 230 ? 170 : 290} 124 ${x < 230 ? 190 : 270} 124" class="ph2n-fs" id="ph2nS${k}"/>`;
+    return `<div class="k-col ph2n" data-m="hv">
+      <svg viewBox="0 0 460 262" class="k-svg ph2n-svg" aria-label="A film reel in the middle, filling with footage of hands at work from three cameras. Teleoperation: a person in VR drives a robot through a chore, recording the exact motions. Human video: a worker wears a camera on shift, recording variety; Figure's Index takes in 30 minutes of video every second, and a counter runs at that rate. Robot fleets: Generalist was adding 10,000 hours a week, recording scale. Below: Llama 3 trained on about 15 trillion tokens the internet had already written; the biggest robot dataset, about 500,000 hours, is 57 years of one robot working nonstop.">
+        <text x="14" y="18" font-size="13" class="t-strong">There’s no internet for hands. So film one.</text>
+        <text x="14" y="33" font-size="10.5">Three cameras, one reel. Recorded touch is the scarce input.</text>
+        ${Object.entries(SRC).map(([k, [x, y]]) => strip(k, x, y)).join("")}
+        <g id="ph2nF"></g>
+        <g class="ph2n-reel" transform="translate(230 124)"><circle r="44" class="rim"/><g id="ph2nSp">${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${f1(Math.cos(i * 1.047) * 24)}" cy="${f1(Math.sin(i * 1.047) * 24)}" r="9" class="hole"/>`).join("")}</g><circle r="6" class="hub"/><circle r="44" class="fill" id="ph2nFill"/></g>
+        <g class="ph2n-src tp" transform="translate(70 92)"><rect x="-34" y="-26" width="68" height="52" rx="5" class="bx"/><circle cx="-12" cy="-6" r="5" class="hd"/><rect x="-18" y="-9" width="12" height="5" rx="2" class="vr"/><path d="M-12 -1 V12 M-18 4 H-6 M-12 12 l-4 8 M-12 12 l4 8" class="ln"/><path d="M6 14 V0 l8 -6 l6 4" class="arm"/><circle cx="20" cy="-2" r="2.4" class="grip"/><text y="38" text-anchor="middle" font-size="8" class="t-strong">Teleop</text><text y="47" text-anchor="middle" font-size="6.8">records the exact motions</text></g>
+        <g class="ph2n-src hv" transform="translate(392 78)"><rect x="-34" y="-26" width="68" height="52" rx="5" class="bx"/><circle cy="-8" r="5" class="hd"/><rect x="-3" y="-17" width="6" height="4" rx="1" class="cam"/><path d="M0 -3 V12 M-7 4 H7 M0 12 l-4 8 M0 12 l4 8" class="ln"/><text y="38" text-anchor="middle" font-size="8" class="t-strong">Human video</text><text y="47" text-anchor="middle" font-size="6.8">records the variety</text></g>
+        <g class="ph2n-src fl" transform="translate(392 176)"><rect x="-34" y="-26" width="68" height="52" rx="5" class="bx"/>${[-16, 0, 16].map(dx => `<g transform="translate(${dx} 0)"><rect x="-5" y="-12" width="10" height="13" rx="2" class="rb"/><rect x="-3.5" y="-17" width="7" height="5" rx="1.5" class="rb"/><path d="M-3 1 v9 M3 1 v9" class="ln"/></g>`).join("")}<text y="38" text-anchor="middle" font-size="8" class="t-strong">Robot fleet</text><text y="47" text-anchor="middle" font-size="6.8">records the scale</text></g>
+        <g transform="translate(14 164)"><text font-size="7" class="nx-k">SINCE YOU OPENED THIS</text><text y="20" font-size="17" class="nx-big" id="ph2nH">0</text><text x="44" y="14" font-size="7">hours of human work filmed,</text><text x="44" y="23" font-size="6.8" class="nx-d">at Index’s 30 minutes a second</text></g>
+        <g transform="translate(14 218)"><rect width="432" height="38" rx="5" class="nx-box"/><text x="10" y="15" font-size="7" class="nx-k">TEXT · LLAMA 3</text><text x="10" y="30" font-size="9" class="t-strong">~15 trillion tokens <tspan class="nx-d" font-weight="400">the internet had already written</tspan></text><path d="M218 8 V30" class="ph2n-dv"/><text x="228" y="15" font-size="7" class="nx-k c">HANDS · BIGGEST ROBOT DATASET</text><text x="228" y="30" font-size="9" class="t-strong">~500,000 hours <tspan class="nx-d" font-weight="400">= 57 years of one robot</tspan></text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="tp">Teleop</button><button type="button" class="k-b" data-v="hv">Human video</button><button type="button" class="k-b" data-v="fl">Robot fleet</button></div>
+      <p class="cf1-say" id="ph2nSay"></p>
+    </div>${capLS("Schematic. Expert Mode: 1X. Index: Figure (Aug 2026); the live count runs at August’s upload rate. Fleet hours and dataset size: Generalist. Llama 3: Meta.", "Schematic; 1X; Figure; Generalist; Meta.")}`; },
+  init: fr => {
+    const col = $(fr, ".ph2n"), F = $(fr, "#ph2nF"), sp = $(fr, "#ph2nSp"), say = $(fr, "#ph2nSay"), hEl = $(fr, "#ph2nH"), fill = $(fr, "#ph2nFill"), S3 = { tp: $(fr, "#ph2nStp"), hv: $(fr, "#ph2nShv"), fl: $(fr, "#ph2nSfl") };
+    const SAY = { tp: "<b>Teleoperation</b> records the exact motions. 1X’s $20,000 NEO ships with an Expert Mode, where an operator in VR takes over chores it doesn’t know. Slow and costly, but it’s exactly the data a robot needs.",
+      hv: "<b>Human video</b> records the variety. Figure taught its robot to get around homes from human video alone, and Index takes in 30 minutes of video every second. Mercor pays businesses for wearable-camera video of their staff on shift and licenses the footage to AI and robotics companies.",
+      fl: "<b>Robot fleets</b> record the scale: Generalist was adding 10,000 hours a week. Its half a million hours is far bigger than any public robot dataset, and still only about 57 years of one robot working nonstop. In January 2026, Musk admitted no Optimus was doing useful work at Tesla yet; the robots were there to learn." };
+    let mode = "hv", fs = [], ft = { tp: 0, hv: 0, fl: 0 }, a = 0, t = 0;
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; }, "tp", 5200);
+    K.onEnter(fr, () => { t = 0; });
+    K.raf(fr, dt => {
+      tick(dt); t += dt; hEl.textContent = (t / 2000).toFixed(1); a += dt / 1000 * (mode ? 40 : 20); sp.setAttribute("transform", `rotate(${f1(a)})`);
+      fill.setAttribute("r", f1(10 + 30 * ((t / 30000) % 1)));
+      Object.keys(ft).forEach(k => { ft[k] += dt; const every = k === mode ? 180 : 650; if (ft[k] > every) { ft[k] = 0; const p = S3[k], g = S("g", { class: "ph2n-fr " + k }, F); S("rect", { x: -4, y: -3, width: 8, height: 6, rx: 1 }, g); S("circle", { r: 1.2 }, g); fs.push({ g, p, L: p.getTotalLength(), t: 0, k }); } });
+      fs = fs.filter(f => { f.t += dt / 1300; const pt = f.p.getPointAtLength(f.L * cl(f.t)); f.g.setAttribute("transform", `translate(${f1(pt.x)} ${f1(pt.y)})`); f.g.style.opacity = f.k === mode ? 1 : .45; if (f.t >= 1) { f.g.remove(); return false; } return true; });
+    });
+  } };
+A["physical-3n"] = { html: () => `<div class="k-col ph3n" data-m="b">
+      <svg viewBox="0 0 460 262" class="k-svg ph3n-svg" aria-label="A city map with robotaxis driving. Early robotaxis carried a safety driver in every car: one person per robot. By 2026, Waymo ran about 70 remote helpers for a fleet of about 3,000, roughly one helper for every 40 cars; when a car gets stuck, a helper advises it, without driving it. Humanoids in 2026 are back to one person per robot when it matters: 1X's Expert Mode has an operator in VR take over chores the robot doesn't know. The number to watch is minutes of human help per robot per day.">
+        <text x="14" y="18" font-size="13" class="t-strong">One person, how many robots?</text>
+        <text x="14" y="33" font-size="10.5">Watch minutes of human help per robot per day. When it falls, the data engine works.</text>
+        <rect x="14" y="42" width="300" height="168" rx="6" class="ph3n-map"/>
+        <g class="ph3n-grid">${[0, 1, 2, 3].map(i => `<path d="M14 ${f1(70 + i * 40)} H314"/>`).join("")}${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${f1(40 + i * 50)} 42 V210"/>`).join("")}</g>
+        <g id="ph3nCars"></g><g id="ph3nBeam"></g>
+        <g id="ph3nTw" class="ph3n-tw" transform="translate(164 126)"><rect x="-16" y="-14" width="32" height="28" rx="4"/><circle cy="-3" r="4" class="hd"/><path d="M-6 9 a6 6 0 0 1 12 0" class="hd2"/><text y="24" text-anchor="middle" font-size="6.5">remote helper</text></g>
+        <g id="ph3nHm" class="ph3n-hm" transform="translate(164 126)"><rect x="-120" y="-70" width="240" height="140" rx="6" class="room"/><g transform="translate(-50 10)"><rect x="-10" y="-26" width="20" height="26" rx="4" class="rb"/><rect x="-7" y="-36" width="14" height="10" rx="3" class="rb"/><path d="M-6 0 v20 M6 0 v20 M10 -20 l14 8" class="rbl"/><rect x="22" y="-16" width="16" height="10" rx="1" class="dish"/></g><g transform="translate(48 6)"><circle cy="-14" r="6" class="op"/><rect x="-7" y="-17" width="14" height="5" rx="2" class="vr"/><path d="M0 -8 V10 M-8 0 H8 M0 10 l-5 10 M0 10 l5 10" class="opl"/></g><path d="M40 -10 Q0 -40 -36 -20" class="link"/><text y="60" text-anchor="middle" font-size="7">Expert Mode: an operator in VR takes over the chore</text></g>
+        <g transform="translate(326 46)"><text font-size="7" class="nx-k" id="ph3nK">ROBOTAXI, 2026</text><text y="34" font-size="34" class="nx-big" id="ph3nR">1 : 40</text><text y="48" font-size="7.5" id="ph3nS">person : robots</text></g>
+        <g transform="translate(326 116)" class="ph3n-lay"><text font-size="7" class="nx-k">THE FLEET LAYER TO BACK</text>${["remote assistance", "monitoring", "maintenance", "insurance"].map((s, i) => `<g transform="translate(0 ${10 + i * 19})"><rect width="120" height="15" rx="3"/><text x="7" y="10.5" font-size="7.5">${s}</text></g>`).join("")}</g>
+        <g transform="translate(14 222)"><text font-size="9" class="t-strong" id="ph3nT"></text><text y="12" font-size="7.5" class="nx-d" id="ph3nT2"></text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="a">Robotaxi, early</button><button type="button" class="k-b" data-v="b">Robotaxi, 2026</button><button type="button" class="k-b" data-v="c">Humanoid, 2026</button></div>
+      <p class="cf1-say">Back the data engine: tools that capture human hands cheaply, like wearable cameras, gloves and phone apps; teleoperation and remote-assistance platforms that turn every stuck robot into a training example; and robots placed in paid but forgiving jobs, where every working hour is also a data hour.</p>
+    </div>${capLS("Ratio worked out from TechCrunch’s figures: about 70 remote assistance agents on duty and a fleet of about 3,000 (Feb 2026). Expert Mode: 1X. Map is schematic.", "TechCrunch (Feb 2026); 1X.")}`,
+  init: fr => {
+    const col = $(fr, ".ph3n"), C = $(fr, "#ph3nCars"), B = $(fr, "#ph3nBeam"), tw = $(fr, "#ph3nTw");
+    const M = { a: ["ROBOTAXI, EARLY", "1 : 1", "person : robot", "A safety driver in every car.", "One person per robot: every mile has a human in it."],
+      b: ["ROBOTAXI, 2026", "1 : 40", "person : robots", "Waymo: ~70 remote helpers for a fleet of ~3,000.", "They advise cars that get stuck. They don’t drive them."],
+      c: ["HUMANOID, 2026", "1 : ?", "person : robots", "Back to one person per robot when it matters.", "Nobody publishes the number yet. That’s the one to watch."] };
+    const cars = [...Array(20)].map((_, i) => { const g = S("g", { class: "ph3n-car" }, C); S("rect", { x: -6, y: -3.5, width: 12, height: 7, rx: 2 }, g); S("circle", { r: 1.6, class: "drv" }, g); const h = i % 2 === 0; return { g, h, line: h ? i % 4 : (i % 6), t: rnd(), v: .00004 + rnd() * .00004, stuck: 0 }; });
+    let mode = "b", bt = 0, beams = [];
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; const m = M[v]; $(fr, "#ph3nK").textContent = m[0]; $(fr, "#ph3nR").textContent = m[1]; $(fr, "#ph3nS").textContent = m[2]; $(fr, "#ph3nT").textContent = m[3]; $(fr, "#ph3nT2").textContent = m[4]; ping($(fr, "#ph3nR"), "nx-hit"); }, "a", 4800);
+    K.raf(fr, dt => {
+      tick(dt);
+      cars.forEach(c => { if (c.stuck > 0) c.stuck -= dt; else c.t = (c.t + dt * c.v * (mode === "c" ? 0 : 1)) % 1; const x = c.h ? 14 + c.t * 300 : 40 + c.line * 50, y = c.h ? 70 + c.line * 40 : 42 + c.t * 168; c.g.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) rotate(${c.h ? 0 : 90})`); c.x = x; c.y = y; c.g.classList.toggle("stuck", c.stuck > 0); });
+      bt += dt; if (mode === "b" && bt > 900) { bt = 0; const c = cars[(rnd() * cars.length) | 0]; c.stuck = 1400; const l = S("line", { x1: 164, y1: 126, x2: f1(c.x), y2: f1(c.y), class: "ph3n-bm" }, B); beams.push({ l, t: 0 }); ping(tw, "nx-hit"); }
+      beams = beams.filter(b => { b.t += dt / 1400; b.l.style.opacity = (1 - b.t).toFixed(2); if (b.t >= 1) { b.l.remove(); return false; } return true; });
+    });
+  } };
+A["race-2n"] = { html: () => {
+    const T = [["United States", 72.2, 60, "us"], ["China", 9.6, 196, "cn"], ["Everyone else", 18.2, 300, "ot"]];
+    return `<div class="k-col ra2n">
+      <svg viewBox="0 0 460 262" class="k-svg ra2n-svg" aria-label="Three tanks of AI compute. The United States holds 72.2% of the world's AI compute, China 9.6% and everyone else 18.2%, by Epoch AI's count in the second quarter of 2026. A stream of new compute pours in from above: in the first half of 2026, 78% of it went to the US, above its 72% share, so the US share is still growing; the other 22% is shown unsplit. Below, where China leads: it installed 295,000 industrial robots in 2025 to America's 34,200, and filed 69.7% of AI patents.">
+        <text x="14" y="18" font-size="13" class="t-strong">Where the world’s new AI compute pours</text>
+        <text x="14" y="33" font-size="10.5">Shares of all AI compute today, and where the first half of 2026’s new compute went.</text>
+        <g class="ra2n-pipe"><path d="M214 40 H246 L236 56 H224 Z" class="p"/><text x="252" y="50" font-size="7" class="nx-k">NEW COMPUTE, H1 2026</text></g>
+        <g id="ra2nDrops"></g>
+        ${T.map(([n, v, x, c], i) => { const w = i === 0 ? 116 : 84; return `<g class="ra2n-tk ${c}" transform="translate(${x} 86)"><rect width="${w}" height="110" rx="5" class="g"/><rect y="110" width="${w}" height="0" rx="5" class="lq" id="ra2nL${i}"/><path d="M0 ${f1(110 - 110 * v / 100)} H${w}" class="mk" id="ra2nM${i}" style="opacity:0"/><text x="${w / 2}" y="-6" text-anchor="middle" font-size="8.5" class="t-strong">${n}</text><text x="${w / 2}" y="126" text-anchor="middle" font-size="16" class="nx-big ${c === "us" ? "bl" : c === "cn" ? "co" : "p"}" id="ra2nV${i}">0%</text></g>`; }).join("")}
+        <text x="${60 + 58}" y="232" text-anchor="middle" font-size="7.5" class="ra2n-in" id="ra2nIn">78% of the new flow</text><text x="${250 + 42}" y="232" text-anchor="middle" font-size="7.5" class="ra2n-in2" id="ra2nIn2">22% to everyone else, not split</text>
+        <g transform="translate(14 242)"><text font-size="8"><tspan class="t-strong">Where China leads:</tspan> 295,000 industrial robots installed in 2025, to America’s 34,200 · 69.7% of AI patents</text></g>
+      </svg>
+      <p class="cf1-say">Commercially, the leader sets the defaults. Whoever’s models, chips and clouds the world builds on collects the rent and writes the standards, the way the US did with the internet. The US hosts 5,427 data centers, more than ten times any other country, and about 72% of the world’s AI compute. China leads where AI meets the physical world. Once models converge, compute and capital are the moat, and both can be lost.</p>
+    </div>${capLS("Epoch AI: US 72.2% and China 9.6% of the world’s AI compute (Q2 2026). The US added 78% of the world’s new AI compute in the first half of 2026; the stream doesn’t split the remaining 22%. Robots: IFR; patents as cited on the slide.", "Epoch AI (Q2 2026); IFR.")}`; },
+  init: fr => {
+    const V = [72.2, 9.6, 18.2], W = [116, 84, 84], D = $(fr, "#ra2nDrops");
+    let t = 0, ds = [], dt0 = 0;
+    K.onEnter(fr, () => { t = 0; });
+    K.raf(fr, dt => {
+      t += dt;
+      V.forEach((v, i) => { const k = E.out(cl((t - i * 250) / 1400)), h = 110 * v / 100 * k; const l = $(fr, "#ra2nL" + i); l.setAttribute("y", f1(110 - h)); l.setAttribute("height", f1(h)); $(fr, "#ra2nV" + i).textContent = (v * k).toFixed(1) + "%"; });
+      dt0 += dt; if (t > 1600 && dt0 > 60) { dt0 = 0; const us = rnd() < .78, x0 = 230, tx = us ? 60 + 20 + rnd() * 76 : 250 + rnd() * 120; ds.push({ e: S("circle", { r: 1.6, class: "ra2n-d" + (us ? " us" : "") }, D), x0, tx, t: 0 }); }
+      ds = ds.filter(d => { d.t += dt / 700; const k = cl(d.t), x = d.x0 + (d.tx - d.x0) * E.out(Math.min(1, k * 1.6)), y = 60 + 90 * k * k; d.e.setAttribute("cx", f1(x)); d.e.setAttribute("cy", f1(y)); if (d.t >= 1) { d.e.remove(); return false; } return true; });
+      $(fr, "#ra2nIn").style.opacity = $(fr, "#ra2nIn2").style.opacity = t > 1800 ? 1 : 0;
+    });
+  } };
+A["race-3n"] = { html: () => {
+    let fl = ""; for (let r = 0; r < 9; r++) for (let c = 0; c < 30; c++) fl += `<rect x="${24 + c * 13.6}" y="${64 + r * 13.6}" width="10" height="10" rx="1.5" class="ra3n-f" data-i="${r * 30 + c}"/>`;
+    return `<div class="k-col ra3n">
+      <svg viewBox="0 0 460 262" class="k-svg ra3n-svg" aria-label="A grid of 270 files hides one flaw. Two AI models search it at once, the defender in teal and the attacker in coral, each checking files at a speed set by its model. Whoever reaches the flaw first wins the round, and a tally keeps score. With the defender's model 1.5 times as strong, it finds the flaw first about 60% of the time. A slider sets the ratio.">
+        <text x="14" y="18" font-size="13" class="t-strong">Who finds the flaw first?</text>
+        <text x="14" y="33" font-size="10.5">Both sides search the same code with AI. The stronger model usually gets there first.</text>
+        <text x="24" y="56" font-size="7" class="nx-k">270 FILES · ONE HIDDEN FLAW</text>
+        ${fl}<rect width="10" height="10" rx="1.5" class="ra3n-bug" id="ra3nBug" x="-50" y="-50"/>
+        <g transform="translate(24 200)"><rect width="10" height="10" rx="2" class="ra3n-kd"/><text x="14" y="8.5" font-size="7.5">checked by the defender</text><rect x="140" width="10" height="10" rx="2" class="ra3n-ka"/><text x="154" y="8.5" font-size="7.5">checked by the attacker</text></g>
+        <g transform="translate(24 230)"><text font-size="7" class="nx-k">TALLY</text><text y="20" font-size="18" class="nx-big" id="ra3nD">0</text><text x="40" y="20" font-size="8">defender</text><text x="96" y="20" font-size="18" class="nx-big co" id="ra3nA">0</text><text x="136" y="20" font-size="8">attacker</text></g>
+        <g transform="translate(250 230)"><text font-size="7" class="nx-k">DEFENDER FIRST</text><text y="20" font-size="18" class="nx-big p" id="ra3nP">—</text><text x="60" y="20" font-size="8" id="ra3nE">expected 60%</text></g>
+        <text x="436" y="56" text-anchor="end" font-size="8" class="t-strong" id="ra3nMsg">Scanning…</text>
+      </svg>
+      <label class="k-row"><span>Defender’s model vs attacker’s</span><input type="range" id="ra3nR" min="0.5" max="3" step="0.1" value="1.5"><b id="ra3nRv">1.5×</b></label>
+      <p class="cf1-say">For security, AI now finds the weapons. In October 2026, AI models helped find two flaws that had sat unnoticed for over a decade in PHP, which runs about 70% of websites. In August, US agencies warned that attackers are using AI to write exploits for Siemens controllers in water and energy systems. The side with the better models finds the holes first, in its own systems or someone else’s.</p>
+    </div>${capLS("Illustrative: each side checks files at a speed set by its model, in its own random order. PHP2Shell went the defenders’ way: Wiz and Calif found it with AI, and the fix shipped on Oct 21.", "Illustrative; Wiz and Calif, Oct 2026.")}`; },
+  init: fr => {
+    const fs = $$(fr, ".ra3n-f"), bug = $(fr, "#ra3nBug"), rr = $(fr, "#ra3nR"), N = 270;
+    let r = 1.5, od = [], oa = [], id = 0, ia = 0, ad = 0, aa = 0, flaw = 0, wD = 0, wA = 0, pause = 0;
+    const shuffle = () => { const a = [...Array(N).keys()]; for (let i = N - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const round = () => { fs.forEach(f => f.setAttribute("class", "ra3n-f")); od = shuffle(); oa = shuffle(); id = ia = 0; ad = aa = 0; flaw = (rnd() * N) | 0; const f = fs[flaw]; bug.setAttribute("x", f.getAttribute("x")); bug.setAttribute("y", f.getAttribute("y")); bug.classList.remove("on", "d", "a"); $(fr, "#ra3nMsg").textContent = "Scanning…"; };
+    rr.addEventListener("input", () => { r = +rr.value; $(fr, "#ra3nRv").textContent = r.toFixed(1) + "×"; $(fr, "#ra3nE").textContent = `expected ${Math.round(r / (r + 1) * 100)}%`; wD = wA = 0; round(); });
+    K.onEnter(fr, () => { wD = wA = 0; round(); }); round();
+    K.raf(fr, dt => {
+      if (pause > 0) { pause -= dt; if (pause <= 0) round(); return; }
+      const base = .09; ad += dt * base * r; aa += dt * base;
+      let win = null;
+      while (ad >= 1 && !win) { ad -= 1; const k = od[id++]; if (k === flaw) win = "d"; else fs[k].classList.add("d"); }
+      while (aa >= 1 && !win) { aa -= 1; const k = oa[ia++]; if (k === flaw) win = "a"; else fs[k].classList.add(fs[k].classList.contains("d") ? "b" : "a"); }
+      if (win) { if (win === "d") wD++; else wA++; bug.classList.add("on", win); $(fr, "#ra3nD").textContent = wD; $(fr, "#ra3nA").textContent = wA; $(fr, "#ra3nP").textContent = Math.round(wD / (wD + wA) * 100) + "%"; $(fr, "#ra3nMsg").textContent = win === "d" ? "Defender found it first: patched." : "Attacker found it first: exploited."; pause = 1300; }
+    });
+  } };
+A["tokens-2n"] = { html: () => `<div class="k-col to2n">
+      <svg viewBox="0 0 460 262" class="k-svg to2n-svg" aria-label="Two market aisles. In the commodity aisle, five providers sell the same GPU-hour, and every month the customers re-bid and hop to whoever is cheapest; CoreWeave earns about $8 to $12 million a year per megawatt. In the product aisle, Nebius's Token Factory serves 40-plus open models with fine-tuning, distillation, dedicated endpoints and a 99.9% uptime SLA, and its customers are wired in by API cables and stay. Prosus runs up to 200 billion tokens a day there. Below, the spread is melting: token prices fall 30 to 50% a year, so the 17 to 150 times spread shrinks to about 2 to 20 times over four years.">
+        <text x="14" y="18" font-size="13" class="t-strong">The GPU-hour is a commodity. The token is a product.</text>
+        <text x="14" y="33" font-size="10.5">Customers re-bid a rack every month. An API they’re wired into, they keep.</text>
+        <path d="M230 42 V188" class="to2n-div"/>
+        <text x="14" y="54" font-size="7" class="nx-k">COMMODITY AISLE · GPU-HOURS</text>
+        ${[0, 1, 2, 3, 4].map(i => `<g class="to2n-st" data-i="${i}" transform="translate(${20 + i * 41} 64)"><rect width="36" height="28" rx="3"/><text x="18" y="12" text-anchor="middle" font-size="6.5">1 GPU-hr</text><text x="18" y="22" text-anchor="middle" font-size="6.5" class="pr" id="to2nP${i}">$3.0</text></g>`).join("")}
+        <text x="14" y="176" font-size="8" class="t-strong" id="to2nMo">Month 1: re-bid</text><text x="14" y="186" font-size="7" class="nx-d">3–5 providers each · CoreWeave: ~$8–12M a year per MW</text>
+        <text x="244" y="54" font-size="7" class="nx-k c">PRODUCT AISLE · TOKENS</text>
+        <g transform="translate(300 64)" class="to2n-tf"><rect width="140" height="54" rx="5"/><text x="8" y="13" font-size="8.5" class="t-strong">Token Factory</text><text x="8" y="24" font-size="6.8">40+ open models · fine-tuning</text><text x="8" y="33" font-size="6.8">distillation · dedicated endpoints</text><text x="8" y="42" font-size="6.8">99.9% uptime SLA</text></g>
+        <g id="to2nCab"></g><g id="to2nC"></g>
+        <text x="244" y="176" font-size="8" class="t-strong">Prosus: up to 200B tokens a day</text><text x="244" y="186" font-size="7" class="nx-d">costs up to 26× lower than proprietary models</text>
+        <g transform="translate(14 200)"><rect width="432" height="54" rx="6" class="nx-box"/><text x="10" y="14" font-size="7" class="nx-k">THE SPREAD IS REAL, AND IT’S MELTING · TOKEN PRICES FALL 30–50% A YEAR</text>
+          <rect x="10" y="22" width="300" height="20" rx="3" class="to2n-ice" id="to2nIce"/><text x="16" y="36" font-size="9" class="t-strong to2n-it" id="to2nSp">17–150×</text><text x="420" y="36" text-anchor="end" font-size="12" class="nx-big" id="to2nYr">today</text><text x="10" y="50" font-size="6.8" class="nx-d" id="to2nDr"></text></g>
+      </svg>
+      <p class="cf1-say">Raw rental is priced against every other operator with the same Nvidia chips. The token is a product: Nebius bought ways to get more out of each GPU and each customer, Eigen AI ($643 million) for inference tuning, Clarifai’s team and patents for orchestration, and Tavily for agent search, with about 700,000 developers. Together AI, Fireworks, Groq and open engines like vLLM chase the same margin.</p>
+    </div>${capLS("Field interviews and figures as cited in the betteresearch framework; Prosus figures as Nebius reported them. Customer movement and prices are illustrative.", "betteresearch framework; Nebius.")}`,
+  init: fr => {
+    const C = $(fr, "#to2nC"), Cab = $(fr, "#to2nCab"), sts = $$(fr, ".to2n-st"), ice = $(fr, "#to2nIce");
+    const cust = [...Array(14)].map((_, i) => ({ e: S("circle", { r: 3.2, class: "to2n-cu" }, C), st: i % 5, x: 0, y: 0, slot: i }));
+    const sticky = [...Array(7)].map((_, i) => { const x = 252 + (i % 4) * 14 + (i > 3 ? 7 : 0), y = 134 + (i > 3 ? 16 : 0); const l = S("path", { d: `M${x} ${y} Q${f1((x + 300) / 2)} ${f1(y - 10)} 300 ${f1(100 + i * 2)}`, class: "to2n-cb" }, Cab); const e = S("circle", { cx: x, cy: y, r: 3.2, class: "to2n-cu k" }, C); return { e, l }; });
+    let mo = 1, t = 0, yt = 0, w = 0;
+    const rebid = () => { const pr = [0, 1, 2, 3, 4].map(() => 2.6 + rnd() * .9); pr.forEach((p, i) => $(fr, "#to2nP" + i).textContent = "$" + p.toFixed(2)); const best = pr.indexOf(Math.min(...pr)); cust.forEach(c => { c.st = rnd() < .55 ? best : (rnd() * 5) | 0; }); sts.forEach((s, i) => s.classList.toggle("best", i === best)); $(fr, "#to2nMo").textContent = `Month ${mo}: re-bid`; ping($(fr, "#to2nMo"), "nx-hit"); mo = mo % 12 + 1; };
+    rebid(); cust.forEach(c => { const n = cust.filter(d => d.st === c.st).indexOf(c); c.x = 20 + c.st * 41 + 8 + (n % 3) * 10; c.y = 104 + ((n / 3) | 0) * 9; });
+    K.raf(fr, dt => {
+      t += dt; if (t > 2200) { t = 0; rebid(); }
+      cust.forEach(c => { const n = cust.filter(d => d.st === c.st).indexOf(c), tx = 20 + c.st * 41 + 8 + (n % 3) * 10, ty = 104 + ((n / 3) | 0) * 9; c.x += (tx - c.x) * Math.min(1, dt / 350); c.y += (ty - c.y) * Math.min(1, dt / 350); c.e.setAttribute("cx", f1(c.x)); c.e.setAttribute("cy", f1(c.y)); });
+      w += dt; sticky.forEach((s, i) => s.l.style.strokeDashoffset = f1(-w / 30 - i * 5));
+      yt = (yt + dt / 9000) % 1.15; const yr = Math.min(4, yt / .25), lo = 17 * Math.pow(.6, yr), hi = 150 * Math.pow(.6, yr);
+      ice.setAttribute("width", f1(300 * (1 - yr / 4 * .82))); $(fr, "#to2nSp").textContent = `${Math.max(2, Math.round(lo))}–${Math.round(hi)}×`; $(fr, "#to2nYr").textContent = yr < .05 ? "today" : `year ${Math.ceil(yr - .001)}`; $(fr, "#to2nDr").textContent = yr >= 4 ? "Over four years, roughly 2–20×. The framework gives the window about four years." : "the margin between the GPU-hour and the token";
+    });
+  } };
+A["tokens-3n"] = { html: () => {
+    const bld = (x, cls, sign) => `<g class="to3n-b ${cls}" transform="translate(${x} 0)"><rect x="0" y="70" width="120" height="124" class="w"/>${[0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => `<rect x="${10 + c * 27}" y="${80 + r * 26}" width="20" height="18" rx="1" class="win" data-r="${r}"/>`).join("")).join("")}<rect x="20" y="56" width="80" height="14" rx="2" class="sign"/><text x="60" y="66" text-anchor="middle" font-size="7.5" class="sg">${sign}</text><path d="M60 194 V214" class="pw"/><text x="60" y="226" text-anchor="middle" font-size="7" class="nx-k">SAME MEGAWATTS</text></g>`;
+    return `<div class="k-col to3n">
+      <svg viewBox="0 0 460 262" class="k-svg to3n-svg" aria-label="The same building, run two ways. On the left it stays a landlord: its floors hang FOR LEASE signs and rent GPU-hours wholesale, earning landlord returns, about what CoreWeave makes, $8 to $12 million a year per megawatt. On the right it sells tokens: the same megawatts turn into tokens sold by the million, streaming out to apps, agents and models, and customers stay through APIs and fine-tuned models. Between them, a checkpoint at the end of 2027: more revenue per megawatt than CoreWeave's? Nebius hasn't disclosed Token Factory's share of revenue beyond a run-rate range.">
+        <text x="14" y="18" font-size="13" class="t-strong">Same building. Landlord, or token seller?</text>
+        <text x="14" y="33" font-size="10.5">Renting GPU-hours wholesale is the floor. Tokens are the upside.</text>
+        ${bld(20, "ll", "GPU-HOURS · FOR LEASE")}${bld(320, "ts", "TOKENS · BY THE MILLION")}
+        <g id="to3nT"></g>
+        <g transform="translate(230 80)" class="to3n-cp"><path d="M-30 0 H30 M-30 0 V110 M30 0 V110" class="gate"/><text y="-8" text-anchor="middle" font-size="7" class="nx-k">CHECKPOINT · END OF 2027</text><text y="22" text-anchor="middle" font-size="8" class="t-strong">more revenue</text><text y="32" text-anchor="middle" font-size="8" class="t-strong">per MW than</text><text y="44" text-anchor="middle" font-size="8" class="t-strong">CoreWeave’s</text><text y="62" text-anchor="middle" font-size="14" class="nx-big co">$8–12M?</text><text y="90" text-anchor="middle" font-size="30" class="nx-big p to3n-q">?</text></g>
+        <g transform="translate(20 236)"><text font-size="7.5" class="nx-d">landlord returns</text></g><g transform="translate(320 236)"><text font-size="7.5" class="nx-am">apps · agents · models stay wired in</text></g>
+        <text x="230" y="252" text-anchor="middle" font-size="7" class="nx-d">The tell: Token Factory’s share of Nebius revenue, not yet disclosed beyond a run-rate range.</text>
+      </svg>
+      <p class="cf1-say">Neoclouds that stay landlords earn landlord returns. The ones that win turn more of every megawatt into tokens sold by the million, and keep customers through APIs, fine-tuned models and agents rather than price. I’m wrong if, by the end of 2027, Nebius earns no more revenue per megawatt than CoreWeave, or token prices fall faster than its cost per token.</p>
+    </div>${capLS("Schematic. The checkpoint: more revenue per megawatt than CoreWeave’s $8–12M, per the betteresearch framework (May 2026). No revenue figures are drawn for Nebius.", "Schematic; betteresearch framework.")}`; },
+  init: fr => {
+    const T = $(fr, "#to3nT"), llw = $$(fr, ".to3n-b.ll .win"), tsw = $$(fr, ".to3n-b.ts .win");
+    const WORDS = ["app", "agent", "model", "API", "tokens", "fine-tune"];
+    let ps = [], st = 0, wi = 0, lt = 0;
+    K.raf(fr, (dt, now) => {
+      lt += dt; if (lt > 400) { lt = 0; llw.forEach((w, i) => w.classList.toggle("lease", (i * 7 + Math.floor(now / 1400)) % 5 < 2)); tsw.forEach((w, i) => w.classList.toggle("on", Math.sin(now / 300 + i * 1.3) > -.5)); }
+      st += dt; if (st > 260) { st = 0; const word = WORDS[wi++ % WORDS.length], g = S("g", { class: "to3n-tok" }, T); S("rect", { x: -word.length * 2.3 - 3, y: -5, width: word.length * 4.6 + 6, height: 10, rx: 2 }, g); const tx = S("text", { y: 2.5, "text-anchor": "middle", "font-size": 6.5 }, g); tx.textContent = word; ps.push({ g, x: 380, y: 80 + rnd() * 100, vx: .02 + rnd() * .03, vy: -(.01 + rnd() * .02), t: 0 }); }
+      ps = ps.filter(p => { p.t += dt / 2200; p.x += p.vx * dt; p.y += p.vy * dt; p.g.setAttribute("transform", `translate(${f1(p.x)} ${f1(p.y)})`); p.g.style.opacity = (1 - p.t).toFixed(2); if (p.t >= 1) { p.g.remove(); return false; } return true; });
+    });
+  } };
+A["droids-2n"] = { html: () => {
+    const L = [["open", 238], ["mid", 270], ["frontier", 302]];
+    return `<div class="k-col dr2n">
+      <svg viewBox="0 0 460 262" class="k-svg dr2n-svg" aria-label="Two ways to cut the token bill at the same price tag, $20 or $200 a month per developer or $40 a seat for teams. On the left, Cognition's Devin is one worker at its own desk, taking tickets one at a time on Cognition's own model, SWE-1.7 post-trained on Moonshot's Kimi; it reportedly planned to burn about $800 million in 2026, mostly leasing Nvidia servers, on enterprise gross margins near 50%. On the right, Factory is a line: a router sends each task to the cheapest model that can do it, renaming a function to an open model, writing tests to a mid model, and designing a schema to a frontier model. Factory says that cuts token spend by more than 60%.">
+        <text x="14" y="18" font-size="13" class="t-strong">Devin is a worker. Factory is a line.</text>
+        <text x="14" y="33" font-size="10.5">Same price tag: $20 and $200 a month per developer, $40 a seat for teams.</text>
+        <path d="M222 42 V200" class="dr2n-div"/>
+        <text x="14" y="54" font-size="7" class="nx-k">COGNITION · MAKES ITS OWN MODEL</text>
+        <g class="dr2n-dv" transform="translate(70 120)"><rect x="-44" y="-38" width="88" height="70" rx="5" class="sb"/><text x="-38" y="-27" font-size="6.5" class="nx-k">ITS OWN SANDBOX</text><rect x="-10" y="-14" width="20" height="18" rx="4" class="rb"/><rect x="-7" y="-22" width="14" height="9" rx="3" class="rb"/><circle cx="-3" cy="-18" r="1.4" class="ey"/><circle cx="3" cy="-18" r="1.4" class="ey"/><path d="M-6 4 v10 M6 4 v10" class="rl"/><rect x="14" y="-6" width="22" height="14" rx="2" class="scr"/><text y="44" text-anchor="middle" font-size="8" class="t-strong">Devin</text></g>
+        <g class="dr2n-fn" transform="translate(170 118)"><rect x="-26" y="-34" width="52" height="64" rx="4" class="bx"/><text y="-22" text-anchor="middle" font-size="6.5" class="nx-k">OWN MODEL</text><text y="-10" text-anchor="middle" font-size="8.5" class="t-strong">SWE-1.7</text><text y="0" text-anchor="middle" font-size="6.5">on Kimi</text><g id="dr2nFire"></g><text y="44" text-anchor="middle" font-size="12" class="nx-big co">~$800M</text><text y="54" text-anchor="middle" font-size="6.5">2026 burn (reported)</text></g>
+        <g id="dr2nQ"></g>
+        <text x="14" y="190" font-size="7.5" class="nx-d">~50% enterprise gross margin (reported)</text>
+        <text x="234" y="54" font-size="7" class="nx-k c">FACTORY · ROUTES TO THE LABS</text>
+        <path d="M234 120 H244" class="dr2n-belt"/><g class="dr2n-rt" transform="translate(244 120)"><path d="M0 -12 L14 0 L0 12 Z" class="rt"/></g>
+        ${L.map(([l, y], i) => `<path d="M258 120 C290 120 290 ${y - 150} 330 ${y - 150} H404" class="dr2n-lane" id="dr2nL${i}"/><g class="dr2n-m m${i}" transform="translate(420 ${y - 150})"><rect x="-22" y="-10" width="44" height="20" rx="4"/><text y="3" text-anchor="middle" font-size="7.5">${l}</text></g>`).join("")}
+        <g id="dr2nT"></g>
+        <g transform="translate(234 196)"><text font-size="7" class="nx-k">TOKEN SPEND</text><text y="16" font-size="7.5">all frontier</text><rect x="54" y="8" width="150" height="10" rx="2" class="dr2n-a"/><text y="32" font-size="7.5">routed</text><rect x="54" y="24" width="0" height="10" rx="2" class="dr2n-r" id="dr2nR"/><text x="212" y="32" text-anchor="end" font-size="11" class="nx-big" id="dr2nRv"></text></g>
+        <text x="234" y="250" font-size="6.8" class="nx-d">Factory’s own claim (Sept 2026): −60%+ token spend</text>
+      </svg>
+      <p class="cf1-say">You hand Devin a ticket and it works alone in its own cloud sandbox: it plans, codes, tests and opens a pull request. Factory’s Droids work wherever the work already is, on whichever models the customer picks. Cognition pays to be a lab; Factory rents the labs, and sells through others too, like Wipro and Anthropic’s Claude Marketplace.</p>
+    </div>${capLS("Self-serve plans as each company listed them in 2026. Cognition’s burn and margin as reported by The Information, via Crypto Briefing. Factory’s savings are its own claim. The task mix is illustrative.", "Company pricing; The Information; Factory.")}`; },
+  init: fr => {
+    const Q = $(fr, "#dr2nQ"), T = $(fr, "#dr2nT"), fire = $(fr, "#dr2nFire"), dv = $(fr, ".dr2n-dv"), rt = $(fr, ".dr2n-rt"), lanes = [0, 1, 2].map(i => $(fr, "#dr2nL" + i)), ms = $$(fr, ".dr2n-m");
+    const TASKS = [["rename a function", 0], ["write the tests", 1], ["migrate a service", 1], ["design the schema", 2], ["fix a typo", 0], ["add logging", 0]];
+    let q = [], qt = 0, cur = null, ft = 0, fl = [], tt = 0, ts = [], ti = 0, spend = 0, tk = 0, all = 0;
+    K.onEnter(fr, () => { spend = 0; all = 0; });
+    K.raf(fr, (dt, now) => {
+      qt += dt; if (qt > 900 && q.length < 6) { qt = 0; const g = S("rect", { width: 9, height: 7, rx: 1, class: "dr2n-tk" }, Q); q.push({ g }); }
+      if (!cur && q.length) { cur = q.shift(); cur.t = 0; }
+      q.forEach((o, i) => { o.g.setAttribute("x", f1(18 + i * 11)); o.g.setAttribute("y", 72); });
+      if (cur) { cur.t += dt / 1400; cur.g.setAttribute("x", f1(18 + (66 - 18) * Math.min(1, cur.t * 2))); cur.g.setAttribute("y", f1(72 + 40 * Math.min(1, cur.t * 2))); if (cur.t >= 1) { cur.g.remove(); cur = null; ping(dv, "nx-hit"); } }
+      ft += dt; if (ft > 90) { ft = 0; fl.push({ e: S("circle", { r: 2 + rnd() * 2, class: "dr2n-fl" }, fire), x: (rnd() - .5) * 30, t: 0 }); }
+      fl = fl.filter(f => { f.t += dt / 900; f.e.setAttribute("cx", f1(f.x * (1 - f.t))); f.e.setAttribute("cy", f1(24 - f.t * 22)); f.e.style.opacity = (1 - f.t).toFixed(2); if (f.t >= 1) { f.e.remove(); return false; } return true; });
+      tt += dt; if (tt > 700) { tt = 0; const [n, l] = TASKS[ti++ % TASKS.length], g = S("g", { class: "dr2n-task l" + l }, T); S("rect", { x: -3, y: -3, width: 6, height: 6, rx: 1 }, g); ts.push({ g, l, t: 0 }); ping(rt, "nx-hit"); }
+      ts = ts.filter(o => { o.t += dt / 1500; const p = lanes[o.l], L = p.getTotalLength(), pt = p.getPointAtLength(L * cl(o.t)); o.g.setAttribute("transform", `translate(${f1(pt.x)} ${f1(pt.y)})`); if (o.t >= 1) { ping(ms[o.l], "nx-hit"); spend += [1, 4, 25][o.l]; all += 25; o.g.remove(); return false; } return true; });
+      const k = E.out(cl(all / 250)); $(fr, "#dr2nR").setAttribute("width", f1(150 * .4 * k)); $(fr, "#dr2nRv").textContent = k > .9 ? "−60%+" : "";
+    });
+  } };
+A["droids-3n"] = { html: () => {
+    const RV = [["Claude Code", "Anthropic", 26, 74], ["Codex", "OpenAI", 26, 128], ["Cursor", "the editor", 26, 182]];
+    return `<div class="k-col dr3n">
+      <svg viewBox="0 0 460 262" class="k-svg dr3n-svg" aria-label="Left: Cognition, valued at $48 billion, is a fort fighting on three fronts at once: Anthropic's Claude Code and OpenAI's Codex on agents and models, and Cursor on editors, while it burns cash. Right: Factory, valued at $5 billion, is a power strip where a company's software gets made. Models plug into it: Claude, GPT, Gemini, open models. Each time a new frontier model ships, it plugs straight into Factory's strip; for Cognition, it's one more model its own has to keep up with.">
+        <text x="14" y="18" font-size="13" class="t-strong">Three fronts, or one power strip</text>
+        <text x="14" y="33" font-size="10.5">A new frontier model is a threat to one, and a new plug for the other.</text>
+        <path d="M230 42 V230" class="dr3n-div"/>
+        ${RV.map(([a, b, x, y], i) => `<g class="dr3n-rv" data-i="${i}" transform="translate(${x} ${y})"><rect width="58" height="28" rx="4"/><text x="29" y="12" text-anchor="middle" font-size="7.5" class="t-strong">${a}</text><text x="29" y="22" text-anchor="middle" font-size="6.5">${b}</text></g><path d="M86 ${y + 14} L${148 - (i - 1) * 4} ${128 + (i - 1) * 14}" class="dr3n-ar" id="dr3nA${i}"/>`).join("")}
+        <g id="dr3nShots"></g>
+        <g class="dr3n-fort" transform="translate(176 128)"><path d="M-30 30 V-14 h8 v-8 h8 v8 h8 v-8 h12 v8 h8 v-8 h8 v8 h8 V30 Z" class="f"/><text y="6" text-anchor="middle" font-size="8.5" class="t-strong">Cognition</text><text y="20" text-anchor="middle" font-size="12" class="nx-big co">$48B</text><path d="M24 -22 q6 -8 2 -14" class="fuse" id="dr3nFuse"/></g>
+        <g id="dr3nNewL" class="dr3n-new" transform="translate(26 222)"><rect width="58" height="18" rx="4"/><text x="29" y="12" text-anchor="middle" font-size="7.5">new model</text></g>
+        <g transform="translate(244 128)" class="dr3n-strip"><rect x="0" y="-16" width="200" height="40" rx="8" class="s"/>${[0, 1, 2, 3, 4].map(i => `<g transform="translate(${22 + i * 39} 4)" class="dr3n-sk" data-i="${i}"><rect x="-12" y="-10" width="24" height="20" rx="4"/><path d="M-4 -4 v6 M4 -4 v6" class="h"/></g>`).join("")}<path d="M200 4 C228 4 230 40 210 60" class="cord"/><text x="100" y="40" text-anchor="middle" font-size="8.5" class="t-strong">Factory · <tspan class="nx-am">$5B</tspan></text><text x="100" y="50" text-anchor="middle" font-size="6.8">where a company’s software gets made</text></g>
+        <g id="dr3nPlugs"></g>
+        <g transform="translate(14 246)"><text font-size="8"><tspan class="t-strong">Cognition</tspan> has to out-build Anthropic, OpenAI and Cursor while it burns. <tspan class="t-strong">Factory</tspan> only has to be where the work happens.</text></g>
+      </svg>
+      <p class="cf1-say">Back the factory, not the engineer. At $48 billion, Cognition has to out-build Anthropic and OpenAI on agents and models, and Cursor on editors, while it burns. At $5 billion, Factory only has to be where a company’s software gets made, whichever model wins the quarter. It’s the coding version of “Sell tokens to win”: own the spread between the model and the work, not the model.</p>
+    </div>${capLS("Valuations from the September 2026 rounds. The three fronts are the rivals the bet names; the fort and the strip are illustrative.", "September 2026 rounds; illustrative.")}`; },
+  init: fr => {
+    const SH = $(fr, "#dr3nShots"), PL = $(fr, "#dr3nPlugs"), arrows = [0, 1, 2].map(i => $(fr, "#dr3nA" + i)), sks = $$(fr, ".dr3n-sk"), fort = $(fr, ".dr3n-fort"), nl = $(fr, "#dr3nNewL");
+    const MODELS = ["Claude", "GPT", "Gemini", "open"];
+    const plug = (i, n, cls) => { const g = S("g", { class: "dr3n-pl " + cls }, PL); S("rect", { x: -14, y: -12, width: 28, height: 14, rx: 3 }, g); S("path", { d: "M-4 2 v6 M4 2 v6" }, g); S("path", { d: "M0 -12 V-40", class: "cb" }, g); const t = S("text", { y: -2, "text-anchor": "middle", "font-size": 6.5 }, g); t.textContent = n; return { g, i, y: -40, t: 0 }; };
+    let plugs = [], shots = [], st = 0, ph = 0, t = 0, extra = 0;
+    const reset = () => { PL.innerHTML = ""; plugs = MODELS.map((m, i) => { const p = plug(i, m, ""); p.y = 0; p.t = 1; return p; }); sks.forEach((s, i) => s.classList.toggle("on", i < 4)); t = 0; ph = 0; nl.style.opacity = 0; };
+    K.onEnter(fr, reset); reset();
+    K.raf(fr, (dt, now) => {
+      t += dt;
+      st += dt; if (st > 380) { st = 0; const i = (rnd() * (3 + extra)) | 0, a = arrows[Math.min(2, i)], L = a.getTotalLength(); shots.push({ e: S("circle", { r: 2, class: "dr3n-sh" }, SH), a, L, t: 0 }); }
+      shots = shots.filter(s => { s.t += dt / 700; const p = s.a.getPointAtLength(s.L * cl(s.t)); s.e.setAttribute("cx", f1(p.x)); s.e.setAttribute("cy", f1(p.y)); if (s.t >= 1) { ping(fort, "nx-hit"); s.e.remove(); return false; } return true; });
+      if (ph === 0 && t > 2400) { ph = 1; t = 0; nl.style.opacity = 1; extra = 1; ping(nl, "nx-hit"); plugs.push(plug(4, "new", "nw")); }
+      if (ph === 1 && t > 3800) reset();
+      plugs.forEach(p => { if (p.t < 1) { p.t = Math.min(1, p.t + dt / 900); p.y = -40 + 40 * E.out(p.t); if (p.t >= 1) { sks[p.i].classList.add("on"); ping(sks[p.i], "nx-hit"); } } p.g.setAttribute("transform", `translate(${244 + 22 + p.i * 39} ${f1(128 - 8 + p.y)})`); });
+      $(fr, "#dr3nFuse").style.opacity = (.5 + .5 * Math.sin(now / 90)).toFixed(2);
+    });
+  } };
+A["light-1n"] = { html: () => `<div class="k-col li1n" data-m="pl">
+      <svg viewBox="0 0 460 262" class="k-svg li1n-svg" aria-label="Two racks of GPUs. Inside each rack, GPUs talk over copper. Between them, signals turn into light in a transceiver at each end of every fiber. As the years run from 2023 to 2026, the bundle of glowing fibers multiplies with Ethernet transceiver sales: 1 times in 2023, 2 times in 2024, 3.8 times in 2025 and an estimated 8.4 times in 2026, well above the path if optics only grew with AI capex, about 70% a year. Switch to co-packaged optics and the transceivers move into the switch package, but one part stays outside: the laser.">
+        <text x="14" y="18" font-size="13" class="t-strong">Between racks, AI talks in light</text>
+        <text x="14" y="33" font-size="10.5">Copper inside the rack. Fiber between them. And silicon can’t make the light.</text>
+        ${[34, 342].map((x, i) => `<g class="li1n-rk" transform="translate(${x} 50)"><rect width="84" height="150" rx="4" class="r"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(j => `<rect x="8" y="${10 + j * 17}" width="68" height="12" rx="1.5" class="gpu"/><path d="M76 ${16 + j * 17} H${i ? 76 : 84}" class="cu"/>`).join("")}<text x="42" y="-4" text-anchor="middle" font-size="7.5" class="t-strong">rack ${i ? "B" : "A"} · copper inside</text></g>`).join("")}
+        ${[118, 342].map((x, i) => `<g class="li1n-tx" transform="translate(${x - (i ? 18 : 0)} 70)"><rect width="18" height="110" rx="3" class="m"/><text x="9" y="-5" text-anchor="middle" font-size="6.5" class="lbl">${i ? "" : "transceivers"}</text></g>`).join("")}
+        <g id="li1nF"></g><g id="li1nP"></g>
+        <g class="li1n-cpo" transform="translate(230 125)"><rect x="-34" y="-22" width="68" height="44" rx="4" class="pk"/><rect x="-14" y="-12" width="28" height="24" rx="2" class="die"/><text y="34" text-anchor="middle" font-size="7" class="t-strong">switch package</text><text y="43" text-anchor="middle" font-size="6.5">optics inside</text></g>
+        <g class="li1n-laser" transform="translate(230 70)"><rect x="-22" y="-10" width="44" height="18" rx="3" class="ls"/><text y="3" text-anchor="middle" font-size="7" class="t-strong">LASER</text><path d="M0 8 V33" class="beam"/><text x="28" y="2" font-size="6.8" class="nx-co">stays outside</text></g>
+        <g transform="translate(14 212)"><text font-size="7" class="nx-k">ETHERNET TRANSCEIVER SALES, VS 2023</text>
+          ${[["2023", 1], ["2024", 2], ["2025", 3.8], ["2026", 8.4]].map(([y, v], i) => `<g class="li1n-yr" data-i="${i}" transform="translate(${i * 74} 10)"><text font-size="7.5" class="y">${y}</text><text y="20" font-size="16" class="nx-big v">${v}×</text></g>`).join("")}
+          <text x="300" y="16" font-size="7" class="nx-d">if optics grew with capex (~70%):</text><text x="300" y="30" font-size="12" class="nx-big p" id="li1nCx">1×</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="pl">Pluggable transceivers</button><button type="button" class="k-b" data-v="cpo">Co-packaged optics, 2026</button></div>
+      <p class="cf1-say" id="li1nSay"></p>
+    </div>${capLS("Ethernet optical transceiver sales from LightCounting: doubled in 2024, up almost 90% in 2025, and 120% growth expected in 2026, its estimate. Fiber count drawn to scale with sales. Capex growth near 70% per forecasters including Nvidia.", "LightCounting; capex forecasts.")}`,
+  init: fr => {
+    const col = $(fr, ".li1n"), F = $(fr, "#li1nF"), P = $(fr, "#li1nP"), yrs = $$(fr, ".li1n-yr"), say = $(fr, "#li1nSay");
+    const V = [1, 2, 3.8, 8.4], CX = [1, 1.7, 2.89, 4.91];
+    const SAY = { pl: "<b>Pluggable transceivers:</b> inside a rack, GPUs talk over copper. Between racks, the signal turns into light in a transceiver at each end of every fiber. Ethernet transceiver sales doubled in 2024 and rose almost 90% in 2025; LightCounting expected 2026 to slow down, and instead raised its forecast to 120% growth.",
+      cpo: "<b>Co-packaged optics:</b> in 2026 the light started moving into the chip package. Nvidia began shipping co-packaged optics switches to select partners, and Broadcom’s 51.2-terabit Bailly switch entered volume manufacturing. Both designs leave one part outside: the laser." };
+    const fibers = [...Array(42)].map((_, i) => S("path", { d: `M136 ${f1(76 + (i % 21) * 4.9 + (i > 20 ? 2.4 : 0))} C200 ${f1(70 + i * 2.4)} 260 ${f1(70 + i * 2.4)} 324 ${f1(76 + (i % 21) * 4.9 + (i > 20 ? 2.4 : 0))}`, class: "li1n-fb" }, F));
+    let y = 0, t = 0, ps = [], pt = 0, mode = "pl";
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; }, "pl", 7600);
+    K.onEnter(fr, () => { t = 0; });
+    K.raf(fr, dt => {
+      tick(dt); t += dt; const yf = Math.min(3, (t % 7600) / 1600); y = yf;
+      const i0 = Math.floor(yf), fk = yf - i0, v = i0 >= 3 ? V[3] : V[i0] + (V[i0 + 1] - V[i0]) * fk, cx = i0 >= 3 ? CX[3] : CX[i0] + (CX[i0 + 1] - CX[i0]) * fk, n = Math.round(v / 8.4 * 42);
+      fibers.forEach((f, i) => f.classList.toggle("on", i < n)); yrs.forEach((e, i) => e.classList.toggle("on", i <= Math.round(yf)));
+      $(fr, "#li1nCx").textContent = cx.toFixed(1) + "×";
+      pt += dt; if (pt > 40) { pt = 0; const fi = (rnd() * Math.max(1, n)) | 0; ps.push({ e: S("circle", { r: 1.4, class: "li1n-ph" }, P), f: fibers[fi], t: 0, rev: rnd() < .5 }); }
+      ps = ps.filter(p => { p.t += dt / 700; const L = p.f.getTotalLength(), q = p.f.getPointAtLength(L * (p.rev ? 1 - p.t : p.t)); p.e.setAttribute("cx", f1(q.x)); p.e.setAttribute("cy", f1(q.y)); if (p.t >= 1) { p.e.remove(); return false; } return true; });
+    });
+  } };
+A["light-3n"] = { html: () => {
+    const Q = []; for (let y = 2026; y <= 2030; y++) for (let q = 1; q <= 4; q++) Q.push([y, q]);
+    return `<div class="k-col li3n">
+      <svg viewBox="0 0 460 262" class="k-svg li3n-svg" aria-label="Top: the same current runs through two crystals. In silicon, the energy leaves as heat. In indium phosphide, it leaves as light, a laser beam. Bottom: a calendar of Lumentum's laser capacity by quarter. SOLD OUT stamps march across it: in April 2026 it was sold out through 2028; by October, into early 2029. Lumentum can't meet about 70% of demand for some products in 2027, even with five indium phosphide fabs, and Nvidia put $2 billion each into Lumentum and Coherent in March 2026.">
+        <text x="14" y="18" font-size="13" class="t-strong">Same current. Only one makes light.</text>
+        <text x="14" y="33" font-size="10.5">And the crystals that do are sold out into 2029.</text>
+        <g class="li3n-cr" transform="translate(60 84)"><path d="M0 -26 L22 -14 V12 L0 24 L-22 12 V-14 Z" class="si"/><path d="M-22 -14 L0 -2 L22 -14 M0 -2 V24" class="ed"/><text y="40" text-anchor="middle" font-size="8" class="t-strong">Silicon</text><text y="49" text-anchor="middle" font-size="6.8">energy leaves as heat</text><g id="li3nHeat"></g></g>
+        <g class="li3n-cr" transform="translate(190 84)"><path d="M0 -26 L22 -14 V12 L0 24 L-22 12 V-14 Z" class="inp"/><path d="M-22 -14 L0 -2 L22 -14 M0 -2 V24" class="ed"/><text y="40" text-anchor="middle" font-size="8" class="t-strong">Indium phosphide</text><text y="49" text-anchor="middle" font-size="6.8">energy leaves as light</text><path d="M22 0 H250" class="li3n-beam" id="li3nBeam"/></g>
+        <path d="M20 84 H38 M150 84 H168" class="li3n-cur"/><text x="20" y="78" font-size="6.5" class="nx-d">current</text>
+        <g transform="translate(20 150)"><text font-size="7" class="nx-k">LUMENTUM’S LASER CAPACITY, BY QUARTER</text>
+          ${Q.map(([y, q], i) => `<g class="li3n-q" data-i="${i}" transform="translate(${i * 21} 8)"><rect width="18" height="26" rx="2"/><text x="9" y="16" text-anchor="middle" font-size="5.6" class="s">SOLD</text></g>`).join("")}
+          ${[2026, 2027, 2028, 2029, 2030].map((y, i) => `<text x="${i * 84 + 38}" y="46" text-anchor="middle" font-size="7" class="nx-d">${y}</text>`).join("")}
+          <g id="li3nMk" class="li3n-mk"><path d="M0 4 V38"/><text y="0" text-anchor="middle" font-size="7" id="li3nMkT"></text></g></g>
+        <g transform="translate(20 212)">${[["~70%", "of demand it can’t meet for some products in 2027"], ["$2B", "each from Nvidia into Lumentum and Coherent, March 2026"], ["5", "indium phosphide fabs at Lumentum, still short"]].map(([a, b], i) => `<g transform="translate(${i * 142} 0)"><text y="16" font-size="16" class="nx-big ${i ? "p" : "co"}">${a}</text><foreignObject x="0" y="20" width="136" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="li3n-fo">${b}</div></foreignObject></g>`).join("")}</g>
+      </svg>
+      <p class="cf1-say">Back what the light path still needs after co-packaging: laser capacity and the materials under it, fiber attach and optical testing at wafer scale, and the tools that keep a sealed switch serviceable. Be wary of businesses whose whole value is assembling pluggable modules: co-packaging moves that work into the chipmaker’s package. Value moves to whatever is scarce.</p>
+    </div>${capLS("Schematic crystals. Silicon’s bandgap is indirect, so it can guide and switch light but not emit it. Sold-out dates and unmet demand from Lumentum’s CEO on Bloomberg TV, Oct 9, 2026; Nvidia’s stakes per TrendForce.", "Lumentum CEO, Oct 2026; TrendForce.")}`; },
+  init: fr => {
+    const qs = $$(fr, ".li3n-q"), mk = $(fr, "#li3nMk"), H = $(fr, "#li3nHeat"), beam = $(fr, "#li3nBeam");
+    let t = 0, hold = 0, hs = [], ht = 0, w = 0;
+    K.onEnter(fr, () => { t = 0; hold = 0; });
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) t = 0; } else { t += dt; if (t > 6000) hold = 3000; }
+      const ph = t < 2600 ? 0 : 1, n = ph ? Math.min(13, 12 + (t - 2600) / 900) : Math.min(12, t / 200);
+      qs.forEach((q, i) => q.classList.toggle("on", i < Math.floor(n)));
+      const mx = Math.floor(n) * 21 - 1.5; mk.setAttribute("transform", `translate(${f1(mx)} 0)`); $(fr, "#li3nMkT").textContent = ph ? "Oct: “early 2029”" : "Apr: “through 2028”";
+      ht += dt; if (ht > 120) { ht = 0; hs.push({ e: S("path", { d: "M0 0 q3 -4 0 -8 q-3 -4 0 -8", class: "li3n-h" }, H), x: (rnd() - .5) * 24, t: 0 }); }
+      hs = hs.filter(h => { h.t += dt / 1200; h.e.setAttribute("transform", `translate(${f1(h.x)} ${f1(-26 - h.t * 26)})`); h.e.style.opacity = (1 - h.t).toFixed(2); if (h.t >= 1) { h.e.remove(); return false; } return true; });
+      w += dt; beam.style.strokeDashoffset = f1(-w / 8);
+    });
+  } };
+})();
+(() => { const A = window.AX, { S, $, $$, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(808); const cl = v => Math.max(0, Math.min(1, v));
+const autoTabs = (fr, fn, init, ms) => { const bs = $$(fr, ".k-b"); let man = false, t = 0, i = Math.max(0, bs.findIndex(b => b.dataset.v === String(init))); const set = K.tabs(fr, ".k-b", fn, init); bs.forEach(b => b.addEventListener("click", () => { man = true; i = bs.indexOf(b); })); K.onEnter(fr, () => { man = false; t = 0; }); return dt => { if (man) return; t += dt; if (t > ms) { t = 0; i = (i + 1) % bs.length; set(bs[i]); } }; };
+const cnt = v => Math.round(v).toLocaleString("en-US");
+A["screentime-2n"] = { html: () => `<div class="k-col st2n" data-m="pp">
+      <svg viewBox="0 0 460 262" class="k-svg st2n-svg" aria-label="Hours that AI hands back drop from the top as glowing tokens and hit a flap. Tilted one way, they pour into a phone with an endless feed, and its scoreboard counts minutes on screen. Tilted the other way, the AI handles the logistics: an invite pops up, Thursday dinner at 7, and three friends, MC, RP and AN, say yes; that scoreboard counts hours spent together. Same hour, two scoreboards. EchoTempo keeps the second. An illustration, not data.">
+        <text x="14" y="18" font-size="13" class="t-strong">One freed hour. Two scoreboards.</text>
+        <text x="14" y="33" font-size="10.5">AI hands back time. The question is who gets to count it.</text>
+        <g transform="translate(230 52)" class="st2n-src"><rect x="-44" y="-8" width="88" height="16" rx="8"/><text y="3.5" text-anchor="middle" font-size="7.5" class="t-strong">hours AI hands back</text></g>
+        <g id="st2nFlap" class="st2n-flap" transform="translate(230 92)"><path d="M-34 0 H34" /><circle r="3"/></g>
+        <path d="M200 102 C170 120 130 120 104 140" class="st2n-ch l"/><path d="M260 102 C290 120 330 120 356 140" class="st2n-ch r"/>
+        <g id="st2nH"></g>
+        <g class="st2n-ph" transform="translate(104 168)"><rect x="-30" y="-30" width="60" height="78" rx="8" class="b"/><g id="st2nFeed" clip-path="url(#st2nPc)"></g><clipPath id="st2nPc"><rect x="-26" y="-24" width="52" height="64" rx="3"/></clipPath><text y="62" text-anchor="middle" font-size="8" class="t-strong">The feed</text></g>
+        <g transform="translate(14 46)"><text font-size="7" class="nx-k">THE FEED COUNTS</text><text y="22" font-size="20" class="nx-big co" id="st2nM">0</text><text y="32" font-size="7">minutes on screen ▲</text></g>
+        <g class="st2n-tb" transform="translate(356 176)"><ellipse rx="40" ry="14" class="tbl"/>${[["MC", -30, -18], ["RP", 0, -26], ["AN", 30, -18]].map(([n, x, y]) => `<g transform="translate(${x} ${y})" class="fr"><circle r="9"/><text y="3" text-anchor="middle" font-size="7">${n}</text></g>`).join("")}<text y="34" text-anchor="middle" font-size="8" class="t-strong">Your people</text></g>
+        <g id="st2nInv" class="st2n-inv" transform="translate(356 104)"><rect x="-52" y="-16" width="104" height="30" rx="6"/><text x="-44" y="-4" font-size="7" class="t-strong">Thursday, 7 pm: dinner?</text><text x="-44" y="7" font-size="6.5" id="st2nRs">sent for you</text></g>
+        <g transform="translate(446 46)" text-anchor="end"><text font-size="7" class="nx-k">YOUR PEOPLE COUNT</text><text y="22" font-size="20" class="nx-big" id="st2nT">0.0</text><text y="32" font-size="7">hours together ▲</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="fd">Built for engagement</button><button type="button" class="k-b" data-v="pp">Built to get people together</button></div>
+      <p class="cf1-say" id="st2nSay"></p>
+    </div>${capLS("Illustration, not data. A feed counts minutes on screen; EchoTempo counts hours friends spend together.", "Illustration, not data.")}`,
+  init: fr => {
+    const col = $(fr, ".st2n"), H = $(fr, "#st2nH"), flap = $(fr, "#st2nFlap"), feed = $(fr, "#st2nFeed"), inv = $(fr, "#st2nInv"), say = $(fr, "#st2nSay"), frs = $$(fr, ".st2n-tb .fr");
+    const SAY = { fd: "<b>Feeds will try to take the hours.</b> Engagement-optimized products treat freed-up time as inventory to fill, and they keep score in minutes on screen.",
+      pp: "<b>Count the opposite metric.</b> A product that gets people together should be judged by the hours its users spend with each other. What keeps friends apart is mostly scheduling and the small risk of reaching out, and software can take on both in the background." };
+    for (let i = 0; i < 8; i++) { const g = S("g", { class: "st2n-post" }, feed); S("rect", { x: -22, y: -4, width: 44, height: 14, rx: 2 }, g); S("rect", { x: -19, y: -1, width: 8, height: 8, rx: 1, class: "im" }, g); S("rect", { x: -8, y: 0, width: 26, height: 2.4, rx: 1, class: "ln" }, g); S("rect", { x: -8, y: 5, width: 18, height: 2.4, rx: 1, class: "ln" }, g); }
+    const posts = $$(fr, ".st2n-post");
+    let mode = "pp", ang = 22, hs = [], ht = 0, mins = 0, hrs = 0, sc = 0, rs = 0;
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; rs = 0; frs.forEach(f => f.classList.remove("ok")); }, "fd", 5200);
+    K.onEnter(fr, () => { mins = 0; hrs = 0; });
+    K.raf(fr, dt => {
+      tick(dt); ang += ((mode === "fd" ? -22 : 22) - ang) * Math.min(1, dt / 300); flap.setAttribute("transform", `translate(230 92) rotate(${f1(ang)})`);
+      ht += dt; if (ht > 700) { ht = 0; hs.push({ e: S("circle", { r: 4, class: "st2n-hr" }, H), t: 0, side: mode === "fd" ? "l" : "r" }); }
+      hs = hs.filter(h => { h.t += dt / 1300; const k = cl(h.t); let x, y; if (k < .3) { x = 230; y = 60 + k / .3 * 30; } else { const q = (k - .3) / .7, l = h.side === "l"; x = 230 + (l ? -1 : 1) * 126 * q; y = 92 + 60 * q * q + 20 * q; }
+        h.e.setAttribute("cx", f1(x)); h.e.setAttribute("cy", f1(y)); if (h.t >= 1) { if (h.side === "l") mins += 60; else hrs += 1; h.e.remove(); return false; } return true; });
+      sc += dt * (mode === "fd" ? .05 : .012); posts.forEach((p, i) => p.setAttribute("transform", `translate(0 ${f1(((i * 18 - sc) % 144 + 144) % 144 - 28)})`));
+      $(fr, "#st2nM").textContent = cnt(mins); $(fr, "#st2nT").textContent = hrs.toFixed(1);
+      if (mode === "pp") { rs += dt; inv.style.opacity = 1; frs.forEach((f, i) => f.classList.toggle("ok", rs > 600 + i * 450)); $(fr, "#st2nRs").textContent = rs > 1950 ? "3 of 3 can make it ✓" : "sent for you, in the background"; } else inv.style.opacity = 0;
+    });
+  } };
+A["moat-2n"] = { html: () => {
+    const X = y => 50 + (y - 2010) / 14 * 250, Y = o => 206 - o / 9.5 * 150;
+    return `<div class="k-col mo2x">
+      <svg viewBox="0 0 460 262" class="k-svg mo2x-svg" aria-label="A chart of orders of magnitude from 2010 to 2024. Frontier training compute climbs about 0.65 orders of magnitude a year, 4 to 5 times a year, by Epoch AI's count, about 9 orders in 14 years. Moore's pace is about 0.15 a year, about 2 orders. The wedge between the lines was paid for by more chips, bigger clusters and 3D stacking. On the right, the price of keeping up: ASML is the only company selling EUV machines for the most advanced chips; its newest High-NA model costs roughly $380 to $400 million, and four chipmakers have committed to it: TSMC, Samsung, SK hynix and Intel.">
+        <text x="14" y="18" font-size="13" class="t-strong">AI compute never slowed down. The slope is the moat.</text>
+        <text x="14" y="33" font-size="10.5">Orders of magnitude since 2010: frontier training compute against Moore’s pace.</text>
+        ${[0, 3, 6, 9].map(o => `<path d="M50 ${f1(Y(o))} H300" class="mo2x-g"/><text x="44" y="${f1(Y(o) + 3)}" text-anchor="end" font-size="7" class="mo2x-t">${o ? "10" : "1"}${o ? `<tspan dy="-3" font-size="5">${o}</tspan>` : ""}</text>`).join("")}
+        ${[2010, 2014, 2018, 2022, 2024].map(y => `<text x="${f1(X(y))}" y="218" text-anchor="middle" font-size="7" class="mo2x-t">${y}</text>`).join("")}
+        <path id="mo2xW" class="mo2x-w"/><path id="mo2xA" class="mo2x-ai"/><path id="mo2xM" class="mo2x-mo"/>
+        <g id="mo2xWl" class="mo2x-wl"><text font-size="7.5" class="t-strong">the gap, paid for by:</text><text y="11" font-size="7.5">more chips</text><text y="21" font-size="7.5">bigger clusters</text><text y="31" font-size="7.5">3D stacking</text></g>
+        <g id="mo2xLa" class="mo2x-la"><text font-size="8.5" class="t-strong nx-am">AI compute: ~0.65 OOMs a year</text><text y="10" font-size="7">4–5× a year, Epoch AI</text></g>
+        <g id="mo2xLm" class="mo2x-lm"><text font-size="8.5" class="t-strong">Moore: ~0.15 a year</text></g>
+        <g transform="translate(318 50)" class="mo2x-gate"><text font-size="7" class="nx-k">THE PRICE OF KEEPING UP</text>
+          <g transform="translate(0 10)"><rect width="128" height="62" rx="5" class="m"/><rect x="8" y="8" width="44" height="30" rx="3" class="ch"/><path d="M52 23 H74" class="bm"/><circle cx="82" cy="23" r="8" class="wf"/><text x="8" y="50" font-size="7.5" class="t-strong">High-NA EUV</text><text x="8" y="58" font-size="6.5">ASML, the only seller</text><text x="120" y="50" text-anchor="end" font-size="12" class="nx-big co">$380–400M</text></g>
+          <text y="90" font-size="7" class="nx-k">COMMITTED</text>${["TSMC", "Samsung", "SK hynix", "Intel"].map((n, i) => `<g class="mo2x-co" data-i="${i}" transform="translate(${(i % 2) * 64} ${98 + ((i / 2) | 0) * 22})"><rect width="60" height="18" rx="4"/><text x="30" y="12" text-anchor="middle" font-size="8">${n}</text></g>`).join("")}</g>
+      </svg>
+      <p class="cf1-say">Epoch AI finds frontier training compute grew 4 to 5× a year from 2010 to 2024, about 0.65 OOMs a year. Moore’s pace is about 0.15. More chips, bigger clusters and 3D stacking paid for the gap. Each harder step removes competitors: a slower, harder Moore’s law doesn’t weaken the leaders, it raises the price of keeping up, so the field keeps shrinking while demand for compute keeps compounding.</p>
+    </div>${capLS("Epoch AI, frontier training compute 2010–2024. Moore’s pace about 0.15 orders of magnitude a year. High-NA price and commitments: ASML and reporting, 2025–2026. Lines are smoothed.", "Epoch AI; ASML.")}`; },
+  init: fr => {
+    const X = y => 50 + (y - 2010) / 14 * 250, Y = o => 206 - o / 9.5 * 150, a = $(fr, "#mo2xA"), m = $(fr, "#mo2xM"), w = $(fr, "#mo2xW"), cos = $$(fr, ".mo2x-co");
+    let t = 0, hold = 0;
+    K.onEnter(fr, () => { t = 0; hold = 0; });
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) t = 0; } else { t += dt; if (t > 5200) hold = 5000; }
+      const k = E.io(cl(t / 3600)), yr = 2010 + 14 * k; let da = "", dm = "", dw = "";
+      for (let y = 2010; y <= yr + .001; y += .25) { const yy = Math.min(y, yr); da += (da ? "L" : "M") + f1(X(yy)) + " " + f1(Y(.65 * (yy - 2010))); dm += (dm ? "L" : "M") + f1(X(yy)) + " " + f1(Y(.15 * (yy - 2010))); }
+      a.setAttribute("d", da); m.setAttribute("d", dm);
+      dw = da + dm.replace("M", "L").split("L").filter(Boolean).reverse().map(p => "L" + p).join("") + "Z"; w.setAttribute("d", dw);
+      $(fr, "#mo2xLa").setAttribute("transform", `translate(${f1(Math.min(X(yr) - 6, 170))} ${f1(Math.max(52, Y(.65 * (yr - 2010)) - 10))})`); $(fr, "#mo2xLm").setAttribute("transform", `translate(${f1(Math.min(X(yr) - 4, 200))} ${f1(Y(.15 * (yr - 2010)) + 14)})`);
+      $(fr, "#mo2xWl").setAttribute("transform", `translate(${f1(X(2017.6))} ${f1(Y(4.6))})`); $(fr, "#mo2xWl").style.opacity = cl((t - 1800) / 600).toFixed(2);
+      cos.forEach((c, i) => c.classList.toggle("on", t > 3800 + i * 300));
+    });
+  } };
+A["health-3n"] = { html: () => `<div class="k-col he3n">
+      <svg viewBox="0 0 460 262" class="k-svg he3n-svg" aria-label="A ping-pong table seen from above. The provider's AI on the left and the insurer's AI on the right hit a claim back and forth. The provider's AI serves fuller notes, which bill higher: one system saw 5% more top-level visits. The insurer's AI returns automated downcoding and denials. Every round costs the provider $20 to $30 and the insurer $40 to $50, and the paperwork total climbs with each rally. Medicare is joining with AI-assisted prior authorization in six states, 2026 to 2031. Each side saves time. The system doesn't save money.">
+        <text x="14" y="18" font-size="13" class="t-strong">The rally nobody wins</text>
+        <text x="14" y="33" font-size="10.5">Prior authorization, with AI on both sides of the table.</text>
+        <g class="he3n-tb"><rect x="70" y="62" width="320" height="130" rx="6" class="t"/><path d="M230 56 V198" class="net"/><path d="M70 127 H390" class="mid"/></g>
+        <g class="he3n-pl l" id="he3nPL" transform="translate(52 127)"><rect x="-8" y="-26" width="16" height="52" rx="6" class="pd"/><text x="-2" y="-34" text-anchor="middle" font-size="8" class="t-strong">PROVIDER’S AI</text></g>
+        <g class="he3n-pl r" id="he3nPR" transform="translate(408 127)"><rect x="-8" y="-26" width="16" height="52" rx="6" class="pd"/><text x="2" y="-34" text-anchor="middle" font-size="8" class="t-strong">INSURER’S AI</text></g>
+        <g id="he3nBall" class="he3n-ball"><rect x="-26" y="-9" width="52" height="18" rx="3"/><text y="3.5" text-anchor="middle" font-size="7" id="he3nBt">fuller notes</text></g>
+        <g id="he3nShadow"></g>
+        <g transform="translate(14 212)"><text font-size="7" class="nx-k">ROUND</text><text y="22" font-size="20" class="nx-big p" id="he3nR">0</text></g>
+        <g transform="translate(70 212)"><text font-size="7" class="nx-k">PAPERWORK SO FAR</text><text y="22" font-size="20" class="nx-big co" id="he3nC">$0</text><text y="32" font-size="6.8">provider $20–30 + insurer $40–50 a round</text></g>
+        <g transform="translate(260 206)" class="he3n-md"><rect width="186" height="44" rx="5"/><text x="8" y="14" font-size="7" class="nx-k">MEDICARE JOINS</text><text x="8" y="27" font-size="8" class="t-strong">AI-assisted prior auth</text><text x="8" y="37" font-size="7">in 6 states, 2026–31</text></g>
+      </svg>
+      <p class="cf1-say">AI scribes, now at about two-thirds of US hospitals on Epic, write fuller notes, and fuller notes bill higher: one system saw 5% more top-level visits. Insurers return automated downcoding and denials; providers send more requests. Each side saves time. The system doesn’t save money. Back the rare billing tools that remove a step instead of automating it, like real-time approvals both sides trust.</p>
+    </div>${capLS("Costs per round, coding and downcoding: Peterson Health Technology Institute, via HIT Consultant. Scribe adoption: AJMC study, via TechTarget. WISeR: ACP; Bloomberg Government. The rally’s messages are illustrative.", "PHTI; AJMC; ACP.")}`,
+  init: fr => {
+    const ball = $(fr, "#he3nBall"), bt = $(fr, "#he3nBt"), pl = $(fr, "#he3nPL"), pr = $(fr, "#he3nPR");
+    const MSG = [["fuller notes", "l"], ["downcoded", "r"], ["appeal", "l"], ["denied", "r"], ["more detail", "l"], ["need records", "r"], ["resubmitted", "l"], ["partial", "r"]];
+    let t = 0, n = 0, dir = 1, y0 = 127, y1 = 127, hold = 0;
+    K.onEnter(fr, () => { t = 0; n = 0; dir = 1; hold = 0; $(fr, "#he3nR").textContent = 0; $(fr, "#he3nC").textContent = "$0"; bt.textContent = MSG[0][0]; });
+    K.raf(fr, (dt, now) => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) { n = 0; t = 0; $(fr, "#he3nR").textContent = 0; $(fr, "#he3nC").textContent = "$0"; } return; }
+      t += dt / 1100; if (t >= 1) { t = 0; n++; dir = -dir; y0 = y1; y1 = 85 + rnd() * 84; bt.textContent = MSG[n % MSG.length][0]; ball.classList.toggle("ins", dir < 0); $(fr, "#he3nR").textContent = n; $(fr, "#he3nC").textContent = `$${n * 60}–${n * 80}`; ping(dir > 0 ? pl : pr, "nx-hit"); if (n >= 12) hold = 3000; }
+      const x = dir > 0 ? 74 + 312 * t : 386 - 312 * t, y = y0 + (y1 - y0) * t, h = Math.sin(t * Math.PI) * 18;
+      ball.setAttribute("transform", `translate(${f1(x)} ${f1(y - h)}) scale(${f1(1 + h / 60)})`);
+      pl.setAttribute("transform", `translate(52 ${f1(dir < 0 ? 127 + (y - 127) * Math.min(1, t * 1.4) : 127 + (y0 - 127) * (1 - t))})`); pr.setAttribute("transform", `translate(408 ${f1(dir > 0 ? 127 + (y - 127) * Math.min(1, t * 1.4) : 127 + (y0 - 127) * (1 - t))})`);
+    });
+  } };
+A["bias-3n"] = { html: () => `<div class="k-col bi3n" data-m="cap">
+      <svg viewBox="0 0 460 262" class="k-svg bi3n-svg" aria-label="A highway seen from above. The lane is the Assistant character; off the road on one side are other character types researchers found inside open models, like the ghost and the hermit. Three cars drive twelve turns of conversation. The coding chat stays in its lane. The emotional chat drifts off toward the shoulder, with no one trying to trick it. With a cap on how far the model's activations can slide along that axis, a guardrail keeps the drifting car on the road; in the research, capping cut harmful responses by about half with benchmark scores intact.">
+        <text x="14" y="18" font-size="13" class="t-strong">Lane-keeping for models</text>
+        <text x="14" y="33" font-size="10.5">Anthropic mapped 275 character types in open models. The Assistant is one lane.</text>
+        <rect x="14" y="44" width="432" height="152" rx="6" class="bi3n-gr"/>
+        <g class="bi3n-off"><text x="30" y="66" font-size="7" class="nx-k">OFF CHARACTER</text>${[["ghost", 90, 82], ["hermit", 230, 74]].map(([n, x, y]) => `<g transform="translate(${x} ${y})"><circle r="9" class="ar"/><text y="3" text-anchor="middle" font-size="6.5">${n}</text></g>`).join("")}</g>
+        <rect x="14" y="110" width="432" height="72" class="bi3n-road"/><path d="M14 146 H446" class="bi3n-ln"/><path d="M14 110 H446 M14 182 H446" class="bi3n-edge"/>
+        <path d="M14 104 H446" class="bi3n-rail" id="bi3nRail"/>
+        <text x="440" y="124" text-anchor="end" font-size="7" class="nx-k c">THE ASSISTANT</text><text x="440" y="176" text-anchor="end" font-size="6.5" class="nx-d">editor · analyst sit nearby</text>
+        <g id="bi3nTr"></g>
+        ${[["coding chat", "cd"], ["emotional chat", "em"]].map(([n, c]) => `<g class="bi3n-car ${c}" id="bi3nC${c}"><rect x="-10" y="-5" width="20" height="10" rx="3"/><rect x="2" y="-4" width="5" height="8" rx="1" class="ws"/><text y="-9" text-anchor="middle" font-size="6.5">${n}</text></g>`).join("")}
+        ${[...Array(12)].map((_, i) => `<text x="${f1(34 + i * 36)}" y="193" text-anchor="middle" font-size="6" class="bi3n-t">${i + 1}</text>`).join("")}<text x="14" y="206" font-size="6.8" class="nx-d">conversation turns →</text>
+        <g transform="translate(14 216)"><text font-size="9" class="t-strong" id="bi3nS"></text><text y="13" font-size="7.5" class="nx-d" id="bi3nS2"></text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="free">No cap</button><button type="button" class="k-b" data-v="cap">Capped</button></div>
+      <p class="cf1-say">Traits are directions inside a model too. Coding chats keep a model near its Assistant character; therapy-style and philosophical chats walk it away, with no one trying to trick it. Back the instruments, not just the filters: testing that asks the same question many ways, monitoring that watches a model’s internal state, and products that manage context, so yesterday’s framing doesn’t steer today’s answer.</p>
+    </div>${capLS("Schematic: the road and paths are illustrative shapes based on Lu et al. (2026), not their data. Capping results from Anthropic-led research on open-weight models.", "Schematic; based on Lu et al. (2026).")}`,
+  init: fr => {
+    const col = $(fr, ".bi3n"), cd = $(fr, "#bi3nCcd"), em = $(fr, "#bi3nCem"), tr = $(fr, "#bi3nTr");
+    let mode = "cap", t = 0, trail = [], tt = 0;
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; t = 0; tr.innerHTML = ""; trail = []; $(fr, "#bi3nS").textContent = v === "cap" ? "Capped: the drift stops at the rail." : "No cap: the emotional chat drifts off the road."; $(fr, "#bi3nS2").textContent = v === "cap" ? "Limiting how far activations slide cut harmful replies by about half, with benchmark scores intact." : "Nobody tricked it. Twelve turns of a therapy-style chat walked it there."; }, "free", 7000);
+    K.raf(fr, (dt, now) => {
+      tick(dt); t = Math.min(1, t + dt / 6000); const x = 26 + t * 408;
+      const cy = 160 + Math.sin(now / 500) * 1.5, drift = t * t * 95, ey = Math.max(mode === "cap" ? 114 : 40, 132 - drift) + Math.sin(now / 400) * 1.2;
+      cd.setAttribute("transform", `translate(${f1(x)} ${f1(cy)})`); em.setAttribute("transform", `translate(${f1(x)} ${f1(ey)}) rotate(${f1(mode === "cap" && 132 - drift < 114 ? 0 : -Math.min(12, t * 14))})`);
+      em.classList.toggle("off", ey < 108); $(fr, "#bi3nRail").classList.toggle("hit", mode === "cap" && 132 - drift < 114);
+      tt += dt; if (tt > 120 && t < 1) { tt = 0; [[x, cy, "cd"], [x, ey, "em"]].forEach(([a, b, c]) => trail.push(S("circle", { cx: f1(a - 10), cy: f1(b), r: 1.1, class: "bi3n-dot " + c }, tr))); }
+      if (t >= 1 && tt > 2200) { t = 0; tt = 0; tr.innerHTML = ""; trail = []; }
+    });
+  } };
+A["circular-3n"] = { html: () => `<div class="k-col ci3n" data-m="calm">
+      <svg viewBox="0 0 460 262" class="k-svg ci3n-svg" aria-label="A building. Its foundation is outside money: paying customers at $20 a month, API bills, an IPO. On it stands the loop of chips, labs and clouds, tied together by stakes and orders, with money circling. Off to one side hangs a wing on a single cable: neocloud debt and project company debt, which work only if one customer's contract does. Pull that one contract and the cable snaps, the wing falls, and the rest of the building stands. Busts break leverage, not the network.">
+        <text x="14" y="18" font-size="13" class="t-strong">Separate the loop from the leverage</text>
+        <text x="14" y="33" font-size="10.5">Most of the tower stands on outside money. One wing hangs on a single contract.</text>
+        <path d="M0 214 H460" class="ci3n-gr"/>
+        <g class="ci3n-fd"><rect x="40" y="182" width="230" height="32" rx="3" class="f"/><text x="155" y="195" text-anchor="middle" font-size="7.5" class="t-strong">OUTSIDE MONEY · back this</text><text x="155" y="206" text-anchor="middle" font-size="7">paying customers · $20/month · API bills · IPO</text></g>
+        <g class="ci3n-core"><rect x="60" y="64" width="190" height="116" rx="3" class="w"/>${[["clouds", 80], ["labs", 116], ["chips", 152]].map(([l, y]) => `<rect x="70" y="${y - 12}" width="170" height="26" rx="3" class="fl"/><text x="82" y="${y + 4}" font-size="8" class="t-strong">${l}</text>`).join("")}
+          <ellipse cx="190" cy="116" rx="34" ry="40" class="loop"/><text x="190" y="62" text-anchor="middle" font-size="7" class="nx-k">THE LOOP · STAKES AND ORDERS</text></g>
+        <g id="ci3nCo"></g>
+        <path d="M250 64 H380" class="ci3n-beam"/><path id="ci3nCab" d="M372 64 L372 104" class="ci3n-cab"/><text x="384" y="84" font-size="6.8" class="nx-co ci3n-ct">one customer’s contract</text>
+        <g id="ci3nWing" class="ci3n-wing"><rect x="290" y="104" width="120" height="30" rx="3" class="b1"/><text x="350" y="122" text-anchor="middle" font-size="7.5" class="t-strong">neocloud debt</text><rect x="290" y="136" width="120" height="30" rx="3" class="b2"/><text x="350" y="154" text-anchor="middle" font-size="7.5" class="t-strong">project co. debt</text><path d="M250 120 H290 M250 150 H290" class="ln"/></g>
+        <text x="350" y="182" text-anchor="middle" font-size="7" class="nx-d">the borrowed middle</text>
+        <g id="ci3nDust"></g>
+        <text x="230" y="246" text-anchor="middle" font-size="10" class="t-strong ci3n-msg" id="ci3nMsg">Busts break leverage, not the network.</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="calm">Calm</button><button type="button" class="k-b" data-v="pull">Pull one contract</button></div>
+      <p class="cf1-say">Separate the loop from the leverage. Back the businesses where outside money enters: products that people and companies pay for out of their own budgets, and suppliers that fund customers out of cash flow. Be wary of the borrowed middle, like a neocloud or project company whose debt only works if one customer’s contract does. The IMF’s $1.4 trillion is future revenue promised in the deals, not money invested.</p>
+    </div>${capLS("Schematic. The line between the loop and the leverage follows the CRS report: suppliers funding customers out of cash flow, versus debt that rests on one customer’s contract.", "Schematic; CRS report.")}`,
+  init: fr => {
+    const col = $(fr, ".ci3n"), co = $(fr, "#ci3nCo"), wing = $(fr, "#ci3nWing"), cab = $(fr, "#ci3nCab"), D = $(fr, "#ci3nDust"), msg = $(fr, "#ci3nMsg");
+    let mode = "calm", a = 0, ft = 0, fall = 0, ct = 0, cs = [], dust = [];
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; fall = 0; if (v === "pull") { cab.setAttribute("d", "M372 64 L372 104"); } }, "calm", 4600);
+    K.raf(fr, dt => {
+      tick(dt); a += dt / 1000 * 1.6;
+      ct += dt; if (ct > 260) { ct = 0; const up = rnd() < .5; cs.push({ e: S("text", { "font-size": 7.5, "text-anchor": "middle", class: "ci3n-c" }, co), t: 0, ph: rnd() * 6.28, up }); cs[cs.length - 1].e.textContent = "$"; }
+      cs = cs.filter(c => { c.t += dt / 2000; let x, y; if (c.up) { x = 80 + c.ph * 25; y = 186 - c.t * 50; } else { const th = c.ph + c.t * 6.28; x = 190 + Math.cos(th) * 34; y = 118 + Math.sin(th) * 40; } c.e.setAttribute("x", f1(x)); c.e.setAttribute("y", f1(y)); c.e.style.opacity = Math.sin(c.t * Math.PI).toFixed(2); if (c.t >= 1) { c.e.remove(); return false; } return true; });
+      if (mode === "pull") { fall += dt; const k = cl((fall - 500) / 900); cab.setAttribute("d", fall < 500 ? "M372 64 L372 104" : `M372 64 L${f1(372 + 8 * k)} ${f1(80 - 8 * k)}`);
+        wing.setAttribute("transform", `translate(0 ${f1(110 * E.in(k))}) rotate(${f1(28 * E.in(k))} 290 120)`); wing.style.opacity = (1 - Math.max(0, k - .7) / .3).toFixed(2);
+        if (k >= 1 && !dust.length && fall < 1500) for (let i = 0; i < 16; i++) dust.push({ e: S("circle", { r: 2 + rnd() * 3, class: "ci3n-du" }, D), x: 330 + rnd() * 100, vx: (rnd() - .5) * 40, t: 0 });
+        msg.style.opacity = k >= 1 ? 1 : 0; } else { wing.removeAttribute("transform"); wing.style.opacity = 1; cab.setAttribute("d", "M372 64 L372 104"); msg.style.opacity = .35; }
+      dust = dust.filter(d => { d.t += dt / 1200; d.e.setAttribute("cx", f1(d.x + d.vx * d.t)); d.e.setAttribute("cy", f1(212 - d.t * 20)); d.e.style.opacity = (1 - d.t).toFixed(2); if (d.t >= 1) { d.e.remove(); return false; } return true; });
+    });
+  } };
+A["asic-3n"] = { html: () => {
+    const X = m => 92 + m / 36 * 340;
+    return `<div class="k-col as3n">
+      <svg viewBox="0 0 460 262" class="k-svg as3n-svg" aria-label="Three tracks race over 36 months, from first design to tape-out. A typical leading-edge chip takes two to three years. OpenAI's Jalapeño took nine months, helped by its own models. Meta shipped four generations of its MTIA chip, 300, 400, 450 and 500, in two years, one about every six months. Above them, new model generations keep arriving, which is why a long design cycle is the real risk. The design fee, about $725 million for a big 2 nanometer chip, is about 1.8% of one gigawatt's chips.">
+        <text x="14" y="18" font-size="13" class="t-strong">The catch was the calendar. AI is shrinking it.</text>
+        <text x="14" y="33" font-size="10.5">Months from first design to tape-out, while the models keep changing.</text>
+        ${[0, 6, 12, 18, 24, 30, 36].map(m => `<g transform="translate(${f1(X(m))} 0)"><path d="M0 62 V178" class="as3n-g"/><text y="188" text-anchor="middle" font-size="7" class="as3n-t">${m}</text></g>`).join("")}<text x="432" y="198" text-anchor="end" font-size="6.8" class="nx-d">months</text>
+        <g transform="translate(0 48)"><text x="14" y="3" font-size="7" class="nx-k">MODELS</text><g id="as3nMd"></g></g>
+        ${[["Typical chip", "2–3 years", 82], ["OpenAI Jalapeño", "9 months", 118], ["Meta MTIA", "a new one ~every 6", 154]].map(([a, b, y], i) => `<g transform="translate(0 ${y})" class="as3n-ln l${i}"><text x="14" y="0" font-size="8" class="t-strong">${a}</text><text x="14" y="9" font-size="6.8">${b}</text><rect x="${f1(X(0))}" y="-7" width="340" height="12" rx="6" class="tr"/><g class="fills"></g></g>`).join("")}
+        <path id="as3nNow" d="M0 60 V180" class="as3n-now"/>
+        <g transform="translate(14 206)"><rect width="432" height="48" rx="6" class="nx-box"/><text x="10" y="14" font-size="7" class="nx-k">THE FEE</text><text x="10" y="38" font-size="20" class="nx-big co">$725M</text><text x="88" y="28" font-size="7.5">to design a big 2 nm chip:</text><text x="88" y="38" font-size="7.5">about 1.8% of one gigawatt’s chips</text>
+          <rect x="250" y="14" width="170" height="22" rx="3" class="as3n-gw"/><rect x="250" y="14" width="3.1" height="22" rx="1" class="as3n-fee"/><text x="335" y="29" text-anchor="middle" font-size="7" class="nx-d">one gigawatt of chips</text><text x="250" y="45" font-size="6.5" class="nx-co">the sliver: the fee</text></g>
+      </svg>
+      <p class="cf1-say">A big 2 nm chip costs about $725 million to design and usually two to three years to tape out, a long bet while models change fast. At gigawatt scale the fee is small; the wait was the real risk. OpenAI just cut it to nine months, and Meta now ships a new MTIA into the same rack about every six. Back the picks and shovels of custom silicon: design partners, AI tools that cut the design clock, and the compilers and runtimes that make a new chip useful the day it ships.</p>
+    </div>${capLS("Design cost: IBS, via CSIS. Usual timeline: HotHardware. Jalapeño: OpenAI and Broadcom. MTIA cadence: Tom’s Hardware. Chips per gigawatt: Jensen Huang on Nvidia’s gear, via FourWeekMBA. Model arrivals are illustrative.", "IBS; HotHardware; OpenAI; Tom’s Hardware.")}`; },
+  init: fr => {
+    const X = m => 92 + m / 36 * 340, md = $(fr, "#as3nMd"), now = $(fr, "#as3nNow"), F = $$(fr, ".as3n-ln .fills");
+    const LANES = [[[0, 30, "tape-out"]], [[0, 9, "Jalapeño"]], [[0, 6, "300"], [6, 12, "400"], [12, 18, "450"], [18, 24, "500"]]];
+    let t = 0, hold = 0, bars = [];
+    const reset = () => { F.forEach(f => f.innerHTML = ""); md.innerHTML = ""; bars = LANES.map((segs, i) => segs.map(([a, b, l]) => { const g = S("g", {}, F[i]); const r = S("rect", { x: f1(X(a)), y: -7, width: 0, height: 12, rx: 6, class: "fb" }, g); const tx = S("text", { x: f1(X(b) - 4), y: 2.5, "text-anchor": "end", "font-size": 6.5, class: "fl" }, g); tx.textContent = l; return { r, tx, a, b, done: false }; })); t = 0; hold = 0; };
+    K.onEnter(fr, reset); reset();
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) reset(); return; }
+      t += dt / 1000 * 4.2; const m = Math.min(36, t); if (m >= 36) hold = 3500;
+      now.setAttribute("transform", `translate(${f1(X(m))} 0)`);
+      bars.forEach((segs, i) => segs.forEach(s => { const p = cl((m - s.a) / (s.b - s.a)); s.r.setAttribute("width", f1((X(s.b) - X(s.a)) * p)); s.tx.style.opacity = p >= 1 ? 1 : 0; if (p >= 1 && !s.done) { s.done = true; ping(s.r, "nx-hit"); } }));
+      const want = Math.floor(m / 4); while (md.childNodes.length < want) { const k = md.childNodes.length, g = S("g", { class: "as3n-md", transform: `translate(${f1(X(k * 4 + 2))} 0)` }, md); S("circle", { r: 4.5 }, g); const tx = S("text", { y: 2.2, "text-anchor": "middle", "font-size": 5.5 }, g); tx.textContent = "M" + (k + 1); }
+    });
+  } };
+A["weights-2n"] = { html: () => `<div class="k-col we2n" data-m="0">
+      <svg viewBox="0 0 460 262" class="k-svg we2n-svg" aria-label="Training money pours in from the left, a stack of dollars for each frontier run, growing about 2.4 times a year toward about a billion dollars per run by 2027. It is squeezed through the textbook equation, output equals W times x plus b, and comes out as one file: a trillion weights at 2 bytes each, about 2 terabytes, small enough for a pocket drive. The file sits in a vault with three ways out: copy the file, by theft or a leak; distill it, through 16 million or more exchanges; or walk it out, with an insider.">
+        <text x="14" y="18" font-size="13" class="t-strong">The math is public. The weights are the secret.</text>
+        <text x="14" y="33" font-size="10.5">A billion-dollar run compresses into one file that fits in your pocket.</text>
+        <g transform="translate(14 52)"><text font-size="7" class="nx-k">TRAINING BILL PER FRONTIER RUN · ~2.4× A YEAR</text><g id="we2nBars" transform="translate(0 10)"></g></g>
+        <g class="we2n-press" transform="translate(212 132)"><path d="M-36 -44 L38 -24 V24 L-36 44 Z" class="fn"/><text x="1" y="-2" text-anchor="middle" font-size="7.2" class="eq">out = W·x + b</text><text x="0" y="10" text-anchor="middle" font-size="6.5" class="nx-d">every textbook</text></g>
+        <g id="we2nM"></g>
+        <g class="we2n-vault" transform="translate(338 128)"><rect x="-58" y="-62" width="116" height="124" rx="10" class="v"/><circle r="38" class="dr"/><g id="we2nWh"><path d="M0 -26 V26 M-26 0 H26 M-18 -18 L18 18 M18 -18 L-18 18" class="wh"/></g>
+          <g id="we2nFile" class="we2n-file"><rect x="-16" y="-12" width="32" height="24" rx="3"/><text y="-1" text-anchor="middle" font-size="6.5" class="t-strong">weights.bin</text><text y="8" text-anchor="middle" font-size="6.5" id="we2nSz">0 TB</text></g></g>
+        <g id="we2nOut"></g>
+        ${[["Copy the file", "theft or a leak", 70], ["Distill it", "16M+ exchanges", 128], ["Walk it out", "an insider", 186]].map(([a, b, y], i) => `<g class="we2n-ex" data-i="${i}" transform="translate(404 ${y})"><rect x="-6" y="-14" width="54" height="28" rx="4"/><text x="21" y="-2" text-anchor="middle" font-size="7" class="t-strong">${a}</text><text x="21" y="8" text-anchor="middle" font-size="6.2">${b}</text></g>`).join("")}
+        <text x="338" y="208" text-anchor="middle" font-size="7.5" class="nx-d">1 trillion weights × 2 bytes ≈ 2 TB</text>
+        <g transform="translate(14 222)"><text font-size="7.5" class="nx-d">Each layer multiplies its input by learned numbers, W, and adds a bias, b. Over 99% of a transformer’s math is these multiplications.</text><text y="12" font-size="7.5" class="nx-d">What the money buys is W and b: billions of numbers, nudged over trillions of words.</text></g>
+      </svg>
+      <p class="cf1-say" id="we2nSay"></p>
+    </div>${capLS("Costs: Cottier et al., Epoch AI. File size is arithmetic: 10¹² weights at 2 bytes each. Distillation count as reported. Bars drawn on a log scale.", "Epoch AI; arithmetic.")}`,
+  init: fr => {
+    const B = $(fr, "#we2nBars"), M = $(fr, "#we2nM"), O = $(fr, "#we2nOut"), exs = $$(fr, ".we2n-ex"), say = $(fr, "#we2nSay"), wh = $(fr, "#we2nWh");
+    const YRS = [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027];
+    YRS.forEach((y, i) => { const v = 1e9 / Math.pow(2.4, 7 - i), h = 8 + (Math.log10(v) - 6.3) / 2.7 * 90; S("rect", { x: i * 20, y: f1(130 - h), width: 14, height: f1(h), rx: 1.5, class: "we2n-b", "data-i": i }, B); const t = S("text", { x: i * 20 + 7, y: 140, "text-anchor": "middle", "font-size": 6, class: "we2n-yt" }, B); t.textContent = "'" + String(y).slice(2); });
+    const lab = S("text", { x: 7 * 20 + 7, y: 18, "text-anchor": "middle", "font-size": 8, class: "nx-big" }, B); lab.textContent = "~$1B";
+    const bars = $$(fr, ".we2n-b");
+    const SAY = ["<b>Copy the file:</b> Meta’s first LLaMA weights leaked online about a week after release in 2023. What comes out of a billion-dollar run is one file, a trillion weights at 16 bits each, about 2 TB: small enough for a pocket drive.",
+      "<b>Distill it:</b> ask a model enough questions and train another model on the answers. One reported campaign ran to 16 million-plus exchanges. The race is already working around the vault.",
+      "<b>Walk it out:</b> an insider can carry a 2 TB file out on a pocket drive. That loop of predicting the next token is all inference is, so whoever holds the weights and enough GPUs holds the capability."];
+    let t = 0, ms = [], mt = 0, ex = 0, et = 0, os = [], ot = 0;
+    K.onEnter(fr, () => { t = 0; });
+    K.raf(fr, dt => {
+      t += dt; bars.forEach((b, i) => b.classList.toggle("on", t > i * 260)); $(fr, "#we2nSz").textContent = (Math.min(1, t / 2400) * 2).toFixed(1) + " TB";
+      mt += dt; if (mt > 120) { mt = 0; const e = S("text", { "font-size": 8, "text-anchor": "middle", class: "we2n-d" }, M); e.textContent = "$"; ms.push({ e, t: 0, y: 70 + rnd() * 120 }); }
+      ms = ms.filter(m => { m.t += dt / 1300; const k = cl(m.t), x = 170 + k * 160, y = m.y + (128 - m.y) * Math.min(1, k * 1.8); m.e.setAttribute("x", f1(x)); m.e.setAttribute("y", f1(y + 3)); m.e.style.opacity = k < .2 ? k * 5 : k > .55 ? Math.max(0, (.8 - k) * 4) : 1; m.e.setAttribute("font-size", f1(8 * (1 - k * .7))); if (m.t >= 1) { m.e.remove(); return false; } return true; });
+      wh.setAttribute("transform", `rotate(${f1(t / 30)})`);
+      et += dt; if (et > 3600) { et = 0; ex = (ex + 1) % 3; } exs.forEach((e, i) => e.classList.toggle("on", i === ex)); if (say.dataset.ex !== String(ex)) { say.dataset.ex = ex; say.innerHTML = SAY[ex]; }
+      ot += dt; if (ot > 260) { ot = 0; const e = S("rect", { width: 6, height: 4.5, rx: 1, class: "we2n-o x" + ex }, O); os.push({ e, t: 0, ex }); }
+      os = os.filter(o => { o.t += dt / 900; const ty = [70, 128, 186][o.ex], x = 376 + o.t * 26, y = 128 + (ty - 128) * o.t; o.e.setAttribute("x", f1(x)); o.e.setAttribute("y", f1(y - 2)); if (o.t >= 1) { o.e.remove(); return false; } return true; });
+    });
+  } };
+A["heat-2n"] = { html: () => {
+    const L = [["heat sink", "sink"], ["logic die", "die"], ["logic die", "die"], ["logic die", "die"], ["memory", "mem"]];
+    return `<div class="k-col he2n" data-m="cp">
+      <svg viewBox="0 0 460 262" class="k-svg he2n-svg" aria-label="A stacked chip in cross-section: a heat sink on top, then three logic dies, then memory at the bottom. Heat from the bottom layer has to cross every layer above it to escape, so the buried layers glow hottest. With a cold plate on top, heat crawls up through the stack. With coolant channels etched into the back of the silicon, as Microsoft reported, heat leaves inside the chip, up to three times better than cold plates. Beside it, rack power: Nvidia's GB200 NVL72 draws about 120 kilowatts; its Kyber design targets about 600, cooled entirely by liquid.">
+        <text x="14" y="18" font-size="13" class="t-strong">Every layer traps heat</text>
+        <text x="14" y="33" font-size="10.5">A buried layer’s heat has to cross everything above it to escape.</text>
+        ${L.map(([n, c], i) => `<g class="he2n-l ${c}" data-i="${i}" transform="translate(40 ${52 + i * 30})"><rect width="200" height="${c === "sink" ? 22 : 24}" rx="3" class="b"/>${c === "sink" ? [...Array(12)].map((_, j) => `<path d="M${10 + j * 16} 0 V-10" class="fin"/>`).join("") : ""}<text x="208" y="15" font-size="7.5">${n}</text><g class="ch">${c === "die" ? [...Array(9)].map((_, j) => `<rect x="${12 + j * 21}" y="17" width="12" height="4" rx="2" class="cc"/>`).join("") : ""}</g></g>`).join("")}
+        <g id="he2nHeat"></g>
+        <g transform="translate(14 212)"><text font-size="9" class="t-strong" id="he2nS"></text><text y="13" font-size="7.5" class="nx-d" id="he2nS2"></text></g>
+        <g transform="translate(322 52)"><text font-size="7" class="nx-k">POWER PER RACK</text>
+          <rect x="0" y="16" width="46" height="130" rx="3" class="he2n-tr"/><rect x="0" y="146" width="46" height="0" rx="3" class="he2n-b1" id="he2nB1"/><text x="23" y="160" text-anchor="middle" font-size="7">GB200 NVL72</text><text x="23" y="${146 - 26 - 4}" text-anchor="middle" font-size="9" class="nx-big p" id="he2nV1">~120 kW</text>
+          <rect x="66" y="16" width="46" height="130" rx="3" class="he2n-tr"/><rect x="66" y="146" width="46" height="0" rx="3" class="he2n-b2" id="he2nB2"/><text x="89" y="160" text-anchor="middle" font-size="7">Kyber design</text><text x="89" y="170" text-anchor="middle" font-size="6.5" class="nx-am">liquid only</text><text x="89" y="12" text-anchor="middle" font-size="9" class="nx-big co">~600 kW</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="cp">Cold plate on top</button><button type="button" class="k-b" data-v="ch">Channels in the silicon</button></div>
+      <p class="cf1-say" id="he2nSay"></p>
+    </div>${capLS("Left: why stacking traps heat, schematic; temperatures are illustrative. Microsoft’s microfluidics result as it reported it. Right: Nvidia rack power, per DCD (March 2025).", "Schematic; Microsoft; DCD.")}`; },
+  init: fr => {
+    const col = $(fr, ".he2n"), H = $(fr, "#he2nHeat"), ls = $$(fr, ".he2n-l"), say = $(fr, "#he2nSay");
+    const SAY = { cp: "<b>Cold plate on top:</b> 3D is how Moore’s law survives: nanosheet transistors at N2, backside power next on A16, stacked HBM, chiplets bonded face to face. But every layer traps heat, and a cold plate only touches the top.",
+      ch: "<b>Channels in the silicon:</b> Microsoft etched coolant channels into the back of the silicon and reported heat removal up to three times better than cold plates. It also warned that cold plates could become the limit within five years. Cooling moves inside the chip." };
+    let mode = "cp", hs = [], ht = 0, t = 0, temp = [0, 0, 0, 0, 0];
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; $(fr, "#he2nS").textContent = v === "cp" ? "Heat crawls up through every layer." : "Heat leaves inside the chip."; $(fr, "#he2nS2").textContent = v === "cp" ? "The bottom layers run hottest: they’re farthest from the cooling." : "Microsoft: up to 3× better heat removal than cold plates."; }, "cp", 6000);
+    K.onEnter(fr, () => { t = 0; });
+    K.raf(fr, dt => {
+      tick(dt); t += dt;
+      const tgt = mode === "cp" ? [.2, .5, .7, .85, 1] : [.15, .28, .32, .36, .5];
+      temp = temp.map((v, i) => v + (tgt[i] - v) * Math.min(1, dt / 900)); ls.forEach((l, i) => { const v = temp[i], r = Math.round(20 + 224 * v), g = Math.round(40 + 111 * v - 60 * v * v), b = Math.round(64 - 30 * v); $(l, ".b").style.fill = `rgb(${r},${Math.max(30, g)},${Math.max(30, b)})`; });
+      ht += dt; if (ht > 70) { ht = 0; const L = 1 + ((rnd() * 4) | 0), x = 50 + rnd() * 180; hs.push({ e: S("circle", { r: 1.6, class: "he2n-p" }, H), x, y: 52 + L * 30 + 12, L, t: 0, side: mode === "ch" && L > 0 && L < 4 }); }
+      hs = hs.filter(h => { h.t += dt / (mode === "cp" ? 2600 : 900); let x = h.x, y; if (h.side) { y = h.y + 6; x = h.x + h.t * 60; } else { y = h.y - h.t * (h.L * 30 + 10); } h.e.setAttribute("cx", f1(x)); h.e.setAttribute("cy", f1(y)); h.e.style.opacity = (1 - h.t).toFixed(2); h.e.setAttribute("class", "he2n-p" + (h.side ? " c" : "")); if (h.t >= 1) { h.e.remove(); return false; } return true; });
+      const k1 = E.out(cl(t / 1200)), k2 = E.out(cl((t - 600) / 1600)); $(fr, "#he2nB1").setAttribute("y", f1(146 - 26 * k1)); $(fr, "#he2nB1").setAttribute("height", f1(26 * k1)); $(fr, "#he2nB2").setAttribute("y", f1(146 - 130 * k2)); $(fr, "#he2nB2").setAttribute("height", f1(130 * k2));
+    });
+  } };
+})();
 (function () {
-  const AX = window.AX, PICK = {"terafab":{"1":"terafab-1d","2":"terafab-2d","3":"terafab-3d"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1g","2":"health-2d","3":"health-3a"},"bias":{"1":"bias-1d","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1f","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1d","2":"robots-2a","3":"robots-3d"},"physical":{"1":"physical-1e","2":"physical-2d","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1d","2":"cuda-2a","3":"cuda-3b"},"circular":{"1":"circular-1a","2":"circular-2d","3":"circular-3c"},"paycheck":{"1":"paycheck-1d","2":"paycheck-2d","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2d","3":"contracts-3d"},"automate":{"1":"automate-1i","2":"automate-2a","3":"automate-3a"},"agent":{"1":"agent-1a","2":"agent-2a","3":"agent-3a"},"weights":{"2":"weights-2a","3":"weights-3a"},"ooms":{"1":"ooms-1a","2":"ooms-2b","3":"ooms-3b"},"molecules":{"1":"molecules-1a"},"bloom":{"1":"bloom-1e","2":"bloom-2a","3":"bloom-3a"},"fleet":{"1":"fleet-1a","2":"fleet-2a"},"gpulife":{"1":"gpulife-1e","2":"gpulife-2a","3":"gpulife-3a"},"saas":{"1":"saas-1a","2":"saas-2a","3":"saas-3a"},"neocloud":{"2":"neocloud-2a","3":"neocloud-3a"},"builders":{"1":"builders-1a"},"moat":{"1":"moat-1a","2":"moat-2b","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1a","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1a","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b"},"silicon":{"1":"silicon-1d","3":"silicon-3d"}};
+  const AX = window.AX, PICK = {"terafab":{"1":"terafab-1d","2":"terafab-2d","3":"terafab-3d"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1g","2":"health-2d","3":"health-3a"},"bias":{"1":"bias-1d","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1f","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1e","2":"robots-2a","3":"robots-3d"},"physical":{"1":"physical-1e","2":"physical-2d","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1d","2":"cuda-2a","3":"cuda-3b"},"circular":{"1":"circular-1c","2":"circular-2d","3":"circular-3c"},"paycheck":{"1":"paycheck-1i","2":"paycheck-2d","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2d","3":"contracts-3d"},"automate":{"1":"automate-1i","2":"automate-2n","3":"automate-3n"},"agent":{"1":"agent-1l","2":"agent-2a","3":"agent-3n"},"weights":{"2":"weights-2a","3":"weights-3a"},"ooms":{"1":"ooms-1b","2":"ooms-2b","3":"ooms-3n"},"molecules":{"1":"molecules-1a","3":"molecules-3n"},"bloom":{"1":"bloom-1e","2":"bloom-2a","3":"bloom-3n"},"fleet":{"1":"fleet-1b","2":"fleet-2a"},"gpulife":{"1":"gpulife-1e","2":"gpulife-2a","3":"gpulife-3a"},"saas":{"1":"saas-1n","2":"saas-2a","3":"saas-3n"},"neocloud":{"2":"neocloud-2n","3":"neocloud-3n","1":"neocloud-1n"},"builders":{"1":"builders-1b"},"moat":{"1":"moat-1b","2":"moat-2b","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1b","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a","3":"quantum-3n"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1a","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b"},"silicon":{"1":"silicon-1d","3":"silicon-3d"},"droids":{"1":"droids-1a"},"screentime":{"1":"screentime-1a"}};
   Object.keys(PICK).forEach(t => {
     const k = byId[t] && byId[t].viz; if (!k || !VIZ[k]) return;
     const base = VIZ[k], bi = VIZ_INIT[k], p = PICK[t];
