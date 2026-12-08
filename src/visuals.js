@@ -3901,9 +3901,1175 @@ A["silicon-3d"] = {
   } };
 })();
 
+// ---------------------------------------------------------- first-slide scenes, redrawn as one picture each
+(() => {
+const A = window.AX, { S, $, $$, tween, ping, E, capLS } = KX;
+const f1 = v => (+v).toFixed(1);
+const rnd = K.rng(7);
+
+// GPUs discover the model. ASICs mass-produce it.
+// One package, two ways to feed it: a GPU's thousands of cores fetch from memory every time; a systolic grid reads once and passes it along.
+A["asic-1e"] = { html: () => {
+    const DX = 158, DY = 76, D = 144;
+    let cores = "", cells = "", traces = "";
+    for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) cores += `<rect x="${DX + 1 + c * 9}" y="${DY + 1 + r * 9}" width="7" height="7" rx="1" class="as1e-core"/>`;
+    for (let r = 0; r < 12; r++) for (let c = 0; c < 12; c++) cells += `<rect x="${DX + 1 + c * 12}" y="${DY + 1 + r * 12}" width="10" height="10" rx="1.6" class="as1e-cell"/>`;
+    for (let i = 0; i < 5; i++) { const y = 160 + i * 20; traces += `<path d="M0 ${y} H${40 + (i % 3) * 14} L${52 + (i % 3) * 14} ${y + 6} H92" class="as1e-tr"/><path d="M460 ${y + 8} H${420 - (i % 3) * 14} L${408 - (i % 3) * 14} ${y + 2} H368" class="as1e-tr"/>`; }
+    const hbm = (x, y) => `<g class="as1e-hbm" transform="translate(${x} ${y})"><rect width="32" height="62" rx="3"/>${[1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M4 ${f1(i * 7.75)} H28"/>`).join("")}</g>`;
+    return `<div class="k-col as1e" data-m="gpu">
+      <svg viewBox="0 0 460 262" class="k-svg as1e-svg" id="as1eSvg" aria-label="One chip package seen from above, with memory stacks on both sides. In GPU mode, thousands of small cores each fetch their numbers from memory, so packets shuttle back and forth: about 640 picojoules for the trip and 3.7 for the multiply. In ASIC mode, the same die is one grid that reads each number once and passes it cell to cell in a diagonal wave, about 6 picojoules per multiply.">
+        <defs><radialGradient id="as1eHeat" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4977a" stop-opacity=".34"/><stop offset="1" stop-color="#f4977a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="as1eCool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".26"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Same math, different trips</text>
+        <text x="14" y="33" font-size="10.5">A multiply costs 3.7 pJ. Fetching its number from memory costs 640 pJ.</text>
+        <g class="as1e-pcb">${traces}</g>
+        <rect x="96" y="46" width="268" height="206" rx="10" class="as1e-pkg"/>
+        <rect x="100" y="50" width="260" height="198" rx="8" class="as1e-int"/>
+        <circle cx="230" cy="148" r="118" fill="url(#as1eHeat)" class="as1e-heat"/><circle cx="230" cy="148" r="110" fill="url(#as1eCool)" class="as1e-cool"/>
+        ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M136 ${92 + i * 22} H154 M306 ${92 + i * 22} H324" class="as1e-bus"/>`).join("")}${hbm(104, 82)}${hbm(104, 154)}${hbm(324, 82)}${hbm(324, 154)}
+        <text x="120" y="232" text-anchor="middle" font-size="8.5" class="as1e-lbl">DRAM</text><text x="340" y="232" text-anchor="middle" font-size="8.5" class="as1e-lbl">DRAM</text>
+        <rect x="${DX - 4}" y="${DY - 4}" width="${D + 8}" height="${D + 8}" rx="4" class="as1e-die"/>
+        <g class="as1e-cores">${cores}</g><g class="as1e-cells">${cells}</g>
+        <g id="as1ePk"></g>
+        <text x="230" y="243" text-anchor="middle" font-size="9.5" class="as1e-cap g">GPU · thousands of general cores, any job</text>
+        <text x="230" y="243" text-anchor="middle" font-size="9.5" class="as1e-cap a">ASIC · one grid built for one job</text>
+        <g class="as1e-read" transform="translate(374 58)"><rect width="80" height="96" rx="6" class="as1e-box"/>
+          <text x="40" y="17" text-anchor="middle" font-size="9">energy per multiply</text>
+          <text x="40" y="47" text-anchor="middle" font-size="25" class="as1e-big" id="as1eBig">644</text>
+          <text x="40" y="61" text-anchor="middle" font-size="9.5">picojoules</text>
+          <rect x="10" y="72" width="60" height="6" rx="3" class="as1e-bt"/><rect x="10" y="72" width="60" height="6" rx="3" class="as1e-bf" id="as1eBar"/>
+          <text x="40" y="91" text-anchor="middle" font-size="8.5" id="as1eX">every trip paid</text></g>
+        <g class="as1e-leg" transform="translate(8 62)"><text font-size="8.5" class="as1e-k">LEDGER, 45 NM</text>
+          <circle cx="4" cy="15" r="3" class="as1e-dc"/><text x="12" y="18" font-size="9.5">DRAM trip</text><text x="12" y="30" font-size="11" class="t-strong">640 pJ</text>
+          <rect x="1" y="41" width="6" height="6" rx="1" class="as1e-mc"/><text x="12" y="48" font-size="9.5">multiply</text><text x="12" y="60" font-size="11" class="t-strong">3.7 pJ</text>
+          <text y="80" font-size="9" class="as1e-k">ratio ≈ 170 : 1</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="gpu">GPU: fetch every time</button><button type="button" class="k-b" data-v="asic">ASIC: pass it along</button></div>
+      <p class="cf1-say" id="as1eSay"></p>
+    </div>${capLS("Energy per operation from Mark Horowitz’s 45 nm table (ISSCC 2014). The ASIC side assumes each read is shared across 256 multiplies, as in the first TPU’s rows (Jouppi et al., 2017). Grids drawn small. GPUs reuse data too, through caches and tensor cores.", "Horowitz, ISSCC 2014; Jouppi et al., 2017.")}`; },
+  init: fr => {
+    const col = $(fr, ".as1e"), pk = $(fr, "#as1ePk"), big = $(fr, "#as1eBig"), bar = $(fr, "#as1eBar"), xr = $(fr, "#as1eX"), say = $(fr, "#as1eSay");
+    const cores = $$(fr, ".as1e-core"), cells = $$(fr, ".as1e-cell");
+    const SAY = {
+      gpu: "<b>Fetch every time:</b> a GPU’s thousands of cores can run any job, so each one pulls its numbers from memory as it goes. The multiply is cheap. The trip is about 170 times the price, and it’s paid on every token.",
+      asic: "<b>Pass it along:</b> a chip built for one job reads each number once and hands it from cell to cell. Google’s first TPU did this with a grid of 65,536 multipliers, so one trip to memory feeds 256 of them."
+    };
+    let mode = "gpu", val = 644, ps = [], phase = 0, spawn = 0, lastLap = -1;
+    const DX = 158, DY = 76, stacks = [[120, 113], [120, 185], [340, 113], [340, 185]];
+    const setNum = v => { big.textContent = v >= 100 ? Math.round(v) : v.toFixed(1); bar.style.transform = `scaleX(${Math.max(.012, v / 644).toFixed(3)})`; };
+    K.tabs(fr, ".k-b", v => {
+      mode = v; col.dataset.m = v; say.innerHTML = SAY[v];
+      const to = v === "gpu" ? 644 : 6.2, from = val;
+      xr.textContent = v === "gpu" ? "every trip paid" : "≈100× less energy";
+      tween(900, k => { val = from + (to - from) * k; setNum(val); }, E.io);
+      ps.forEach(p => p.el.remove()); ps = []; phase = 0; lastLap = -1;
+    }, "gpu");
+    setNum(644);
+    const dot = (cls, x, y) => S("circle", { r: 2.6, class: cls, cx: f1(x), cy: f1(y) }, pk);
+    K.raf(fr, dt => {
+      if (mode === "gpu") {
+        spawn += dt;
+        while (spawn > 45 && ps.length < 36) {
+          spawn -= 45;
+          const [sx, sy] = stacks[Math.floor(rnd() * 4)], c = Math.floor(rnd() * 16), r = Math.floor(rnd() * 16);
+          const tx = DX + 4.5 + c * 9, ty = DY + 4.5 + r * 9, my = sy + (rnd() - .5) * 40;
+          const by = 92 + Math.floor(rnd() * 6) * 22, pts = [[sx, my], [sx < 230 ? 136 : 324, by], [sx < 230 ? DX - 4 : DX + 148, by], [tx, by], [tx, ty]];
+          ps.push({ el: dot("as1e-pc", pts[0][0], pts[0][1]), pts, t: 0, back: false, core: cores[r * 16 + c] });
+        }
+        if (spawn > 45) spawn = 45;
+        ps = ps.filter(p => {
+          p.t += dt / 900;
+          if (p.t >= 1 && !p.back) { p.back = true; p.t = 0; p.pts = p.pts.slice().reverse(); p.core.classList.add("hit"); setTimeout(() => p.core.classList.remove("hit"), 260); }
+          if (p.t >= 1 && p.back) { p.el.remove(); return false; }
+          const L = p.pts.slice(1).map((q, i) => Math.hypot(q[0] - p.pts[i][0], q[1] - p.pts[i][1])), T = L.reduce((a, b) => a + b, 0);
+          let d = p.t * T, i = 0; while (i < L.length - 1 && d > L[i]) { d -= L[i]; i++; }
+          const a = p.pts[i], b = p.pts[i + 1], k = L[i] ? d / L[i] : 0;
+          p.el.setAttribute("cx", f1(a[0] + (b[0] - a[0]) * k)); p.el.setAttribute("cy", f1(a[1] + (b[1] - a[1]) * k));
+          return true;
+        });
+      } else {
+        phase += dt / 1000 * 11;
+        const lap = Math.floor(phase / 8);
+        cells.forEach((el, k) => { const r = Math.floor(k / 12), c = k % 12, raw = phase - (r + c), d = ((raw % 8) + 8) % 8; el.setAttribute("class", "as1e-cell" + (raw < 0 ? "" : d < 1.4 ? " on" : d < 4 ? " tr" : "")); });
+        if (lap !== lastLap) { lastLap = lap;
+          for (let r = 0; r < 12; r += 2) { const y = DY + 6 + r * 12; const pts = [[120, y], [DX + 2, y]]; ps.push({ el: dot("as1e-pa", pts[0][0], pts[0][1]), pts, t: 0 }); }
+        }
+        ps = ps.filter(p => { p.t += dt / 380; if (p.t >= 1) { p.el.remove(); return false; } const [a, b] = p.pts; p.el.setAttribute("cx", f1(a[0] + (b[0] - a[0]) * p.t)); p.el.setAttribute("cy", f1(a[1])); return true; });
+      }
+    });
+  } };
+
+// AI sped up medicine's cheap half. The money is in the expensive half.
+// A lab-on-a-chip: molecules race through the cheap half to the safety gate, then crawl through the long, expensive half.
+function hexD(r) { return [...Array(6)].map((_, i) => { const a = Math.PI / 3 * i - Math.PI / 2; return (i ? "L" : "M") + f1(r * Math.cos(a)) + " " + f1(r * Math.sin(a)); }).join(" ") + " Z"; }
+const HE_LONG = "M188 146 H226 C246 146 246 86 266 86 H286 C306 86 306 206 326 206 H346 C366 206 366 146 386 146 H404";
+A["health-1e"] = { html: () => {
+    const CH = `M44 146 H188 ${HE_LONG.slice(8)} H432`;
+    const pores = y0 => [...Array(9)].map((_, i) => `<rect x="-1.6" y="${y0 + i * 6}" width="3.2" height="3.4" rx="1" class="he1e-pore"/>`).join("");
+    return `<div class="k-col he1e" data-m="ai">
+      <svg viewBox="0 0 460 262" class="k-svg he1e-svg" id="he1eSvg" aria-label="A glass lab-on-a-chip. Molecules designed by AI stream in from the left and race through the cheap half to the first gate, Phase I, which asks whether a drug is safe: 21 of 24 AI-discovered molecules passed, against an industry norm of 40 to 65 percent. Past it, the channel winds slowly through the expensive half to Phase II, which asks whether a drug works: 4 of 10 passed, about the usual 30 to 40 percent. One molecule, rentosertib, reached Phase III in September 2026.">
+        <defs><linearGradient id="he1eGl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16314c" stop-opacity=".55"/><stop offset="1" stop-color="#0a1626" stop-opacity=".9"/></linearGradient>
+          <linearGradient id="he1eHalf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".1"/><stop offset=".46" stop-color="#3fd6c8" stop-opacity=".02"/><stop offset=".54" stop-color="#f4977a" stop-opacity=".03"/><stop offset="1" stop-color="#f4977a" stop-opacity=".11"/></linearGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">AI passes the cheap test, not the expensive one</text>
+        <text x="14" y="33" font-size="10.5">AI-discovered molecules through each phase of trials. Each hexagon is a molecule.</text>
+        <rect x="10" y="46" width="440" height="200" rx="16" fill="url(#he1eGl)" class="he1e-glass"/>
+        <rect x="10" y="46" width="440" height="200" rx="16" fill="url(#he1eHalf)"/>
+        <path d="M24 52 H436" class="he1e-sheen"/>
+        <text x="28" y="68" font-size="9.5" class="he1e-k c">THE CHEAP HALF</text><text x="28" y="80" font-size="9">AI made it fast</text>
+        <text x="432" y="68" text-anchor="end" font-size="9.5" class="he1e-k x">THE EXPENSIVE HALF</text><text x="432" y="80" text-anchor="end" font-size="9">barely moved</text>
+        <path d="M207 58 V234" class="he1e-mid"/>
+        <path d="${CH}" class="he1e-bed"/><path d="${CH}" class="he1e-ch"/><path d="${HE_LONG}" class="he1e-slow"/>
+        <circle cx="40" cy="146" r="17" class="he1e-res"/><text x="40" y="178" text-anchor="middle" font-size="9">AI designs</text><text x="40" y="189" text-anchor="middle" font-size="9">molecules</text>
+        <circle cx="432" cy="146" r="15" class="he1e-res out"/><text x="432" y="126" text-anchor="middle" font-size="9" class="t-strong">Phase III</text>
+        <g transform="translate(188 0)" class="he1e-gate"><path d="M0 116 V176" class="he1e-mem"/>${pores(120)}</g>
+        <g transform="translate(404 0)" class="he1e-gate"><path d="M0 116 V176" class="he1e-mem"/>${pores(120)}</g>
+        <text x="188" y="100" text-anchor="middle" font-size="9.5" class="he1e-k">PHASE I</text><text x="188" y="111" text-anchor="middle" font-size="9">is it safe?</text>
+        <text x="380" y="100" text-anchor="middle" font-size="9.5" class="he1e-k">PHASE II</text><text x="380" y="111" text-anchor="middle" font-size="9">does it work?</text>
+        <g class="he1e-st" transform="translate(178 196)"><text text-anchor="end" font-size="20" class="he1e-n" id="he1eN1">21 of 24</text><text y="13" text-anchor="end" font-size="9" id="he1eA1">passed</text><text y="24" text-anchor="end" font-size="9" id="he1eB1">industry 40–65%</text></g>
+        <g class="he1e-st" transform="translate(440 192)"><text text-anchor="end" font-size="20" class="he1e-n" id="he1eN2">4 of 10</text><text y="13" text-anchor="end" font-size="9" id="he1eA2">passed</text><text y="24" text-anchor="end" font-size="9" id="he1eB2">industry 30–40%</text></g>
+        <g id="he1eM"></g>
+        <path id="he1eFast" d="M44 146 H188" fill="none" stroke="none"/><path id="he1eLong" d="${HE_LONG}" fill="none" stroke="none"/><path id="he1eOut" d="M404 146 H432" fill="none" stroke="none"/>
+        <g class="he1e-star" transform="translate(432 146)"><path d="${hexD(6.4)}"/><circle r="2.2"/></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="ai">AI-discovered</button><button type="button" class="k-b" data-v="ind">Industry average</button></div>
+      <p class="cf1-say" id="he1eSay"></p>
+    </div>${capLS("BCG’s 2024 analysis in Drug Discovery Today: molecules from AI-native biotechs through December 2023, a small sample. Rentosertib: Insilico, by its own account, via News-Medical (Sept 2026). Flow and speeds are illustrative.", "BCG, 2024; News-Medical, Sept 2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".he1e"), g = $(fr, "#he1eM"), say = $(fr, "#he1eSay");
+    const P1 = $(fr, "#he1eFast"), P2 = $(fr, "#he1eLong"), P3 = $(fr, "#he1eOut"), L1 = P1.getTotalLength(), L2 = P2.getTotalLength(), L3 = P3.getTotalLength();
+    const T = id => $(fr, "#" + id);
+    const RATE = { ai: [21 / 24, .4], ind: [.52, .35] };
+    const TXT = { ai: [["21 of 24", "passed", "industry 40–65%"], ["4 of 10", "passed", "industry 30–40%"]], ind: [["40–65%", "typical pass rate", "AI: 21 of 24"], ["30–40%", "typical pass rate", "AI: 4 of 10"]] };
+    const SAY = {
+      ai: "<b>AI-discovered:</b> 21 of 24 molecules passed Phase I, which asks whether a drug is safe, far above the usual rate. Then 4 of 10 passed Phase II, which asks whether it works: about the usual rate. One, rentosertib, reached Phase III in September 2026.",
+      ind: "<b>Industry average:</b> 40–65% of drugs pass Phase I and about 30–40% pass Phase II. AI’s edge shows up in the cheap test, and mostly disappears in the expensive one."
+    };
+    let mode = "ai", ms = [], acc = 0;
+    K.tabs(fr, ".k-b", v => {
+      mode = v; col.dataset.m = v; say.innerHTML = SAY[v];
+      TXT[v].forEach((r, i) => { T("he1eN" + (i + 1)).textContent = r[0]; T("he1eA" + (i + 1)).textContent = r[1]; T("he1eB" + (i + 1)).textContent = r[2]; ping(T("he1eN" + (i + 1))); });
+    }, "ai");
+    const mol = () => { const e = S("g", { class: "he1e-mol", transform: "translate(44 146)" }, g); S("path", { d: hexD(4.6) }, e); S("circle", { r: 1.6 }, e); return e; };
+    const put = (m, p, d, dy = 0) => { const q = p.getPointAtLength(d); m.x = q.x; m.y = q.y + dy; m.el.setAttribute("transform", `translate(${f1(m.x)} ${f1(m.y)})`); };
+    K.raf(fr, dt => {
+      acc += dt; if (acc > 780 && ms.length < 30) { acc = 0; const [a, b] = RATE[mode]; ms.push({ el: mol(), st: 0, d: 0, p1: rnd() < a, p2: rnd() < b, wob: rnd() * 6.28, fall: 0, x: 44, y: 146 }); }
+      ms = ms.filter(m => {
+        if (m.st === 0) { m.d += dt / 1000 * 118; if (m.d >= L1) { m.d = 0; m.st = m.p1 ? 1 : 9; m.el.classList.add(m.p1 ? "ok1" : "no"); } else put(m, P1, m.d, Math.sin(m.d / 9 + m.wob) * 2.4); }
+        else if (m.st === 1) { m.d += dt / 1000 * 29; if (m.d >= L2) { m.d = 0; m.st = m.p2 ? 2 : 9; m.el.classList.add(m.p2 ? "ok2" : "no"); } else put(m, P2, m.d); }
+        else if (m.st === 2) { m.d += dt / 1000 * 40; if (m.d >= L3) { m.el.remove(); return false; } put(m, P3, m.d); }
+        else { m.fall += dt; m.x -= dt * .02; m.y += dt * .05; m.el.setAttribute("transform", `translate(${f1(m.x)} ${f1(m.y)})`); m.el.style.opacity = Math.max(0, 1 - m.fall / 900).toFixed(3); if (m.fall > 900) { m.el.remove(); return false; } }
+        return true;
+      });
+    });
+  } };
+
+// Old GPUs don't die. They move down the menu.
+// A data hall on an age line: four generations of racks, judged three ways.
+A["gpulife-1e"] = { html: () => {
+    const X = a => 52 + a * 42, FY = 186;
+    const R = [["Vera Rubin", 0, "rubin"], ["Blackwell", 1.9, "bw"], ["H100", 4.2, "h100"], ["A100", 6.6, "a100"]];
+    const rack = ([n, a, id]) => `<g class="gl1e-rk" data-a="${a}" id="gl1e_${id}" transform="translate(${f1(X(a))} ${FY})">
+        <rect x="-17" y="-78" width="34" height="78" rx="3" class="gl1e-cab"/>${[...Array(6)].map((_, i) => `<rect x="-13" y="${-72 + i * 11}" width="26" height="8" rx="1.5" class="gl1e-sl"/><circle cx="-8.5" cy="${-68 + i * 11}" r="1.5" class="gl1e-led" style="animation-delay:${(-rnd() * 2).toFixed(2)}s"/><circle cx="-3.5" cy="${-68 + i * 11}" r="1.5" class="gl1e-led" style="animation-delay:${(-rnd() * 2).toFixed(2)}s"/><rect x="2" y="${-69.5 + i * 11}" width="8" height="3" rx="1" class="gl1e-port"/>`).join("")}
+        <rect x="-17" y="4" width="34" height="5" rx="2" class="gl1e-vt"/><rect x="-17" y="4" width="34" height="5" rx="2" class="gl1e-vf"/>
+        <text y="19" text-anchor="middle" font-size="10" class="t-strong">${n}</text>
+        <g class="gl1e-stamp" transform="rotate(-12)"><rect x="-25" y="-52" width="50" height="16" rx="2"/><text x="0" y="-40.5" text-anchor="middle" font-size="8.5">OBSOLETE?</text></g></g>`;
+    const line = (a, cls, lab, an = "start") => `<path d="M${f1(X(a))} 106 V${FY + 24}" class="gl1e-line ${cls}"/><text x="${f1(X(a) + (an === "end" ? -4 : 4))}" y="102" text-anchor="${an}" font-size="9" class="gl1e-ln ${cls}">${lab}</text>`;
+    return `<div class="k-col gl1e" data-m="books">
+      <svg viewBox="0 0 460 262" class="k-svg gl1e-svg" id="gl1eSvg" aria-label="A data hall laid along an age line from zero to nine years. Four generations of GPU racks sit at their rough ages: Vera Rubin, new; Blackwell, about two; H100, about four; A100, about six and a half. On the books, each loses value in a straight line over five to six years. In Michael Burry's view, chips are obsolete in two to three, and depreciation is understated by about $176 billion over 2026 to 2028. In the market, older chips move down the menu, and CoreWeave rents A100s through 2029, nine years after launch.">
+        <defs><linearGradient id="gl1eFl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14283f"/><stop offset="1" stop-color="#07101d" stop-opacity="0"/></linearGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Six years on the books. Obsolete in three?</text>
+        <text x="14" y="33" font-size="10.5">Four generations of GPU racks, by age. Judge them three ways.</text>
+        <text x="14" y="56" font-size="9" class="gl1e-mw"><tspan class="t-strong">Vera Rubin:</tspan> 10× Blackwell’s throughput per megawatt</text>
+        <g class="gl1e-zones"><rect x="${X(0) - 20}" y="${FY + 42}" width="84" height="8" rx="2" class="gl1e-z z1"/><rect x="${X(2) - 20}" y="${FY + 42}" width="126" height="8" rx="2" class="gl1e-z z2"/><rect x="${X(5) - 20}" y="${FY + 42}" width="189" height="8" rx="2" class="gl1e-z z3"/>
+          <text x="${X(0) - 18}" y="${FY + 60}" font-size="8.5">train frontier models</text><text x="${X(2) - 18}" y="${FY + 60}" font-size="8.5">serve them</text><text x="${X(5) - 18}" y="${FY + 60}" font-size="8.5">fine-tuning, batch, second owners</text></g>
+        <rect x="30" y="${FY}" width="400" height="22" fill="url(#gl1eFl)"/>
+        <path d="M30 ${FY} H430" class="gl1e-floor"/><path d="M30 ${FY + 24} H430" class="gl1e-axis"/>
+        ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(a => `<path d="M${X(a)} ${FY + 24} v4" class="gl1e-tk"/><text x="${X(a)}" y="${FY + 37}" text-anchor="middle" font-size="8.5" class="gl1e-yr">${a}</text>`).join("")}
+        <text x="${X(9) + 8}" y="${FY + 37}" font-size="8.5" class="gl1e-yr">yrs</text>
+        ${line(3, "burry", "Burry: 3 yrs")}${line(6, "book", "books: 6 yrs")}${line(9, "mkt", "rented to 9", "end")}
+        ${R.map(rack).join("")}
+        <g class="gl1e-new" id="gl1eNew" transform="translate(52 70)"><rect x="-12" y="-9" width="24" height="18" rx="2"/><path d="M-6 -9 V-13 M0 -9 V-13 M6 -9 V-13 M-6 9 V13 M0 9 V13 M6 9 V13"/><text y="-17" text-anchor="middle" font-size="8">next flagship</text></g>
+        <g class="gl1e-read" transform="translate(338 8)"><rect width="114" height="54" rx="6" class="gl1e-box"/>
+          <text x="57" y="15" text-anchor="middle" font-size="9" id="gl1eK">useful life on the books</text>
+          <text x="57" y="38" text-anchor="middle" font-size="21" class="gl1e-big" id="gl1eBig">5–6 yrs</text>
+          <text x="57" y="49" text-anchor="middle" font-size="8.5" id="gl1eS">hyperscalers’ depreciation</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="books">The books</button><button type="button" class="k-b" data-v="burry">Burry</button><button type="button" class="k-b" data-v="mkt">The market</button></div>
+      <p class="cf1-say" id="gl1eSay"></p>
+    </div>${capLS("Ages approximate. Burry on X (Nov 2025), via StreetInsider. Vera Rubin per Nvidia (July 2026). A100 contract through 2029: CoreWeave, via TheStreet (Sept 2026). The menu, from training to serving to cheaper work, is my read.", "Burry; Nvidia; CoreWeave.")}`; },
+  init: fr => {
+    const col = $(fr, ".gl1e"), say = $(fr, "#gl1eSay"), big = $(fr, "#gl1eBig"), k = $(fr, "#gl1eK"), s = $(fr, "#gl1eS"), nw = $(fr, "#gl1eNew"), rk = $$(fr, ".gl1e-rk");
+    const V = { books: a => Math.max(0, 1 - a / 6), burry: a => Math.max(0, 1 - a / 3), mkt: () => 1 };
+    const READ = { books: ["useful life on the books", "5–6 yrs", "hyperscalers’ depreciation"], burry: ["understated, 2026–28", "$176B", "Burry’s estimate"], mkt: ["A100s still rented at", "age 9", "CoreWeave, through 2029"] };
+    const SAY = {
+      books: "<b>The books:</b> hyperscalers depreciate GPU servers over five to six years, so each rack loses value in a straight line and the A100 is all but written off.",
+      burry: "<b>Burry:</b> Nvidia ships on a two- to three-year cycle, and Vera Rubin gets 10 times Blackwell’s throughput per megawatt. Count chips as dead at three and depreciation is understated by about $176 billion over 2026–2028.",
+      mkt: "<b>The market:</b> old GPUs move down the menu, from training to serving to cheaper work and second owners. CoreWeave signed an A100 contract that runs through 2029, nine years after the chip launched."
+    };
+    K.tabs(fr, ".k-b", v => {
+      col.dataset.m = v; say.innerHTML = SAY[v]; [k.textContent, big.textContent, s.textContent] = READ[v]; ping(big);
+      rk.forEach(r => { const val = V[v](+r.dataset.a); r.style.setProperty("--v", val.toFixed(3)); r.classList.toggle("dead", val === 0); });
+    }, "books");
+    let t = 0;
+    K.raf(fr, dt => { t = (t + dt) % 4400; const p = Math.min(1, t / 900); nw.setAttribute("transform", `translate(52 ${f1(70 + 26 * E.bounce(p))})`); nw.style.opacity = (t < 2800 ? 1 : Math.max(0, 1 - (t - 2800) / 700)).toFixed(3); });
+  } };
+
+// There's no internet for hands. Physical AI has to film one.
+// Only the left half is redrawn: the internet as a cloud already full of text, pouring its tokens into a model.
+A["physical-1e"] = { html: inner => {
+    const d = document.createElement("div"); d.innerHTML = A["physical-1a"].html(inner);
+    const svg = d.querySelector("svg");
+    svg.querySelectorAll(".hd-cloud:not(.empty), .hd-w, .hd-tok, .hd-fun, .hd-chip").forEach(e => e.remove());
+    svg.querySelectorAll("text").forEach(t => { if (t.textContent === "model" || /15 trillion tokens/.test(t.textContent)) t.remove(); });
+    const CL = [[-50, 8, 19], [-26, -8, 26], [4, -14, 28], [34, -4, 24], [54, 9, 17], [0, 12, 24], [-32, 14, 17], [28, 14, 19]];
+    const WORDS = ["code", "law", "news", "recipes", "forums", "math", "poems", "reviews", "papers", "wikis", "manuals", "lyrics", "chats", "patents", "essays", "tests"];
+    let rows = "";
+    for (let i = 0; i < 26; i++) { let x = 58, row = ""; while (x < 184) { const w = 6 + Math.floor(rnd() * 20); if (rnd() < .17) { const word = WORDS[Math.floor(rnd() * WORDS.length)]; row += `<text x="${x}" y="${i * 7 + 4.5}" font-size="6.6" class="ph1e-wd">${word}</text>`; x += word.length * 3.5 + 4; } else { row += `<rect x="${x}" y="${i * 7 + 1}" width="${w}" height="2.4" rx="1.2" class="ph1e-ln"/>`; x += w + 3; } } rows += row; }
+    const circles = CL.map(([dx, dy, r]) => `<circle cx="${120 + dx}" cy="${110 + dy}" r="${r * .92}"/>`).join("");
+    const left = `<g class="ph1e">
+        <defs><clipPath id="ph1eCl">${circles}</clipPath>
+          <radialGradient id="ph1eGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".45"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <g class="ph1e-cloud">${circles}</g>
+        <g clip-path="url(#ph1eCl)"><g class="ph1e-scroll">${rows}<g transform="translate(0 182)">${rows}</g></g></g>
+        <g id="ph1eTk"></g>
+        <circle cx="120" cy="204" r="36" fill="url(#ph1eGlow)" class="ph1e-glow"/>
+        <g class="ph1e-chip" transform="translate(120 204)"><rect x="-27" y="-13" width="54" height="26" rx="4"/>${[-18, -9, 0, 9, 18].map(x => `<path d="M${x} -13 V-18 M${x} 13 V18"/>`).join("")}<text y="4" text-anchor="middle" font-size="10.5" class="t-strong">model</text></g>
+        <text x="120" y="238" text-anchor="middle" font-size="12" class="ph1e-n" id="ph1eN">~15 trillion tokens</text>
+        <text x="120" y="250" text-anchor="middle" font-size="9">read by Llama 3</text></g>`;
+    svg.querySelector(".hd-div").insertAdjacentHTML("afterend", left);
+    svg.setAttribute("aria-label", "Two panels. Language models: a cloud already full of text, code, law, news, recipes, forums, math and poems, pours its tokens into a model, about 15 trillion for Llama 3. Robots: the cloud is empty, there's no internet of hands, so a camera films a hand folding a towel, and the robot data grows from 270,000 to half a million hours while success on the same tasks rises from 64% to 99%.");
+    return d.innerHTML;
+  },
+  init: (fr, root) => {
+    (A["physical-1a"].init || (() => {}))(fr, root);
+    const g = $(fr, "#ph1eTk"), n = $(fr, "#ph1eN");
+    let ts = [], acc = 0, t0 = 0, run = false;
+    const fmtT = v => v >= 1e12 ? (v / 1e12).toFixed(1) + " trillion tokens" : v >= 1e9 ? (v / 1e9).toFixed(0) + " billion tokens" : Math.round(v).toLocaleString("en-US") + " tokens";
+    K.onEnter(fr, () => { t0 = performance.now(); run = true; });
+    K.raf(fr, (dt, now) => {
+      if (run) { const p = Math.min(1, (now - t0) / 3000), e = p * p * p; n.textContent = p >= 1 ? "~15 trillion tokens" : fmtT(15e12 * e); if (p >= 1) run = false; }
+      acc += dt;
+      while (acc > 50) { acc -= 50; if (ts.length > 44) break; const x0 = 76 + rnd() * 88, e = S("rect", { width: 4, height: 3, rx: .8, class: "ph1e-tok", x: f1(x0 - 2), y: 132 }, g); ts.push({ e, x0, y0: 130 + rnd() * 10, t: 0, sp: .75 + rnd() * .5 }); }
+      ts = ts.filter(o => { o.t += dt / 1000 * o.sp; if (o.t >= 1) { o.e.remove(); return false; } const k = E.in(o.t), x = o.x0 + (120 - o.x0) * k, y = o.y0 + (190 - o.y0) * o.t; o.e.setAttribute("x", f1(x - 2)); o.e.setAttribute("y", f1(y - 1.5)); o.e.style.opacity = (o.t > .85 ? (1 - o.t) / .15 : 1).toFixed(3); return true; });
+    });
+  } };
+
+// The power plant that ships like a server.
+// Follow the current: today's grid power flips between AC and DC on its way to the chip; a fuel cell starts as DC.
+function acD(x1, x2, y) { let d = `M${x1} ${y}`; for (let x = x1, i = 0; x < x2; x += 6, i++) d += ` Q${x + 3} ${y + (i % 2 ? 6 : -6)} ${x + 6} ${y}`; return d; }
+A["bloom-1e"] = { html: () => {
+    const Y1 = 106, Y2 = 212;
+    const AC = [[47, 93], [131, 167], [205, 239], [277, 313]];
+    const clips = AC.map(([a, b], i) => `<clipPath id="bl1eC${i}"><rect x="${a}" y="${Y1 - 9}" width="${b - a}" height="18"/></clipPath>`).join("");
+    const acs = AC.map(([a, b], i) => `<path d="M${a} ${Y1} H${b}" class="bl1e-acb"/><g clip-path="url(#bl1eC${i})"><path class="bl1e-ac" d="${acD(a - 12, b + 12, Y1)}"/></g>`).join("");
+    const dc = (x1, x2, y) => `<path d="M${x1} ${y} H${x2}" class="bl1e-dcb"/><path d="M${x1} ${y} H${x2}" class="bl1e-dc"/>`;
+    const st = (x, y, w, name, sub, icon, conv) => `<g class="bl1e-st${conv ? " cv" : ""}" transform="translate(${x} ${y})"><rect x="${-w / 2}" y="-17" width="${w}" height="34" rx="5"/>${icon}<text y="30" text-anchor="middle" font-size="9.5" class="t-strong">${name}</text><text y="40" text-anchor="middle" font-size="8.5">${sub}</text>${conv ? `<g class="bl1e-heat"><path d="M-6 -21 q-3 -5 0 -10 q3 -5 0 -10"/><path d="M0 -21 q-3 -5 0 -10 q3 -5 0 -10"/><path d="M6 -21 q-3 -5 0 -10 q3 -5 0 -10"/></g>` : ""}</g>`;
+    const IC = {
+      tower: `<path d="M-6 12 L0 -12 L6 12 M-4 4 H4 M-5 8 H5 M-3 -2 H3 M-9 -6 H9" class="bl1e-ic"/>`,
+      xf: `<circle cx="-4" r="6" class="bl1e-ic"/><circle cx="4" r="6" class="bl1e-ic"/>`,
+      sw: `<path d="M-9 4 H-4 L5 -4 M5 4 H9" class="bl1e-ic"/><circle cx="-4" cy="4" r="1.6" class="bl1e-icf"/>`,
+      ups: `<rect x="-9" y="-6" width="16" height="12" rx="2" class="bl1e-ic"/><path d="M7 -2 H9 V2 H7 M-5 0 H3" class="bl1e-ic"/>`,
+      psu: `<rect x="-9" y="-7" width="18" height="14" rx="2" class="bl1e-ic"/><path d="M-5 -1 q2.5 -3 5 0 t5 0 M-5 3 H5" class="bl1e-ic"/>`,
+      gpu: `<rect x="-8" y="-8" width="16" height="16" rx="2" class="bl1e-ic g"/><path d="M-4 -8 V-11 M0 -8 V-11 M4 -8 V-11 M-4 8 V11 M0 8 V11 M4 8 V11" class="bl1e-ic g"/>`,
+      bus: `<path d="M-30 -3 H30 M-30 3 H30" class="bl1e-ic f"/>`,
+      rack: `<rect x="-8" y="-11" width="16" height="22" rx="1.6" class="bl1e-ic"/><path d="M-5 -6 H5 M-5 -1 H5 M-5 4 H5" class="bl1e-ic"/>`,
+      gas: `<path d="M-10 4 H6 a4 4 0 0 0 0 -8 H-10" class="bl1e-ic"/><path d="M8 -9 q-3 4 0 7 q4 -3 0 -7" class="bl1e-icf o"/>`
+    };
+    return `<div class="k-col bl1e" data-m="grid">
+      <svg viewBox="0 0 460 262" class="k-svg bl1e-svg" id="bl1eSvg" aria-label="Follow the current. Top: grid power today. Alternating current from the grid is stepped down at a substation, passes switchgear, is converted to DC and back to AC in the UPS, then to DC again in each rack's power supply before it reaches the GPU: three conversions, each giving off heat. Bottom: a fuel cell makes DC in the first place and feeds an 800-volt DC bus straight to the rack and the GPU, with no conversions.">
+        <defs>${clips}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Follow the current</text>
+        <text x="14" y="33" font-size="10.5">Grid power changes form on its way to the chip. A fuel cell starts out as DC.</text>
+        <g class="bl1e-lane l1"><rect x="6" y="48" width="448" height="100" rx="8" class="bl1e-bg"/>
+          <text x="16" y="64" font-size="9.5" class="bl1e-k">GRID POWER TODAY</text><text x="444" y="64" text-anchor="end" font-size="11" class="bl1e-cnt x">3 conversions</text>
+          ${acs}${dc(351, 407, Y1)}
+          ${st(30, Y1, 34, "Grid", "AC", IC.tower)}${st(112, Y1, 38, "Substation", "step down", IC.xf, 1)}${st(186, Y1, 38, "Switchgear", "AC", IC.sw)}${st(258, Y1, 38, "UPS", "AC→DC→AC", IC.ups, 1)}${st(332, Y1, 38, "Rack PSU", "AC→DC", IC.psu, 1)}${st(424, Y1, 34, "GPU", "DC", IC.gpu)}
+          <g class="bl1e-wf" transform="translate(124 61)"><path d="M0 0 q3 -6 6 0 t6 0 t6 0" class="bl1e-acw"/><text x="22" y="3" font-size="8">AC</text><path d="M44 0 H62" class="bl1e-dcw"/><text x="66" y="3" font-size="8">DC</text></g></g>
+        <g class="bl1e-lane l2"><rect x="6" y="158" width="448" height="98" rx="8" class="bl1e-bg"/>
+          <text x="16" y="174" font-size="9.5" class="bl1e-k">FUEL CELL · 800 V DC</text><text x="444" y="174" text-anchor="end" font-size="11" class="bl1e-cnt c">0 conversions</text>
+          <path d="M47 ${Y2} H118" class="bl1e-gas"/>${dc(182, 220, Y2)}${dc(296, 315, Y2)}${dc(349, 407, Y2)}
+          ${st(30, Y2, 34, "Gas", "fuel in", IC.gas)}
+          <g class="bl1e-fc" transform="translate(150 ${Y2})"><rect x="-32" y="-18" width="64" height="36" rx="5"/>${[-18, -8, 2, 12].map(x => `<rect x="${x - 3}" y="-11" width="6" height="22" rx="1" class="bl1e-ic f"/>`).join("")}<circle cx="22" cy="0" r="2.2" class="bl1e-icf"/>
+            <text y="30" text-anchor="middle" font-size="9.5" class="t-strong">Fuel cell</text><text y="40" text-anchor="middle" font-size="8.5">makes DC</text>
+            <g class="bl1e-ship" transform="translate(0 -27)"><rect x="-28" y="-7" width="56" height="13" rx="2"/><text y="3" text-anchor="middle" font-size="8">ships like a server</text></g></g>
+          ${st(258, Y2, 76, "800 V DC bus", "Kyber racks, 2027", IC.bus)}${st(332, Y2, 34, "Rack", "DC", IC.rack)}${st(424, Y2, 34, "GPU", "DC", IC.gpu)}</g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="grid">Grid power today</button><button type="button" class="k-b" data-v="fc">Fuel cell, 800 V DC</button></div>
+      <p class="cf1-say" id="bl1eSay"></p>
+    </div>${capLS("Simplified. Nvidia moves its racks to 800 V DC with Kyber in 2027; today’s chain converts AC and DC several times. Waveforms and heat are drawn for illustration.", "Nvidia, May 2025. Illustrative.")}`; },
+  init: fr => {
+    const col = $(fr, ".bl1e"), say = $(fr, "#bl1eSay");
+    const SAY = {
+      grid: "<b>Grid power today:</b> AC from the grid is stepped down, turned into DC and back in the UPS, then into DC again in every rack’s power supply. Nvidia’s verdict: repeated AC/DC transformations “are not energy efficient.”",
+      fc: "<b>Fuel cell, 800 V DC:</b> a fuel cell makes DC in the first place, so it can feed an 800-volt DC bus straight to the racks, which is where Nvidia’s Kyber racks are headed in 2027. Bloom Energy builds them."
+    };
+    K.tabs(fr, ".k-b", v => { col.dataset.m = v; say.innerHTML = SAY[v]; }, "grid");
+  } };
+
+// Automate the researcher, not the economy.
+// The economy as a disc of jobs. Automate them one at a time, or automate the one at the center and let every lap lift the rest.
+A["automate-1e"] = { html: () => {
+    const CX = 230, CY = 154, RINGS = [[62, 32, 10], [104, 54, 16], [146, 76, 22], [188, 98, 28]];
+    let dots = "", rings = "";
+    RINGS.forEach(([rx, ry, n], i) => {
+      rings += `<ellipse cx="${CX}" cy="${CY}" rx="${rx}" ry="${ry}" class="au1e-ring"/>`;
+      for (let k = 0; k < n; k++) { const a = (k / n) * Math.PI * 2 + i * .3, x = CX + rx * Math.cos(a), y = CY + ry * Math.sin(a); dots += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${(2.4 + (y - CY) / ry * .8).toFixed(2)}" class="au1e-job" data-r="${f1((i + 1) / 4)}"/>`; }
+    });
+    const LAB = [[84, 159, "end", "coding"], [424, 159, "start", "chips"], [140, 89, "end", "medicine"], [376, 228, "start", "finance"]];
+    const spokes = [...Array(12)].map((_, k) => { const a = k / 12 * Math.PI * 2; return `<path d="M${f1(CX + 30 * Math.cos(a))} ${f1(CY + 19 * Math.sin(a))} L${f1(CX + 200 * Math.cos(a))} ${f1(CY + 103 * Math.sin(a))}" class="au1e-sp"/>`; }).join("");
+    return `<div class="k-col au1e" data-m="res">
+      <svg viewBox="0 0 460 262" class="k-svg au1e-svg" id="au1eSvg" aria-label="The economy drawn as a disc of jobs around one center, AI research. Automating jobs one at a time lights them slowly, one by one. Automating AI research instead sends a ripple outward with each new generation of models, and every job on the disc gets a little brighter each lap, faster each time. OpenAI's research org logs 3.1 agent-workdays for every human workday.">
+        <defs><radialGradient id="au1eC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".55"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Automate one job: the one that improves the rest</text>
+        <text x="14" y="33" font-size="10.5">The economy as a disc of jobs, with AI research at the center.</text>
+        <g transform="translate(254 156) scale(.86) translate(-230 -154)"><ellipse cx="${CX}" cy="${CY}" rx="206" ry="106" class="au1e-disc"/>
+        ${spokes}${rings}<g id="au1eRip"></g>${dots}
+        <ellipse cx="${CX}" cy="${CY}" rx="44" ry="28" fill="url(#au1eC)" class="au1e-glow"/>
+        <ellipse cx="${CX}" cy="${CY}" rx="27" ry="17" class="au1e-core"/>
+        <g id="au1eAg"></g></g>
+        ${LAB.map(([x, y, a, t]) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="8.5" class="au1e-lab">${t}</text>`).join("")}
+        <text x="254" y="159" text-anchor="middle" font-size="8.5" class="t-strong">AI research</text>
+        <g class="au1e-read" transform="translate(344 6)"><rect width="108" height="48" rx="6" class="au1e-box"/>
+          <text x="54" y="14" text-anchor="middle" font-size="8.5" id="au1eK">model generation</text>
+          <text x="54" y="37" text-anchor="middle" font-size="20" class="au1e-big" id="au1eBig">1</text></g>
+        <g class="au1e-wd" transform="translate(14 222)"><text font-size="8.5" class="au1e-k">OPENAI RESEARCH, SEPT 2026</text>
+          <rect y="6" width="20" height="9" rx="1.5" class="au1e-h"/>${[0, 1, 2].map(i => `<rect x="${26 + i * 22}" y="6" width="20" height="9" rx="1.5" class="au1e-a"/>`).join("")}<rect x="92" y="6" width="2" height="9" rx=".5" class="au1e-a"/>
+          <text y="28" font-size="8.5">1 human workday : 3.1 agent-workdays</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="all">Automate everything</button><button type="button" class="k-b" data-v="res">Automate AI research</button></div>
+      <p class="cf1-say" id="au1eSay"></p>
+    </div>${capLS("Schematic of Aschenbrenner’s argument, Situational Awareness, ch. II (June 2024). Jobs and speeds are illustrative. Agent-workdays: OpenAI, Research acceleration (Sept 2026).", "Aschenbrenner, 2024; OpenAI, Sept 2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".au1e"), say = $(fr, "#au1eSay"), big = $(fr, "#au1eBig"), kk = $(fr, "#au1eK"), rip = $(fr, "#au1eRip"), ag = $(fr, "#au1eAg");
+    const jobs = $$(fr, ".au1e-job"), CX = 230, CY = 154;
+    const SAY = {
+      all: "<b>Automate everything:</b> one job at a time, each with its own tools, data and rules. Progress is real but slow, and one job’s gains don’t speed up the next.",
+      res: "<b>Automate AI research:</b> the one job whose output improves every other job, and each generation of models makes the next one come sooner. OpenAI says its research org now logs 3.1 agent-workdays for every human workday."
+    };
+    let mode = "res", gen = 1, lap = 3200, tl = 0, done = 0, scan = 0, ripples = [], a = 0;
+    const order = jobs.map((_, i) => i).sort(() => rnd() - .5);
+    const light = l => jobs.forEach(j => j.style.setProperty("--l", Math.min(1, l).toFixed(3)));
+    const agents = [...Array(4)].map(() => S("circle", { r: 2.2, class: "au1e-agt", cx: CX, cy: CY }, ag));
+    const reset = v => {
+      mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; gen = 1; lap = 3200; tl = 0; done = 0; scan = 0;
+      jobs.forEach(j => j.classList.remove("on")); light(0);
+      kk.textContent = v === "res" ? "model generation" : "jobs automated"; big.textContent = v === "res" ? "1" : `0 of ${jobs.length}`;
+      ripples.forEach(r => r.e.remove()); ripples = [];
+    };
+    const set = K.tabs(fr, ".k-b", reset, "res");
+    K.onEnter(fr, () => reset(mode));
+    K.raf(fr, dt => {
+      a += dt / 1000 * (mode === "res" ? 1.4 + gen * .3 : .5);
+      agents.forEach((e, i) => { const t = a + i * Math.PI / 2; e.setAttribute("cx", f1(CX + 36 * Math.cos(t))); e.setAttribute("cy", f1(CY + 22 * Math.sin(t))); e.style.opacity = mode === "res" ? 1 : .12; });
+      if (mode === "res") {
+        tl += dt;
+        if (tl > lap && gen < 9) { tl = 0; gen++; lap = Math.max(800, lap * .7); big.textContent = gen; ping(big); ripples.push({ e: S("ellipse", { cx: CX, cy: CY, rx: 27, ry: 17, class: "au1e-rp" }, rip), t: 0 }); }
+        ripples = ripples.filter(r => { r.t += dt / 1500; const k = E.out(Math.min(1, r.t)); r.k = k; r.e.setAttribute("rx", f1(27 + 182 * k)); r.e.setAttribute("ry", f1(17 + 92 * k)); r.e.style.opacity = (1 - r.t).toFixed(3); if (r.t >= 1) { r.e.remove(); return false; } return true; });
+        light((gen - 1) / 8);
+        jobs.forEach(j => { const d = +j.dataset.r; let f = 0; ripples.forEach(r => { const rr = (27 + 182 * r.k) / 209; f = Math.max(f, 1 - Math.abs(rr - d) / .09); }); j.style.setProperty("--f", Math.max(0, f).toFixed(2)); });
+        if (gen >= 9 && tl > 3600) { gen = 1; lap = 3200; tl = 0; big.textContent = 1; }
+      } else {
+        scan += dt;
+        if (scan > 1100 && done < jobs.length) { scan = 0; const j = jobs[order[done]]; j.classList.add("on"); done++; big.textContent = `${done} of ${jobs.length}`; }
+      }
+    });
+  } };
+})();
+
+(() => { const A = window.AX, { S, $, $$, tween, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(23);
+const HOROWITZ = capLS("Energy per operation from Mark Horowitz’s 45 nm table (ISSCC 2014). The ASIC side assumes each read is shared across 256 multiplies, as in the first TPU’s rows (Jouppi et al., 2017). Drawn small.", "Horowitz, ISSCC 2014; Jouppi et al., 2017.");
+
+// ASIC, option F: the chip seen from above at night, as a city. Memory sits in warehouses at the edges.
+A["asic-1f"] = { html: () => {
+    const r = K.rng(41);
+    let st = "", blk = "", tl = "", wh = "";
+    for (let k = 0; k <= 7; k++) { const x = 90 + 40 * k; st += `<rect x="${x - 3}" y="52" width="6" height="208" class="as1f-st"/>`; }
+    for (let k = 0; k <= 5; k++) { const y = 56 + 40 * k; st += `<rect x="58" y="${y - 3}" width="344" height="6" class="as1f-st"/><path d="M60 ${y} H400" class="as1f-ln"/>`; }
+    for (let k = 0; k <= 7; k++) { const x = 90 + 40 * k; st += `<path d="M${x} 54 V258" class="as1f-ln"/>`; }
+    for (let rr = 0; rr < 5; rr++) for (let c = 0; c < 7; c++) {
+      const x = 94 + 40 * c, y = 60 + 40 * rr, kind = r(), parts = kind < .3 ? [[0, 0, 31, 31]] : kind < .65 ? [[0, 0, 15, 31], [16, 0, 15, 31]] : [[0, 0, 15, 15], [16, 0, 15, 15], [0, 16, 15, 15], [16, 16, 15, 15]];
+      let sd = "", bk = "", w = "";
+      parts.forEach(([px, py, pw, ph]) => {
+        const h = 1.2 + Math.floor(r() * 4) * 1.1, bx = x + px, by = y + py;
+        sd += `<rect x="${f1(bx + h)}" y="${f1(by + h)}" width="${pw}" height="${ph}" rx="1.5" class="as1f-sd"/>`;
+        bk += `<rect x="${bx}" y="${by}" width="${pw}" height="${ph}" rx="1.5" class="as1f-bk"/>`;
+        const nx = Math.floor((pw - 3) / 5), ny = Math.floor((ph - 3) / 5), ox = bx + (pw - nx * 5 + 2) / 2, oy = by + (ph - ny * 5 + 2) / 2;
+        for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) w += `<rect x="${f1(ox + i * 5)}" y="${f1(oy + j * 5)}" width="3" height="3" rx=".5" style="--b:${(r() < .42 ? .14 + r() * .4 : .03).toFixed(2)}"/>`;
+      });
+      blk += sd + bk + `<g class="as1f-wg" data-b="${rr * 7 + c}">${w}</g>`;
+    }
+    let sl = ""; for (let k = 0; k <= 7; k++) for (let m = 0; m <= 5; m++) { tl += `<circle cx="${90 + 40 * k + 3.6}" cy="${56 + 40 * m - 3.6}" r="1.3" class="as1f-tl"/>`; sl += `<circle cx="${90 + 40 * k}" cy="${56 + 40 * m}" r="9" fill="url(#as1fLp)"/>`; }
+    [[16, 62], [16, 170], [404, 62], [404, 170]].forEach(([x, y]) => {
+      let l = ""; for (let i = 0; i < 9; i++) l += `<rect x="${x + 4}" y="${y + 7 + i * 8.2}" width="32" height="5.4" rx="1" class="as1f-lay"/>`;
+      wh += `<g class="as1f-wh"><rect x="${x}" y="${y}" width="40" height="84" rx="4" class="as1f-whb"/>${l}</g>`;
+    });
+    return `<div class="k-col as1f" data-m="gpu">
+      <svg viewBox="0 0 460 262" class="k-svg as1f-svg" aria-label="A chip seen from above at night, drawn as a city. Memory sits in warehouses at the left and right edges; the math happens in the blocks in the middle. In GPU mode, headlights run from the warehouses to the blocks and back, stopping at red lights, and every trip costs 640 picojoules for a 3.7-picojoule multiply. In ASIC mode, the lights turn green in a wave and traffic streams straight through, each number read once and handed block to block, about 6.2 picojoules per multiply.">
+        <defs><radialGradient id="as1fGl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".16"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>
+          <radialGradient id="as1fGh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4977a" stop-opacity=".2"/><stop offset="1" stop-color="#f4977a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="as1fLp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7d6" stop-opacity=".16"/><stop offset="1" stop-color="#ffe7d6" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">A chip is a city. Every trip costs.</text>
+        <text x="14" y="33" font-size="10.5">Seen from above at night: memory at the edges, math in the blocks.</text>
+        <ellipse cx="230" cy="156" rx="190" ry="110" fill="url(#as1fGh)" class="as1f-hot"/>
+        <ellipse cx="230" cy="156" rx="190" ry="110" fill="url(#as1fGl)" class="as1f-cool"/>
+        ${st}<g class="as1f-sl">${sl}</g>${wh}
+        <text x="36" y="162" text-anchor="middle" font-size="8" class="as1f-k">MEMORY</text><text x="424" y="162" text-anchor="middle" font-size="8" class="as1f-k">MEMORY</text>
+        ${blk}<g id="as1fCar"></g>${tl}
+        <g transform="translate(346 4)"><rect width="106" height="46" rx="6" class="as1f-box"/>
+          <text x="53" y="13" text-anchor="middle" font-size="8.5">energy per multiply</text>
+          <text x="53" y="37" text-anchor="middle" font-size="21" class="as1f-big"><tspan id="as1fBig">644</tspan><tspan font-size="10" dx="2">pJ</tspan></text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="gpu">GPU: any route</button><button type="button" class="k-b" data-v="asic">ASIC: green wave</button></div>
+      <p class="cf1-say" id="as1fSay"></p>
+    </div>${HOROWITZ}`; },
+  init: fr => {
+    const col = $(fr, ".as1f"), say = $(fr, "#as1fSay"), big = $(fr, "#as1fBig"), cg = $(fr, "#as1fCar");
+    const wg = $$(fr, ".as1f-wg"), lights = $$(fr, ".as1f-tl"), glow = wg.map(() => 0);
+    const SAY = {
+      gpu: "<b>Any route:</b> a GPU can run anything, so its cores fetch their numbers from memory at the city’s edge, trip after trip. A multiply costs 3.7 picojoules. The trip costs 640, about 170 times more, and every token pays it.",
+      asic: "<b>Green wave:</b> a chip built for one model reads each number once and hands it from block to block, like traffic timed to hit every green light. Google’s first TPU worked this way: one trip to memory fed a row of 256 multipliers."
+    };
+    let mode = "gpu", val = 644, cars = [], acc = 0, flip = 0, ph = 0, spawned = new Set();
+    const car = (x, y, cls) => { const e = S("line", { x1: f1(x), y1: f1(y), x2: f1(x), y2: f1(y), class: "as1f-car " + cls }, cg); e.px = x; e.py = y; return e; };
+    const mv = (e, x, y) => { const dx = x - e.px, dy = y - e.py, d = Math.hypot(dx, dy); if (d > .01) { e.ux = dx / d; e.uy = dy / d; } e.px = x; e.py = y; const ux = e.ux || 0, uy = e.uy || 0; e.setAttribute("x1", f1(x - ux * 7)); e.setAttribute("y1", f1(y - uy * 7)); e.setAttribute("x2", f1(x)); e.setAttribute("y2", f1(y)); };
+    const clear = () => { cars.forEach(c => c.e.remove()); cars = []; spawned.clear(); };
+    K.tabs(fr, ".k-b", v => {
+      mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; clear(); ph = 0;
+      lights.forEach(l => l.classList.remove("red"));
+      const from = val, to = v === "gpu" ? 644 : 6.2;
+      tween(900, k => { val = from + (to - from) * k; big.textContent = val >= 100 ? Math.round(val) : val.toFixed(1); }, E.io);
+    }, "gpu");
+    K.raf(fr, dt => {
+      wg.forEach((g, i) => { glow[i] = Math.max(0, glow[i] - dt / (mode === "gpu" ? 420 : 700)); g.style.setProperty("--g", glow[i].toFixed(2)); });
+      if (mode === "gpu") {
+        acc += dt; flip += dt;
+        if (flip > 260) { flip = 0; for (let i = 0; i < 7; i++) lights[Math.floor(rnd() * lights.length)].classList.toggle("red"); }
+        while (acc > 55 && cars.length < 38) {
+          acc -= 55;
+          const left = rnd() < .5, rr = Math.floor(rnd() * 5), c = Math.floor(rnd() * 7), sy = 96 + 40 * Math.floor(rnd() * 4);
+          const vx = left ? 90 + 40 * c : 90 + 40 * (c + 1), by = 76 + 40 * rr, x0 = left ? 58 : 402;
+          const pts = [[x0, sy], [vx, sy], [vx, by]];
+          cars.push({ e: car(x0, sy, "g"), pts, d: 0, wait: rnd() * 260, back: false, b: rr * 7 + c });
+        }
+        if (acc > 55) acc = 55;
+        cars = cars.filter(p => {
+          const L = p.pts.slice(1).map((q, i) => Math.hypot(q[0] - p.pts[i][0], q[1] - p.pts[i][1])), T = L.reduce((a, b) => a + b, 0);
+          if (p.wait > 0 && p.d >= L[0] - .5 && p.d <= L[0] + .5) p.wait -= dt; else p.d += dt / 1000 * 170;
+          if (p.d >= T) { if (!p.back) { p.back = true; p.d = 0; p.pts = p.pts.slice().reverse(); glow[p.b] = 1; p.wait = 0; } else { p.e.remove(); return false; } }
+          let d = Math.min(p.d, T), i = 0; while (i < L.length - 1 && d > L[i]) { d -= L[i]; i++; }
+          const a = p.pts[i], b = p.pts[i + 1], k = L[i] ? d / L[i] : 0;
+          mv(p.e, a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k);
+          return true;
+        });
+      } else {
+        ph += dt / 1000 * 70;
+        const lap = 80;
+        for (let k = 0; k < 5; k++) { const n = Math.floor((ph - k * 24) / lap); if (n >= 0 && !spawned.has(`h${k}:${n}`)) { spawned.add(`h${k}:${n}`); cars.push({ e: car(58, 56 + 40 * k, "a"), h: true, k, x: 58 }); } }
+        for (let k = 0; k < 7; k++) { const n = Math.floor((ph - 30 - k * 24) / lap); if (n >= 0 && !spawned.has(`v${k}:${n}`)) { spawned.add(`v${k}:${n}`); cars.push({ e: car(110 + 40 * k, 52, "w"), h: false, k, y: 52 }); } }
+        if (spawned.size > 400) spawned.clear();
+        cars = cars.filter(p => {
+          if (p.h) { p.x += dt / 1000 * 70; mv(p.e, p.x, 56 + 40 * p.k); if (p.k < 5) { const c = Math.floor((p.x - 94) / 40), off = (p.x - 94) - c * 40; if (c >= 0 && c < 7 && off > 10 && off < 20) glow[p.k * 7 + c] = 1; } if (p.x > 404) { p.e.remove(); return false; } }
+          else { p.y += dt / 1000 * 70; mv(p.e, 110 + 40 * p.k, p.y); if (p.y > 260) { p.e.remove(); return false; } }
+          return true;
+        });
+        lights.forEach((l, i) => { const k = Math.floor(i / 6), m = i % 6, d = (((ph - (k + m) * 20) % 80) + 80) % 80; l.style.opacity = d < 18 ? 1 : .35; });
+      }
+    });
+  } };
+
+// ASIC, option G: discover the model on GPUs, then stamp it into silicon. Includes the risk: a new architecture strands the stamped chips.
+const PT = ["att", "mlp", "moe", "ssm", "att", "mlp"];
+const mkPat = () => [...Array(5)].map(() => PT[Math.floor(rnd() * PT.length)]);
+const drawPat = (g, P, x, y, w, h) => {
+  g.innerHTML = ""; const rh = h / P.length;
+  P.forEach((t, i) => {
+    const yy = y + i * rh + rh * .18, hh = rh * .64;
+    if (t === "moe") for (let k = 0; k < 4; k++) S("rect", { x: f1(x + k * w / 4 + w * .02), y: f1(yy), width: f1(w / 4 - w * .04), height: f1(hh), rx: f1(hh * .2), class: "as1g-b moe" }, g);
+    else if (t === "ssm") { S("rect", { x: f1(x), y: f1(yy), width: f1(w * .46), height: f1(hh), rx: f1(hh * .2), class: "as1g-b ssm" }, g); S("rect", { x: f1(x + w * .54), y: f1(yy), width: f1(w * .46), height: f1(hh), rx: f1(hh * .2), class: "as1g-b ssm" }, g); }
+    else S("rect", { x: f1(x + (t === "mlp" ? w * .1 : 0)), y: f1(yy), width: f1(t === "mlp" ? w * .8 : w), height: f1(hh), rx: f1(hh * .2), class: "as1g-b " + t }, g);
+  });
+};
+A["asic-1g"] = { html: () => {
+    let rol = ""; for (let x = 152; x <= 444; x += 22) rol += `<circle cx="${x}" cy="203" r="3.2" class="as1g-rl"/>`;
+    const RK = [[284, "Google", "TPU"], [340, "Amazon", "Trainium"], [396, "Meta", "MTIA"]];
+    const racks = RK.map(([x, n, c]) => `<text x="${x + 25}" y="70" text-anchor="middle" font-size="9" class="t-strong">${n}</text><text x="${x + 25}" y="80" text-anchor="middle" font-size="8">${c}</text><rect x="${x}" y="84" width="50" height="94" rx="3" class="as1g-rk"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${x + 4} ${f1(176 - i * 15)} H${x + 46}" class="as1g-sl"/>`).join("")}`).join("");
+    return `<div class="k-col as1g" data-m="chg">
+      <svg viewBox="0 0 460 262" class="k-svg as1g-svg" aria-label="On the left, a lab where GPUs run whatever version of a model researchers write; its blueprint keeps changing. In the middle, a press. When the model settles, the press stamps its blueprint into custom chips that ride a conveyor to racks for Google's TPUs, Amazon's Trainium and Meta's MTIA. Custom chip shipments grow 44.6% in 2026, against 16.1% for GPUs. If a new architecture arrives, the stamped chips are stranded and the press must retool: a new design runs about $725 million and two to three years.">
+        <text x="14" y="18" font-size="13" class="t-strong">Discover on GPUs. Then stamp it into silicon.</text>
+        <text x="14" y="33" font-size="10.5">When a model stops changing, its biggest buyers cast it into their own chips.</text>
+        <g transform="translate(338 4)"><rect width="114" height="46" rx="6" class="as1g-box"/>
+          <text x="10" y="13" font-size="8" class="as1g-k">2026 SHIPMENTS</text>
+          <text x="10" y="29" font-size="10.5" class="as1g-up">custom chips</text><text x="104" y="29" text-anchor="end" font-size="12" class="as1g-up as1g-n">+44.6%</text>
+          <text x="10" y="41" font-size="10.5">GPUs</text><text x="104" y="41" text-anchor="end" font-size="12" class="as1g-n">+16.1%</text></g>
+        <rect x="12" y="44" width="124" height="198" rx="6" class="as1g-lab"/>
+        <text x="22" y="58" font-size="8.5" class="as1g-k">THE LAB · GPUs</text><text x="126" y="58" text-anchor="end" font-size="9" class="as1g-ver" id="as1gVer">v1</text>
+        <rect x="20" y="64" width="108" height="112" rx="3" class="as1g-bp"/>
+        <path d="M74 66 V174" class="as1g-sp"/>
+        <g id="as1gBp"></g>
+        <text x="74" y="186" text-anchor="middle" font-size="8" id="as1gSt">the model keeps changing</text>
+        <g class="as1g-gpu"><rect x="22" y="194" width="104" height="30" rx="3"/><rect x="62" y="200" width="24" height="18" rx="2" class="c"/><circle cx="40" cy="209" r="9" class="f"/><circle cx="108" cy="209" r="9" class="f"/><path d="M40 201 V217 M32 209 H48" class="fb"/><path d="M108 201 V217 M100 209 H116" class="fb"/></g>
+        <text x="74" y="236" text-anchor="middle" font-size="8">runs any version</text>
+        <path d="M136 122 H156" class="as1g-pipe" id="as1gPipe"/>
+        <g class="as1g-press"><rect x="152" y="44" width="92" height="12" rx="2"/><rect x="158" y="56" width="8" height="142" class="col"/><rect x="230" y="56" width="8" height="142" class="col"/></g>
+        <rect x="194" y="56" width="8" height="18" class="as1g-rod" id="as1gRod"/>
+        <g id="as1gRam" transform="translate(0 74)"><rect x="172" y="0" width="52" height="22" rx="2" class="as1g-ram"/><g id="as1gDie"></g>
+          <g id="as1gRt" class="as1g-rt"><rect x="176" y="14" width="44" height="4" rx="2" class="t"/><rect x="176" y="14" width="44" height="4" rx="2" class="p" id="as1gRtP"/></g></g>
+        <text x="198" y="136" text-anchor="middle" font-size="8" class="as1g-msg"><tspan x="198" id="as1gMsg">waiting for a</tspan><tspan x="198" dy="10" id="as1gMsg2">settled model</tspan></text>
+        <rect x="144" y="198" width="304" height="10" rx="5" class="as1g-belt"/>${rol}
+        ${racks}
+        <g id="as1gChips"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="chg">Model still changing</button><button type="button" class="k-b" data-v="set">Model settled</button><button type="button" class="k-b" data-v="new">New architecture</button></div>
+      <p class="cf1-say" id="as1gSay"></p>
+    </div>${capLS("Illustrative. Shipment growth: TrendForce, via Tom’s Hardware (May 2026). Design cost: IBS’s estimate for a big 2 nm chip, via CSIS. Jalapeño’s nine months: OpenAI and Broadcom (June 2026).", "TrendForce, 2026; IBS via CSIS; OpenAI, 2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".as1g"), say = $(fr, "#as1gSay"), bp = $(fr, "#as1gBp"), ver = $(fr, "#as1gVer"), stx = $(fr, "#as1gSt"), ram = $(fr, "#as1gRam"), rod = $(fr, "#as1gRod");
+    const die = $(fr, "#as1gDie"), msg = $(fr, "#as1gMsg"), msg2 = $(fr, "#as1gMsg2"), cg = $(fr, "#as1gChips"), rtp = $(fr, "#as1gRtP"), RX = [284, 340, 396];
+    const SAY = {
+      chg: "<b>Still changing:</b> while researchers keep reshaping the model, only a GPU keeps up: it runs any version the day it’s written. Casting a chip now would freeze last month’s idea in metal.",
+      set: "<b>Settled:</b> once a model’s shape holds, the biggest buyers stamp it into their own silicon. TPUs are nearly 78% of the AI servers Google is buying in 2026, and Amazon has over $225 billion of Trainium commitments.",
+      new: "<b>New architecture:</b> the risk. Chips frozen for last year’s model are stranded, and a new design runs about $725 million and usually two to three years. OpenAI just did one in nine months, with help from its own models."
+    };
+    let mode = "chg", pat = mkPat(), v = 1, t = 0, belt = [], racks = [[], [], []], cyc = 0, next = 0, retool = 0, ramY = 74, stamped = null;
+    const setRam = y => { ramY = y; ram.setAttribute("transform", `translate(0 ${f1(y)})`); rod.setAttribute("height", f1(y - 56)); };
+    const showBp = () => { drawPat(bp, pat, 26, 68, 96, 104); ver.textContent = "v" + v; };
+    const chip = x => { const g = S("g", { class: "as1g-chip blank", transform: `translate(${x} 184)` }, cg); S("rect", { x: -9, y: 0, width: 18, height: 14, rx: 2 }, g); S("g", { class: "pt" }, g); return { g, x, y: 184, rack: -1 }; };
+    for (let x = 138; x <= 168; x += 30) belt.push(chip(x));
+    const strand = () => { [...belt, ...racks.flat()].forEach(c => { if (!c.g.classList.contains("blank")) c.g.classList.add("old"); }); };
+    const stampChip = c => { c.g.classList.remove("blank"); drawPat(c.g.querySelector(".pt"), pat, -7, 1.5, 14, 11); ping(c.g, "hit"); c.rack = next; next = (next + 1) % 3; };
+    const toRack = c => {
+      const R = racks[c.rack];
+      if (R.length >= 6) { const o = R.shift(); tween(300, k => o.g.style.opacity = 1 - k).then(() => o.g.remove()); R.forEach((q, i) => { q.y = 162 - i * 15; tween(300, k => q.g.setAttribute("transform", `translate(${q.x} ${f1(162 - (i + 1) * 15 + 15 * k)})`)); }); }
+      const x0 = c.x, y0 = c.y, x1 = RX[c.rack] + 25, y1 = 162 - R.length * 15; R.push(c); c.x = x1; c.y = y1;
+      tween(650, k => c.g.setAttribute("transform", `translate(${f1(x0 + (x1 - x0) * k)} ${f1(y0 + (y1 - y0) * k - 40 * Math.sin(k * Math.PI))})`), E.io);
+    };
+    const setMode = m => {
+      mode = m; col.dataset.m = m; say.innerHTML = SAY[m];
+      if (m === "chg") { stx.textContent = "the model keeps changing"; die.innerHTML = ""; msg.textContent = "waiting for a"; msg2.textContent = "settled model"; }
+      if (m === "set") { stx.textContent = "settled: v" + v; drawPat(die, pat, 177, 3, 42, 16); msg.textContent = ""; msg2.textContent = ""; ping($(fr, "#as1gPipe"), "go"); }
+      if (m === "new") { pat = mkPat(); v++; showBp(); stx.textContent = "new architecture: v" + v; strand(); die.innerHTML = ""; retool = 0; msg.textContent = "retooling:"; msg2.textContent = "~$725M, 2–3 yrs"; }
+    };
+    showBp();
+    { const old = mkPat(); for (let ri = 0; ri < 3; ri++) for (let n = 0; n < 2 + ri % 2; n++) { const c = chip(0); c.g.classList.remove("blank"); drawPat(c.g.querySelector(".pt"), old, -7, 1.5, 14, 11); c.rack = ri; c.x = RX[ri] + 25; c.y = 162 - n * 15; c.g.setAttribute("transform", `translate(${c.x} ${c.y})`); racks[ri].push(c); } }
+    const tabSet = K.tabs(fr, ".k-b", setMode, "chg");
+    K.raf(fr, dt => {
+      if (mode === "chg") { t += dt; if (t > 950) { t = 0; pat = mkPat(); v++; showBp(); } if (ramY > 74) setRam(Math.max(74, ramY - dt / 4)); return; }
+      if (mode === "new") {
+        retool = Math.min(1, retool + dt / 4200); rtp.style.transform = `scaleX(${retool.toFixed(3)})`;
+        if (ramY > 74) setRam(Math.max(74, ramY - dt / 4));
+        if (retool >= 1) { const b = [...fr.querySelectorAll(".k-b")].find(x => x.dataset.v === "set"); tabSet(b); }
+        return;
+      }
+      cyc += dt; const T = 1000, k = cyc / T;
+      if (k < .3) { const e = E.io(k / .3); belt.forEach(c => { const x = c.bx + 30 * e; c.x = x; c.g.setAttribute("transform", `translate(${f1(x)} 184)`); }); }
+      else if (k < .55) { setRam(74 + 88 * E.in((k - .3) / .25)); if (!stamped && k > .5) { stamped = belt.find(c => Math.abs(c.x - 198) < 1 && c.g.classList.contains("blank")); if (stamped) stampChip(stamped); } }
+      else if (k < .85) setRam(162 - 88 * E.out((k - .55) / .3));
+      if (cyc >= T) {
+        cyc = 0; stamped = null;
+        belt = belt.filter(c => { if (c.rack >= 0 && c.x >= RX[c.rack] + 10) { toRack(c); return false; } if (c.x > 436) { c.g.remove(); return false; } return true; });
+        belt.forEach(c => { c.bx = c.x; });
+        const nc = chip(138); nc.bx = 138; belt.push(nc);
+      }
+    });
+    belt.forEach(c => { c.bx = c.x; });
+  } };
+
+// ASIC, option H: a player piano reads every note off a roll; a music box has the tune built into the metal.
+A["asic-1h"] = { html: () => {
+    const LX = i => 134 + 13.5 * i;
+    let th = "", teeth = "";
+    for (let i = 0; i < 12; i++) { th += `<circle cx="${f1(LX(i))}" cy="100" r="1.5" class="as1h-th" data-i="${i}"/>`; teeth += `<rect x="${f1(LX(i) - 1.6)}" y="236" width="3.2" height="${(12 - i * .35).toFixed(1)}" rx="1" class="as1h-tooth" data-i="${i}" style="transform-origin:${f1(LX(i))}px 248px"/>`; }
+    return `<div class="k-col as1h" data-m="play">
+      <svg viewBox="0 0 460 262" class="k-svg as1h-svg" aria-label="Top: a player piano, the GPU. A paper roll scrolls past a reading bar, and every note is read off the roll before it plays: 640 picojoules to read, 3.7 to play, about 644 per note. Bottom: a music box, the ASIC. Pins on a turning cylinder pluck a comb; nothing is read, because the tune is built into the metal, about 6.2 picojoules per note. Change the song and the piano just swaps its roll, while the music box needs a new cylinder: about $725 million and two to three years for a big chip.">
+        <defs><linearGradient id="as1hCy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1a2b"/><stop offset=".42" stop-color="#2c5d63"/><stop offset=".55" stop-color="#3a7f80"/><stop offset="1" stop-color="#0c1a2b"/></linearGradient>
+          <clipPath id="as1hPc"><rect x="122" y="54" width="170" height="80"/></clipPath></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Play any song, or one song forever</text>
+        <text x="14" y="33" font-size="10.5">A player piano reads every note off a roll. A music box has the tune built in.</text>
+        <rect x="12" y="42" width="436" height="102" rx="6" class="as1h-pan"/><rect x="12" y="150" width="436" height="104" rx="6" class="as1h-pan b"/>
+        <text x="22" y="58" font-size="8.5" class="as1h-k">GPU</text><text x="22" y="72" font-size="11" class="t-strong">Player piano</text><text x="22" y="85" font-size="8.5">reads every note</text><text x="22" y="96" font-size="8.5">off the roll</text>
+        <text x="22" y="166" font-size="8.5" class="as1h-k a">ASIC</text><text x="22" y="180" font-size="11" class="t-strong">Music box</text><text x="22" y="193" font-size="8.5">the tune is built</text><text x="22" y="204" font-size="8.5">into the metal</text>
+        <rect x="122" y="54" width="170" height="80" class="as1h-paper"/>
+        <g clip-path="url(#as1hPc)"><g id="as1hHoles"></g></g>
+        <rect x="116" y="47" width="182" height="8" rx="4" class="as1h-spool"/><rect x="116" y="133" width="182" height="8" rx="4" class="as1h-spool"/>
+        <rect x="118" y="97.5" width="178" height="5" rx="2.5" class="as1h-bar"/>${th}
+        <text x="113" y="103" text-anchor="end" font-size="7.5" class="as1h-k">READ</text>
+        <path d="M108 207 H120 M294 207 H306" class="as1h-ax"/>
+        <rect x="122" y="182" width="170" height="50" class="as1h-cyl" fill="url(#as1hCy)"/><ellipse cx="122" cy="207" rx="4" ry="25" class="as1h-cap"/><ellipse cx="292" cy="207" rx="4" ry="25" class="as1h-cap"/>
+        <g id="as1hPins"></g>
+        <rect x="124" y="246" width="166" height="5" rx="1.5" class="as1h-comb"/>${teeth}
+        <g id="as1hRt" class="as1h-rt"><rect x="132" y="196" width="150" height="24" rx="4" class="bg"/><text x="207" y="206" text-anchor="middle" font-size="8" class="as1h-k">NEW CYLINDER</text><rect x="142" y="211" width="130" height="4" rx="2" class="t"/><rect x="142" y="211" width="130" height="4" rx="2" class="p" id="as1hRtP"/></g>
+        <g id="as1hNotes"></g>
+        <g transform="translate(350 52)"><rect width="92" height="84" rx="6" class="as1h-box"/><text x="46" y="14" text-anchor="middle" font-size="8.5">energy per note</text>
+          <text x="46" y="44" text-anchor="middle" font-size="24" class="as1h-big g">644<tspan font-size="10" dx="2">pJ</tspan></text>
+          <text x="46" y="61" text-anchor="middle" font-size="8">640 to read</text><text x="46" y="72" text-anchor="middle" font-size="8">3.7 to play</text></g>
+        <g transform="translate(350 160)"><rect width="92" height="84" rx="6" class="as1h-box"/><text x="46" y="14" text-anchor="middle" font-size="8.5">energy per note</text>
+          <text x="46" y="44" text-anchor="middle" font-size="24" class="as1h-big a">6.2<tspan font-size="10" dx="2">pJ</tspan></text>
+          <text x="46" y="61" text-anchor="middle" font-size="8">one read shared</text><text x="46" y="72" text-anchor="middle" font-size="8">by 256 notes</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="play">Same song</button><button type="button" class="k-b" data-v="change">Change the song</button></div>
+      <p class="cf1-say" id="as1hSay"></p>
+    </div>${capLS("An analogy. Energy per note uses Horowitz’s 45 nm table (ISSCC 2014) and the first TPU’s 256-way reuse (Jouppi et al., 2017). Design cost: IBS’s estimate for a big 2 nm chip, via CSIS.", "Horowitz, 2014; Jouppi et al., 2017; IBS via CSIS.")}`; },
+  init: fr => {
+    const col = $(fr, ".as1h"), say = $(fr, "#as1hSay"), hg = $(fr, "#as1hHoles"), pg = $(fr, "#as1hPins"), ng = $(fr, "#as1hNotes"), rt = $(fr, "#as1hRt"), rtp = $(fr, "#as1hRtP");
+    const th = $$(fr, ".as1h-th"), teeth = $$(fr, ".as1h-tooth"), LX = i => 134 + 13.5 * i;
+    const SAY = {
+      play: "<b>Same song:</b> the player piano can play anything, but it reads every note off the roll first, like a GPU fetching each number from memory. The music box reads nothing: the tune is in the pins. That’s an ASIC, and it plays the same notes for about a hundredth of the energy.",
+      change: "<b>New song:</b> the piano just swaps its roll. The music box needs a new cylinder: for a big 2-nanometer chip, about $725 million and usually two to three years. That’s why ASICs wait for a model to settle, and why the biggest buyers can afford to."
+    };
+    let holes = [], pins = [], notes = [], off = 0, ang = 0, mode = "play", rtk = 1, set;
+    const mkHoles = () => { hg.innerHTML = ""; holes = []; for (let y = -10; y < 356; y += 8) { const n = Math.floor(rnd() * 3.6); for (let j = 0; j < n; j++) { const i = Math.floor(rnd() * 12), h = rnd() < .3 ? 14 + rnd() * 10 : 5; holes.push({ i, y, h, e: S("rect", { x: f1(LX(i) - 2), y: f1(y), width: 4, height: f1(h), rx: 1.6, class: "as1h-hole" }, hg), hit: false }); } } };
+    const mkPins = () => { pg.innerHTML = ""; pins = []; for (let k = 0; k < 44; k++) { const i = Math.floor(rnd() * 12), a = k / 44 * Math.PI * 2; pins.push({ i, a, e: S("circle", { cx: f1(LX(i)), cy: 207, r: 1.6, class: "as1h-pin" }, pg), last: 0 }); } };
+    const note = (x, y, cls) => { const g = S("g", { class: "as1h-note " + cls, transform: `translate(${f1(x)} ${f1(y)})` }, ng); S("ellipse", { cx: 0, cy: 0, rx: 2.4, ry: 1.8, transform: "rotate(-20)" }, g); S("path", { d: "M2.1 -.6 V-8 L5 -6" }, g); notes.push({ g, x, y, x0: x, y0: y, t: 0 }); };
+    mkHoles(); mkPins();
+    set = K.tabs(fr, ".k-b", v => {
+      mode = v; col.dataset.m = v; say.innerHTML = SAY[v];
+      if (v === "change") { mkHoles(); off = 0; rtk = 0; pins.forEach(p => p.e.classList.add("old")); }
+    }, "play");
+    K.raf(fr, dt => {
+      off += dt / 1000 * 34;
+      holes.forEach(h => {
+        const yy = 54 + ((h.y + off) % 372) - 10;
+        h.e.setAttribute("y", f1(yy));
+        const c = yy + h.h;
+        if (c >= 100 && !h.hit && c < 104) { h.hit = true; const t = th[h.i]; ping(t, "rd"); note(LX(h.i), 100, "g"); }
+        if (c < 100 || c > 104 + h.h) h.hit = false;
+      });
+      if (rtk < 1) { rtk = Math.min(1, rtk + dt / 4200); rtp.style.transform = `scaleX(${rtk.toFixed(3)})`; rt.classList.add("on"); if (rtk >= 1) { rt.classList.remove("on"); mkPins(); set([...fr.querySelectorAll(".k-b")][0]); } }
+      else {
+        ang += dt / 1000 * 1.05;
+        pins.forEach(p => {
+          const a = p.a + ang, c = Math.cos(a), s = Math.sin(a), y = 207 + 25 * s;
+          p.e.setAttribute("cy", f1(y)); p.e.setAttribute("r", f1(Math.max(.3, 1.8 * c))); p.e.style.opacity = c > 0 ? (.25 + .75 * c).toFixed(2) : 0;
+          const ph = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          if (p.prev != null && p.prev < 1.35 && ph >= 1.35 && ph < 2) { ping(teeth[p.i], "pl"); note(LX(p.i), 236, "a"); }
+          p.prev = ph;
+        });
+      }
+      notes = notes.filter(n => { n.t += dt / 1400; const k = n.t; n.g.setAttribute("transform", `translate(${f1(n.x0 + (336 - n.x0) * E.out(k))} ${f1(n.y0 - 20 * k + 4 * Math.sin(k * 9))})`); n.g.style.opacity = (k < .15 ? k / .15 : 1 - (k - .15) / .85).toFixed(2); if (k >= 1) { n.g.remove(); return false; } return true; });
+    });
+  } };
+
+// Medicine, option F: drug development as a transit line. AI runs an express through the cheap half; the line slows after Phase I.
+const BCG = "BCG’s 2024 analysis in Drug Discovery Today: molecules from AI-native biotechs through December 2023, a small sample. Rentosertib: Insilico, by its own account, via News-Medical (Sept 2026).";
+const hexP = r => [...Array(6)].map((_, i) => { const a = Math.PI / 3 * i - Math.PI / 2; return (i ? "L" : "M") + f1(r * Math.cos(a)) + " " + f1(r * Math.sin(a)); }).join(" ") + " Z";
+A["health-1f"] = { html: () => {
+    let grid = ""; for (let x = 20; x < 460; x += 22) grid += `<path d="M${x} 42 V262" class="he1f-gd"/>`; for (let y = 48; y < 262; y += 22) grid += `<path d="M0 ${y} H460" class="he1f-gd"/>`;
+    const st = (x, y, big, cls = "") => big ? `<circle cx="${x}" cy="${y}" r="7.5" class="he1f-sb ${cls}"/><circle cx="${x}" cy="${y}" r="3" class="he1f-sd ${cls}"/>` : `<circle cx="${x}" cy="${y}" r="4.6" class="he1f-s ${cls}"/>`;
+    return `<div class="k-col he1f" data-m="ai">
+      <svg viewBox="0 0 460 262" class="k-svg he1f-svg" aria-label="Drug development drawn as a transit line, each train a molecule. AI runs an express through the cheap half: target, molecule, preclinical and Phase I, which asks whether a drug is safe. 21 of 24 AI-discovered molecules passed it, against the usual 40 to 65%. After Phase I the line becomes a slow local. At Phase II, which asks whether a drug works, 4 of 10 passed, about the usual 30 to 40%; the rest are sent to a siding. Rentosertib reached Phase III in September 2026.">
+        <rect x="0" y="40" width="238" height="222" class="he1f-z c"/><rect x="238" y="40" width="222" height="222" class="he1f-z x"/>${grid}
+        <path d="M238 42 V262" class="he1f-bd"/>
+        <text x="14" y="18" font-size="13" class="t-strong">AI built an express line. It still stops at Phase II.</text>
+        <text x="14" y="33" font-size="10.5">Drug development as a transit line. Each train is a molecule.</text>
+        <text x="14" y="54" font-size="8.5" class="he1f-k c">THE CHEAP HALF</text><text x="446" y="54" text-anchor="end" font-size="8.5" class="he1f-k x">THE EXPENSIVE HALF</text>
+        <path d="M190 126 V150 M183 150 H197" class="he1f-sg"/><path d="M276 166 V196 M269 196 H283" class="he1f-sg"/>
+        <path d="M380 166 H436" class="he1f-ext"/>
+        <path d="M34 86 H150 L190 126 H238" class="he1f-ex"/><path d="M34 86 H150 L190 126 H238" class="he1f-exi"/>
+        <path d="M238 126 L276 164 L278 166 H380" class="he1f-lo"/>
+        <text x="92" y="102" text-anchor="middle" font-size="8" class="he1f-tag" id="he1fTag">AI EXPRESS</text>
+        ${st(34, 86)}${st(92, 86)}${st(150, 86)}${st(190, 126, 1, "c")}${st(276, 166, 1, "x")}${st(380, 166)}<circle cx="436" cy="166" r="4.6" class="he1f-s end"/>
+        <text x="34" y="76" text-anchor="middle" font-size="8.5">target</text><text x="92" y="76" text-anchor="middle" font-size="8.5">molecule</text><text x="150" y="76" text-anchor="middle" font-size="8.5">preclinical</text>
+        <text x="180" y="142" text-anchor="end" font-size="9" class="t-strong">PHASE I</text><text x="180" y="152" text-anchor="end" font-size="8.5">is it safe?</text>
+        <text x="266" y="182" text-anchor="end" font-size="9" class="t-strong">PHASE II</text><text x="266" y="192" text-anchor="end" font-size="8.5">does it work?</text>
+        <text x="380" y="184" text-anchor="middle" font-size="9" class="t-strong">PHASE III</text><text x="436" y="184" text-anchor="middle" font-size="8.5">approval</text>
+        <g class="he1f-star" transform="translate(380 146)"><path d="M0 -6 L1.8 -1.9 L6 -1.9 L2.6 .8 L3.8 5 L0 2.5 L-3.8 5 L-2.6 .8 L-6 -1.9 L-1.8 -1.9 Z"/></g>
+        <text x="380" y="128" text-anchor="middle" font-size="8.5" class="he1f-rn">rentosertib</text><text x="380" y="137" text-anchor="middle" font-size="7.5">first AI-found drug here, Sept 2026</text>
+        <g transform="translate(306 220)" class="he1f-leg"><text x="0" y="0" font-size="7.5" class="he1f-dk">TRAINS</text>
+          <rect x="0" y="7" width="12" height="5" rx="2.5" class="lg ok1"/><text x="16" y="12" font-size="7.5">passed Phase I</text>
+          <rect x="0" y="18" width="12" height="5" rx="2.5" class="lg ok2"/><text x="16" y="23" font-size="7.5">passed Phase II</text>
+          <rect x="76" y="7" width="12" height="5" rx="2.5" class="lg no"/><text x="92" y="12" font-size="7.5">stopped</text></g>
+        <g id="he1fTr"></g>
+        <g transform="translate(14 162)"><rect width="150" height="80" rx="5" class="he1f-bd2"/>
+          <text x="8" y="13" font-size="7.5" class="he1f-dk">DEPARTURES</text><text x="142" y="13" text-anchor="end" font-size="7.5" class="he1f-dk" id="he1fMode">AI-DISCOVERED</text>
+          <path d="M6 18 H144" class="he1f-dl"/>
+          <text x="8" y="33" font-size="8.5" class="he1f-dt">PHASE I</text><text x="142" y="34" text-anchor="end" font-size="14" class="he1f-dv" id="he1fV1">21 of 24</text>
+          <text x="8" y="44" font-size="7.5" class="he1f-ds" id="he1fS1">usual: 40–65%</text>
+          <path d="M6 50 H144" class="he1f-dl"/>
+          <text x="8" y="64" font-size="8.5" class="he1f-dt">PHASE II</text><text x="142" y="65" text-anchor="end" font-size="14" class="he1f-dv x" id="he1fV2">4 of 10</text>
+          <text x="8" y="75" font-size="7.5" class="he1f-ds" id="he1fS2">usual: 30–40%</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="ai">AI-discovered</button><button type="button" class="k-b" data-v="ind">Industry average</button></div>
+      <p class="cf1-say" id="he1fSay"></p>
+    </div>${capLS(BCG + " The map is illustrative.", "BCG, 2024; News-Medical, Sept 2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".he1f"), say = $(fr, "#he1fSay"), tg = $(fr, "#he1fTr");
+    const P = [[34, 86], [150, 86], [190, 126], [238, 126], [276, 164], [278, 166], [380, 166]];
+    const L = P.slice(1).map((q, i) => Math.hypot(q[0] - P[i][0], q[1] - P[i][1])), C = [0]; L.forEach(l => C.push(C[C.length - 1] + l));
+    const D1 = C[2], DJ = C[3], D2 = C[5], D3 = C[6];
+    const at = d => { let i = 0; while (i < L.length - 1 && d > C[i + 1]) i++; const k = (d - C[i]) / L[i], a = P[i], b = P[i + 1]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI]; };
+    const R = { ai: [21 / 24, .4], ind: [.52, .35] };
+    const TXT = { ai: ["AI-DISCOVERED", "21 of 24", "usual: 40–65%", "4 of 10", "usual: 30–40%", "AI EXPRESS"], ind: ["INDUSTRY AVERAGE", "40–65%", "the usual rate", "30–40%", "the usual rate", "LOCAL SERVICE"] };
+    const SAY = {
+      ai: "<b>AI-discovered:</b> the express runs through the cheap half. 21 of 24 molecules passed Phase I, which asks whether a drug is safe, far above the usual 40–65%. Then the line slows: 4 of 10 passed Phase II, which asks whether it works. That’s about the usual rate.",
+      ind: "<b>Industry average:</b> no express. 40–65% of drugs pass Phase I and about 30–40% pass Phase II. AI’s edge shows up on the cheap question and mostly disappears on the expensive one."
+    };
+    let mode = "ai", tr = [], acc = 600;
+    K.tabs(fr, ".k-b", v => {
+      mode = v; col.dataset.m = v; say.innerHTML = SAY[v];
+      const t = TXT[v]; ["#he1fMode", "#he1fV1", "#he1fS1", "#he1fV2", "#he1fS2", "#he1fTag"].forEach((s, i) => $(fr, s).textContent = t[i]);
+      tr.forEach(x => x.e.remove()); tr = []; acc = 600;
+    }, "ai");
+    const train = () => { const e = S("g", { class: "he1f-t" }, tg); S("rect", { x: -7.5, y: -3, width: 15, height: 6, rx: 3 }, e); S("rect", { x: 3, y: -1.6, width: 2.6, height: 3.2, rx: .6, class: "w" }, e); S("rect", { x: -2, y: -1.6, width: 2.6, height: 3.2, rx: .6, class: "w" }, e); return { e, d: 0, st: "run", w: 0, stop1: false, stop2: false }; };
+    K.raf(fr, dt => {
+      acc += dt; if (acc > (mode === "ai" ? 700 : 1500)) { acc = 0; tr.push(train()); }
+      tr.sort((a, b) => b.d - a.d);
+      tr = tr.filter((t, idx) => {
+        if (t.st === "out") {
+          t.k += dt / 700; const k = Math.min(1, t.k), [x0, y0] = t.o;
+          t.e.setAttribute("transform", `translate(${x0} ${f1(y0 + t.len * E.out(k))}) rotate(90)`); t.e.style.opacity = (1 - k * k).toFixed(2);
+          if (k >= 1) { t.e.remove(); return false; } return true;
+        }
+        if (t.st === "end") { t.k += dt / 600; t.e.style.opacity = (1 - t.k).toFixed(2); if (t.k >= 1) { t.e.remove(); return false; } return true; }
+        if (t.w > 0) { t.w -= dt; if (t.w <= 0 && t.fail) { t.st = "out"; t.k = 0; t.e.classList.add("no"); t.len = t.d >= D2 - 1 ? 28 : 22; } }
+        else {
+          const ahead = tr.slice(0, idx).filter(o => o.st === "run" || o.w > 0).map(o => o.d).filter(d => d > t.d);
+          const gap = ahead.length ? Math.min(...ahead) - t.d : 999;
+          const v = t.d < DJ ? (mode === "ai" ? 120 : 42) : 26;
+          if (gap > 18) t.d += dt / 1000 * v;
+          if (!t.stop1 && t.d >= D1) { t.d = D1; t.stop1 = true; t.w = 320; t.fail = rnd() > R[mode][0]; t.o = [190, 126]; if (!t.fail) t.e.classList.add("ok1"); ping(t.e, "dw"); }
+          else if (!t.stop2 && t.d >= D2) { t.d = D2; t.stop2 = true; t.w = 900; t.fail = rnd() > R[mode][1]; t.o = [276, 166]; if (!t.fail) t.e.classList.add("ok2"); ping(t.e, "dw"); }
+          else if (t.d >= D3) { t.st = "end"; t.k = 0; }
+        }
+        if (t.st === "run") { const [x, y, a] = at(Math.min(t.d, D3)); t.e.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) rotate(${a.toFixed(0)})`); }
+        return true;
+      });
+    });
+  } };
+
+// Medicine, option G: a patient on a scanner. Phase I asks whether the body tolerates the drug; Phase II asks whether the disease budges.
+A["health-1g"] = { html: () => {
+    const body = `<ellipse cx="132" cy="62" rx="12" ry="14"/><rect x="127" y="74" width="10" height="11" rx="2"/>
+      <path d="M106 86 Q132 80 158 86 L154 150 Q152 162 148 165 L116 165 Q112 162 110 150 Z"/>
+      <path d="M103 88 L96 98 L89 176 Q92 180 97 178 L104 112 Z"/><path d="M161 88 L168 98 L175 176 Q172 180 167 178 L160 112 Z"/>
+      <path d="M114 167 L130 167 L128 252 L117 252 Z"/><path d="M134 167 L150 167 L147 252 L136 252 Z"/>`;
+    const r = K.rng(5); let dz = ""; for (let i = 0; i < 9; i++) { const a = r() * 6.28, d = r() * 6; dz += `<circle cx="${f1(121 + d * Math.cos(a))}" cy="${f1(122 + d * 1.3 * Math.sin(a))}" r="${f1(1.3 + r() * 1.6)}"/>`; }
+    let c1 = "", c2 = "";
+    for (let i = 0; i < 24; i++) c1 += `<rect x="${10 + (i % 12) * 12}" y="${34 + Math.floor(i / 12) * 12}" width="9" height="9" rx="1.6" class="he1g-c"/>`;
+    for (let i = 0; i < 10; i++) c2 += `<rect x="${10 + i * 14}" y="34" width="11" height="17" rx="2" class="he1g-c"/>`;
+    let ecg = ""; for (let k = 0; k < 6; k++) { const x = k * 60; ecg += `${k ? "" : "M0 20"} H${x + 22} L${x + 26} 16 L${x + 29} 20 L${x + 32} 22 L${x + 35} 4 L${x + 38} 30 L${x + 41} 20 L${x + 47} 20 Q${x + 51} 13 ${x + 55} 20 H${x + 60}`; }
+    return `<div class="k-col he1g" data-m="ai">
+      <svg viewBox="0 0 460 262" class="k-svg he1g-svg" aria-label="A patient on a scanner, drawn as a hologram. Molecules enter through a vein and spread through the body. Phase I gives a drug to a few dozen people and asks if it's safe: 21 of 24 AI-discovered molecules passed, against the usual 40 to 65%. Phase II treats hundreds of patients and asks if the disease improves, drawn here in the lungs, where rentosertib works: 4 of 10 passed, about the usual 30 to 40%.">
+        <defs><pattern id="he1gDot" width="3.6" height="3.6" patternUnits="userSpaceOnUse"><circle cx="1.8" cy="1.8" r=".75" fill="#3fd6c8"/></pattern>
+          <linearGradient id="he1gSc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd6c8" stop-opacity="0"/><stop offset=".85" stop-color="#3fd6c8" stop-opacity=".25"/><stop offset="1" stop-color="#8de8df" stop-opacity=".9"/></linearGradient>
+          <radialGradient id="he1gPl" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".28"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>
+          <clipPath id="he1gEc"><rect width="240" height="38"/></clipPath></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Is it safe? Easy now. Does it work? Still hard.</text>
+        <text x="14" y="33" font-size="10.5">Every drug must answer two questions in people. AI has improved the first.</text>
+        <ellipse cx="132" cy="252" rx="70" ry="9" class="he1g-pad"/><rect x="62" y="150" width="140" height="104" fill="url(#he1gPl)"/>
+        <path d="M80 46 H70 V56 M184 46 H194 V56 M80 254 H70 V244 M184 254 H194 V244" class="he1g-br"/>
+        <g class="he1g-body" id="he1gBody"><g fill="url(#he1gDot)" class="fill">${body}</g><g class="line">${body}</g></g>
+        <path d="M128 94 Q116 94 114 110 Q112 128 118 140 Q126 142 129 130 Z M136 94 Q148 94 150 110 Q152 128 146 140 Q138 142 135 130 Z" class="he1g-lung"/>
+        <path id="he1gVein" d="M171 174 L168 100 Q152 94 133 117" class="he1g-vn"/><path d="M133 117 Q114 94 98 100 L92 172 M133 124 L132 160 Q140 166 141 200 L141 248 M132 160 Q124 166 123 200 L123 248" class="he1g-vn"/>
+        <ellipse cx="133" cy="118" rx="3.6" ry="4.4" class="he1g-heart"/>
+        <g class="he1g-dz" id="he1gDz">${dz}</g>
+        <text x="84" y="114" text-anchor="end" font-size="7.5" class="he1g-dl">disease</text><path d="M86 112 L113 121" class="he1g-dlk"/>
+        <rect x="82" y="0" width="100" height="14" fill="url(#he1gSc)" class="he1g-scan"/>
+        <g id="he1gFx"></g>
+        <g transform="translate(212 44)" class="he1g-p" id="he1gP1"><rect width="240" height="78" rx="6" class="he1g-pb"/>
+          <text x="10" y="15" font-size="9" class="he1g-k">PHASE I</text><text x="52" y="15" font-size="9.5" class="t-strong">Is it safe?</text>
+          <text x="10" y="27" font-size="8">20–100 people</text>${c1}
+          <text x="230" y="50" text-anchor="end" font-size="20" class="he1g-big" id="he1gN1">0 of 24</text><text x="230" y="66" text-anchor="end" font-size="8">usual: 40–65%</text></g>
+        <g transform="translate(212 128)" class="he1g-p" id="he1gP2"><rect width="240" height="78" rx="6" class="he1g-pb"/>
+          <text x="10" y="15" font-size="9" class="he1g-k x">PHASE II</text><text x="58" y="15" font-size="9.5" class="t-strong">Does it work?</text>
+          <text x="10" y="27" font-size="8">up to several hundred patients</text>${c2}
+          <text x="230" y="50" text-anchor="end" font-size="20" class="he1g-big x" id="he1gN2">0 of 10</text><text x="230" y="66" text-anchor="end" font-size="8">usual: 30–40%</text></g>
+        <g transform="translate(212 214)"><rect width="240" height="38" rx="6" class="he1g-pb"/><g clip-path="url(#he1gEc)"><path d="${ecg}" class="he1g-ecg" transform="translate(0 4)"/></g></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="ai">AI-discovered</button><button type="button" class="k-b" data-v="ind">Industry average</button></div>
+      <p class="cf1-say" id="he1gSay"></p>
+    </div>${capLS(BCG + " Trial sizes: FDA. The figure is illustrative.", "BCG, 2024; FDA; News-Medical, Sept 2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".he1g"), say = $(fr, "#he1gSay"), fx = $(fr, "#he1gFx"), body = $(fr, "#he1gBody"), dz = $(fr, "#he1gDz"), vein = $(fr, "#he1gVein");
+    const p1 = $(fr, "#he1gP1"), p2 = $(fr, "#he1gP2"), n1 = $(fr, "#he1gN1"), n2 = $(fr, "#he1gN2"), c1 = $$(p1, ".he1g-c"), c2 = $$(p2, ".he1g-c"), VL = vein.getTotalLength();
+    const SEQ = { ai: [[...Array(24)].map((_, i) => ![4, 11, 18].includes(i)), [...Array(10)].map((_, i) => [1, 3, 6, 8].includes(i))],
+      ind: [[...Array(24)].map((_, i) => [0, 2, 3, 5, 7, 9, 12, 13, 15, 17, 19, 21, 22].includes(i)), [...Array(10)].map((_, i) => [2, 5, 8].includes(i))] };
+    const SAY = {
+      ai: "<b>AI-discovered:</b> Phase I gives a drug to a few dozen people and asks the cheap question, is it safe? 21 of 24 AI-found molecules passed, far above the usual 40–65%. Phase II treats hundreds of patients and asks the expensive one, does it work? 4 of 10 passed: about the usual rate.",
+      ind: "<b>Industry average:</b> 40–65% of drugs pass Phase I and about 30–40% pass Phase II. AI moved the first number, not yet the second. In September 2026, rentosertib, for a lung disease, became the first drug with an AI-found target and molecule to reach Phase III."
+    };
+    const TGT = [[132, 62], [120, 100], [144, 100], [132, 140], [97, 150], [168, 150], [122, 210], [142, 210], [132, 90], [118, 236], [146, 236]];
+    let mode = "ai", ph = 1, i = 0, t = 0, mol = null, parts = [], pass = 0, hold = 0;
+    const reset = () => { ph = 1; i = 0; t = 0; pass = 0; hold = 0; [...c1, ...c2].forEach(c => c.setAttribute("class", "he1g-c")); n1.textContent = "0 of 24"; n2.textContent = "0 of 10"; fx.innerHTML = ""; mol = null; parts = []; p1.classList.add("on"); p2.classList.remove("on"); };
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; reset(); }, "ai");
+    K.onEnter(fr, reset);
+    K.raf(fr, dt => {
+      if (hold > 0) { hold -= dt; if (hold <= 0) { if (ph === 1) { ph = 2; i = 0; pass = 0; t = 0; p1.classList.remove("on"); p2.classList.add("on"); } else reset(); } return; }
+      const D = ph === 1 ? 560 : 1500, seq = SEQ[mode][ph - 1], ok = seq[i];
+      t += dt; const k = t / D;
+      if (!mol) { mol = S("path", { d: hexP(3.2), class: "he1g-mol" }, fx); parts = []; }
+      if (k < .35) { const p = vein.getPointAtLength(VL * (k / .35)); mol.setAttribute("transform", `translate(${f1(p.x)} ${f1(p.y)})`); }
+      else if (!parts.length) {
+        mol.remove();
+        for (let j = 0; j < 12; j++) { const tg = ph === 1 ? TGT[j % TGT.length] : [121, 122]; parts.push({ e: S("circle", { r: 1.4, class: "he1g-pt", cx: 133, cy: 118 }, fx), x: tg[0] + (rnd() - .5) * (ph === 1 ? 12 : 10), y: tg[1] + (rnd() - .5) * (ph === 1 ? 12 : 12) }); }
+      } else if (k < .75) { const e = E.out((k - .35) / .4); parts.forEach(p => { p.e.setAttribute("cx", f1(133 + (p.x - 133) * e)); p.e.setAttribute("cy", f1(118 + (p.y - 118) * e)); p.e.style.opacity = (1 - e * .6).toFixed(2); }); }
+      else if (!mol.done) {
+        mol.done = true; parts.forEach(p => p.e.remove());
+        const cell = (ph === 1 ? c1 : c2)[i]; cell.setAttribute("class", "he1g-c " + (ok ? "ok" : "no")); if (ok) pass++;
+        (ph === 1 ? n1 : n2).textContent = `${pass} of ${i + 1}`;
+        if (ph === 1) ping(body, ok ? "safe" : "tox"); else ping(dz, ok ? "cure" : "stay");
+      }
+      if (t >= D) { t = 0; mol = null; i++; if (i >= seq.length) hold = ph === 1 ? 900 : 3200; }
+    });
+  } };
+
+// Medicine, option H: a corridor with two doors. AI's molecules open the first; the money is behind the vault.
+A["health-1h"] = { html: () => {
+    const VX = 230, VY = 150, pj = (x, y, s) => [VX + (x - VX) * s, VY + (y - VY) * s];
+    const q = s => { const [a, b] = pj(12, 42, s), [c, d] = pj(448, 258, s); return [a, b, c, d]; };
+    const [bx0, by0, bx1, by1] = q(.28), [gx0, gy0, gx1, gy1] = q(.64), [vx0, vy0, vx1, vy1] = q(.44);
+    let fl = ""; for (let j = 0; j <= 8; j++) { const x = 12 + 436 * j / 8, [x2] = pj(x, 258, .26); fl += `<path d="M${f1(x)} 258 L${f1(x2)} ${f1(by1)}" class="he1h-gl"/>`; }
+    [.9, .78, .68, .5, .42, .31].forEach(s => { const [a, b, c, d] = q(s); fl += `<path d="M${f1(a)} ${f1(d)} H${f1(c)}" class="he1h-gl"/><path d="M${f1(a)} ${f1(b)} V${f1(d)} M${f1(c)} ${f1(b)} V${f1(d)}" class="he1h-gl w"/>`; });
+    let beams = ""; for (let i = 0; i < 9; i++) { const y = gy0 + 22 + i * (gy1 - gy0 - 30) / 8; beams += `<path d="M${f1(gx0 + 5)} ${f1(y)} H${f1(gx1 - 5)}" class="he1h-beam"/><circle cx="${f1(gx0 + 5)}" cy="${f1(y)}" r="1.6" class="he1h-em"/><circle cx="${f1(gx1 - 5)}" cy="${f1(y)}" r="1.6" class="he1h-em"/>`; }
+    let bolts = ""; for (let k = 0; k < 10; k++) { const a = k / 10 * 6.283; bolts += `<circle cx="${f1(VX + 33 * Math.cos(a))}" cy="${f1(VY + 33 * Math.sin(a))}" r="2.3" class="he1h-bolt"/>`; }
+    let ticks = ""; for (let k = 0; k < 24; k++) { const a = k / 24 * 6.283; ticks += `<path d="M${f1(VX + 13 * Math.cos(a))} ${f1(VY + 13 * Math.sin(a))} L${f1(VX + 15.5 * Math.cos(a))} ${f1(VY + 15.5 * Math.sin(a))}" class="he1h-tick"/>`; }
+    return `<div class="k-col he1h" data-m="ai">
+      <svg viewBox="0 0 460 262" class="k-svg he1h-svg" aria-label="A corridor with two doors, and molecules drawn as keys. The first door, a gate, is Phase I: is the drug safe? AI-discovered molecules open it 21 times in 24, against the usual 40 to 65%. Behind it is a vault door, Phase II: does the drug work? That is where the money is, and only 4 of 10 AI-discovered molecules got through, about the usual 30 to 40%.">
+        <defs><radialGradient id="he1hGl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d4e3f0" stop-opacity=".9"/><stop offset=".4" stop-color="#3fd6c8" stop-opacity=".35"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>
+          <clipPath id="he1hGc"><rect x="${f1(gx0 + 3)}" y="${f1(gy0 + 3)}" width="${f1(gx1 - gx0 - 6)}" height="${f1(gy1 - gy0 - 6)}"/></clipPath></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">AI opens the first door. The money is behind the second.</text>
+        <text x="14" y="33" font-size="10.5">Each key is a molecule. Each door is a question asked in people.</text>
+        <path d="M12 42 H448 L${f1(bx1)} ${f1(by0)} H${f1(bx0)} Z" class="he1h-cl"/><path d="M12 258 H448 L${f1(bx1)} ${f1(by1)} H${f1(bx0)} Z" class="he1h-fl"/>
+        <path d="M12 42 L${f1(bx0)} ${f1(by0)} V${f1(by1)} L12 258 Z" class="he1h-wl"/><path d="M448 42 L${f1(bx1)} ${f1(by0)} V${f1(by1)} L448 258 Z" class="he1h-wl"/>
+        ${fl}
+        <rect x="${f1(vx0)}" y="${f1(vy0)}" width="${f1(vx1 - vx0)}" height="${f1(vy1 - vy0)}" class="he1h-vw"/>
+        <circle cx="${VX}" cy="${VY}" r="88" fill="url(#he1hGl)" class="he1h-glow" id="he1hGlow"/>
+        <circle cx="${VX}" cy="${VY}" r="42" class="he1h-ring"/><circle cx="${VX}" cy="${VY}" r="38" class="he1h-door" id="he1hDoor"/>${bolts}
+        <g id="he1hWheel"><circle cx="${VX}" cy="${VY}" r="15.5" class="he1h-dial"/>${ticks}${[0, 1, 2].map(k => { const a = k / 3 * 6.283 - 1.57; return `<path d="M${VX} ${VY} L${f1(VX + 23 * Math.cos(a))} ${f1(VY + 23 * Math.sin(a))}" class="he1h-sp"/><circle cx="${f1(VX + 23 * Math.cos(a))}" cy="${f1(VY + 23 * Math.sin(a))}" r="2.4" class="he1h-kn"/>`; }).join("")}<circle cx="${VX}" cy="${VY}" r="5" class="he1h-hub"/><rect x="${VX - 1.2}" y="${VY - 3}" width="2.4" height="6" rx="1" class="he1h-kh"/></g>
+        <rect x="${VX - 13}" y="${f1(vy1 + 2)}" width="26" height="11" rx="2" class="he1h-pl x"/><text x="${VX}" y="${f1(vy1 + 10.5)}" text-anchor="middle" font-size="8.5" class="he1h-pn">II</text>
+        <g id="he1hKeys"></g>
+        <rect x="${f1(gx0)}" y="${f1(gy0)}" width="${f1(gx1 - gx0)}" height="${f1(gy1 - gy0)}" class="he1h-gf"/>
+        <g id="he1hBm" class="he1h-bm">${beams}</g><rect x="${f1(gx0 - 5)}" y="${f1(gy0 + 14)}" width="5" height="${f1(gy1 - gy0 - 20)}" rx="1.5" class="he1h-post"/><rect x="${f1(gx1)}" y="${f1(gy0 + 14)}" width="5" height="${f1(gy1 - gy0 - 20)}" rx="1.5" class="he1h-post"/>
+        <rect x="${VX - 13}" y="${f1(gy0 + 3)}" width="26" height="11" rx="2" class="he1h-pl"/><text x="${VX}" y="${f1(gy0 + 11.5)}" text-anchor="middle" font-size="8.5" class="he1h-pn">I</text>
+        <g id="he1hFront"></g>
+        <g transform="translate(12 48)"><rect width="71" height="74" rx="5" class="he1h-tb"/><text x="8" y="14" font-size="8.5" class="he1h-k">I · PHASE I</text><text x="8" y="26" font-size="8.5">is it safe?</text>
+          <text x="8" y="50" font-size="16" class="he1h-big" id="he1hV1">21 of 24</text><text x="8" y="64" font-size="7.5" id="he1hS1">usual: 40–65%</text></g>
+        <g transform="translate(377 48)"><rect width="71" height="74" rx="5" class="he1h-tb"/><text x="8" y="14" font-size="8.5" class="he1h-k x">II · PHASE II</text><text x="8" y="26" font-size="8.5">does it work?</text>
+          <text x="8" y="50" font-size="16" class="he1h-big x" id="he1hV2">4 of 10</text><text x="8" y="64" font-size="7.5" id="he1hS2">usual: 30–40%</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="ai">AI-discovered</button><button type="button" class="k-b" data-v="ind">Industry average</button></div>
+      <p class="cf1-say" id="he1hSay"></p>
+    </div>${capLS(BCG + " The corridor is illustrative.", "BCG, 2024; News-Medical, Sept 2026.")}`; },
+  init: fr => {
+    const col = $(fr, ".he1h"), say = $(fr, "#he1hSay"), kg = $(fr, "#he1hKeys"), front = $(fr, "#he1hFront"), bm = $(fr, "#he1hBm"), wh = $(fr, "#he1hWheel"), door = $(fr, "#he1hDoor"), glow = $(fr, "#he1hGlow");
+    const R = { ai: [21 / 24, .4], ind: [.52, .35] }, VX = 230, VY = 150;
+    const TXT = { ai: ["21 of 24", "usual: 40–65%", "4 of 10", "usual: 30–40%"], ind: ["40–65%", "industry average", "30–40%", "industry average"] };
+    const SAY = {
+      ai: "<b>AI-discovered:</b> the first door asks whether a drug is safe, and AI’s molecules open it 21 times in 24, far above the usual 40–65%. The vault asks whether it works, and that’s where the money is: 4 of 10 got through, about the usual rate.",
+      ind: "<b>Industry average:</b> 40–65% of drugs get through the first door and about 30–40% through the vault. AI has gotten good at the cheap question, not yet the expensive one."
+    };
+    let mode = "ai", key = null, st = "", t = 0, ok1 = true, ok2 = true, gap = 300;
+    const mkKey = () => { const g = S("g", { class: "he1h-key" }, front); S("path", { d: hexP(8) }, g); S("circle", { r: 3, class: "h" }, g); S("path", { d: "M7 -2 H34 V2 H31 V6 H28 V2 H25 V5 H22 V2 H7 Z" }, g); return g; };
+    const place = (x, y, s, r = 0) => key.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(3)}) rotate(${r.toFixed(0)})`);
+    const gate = k => { bm.style.opacity = (1 - .85 * k).toFixed(2); };
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; const tx = TXT[v]; ["#he1hV1", "#he1hS1", "#he1hV2", "#he1hS2"].forEach((s, i) => $(fr, s).textContent = tx[i]); }, "ai");
+    const W = { a: [30, 220, 1.4], b: [188, 182, .92], c: [VX - 15, VY, .5] };
+    const lerp3 = (p, q, e) => [p[0] + (q[0] - p[0]) * e, p[1] + (q[1] - p[1]) * e, p[2] + (q[2] - p[2]) * e];
+    K.raf(fr, dt => {
+      if (!key) { gap -= dt; if (gap > 0) return; key = mkKey(); st = "in1"; t = 0; ok1 = rnd() < R[mode][0]; ok2 = rnd() < R[mode][1]; }
+      t += dt;
+      const go = (n, d) => { if (t >= d) { st = n; t = 0; return true; } return false; };
+      if (st === "in1") { const e = E.io(Math.min(1, t / 800)); place(...lerp3(W.a, W.b, e)); go("t1", 800); }
+      else if (st === "t1") { if (t < 60 && !key.dataset.p) { key.dataset.p = 1; if (!ok1) { ping(key, "no"); ping(bm, "no"); } else { key.classList.add("ok"); ping(bm, "ok"); } }
+        if (ok1) { gate(E.out(Math.min(1, t / 280))); go("in2", 300); } else { const k = Math.min(1, t / 700); const [x, y, s] = W.b; place(x - 20 * k, y + 46 * E.in(k), s, 70 * k); key.style.opacity = (1 - k).toFixed(2); if (go("done", 700)) {} } }
+      else if (st === "in2") { if (key.parentNode === front) kg.appendChild(key); const e = E.io(Math.min(1, t / 760)); place(...lerp3(W.b, W.c, e)); if (t > 380) gate(1 - E.io(Math.min(1, (t - 380) / 380))); go("spin", 760); }
+      else if (st === "spin") { const k = Math.min(1, t / 900); wh.setAttribute("transform", `rotate(${(k * (ok2 ? 540 : 300)).toFixed(0)} ${VX} ${VY})`);
+        if (k >= 1) { if (ok2) { ping(glow, "open"); ping(door, "open"); key.classList.add("ok2"); st = "pass"; } else { ping(door, "jam"); ping(key, "no"); st = "fail2"; } t = 0; } }
+      else if (st === "pass") { const k = Math.min(1, t / 600); const [x, y, s] = W.c; place(x + 14 * k, y, s * (1 - .5 * k)); key.style.opacity = (1 - k).toFixed(2); go("done", 600); }
+      else if (st === "fail2") { const k = Math.min(1, t / 700); const [x, y, s] = W.c; place(x - 8 * k, y + 38 * E.in(k), s, 80 * k); key.style.opacity = (1 - k).toFixed(2); wh.setAttribute("transform", `rotate(${f1(300 - 300 * E.out(k))} ${VX} ${VY})`); go("done", 700); }
+      if (st === "done") { key.remove(); key = null; gate(0); wh.removeAttribute("transform"); gap = 350; }
+    });
+  } };
+
+// Automation, three builds on the disc of jobs. Shared: the disc drawn at any center and scale.
+const RINGS = [[62, 32, 10], [104, 54, 16], [146, 76, 22], [188, 98, 28]];
+const discSVG = (cx, cy, s, id, grad) => {
+  let o = `<ellipse cx="${cx}" cy="${cy}" rx="${f1(206 * s)}" ry="${f1(106 * s)}" class="au1e-disc"/>`;
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; o += `<path d="M${f1(cx + 30 * s * Math.cos(a))} ${f1(cy + 19 * s * Math.sin(a))} L${f1(cx + 200 * s * Math.cos(a))} ${f1(cy + 103 * s * Math.sin(a))}" class="au1e-sp"/>`; }
+  RINGS.forEach(([rx, ry]) => o += `<ellipse cx="${cx}" cy="${cy}" rx="${f1(rx * s)}" ry="${f1(ry * s)}" class="au1e-ring"/>`);
+  o += `<g id="${id}Rip"></g>`;
+  RINGS.forEach(([rx, ry, n], i) => { for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + i * .3, sn = Math.sin(a); o += `<circle cx="${f1(cx + rx * s * Math.cos(a))}" cy="${f1(cy + ry * s * sn)}" r="${f1((2.4 + sn * .8) * Math.max(.62, s))}" class="au1e-job" data-r="${f1((i + 1) / 4)}"/>`; } });
+  o += `<ellipse cx="${cx}" cy="${cy}" rx="${f1(44 * s)}" ry="${f1(28 * s)}" fill="url(#${grad})" class="au1e-glow"/><ellipse cx="${cx}" cy="${cy}" rx="${f1(27 * s)}" ry="${f1(17 * s)}" class="au1e-core"/><g id="${id}Ag"></g>`;
+  return o;
+};
+const GRAD = id => `<radialGradient id="${id}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".55"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>`;
+// ripples and per-job brightness for one disc
+const discRun = (fr, id, cx, cy, s) => {
+  const rip = $(fr, `#${id}Rip`), jobs = $$(fr, `#${id} .au1e-job`), ag = $(fr, `#${id}Ag`);
+  const agents = [...Array(4)].map(() => S("circle", { r: f1(2.2 * Math.max(.7, s)), class: "au1e-agt", cx, cy }, ag));
+  let rs = [], a = 0;
+  return {
+    jobs, agents,
+    ripple() { if (rs.length > 4) { rs[0].e.remove(); rs.shift(); } rs.push({ e: S("ellipse", { cx, cy, rx: f1(27 * s), ry: f1(17 * s), class: "au1e-rp" }, rip), t: 0 }); },
+    light(l) { jobs.forEach(j => j.style.setProperty("--l", Math.min(1, l).toFixed(3))); },
+    tick(dt, spd, on = true) {
+      a += dt / 1000 * spd;
+      agents.forEach((e, i) => { const t = a + i * Math.PI / 2; e.setAttribute("cx", f1(cx + 36 * s * Math.cos(t))); e.setAttribute("cy", f1(cy + 22 * s * Math.sin(t))); e.style.opacity = on ? 1 : .15; });
+      rs = rs.filter(r => { r.t += dt / 1500; const k = E.out(Math.min(1, r.t)); r.k = k; r.e.setAttribute("rx", f1((27 + 182 * k) * s)); r.e.setAttribute("ry", f1((17 + 92 * k) * s)); r.e.style.opacity = (1 - r.t).toFixed(3); if (r.t >= 1) { r.e.remove(); return false; } return true; });
+      jobs.forEach(j => { const d = +j.dataset.r; let f = 0; rs.forEach(r => { const rr = (27 + 182 * r.k) / 209; f = Math.max(f, 1 - Math.abs(rr - d) / .09); }); j.style.setProperty("--f", Math.max(0, f).toFixed(2)); });
+    },
+    clear() { rs.forEach(r => r.e.remove()); rs = []; jobs.forEach(j => { j.classList.remove("on"); j.style.setProperty("--l", 0); j.style.setProperty("--f", 0); }); }
+  };
+};
+const AU_CAP = "Schematic of Aschenbrenner’s argument, Situational Awareness, ch. II (June 2024). Paces are illustrative. Agent-workdays: OpenAI, Research acceleration (Sept 2026).";
+
+// Option F: two discs on one clock. Jobs one by one, against AI research first.
+A["automate-1f"] = { html: () => `<div class="k-col au1f">
+      <svg viewBox="0 0 460 262" class="k-svg au1f-svg" aria-label="Two discs of jobs on one clock. The left disc automates the economy one job at a time and fills at a steady pace. The right disc automates AI research first: it starts slower, then each new model generation arrives sooner and lifts every job at once, so it passes the left disc in the middle of the run and finishes far ahead.">
+        <defs>${GRAD("au1fC")}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Same clock, two strategies</text>
+        <text x="14" y="33" font-size="10.5">Each disc is the whole economy. Watch which one fills first.</text>
+        <g transform="translate(352 6)"><rect width="100" height="46" rx="6" class="au1e-box"/><text x="50" y="14" text-anchor="middle" font-size="8.5">year</text><text x="50" y="38" text-anchor="middle" font-size="21" class="au1e-big" id="au1fY">0.0</text></g>
+        <path d="M230 66 V250" class="au1f-div"/>
+        <text x="116" y="78" text-anchor="middle" font-size="8.5" class="au1e-k">AUTOMATE EVERYTHING</text><text x="344" y="78" text-anchor="middle" font-size="8.5" class="au1e-k au1f-hi">AUTOMATE AI RESEARCH</text>
+        <g id="au1fL" class="au1e" data-m="all">${discSVG(116, 142, .52, "au1fL", "au1fC")}</g>
+        <g id="au1fR" class="au1e" data-m="res">${discSVG(344, 142, .52, "au1fR", "au1fC")}</g>
+        <rect x="36" y="208" width="160" height="5" rx="2.5" class="au1f-tr"/><rect x="36" y="208" width="160" height="5" rx="2.5" class="au1f-bf l" id="au1fBL"/>
+        <rect x="264" y="208" width="160" height="5" rx="2.5" class="au1f-tr"/><rect x="264" y="208" width="160" height="5" rx="2.5" class="au1f-bf r" id="au1fBR"/>
+        <text x="36" y="238" font-size="20" class="au1f-pc l" id="au1fPL">0%</text><text x="196" y="236" text-anchor="end" font-size="8.5">of jobs automated</text>
+        <text x="264" y="238" font-size="20" class="au1f-pc r" id="au1fPR">0%</text><text x="424" y="236" text-anchor="end" font-size="8.5">of jobs automated</text>
+        <text x="230" y="256" text-anchor="middle" font-size="9" class="au1f-x" id="au1fX"></text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b on" data-v="go">Replay</button></div>
+      <p class="cf1-say"><b>Same clock:</b> automating jobs one by one moves at a steady pace. Automating AI research starts slower, then each model generation arrives sooner and lifts every job at once, so it passes the steady strategy and keeps going. OpenAI’s research org already logs 3.1 agent-workdays for every human workday.</p>
+    </div>${capLS(AU_CAP, "Aschenbrenner, 2024; OpenAI, Sept 2026. Illustrative.")}`,
+  init: fr => {
+    const L = discRun(fr, "au1fL", 116, 142, .52), R = discRun(fr, "au1fR", 344, 142, .52);
+    const yEl = $(fr, "#au1fY"), pl = $(fr, "#au1fPL"), pr = $(fr, "#au1fPR"), bl = $(fr, "#au1fBL"), br = $(fr, "#au1fBR"), xEl = $(fr, "#au1fX");
+    const order = L.jobs.map((_, i) => i).sort(() => rnd() - .5), N = L.jobs.length;
+    const GT = []; { let t = 2.6, lap = 2.6; for (let g = 2; g <= 9; g++) { GT.push(t); lap *= .7; t += lap; } }
+    let y = 0, nL = 0, gen = 1, shownR = 0, hold = 0, crossed = false;
+    const reset = () => { y = 0; nL = 0; gen = 1; shownR = 0; hold = 0; crossed = false; L.clear(); R.clear(); xEl.textContent = ""; xEl.classList.remove("on"); };
+    $(fr, ".k-b").addEventListener("click", reset);
+    K.onEnter(fr, reset);
+    K.raf(fr, dt => {
+      L.tick(dt, .6, false); R.tick(dt, 1.4 + gen * .35);
+      if (hold > 0) { hold -= dt; if (hold <= 0) reset(); return; }
+      y = Math.min(10, y + dt / 2000);
+      const wantL = Math.round(N * .06 * y); while (nL < wantL) { L.jobs[order[nL]].classList.add("on"); nL++; }
+      while (gen < 9 && y >= GT[gen - 1]) { gen++; R.ripple(); R.light((gen - 1) / 8); }
+      const pL = nL / N * 100, tR = (gen - 1) / 8 * 100; shownR += (tR - shownR) * Math.min(1, dt / 600);
+      yEl.textContent = y.toFixed(1); pl.textContent = Math.round(pL) + "%"; pr.textContent = Math.round(shownR) + "%";
+      bl.style.transform = `scaleX(${(pL / 100).toFixed(3)})`; br.style.transform = `scaleX(${(shownR / 100).toFixed(3)})`;
+      if (!crossed && shownR > pL + 1 && y > 1) { crossed = true; xEl.textContent = `AI research pulls ahead in year ${y.toFixed(1)}`; ping(xEl, "on"); xEl.classList.add("on"); }
+      if (y >= 10) hold = 3500;
+    });
+  } };
+
+// Option G: the disc tilted into a skyline. Automated jobs rise as towers; AI research is the spire; a ruler logs each generation arriving sooner.
+A["automate-1g"] = { html: () => {
+    const CX = 230, CY = 168, RG = [[64, 20, 10], [106, 33, 16], [148, 46, 22], [190, 59, 28]];
+    const J = []; RG.forEach(([rx, ry, n], i) => { for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + i * .3; J.push([CX + rx * Math.cos(a), CY + ry * Math.sin(a), i]); } });
+    J.sort((p, q) => p[1] - q[1]);
+    let sp = ""; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; sp += `<path d="M${f1(CX + 30 * Math.cos(a))} ${f1(CY + 10 * Math.sin(a))} L${f1(CX + 202 * Math.cos(a))} ${f1(CY + 64 * Math.sin(a))}" class="au1e-sp"/>`; }
+    const back = J.filter(p => p[1] < CY), front = J.filter(p => p[1] >= CY);
+    const tw = ([x, y, i]) => `<g class="au1g-t" data-r="${f1((i + 1) / 4)}" data-x="${f1(x)}" data-y="${f1(y)}"><rect x="${f1(x - 2.1)}" y="${f1(y)}" width="4.2" height="0" class="au1g-tw"/><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="2.6" ry="1.2" class="au1g-cap"/></g>`;
+    return `<div class="k-col au1g au1e" data-m="res">
+      <svg viewBox="0 0 460 262" class="k-svg au1g-svg" aria-label="The economy as a tilted disc of jobs, drawn like a city. Each automated job rises as a tower. Automating jobs one at a time raises towers one by one. Automating AI research grows a spire at the center; each new model generation sends a ripple out that raises every tower a little, and a ruler below shows each generation arriving sooner than the last.">
+        <defs><radialGradient id="au1gC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".5"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>
+          <linearGradient id="au1gSp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8de8df"/><stop offset="1" stop-color="#1d5f63"/></linearGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Automate one job: the one that builds the rest</text>
+        <text x="14" y="33" font-size="10.5">Every automated job rises like a tower. AI research is the spire.</text>
+        <g transform="translate(344 6)"><rect width="108" height="46" rx="6" class="au1e-box"/><text x="54" y="14" text-anchor="middle" font-size="8.5" id="au1gK">model generation</text><text x="54" y="37" text-anchor="middle" font-size="20" class="au1e-big" id="au1gBig">1</text></g>
+        <ellipse cx="${CX}" cy="${CY + 5}" rx="210" ry="68" class="au1g-edge"/><ellipse cx="${CX}" cy="${CY}" rx="210" ry="66" class="au1e-disc"/>${sp}
+        ${RG.map(([rx, ry]) => `<ellipse cx="${CX}" cy="${CY}" rx="${rx}" ry="${ry}" class="au1e-ring"/>`).join("")}
+        <g id="au1gRip"></g>
+        <g id="au1gBack">${back.map(tw).join("")}</g>
+        <ellipse cx="${CX}" cy="${CY}" rx="46" ry="16" fill="url(#au1gC)" class="au1e-glow"/><ellipse cx="${CX}" cy="${CY}" rx="27" ry="9" class="au1e-core"/>
+        <rect x="${CX - 5}" y="${CY - 10}" width="10" height="10" fill="url(#au1gSp)" class="au1g-spire" id="au1gSpire"/><ellipse cx="${CX}" cy="${CY - 10}" rx="5" ry="1.8" class="au1g-stop" id="au1gStop"/>
+        <g id="au1gAg"></g>
+        <g id="au1gFront">${front.map(tw).join("")}</g>
+        <text x="${CX}" y="${CY + 22}" text-anchor="middle" font-size="8" class="au1g-ai">AI research</text>
+        <g class="au1g-rul"><path d="M40 246 H420" class="au1g-rl"/><text x="40" y="240" font-size="7.5" class="au1e-k">MODEL GENERATIONS</text><text x="420" y="240" text-anchor="end" font-size="7.5" id="au1gGap"></text><g id="au1gTk"></g></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="all">Automate everything</button><button type="button" class="k-b" data-v="res">Automate AI research</button></div>
+      <p class="cf1-say" id="au1gSay"></p>
+    </div>${capLS(AU_CAP, "Aschenbrenner, 2024; OpenAI, Sept 2026. Illustrative.")}`; },
+  init: fr => {
+    const col = $(fr, ".au1g"), say = $(fr, "#au1gSay"), big = $(fr, "#au1gBig"), kk = $(fr, "#au1gK"), rip = $(fr, "#au1gRip"), ag = $(fr, "#au1gAg"), sp = $(fr, "#au1gSpire"), stop = $(fr, "#au1gStop"), tk = $(fr, "#au1gTk"), gapEl = $(fr, "#au1gGap");
+    const CX = 230, CY = 168, HMAX = 40;
+    const T = $$(fr, ".au1g-t").map(g => ({ g, r: g.querySelector("rect"), c: g.querySelector("ellipse"), x: +g.dataset.x, y: +g.dataset.y, d: +g.dataset.r, h: 0, tgt: 0, hv: .5 + rnd() * .8 }));
+    const order = T.map((_, i) => i).sort(() => rnd() - .5);
+    const agents = [...Array(4)].map(() => S("circle", { r: 2.2, class: "au1e-agt", cx: CX, cy: CY }, ag));
+    const SAY = {
+      all: "<b>Automate everything:</b> one job at a time, each with its own tools, data and rules. Towers go up one by one, and one job’s gains don’t speed up the next.",
+      res: "<b>Automate AI research:</b> the one job whose output improves every other job. Each model generation raises the whole skyline a little, and the ruler shows the next one arriving sooner. OpenAI says its research org now logs 3.1 agent-workdays for every human workday."
+    };
+    let mode = "res", gen = 1, lap = 3200, tl = 0, done = 0, scan = 0, rs = [], a = 0, el = 0, spH = 10;
+    const reset = v => {
+      mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; gen = 1; lap = 3200; tl = 0; done = 0; scan = 0; el = 0;
+      T.forEach(t => { t.tgt = 0; t.done = false; }); rs.forEach(r => r.e.remove()); rs = []; tk.innerHTML = ""; gapEl.textContent = "";
+      kk.textContent = v === "res" ? "model generation" : "jobs automated"; big.textContent = v === "res" ? "1" : `0 of ${T.length}`;
+    };
+    K.tabs(fr, ".k-b", reset, "res");
+    K.onEnter(fr, () => reset(mode));
+    K.raf(fr, dt => {
+      a += dt / 1000 * (mode === "res" ? 1.4 + gen * .3 : .5);
+      agents.forEach((e, i) => { const t = a + i * Math.PI / 2; e.setAttribute("cx", f1(CX + 36 * Math.cos(t))); e.setAttribute("cy", f1(CY - 4 + 12 * Math.sin(t))); e.style.opacity = mode === "res" ? 1 : .12; });
+      if (mode === "res") {
+        tl += dt; el += dt;
+        if (tl > lap && gen < 9) {
+          tl = 0; gen++; big.textContent = gen; ping(big); rs.push({ e: S("ellipse", { cx: CX, cy: CY, rx: 27, ry: 9, class: "au1e-rp" }, rip), t: 0, lv: (gen - 1) / 8 });
+          const x = 40 + 380 * Math.min(1, el / 10600); S("path", { d: `M${f1(x)} 242 V250`, class: "au1g-tick" }, tk); const tx = S("text", { x: f1(x), y: 258, "text-anchor": "middle", "font-size": 7 }, tk); tx.textContent = gen;
+          gapEl.textContent = "each one sooner";
+          lap = Math.max(700, lap * .7);
+        }
+        rs = rs.filter(r => { r.t += dt / 1500; const k = E.out(Math.min(1, r.t)); r.e.setAttribute("rx", f1(27 + 183 * k)); r.e.setAttribute("ry", f1(9 + 57 * k)); r.e.style.opacity = (1 - r.t).toFixed(3); const rr = (27 + 183 * k) / 210; T.forEach(t => { if (rr >= t.d - .02 && t.tgt < r.lv * HMAX * t.hv) t.tgt = r.lv * HMAX * t.hv; }); if (r.t >= 1) { r.e.remove(); return false; } return true; });
+        spH += (10 + gen * 7 - spH) * Math.min(1, dt / 400);
+        if (gen >= 9 && tl > 3800) reset("res");
+      } else {
+        scan += dt; spH += (8 - spH) * Math.min(1, dt / 400);
+        if (scan > 1100 && done < T.length) { scan = 0; const t = T[order[done]]; t.tgt = HMAX * t.hv; done++; big.textContent = `${done} of ${T.length}`; }
+      }
+      sp.setAttribute("y", f1(CY - spH)); sp.setAttribute("height", f1(spH)); stop.setAttribute("cy", f1(CY - spH));
+      T.forEach(t => { t.h += (t.tgt - t.h) * Math.min(1, dt / 350); const h = t.h; t.r.setAttribute("y", f1(t.y - h)); t.r.setAttribute("height", f1(h)); t.c.setAttribute("cy", f1(t.y - h)); t.g.style.setProperty("--l", Math.min(1, h / HMAX / .9).toFixed(3)); });
+    });
+  } };
+
+// Option H: zoom into the core. One researcher, a swarm of agents, and a queue of experiments waiting for GPUs: compute sets the pace.
+A["automate-1h"] = { html: () => `<div class="k-col au1h au1e" data-m="res">
+      <svg viewBox="0 0 460 262" class="k-svg au1h-svg" aria-label="The disc of jobs on the left, with a magnifier on its center, AI research. The inset shows what is inside: one researcher who sets priorities and judges results, a ring of agents, and a queue of experiments waiting for GPUs. Today OpenAI logs 3.1 agent-workdays per human workday. Ten times the agents write ten times the experiments, but the queue just grows and generations come no sooner. Add ten times the compute too, and generations come about ten times faster.">
+        <defs>${GRAD("au1hC")}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Inside the center of the disc</text>
+        <text x="14" y="33" font-size="10.5">Agents write experiments. GPUs run them. The slower one sets the pace.</text>
+        <g id="au1hD">${discSVG(150, 150, .6, "au1hD", "au1hC")}</g>
+        <text x="150" y="236" text-anchor="middle" font-size="8.5">model generation <tspan class="au1h-g" id="au1hGen">1</tspan></text>
+        <circle cx="150" cy="150" r="24" class="au1h-lens"/><path d="M166 132 L292 46 M166 168 L292 236" class="au1h-lk"/>
+        <rect x="292" y="44" width="160" height="192" rx="8" class="au1h-in"/>
+        <text x="302" y="58" font-size="8.5" class="au1e-k">INSIDE THE CORE</text><text x="302" y="71" font-size="8.5" class="au1h-n" id="au1hN">3.1 agents per researcher</text>
+        <ellipse cx="372" cy="106" rx="52" ry="22" class="au1h-orb"/>
+        <g class="au1h-hm"><circle cx="372" cy="95" r="6"/><path d="M361 114 Q361 103 372 103 Q383 103 383 114 Z"/></g>
+        <g id="au1hAg"></g>
+        <text x="372" y="138" text-anchor="middle" font-size="9" class="t-strong">1 researcher</text><text x="372" y="148" text-anchor="middle" font-size="7.5">sets priorities, judges results</text>
+        <rect x="302" y="164" width="122" height="14" rx="3" class="au1h-q"/><g id="au1hQ"></g>
+        <g class="au1h-gpu" id="au1hGpu"><rect x="428" y="162" width="18" height="18" rx="2"/><rect x="432" y="166" width="10" height="10" rx="1" class="c"/></g>
+        <text x="302" y="191" font-size="8" id="au1hW">experiments waiting: 0</text><text x="446" y="191" text-anchor="end" font-size="8" id="au1hG">GPUs: 1×</text>
+        <text x="302" y="214" font-size="7.5">next model generation</text>
+        <rect x="302" y="219" width="144" height="5" rx="2.5" class="au1f-tr"/><rect x="302" y="219" width="144" height="5" rx="2.5" class="au1h-pf" id="au1hP"/>
+        <g id="au1hFly"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="today">Today</button><button type="button" class="k-b" data-v="agents">10× agents</button><button type="button" class="k-b" data-v="both">10× agents and GPUs</button></div>
+      <p class="cf1-say" id="au1hSay"></p>
+    </div>${capLS("Schematic of Aschenbrenner’s argument, Situational Awareness, ch. II (June 2024), and my read that experiment compute sets the pace. Rates are illustrative. Agent-workdays: OpenAI, Research acceleration (Sept 2026).", "Aschenbrenner, 2024; OpenAI, Sept 2026. Illustrative.")}`,
+  init: fr => {
+    const col = $(fr, ".au1h"), say = $(fr, "#au1hSay"), D = discRun(fr, "au1hD", 150, 150, .6), agG = $(fr, "#au1hAg"), qg = $(fr, "#au1hQ"), fly = $(fr, "#au1hFly");
+    const nEl = $(fr, "#au1hN"), wEl = $(fr, "#au1hW"), gEl = $(fr, "#au1hG"), pEl = $(fr, "#au1hP"), genEl = $(fr, "#au1hGen"), gpu = $(fr, "#au1hGpu");
+    const M = { today: { n: 3, A: 1.6, G: 1.5, nt: "3.1 agents per researcher", gt: "GPUs: 1×" }, agents: { n: 30, A: 16, G: 1.5, nt: "31 agents per researcher", gt: "GPUs: 1×" }, both: { n: 30, A: 16, G: 15, nt: "31 agents per researcher", gt: "GPUs: 10×" } };
+    const SAY = {
+      today: "<b>Today:</b> OpenAI’s research org logs 3.1 agent-workdays for every human workday. The researcher sets priorities and judges results; the agents write experiments; every experiment needs GPUs. Each new model generation lifts every job on the disc.",
+      agents: "<b>10× agents:</b> ten times the agents write ten times the experiments, but the GPUs run them at the same pace. The queue piles up and the next generation comes no sooner. Experiment compute is the speed limit.",
+      both: "<b>10× agents and GPUs:</b> with the compute to run the ideas, generations come about ten times faster. When agent labor is nearly free, every idea gets tried, and the GPU queue becomes the research queue."
+    };
+    let mode = "today", ag = [], q = 0, accA = 0, accG = 0, prog = 0, gen = 1, a = 0, fl = [];
+    const setAgents = n => { agG.innerHTML = ""; ag = [...Array(n)].map((_, i) => ({ e: S("circle", { r: n > 10 ? 1.5 : 2.4, class: "au1e-agt" }, agG), o: i / n * Math.PI * 2, rr: n > 10 ? .72 + (i % 3) * .14 : 1 })); };
+    const drawQ = () => { const vis = Math.min(q, 15); while (qg.childNodes.length > vis) qg.lastChild.remove(); while (qg.childNodes.length < vis) S("rect", { width: 6, height: 8, rx: 1.2, y: 167, class: "au1h-ex" }, qg); [...qg.childNodes].forEach((r, i) => r.setAttribute("x", f1(415 - i * 7.6))); wEl.textContent = q > 15 ? `experiments waiting: ${q}, piling up` : `experiments waiting: ${q}`; };
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; const m = M[v]; setAgents(m.n); nEl.textContent = m.nt; gEl.textContent = m.gt; q = 0; prog = 0; gen = 1; D.clear(); genEl.textContent = 1; fl.forEach(f => f.e.remove()); fl = []; drawQ(); }, "today");
+    K.raf(fr, dt => {
+      const m = M[mode];
+      a += dt / 1000 * (.9 + gen * .1);
+      ag.forEach(x => { const t = a + x.o; x.x = 372 + 52 * x.rr * Math.cos(t); x.y = 106 + 22 * x.rr * Math.sin(t); x.e.setAttribute("cx", f1(x.x)); x.e.setAttribute("cy", f1(x.y)); });
+      D.tick(dt, 1.4 + gen * .35);
+      accA += dt / 1000 * m.A;
+      while (accA >= 1) { accA -= 1; const s = ag[Math.floor(rnd() * ag.length)]; if (fl.length < 14) fl.push({ e: S("rect", { width: 5, height: 5, rx: 1, class: "au1h-ex f" }, fly), x0: s.x, y0: s.y, t: 0 }); else { q++; } }
+      fl = fl.filter(f => { f.t += dt / 650; const k = E.io(Math.min(1, f.t)), x = f.x0 + (306 - f.x0) * k, y = f.y0 + (171 - f.y0) * k; f.e.setAttribute("x", f1(x - 2.5)); f.e.setAttribute("y", f1(y - 2.5)); if (f.t >= 1) { f.e.remove(); q++; return false; } return true; });
+      if (q > 0) { accG += dt / 1000 * m.G; while (accG >= 1 && q > 0) { accG -= 1; q--; ping(gpu, "on"); prog += 1 / 8; } } else accG = Math.min(accG, 1);
+      if (prog >= 1) { prog = 0; gen = gen >= 9 ? 1 : gen + 1; if (gen === 1) D.clear(); else { D.ripple(); D.light((gen - 1) / 8); } genEl.textContent = gen; }
+      pEl.style.transform = `scaleX(${prog.toFixed(3)})`; drawQ();
+    });
+  } };
+
+// Automation, the chosen build: the skyline disc with its center opened up. Agents write experiments, GPUs run them, and each new model raises every tower.
+A["automate-1i"] = { html: () => {
+    const CX = 148, CY = 178, RG = [[41, 13, 10], [68, 21, 16], [95, 29, 22], [122, 38, 28]];
+    const J = []; RG.forEach(([rx, ry, n], i) => { for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + i * .3; J.push([CX + rx * Math.cos(a), CY + ry * Math.sin(a), i]); } });
+    J.sort((p, q) => p[1] - q[1]);
+    let sp = ""; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; sp += `<path d="M${f1(CX + 19 * Math.cos(a))} ${f1(CY + 6.4 * Math.sin(a))} L${f1(CX + 130 * Math.cos(a))} ${f1(CY + 41 * Math.sin(a))}" class="au1e-sp"/>`; }
+    const tw = ([x, y, i]) => `<g class="au1g-t" data-r="${f1((i + 1) / 4)}" data-x="${f1(x)}" data-y="${f1(y)}"><rect x="${f1(x - 1.7)}" y="${f1(y)}" width="3.4" height="0" class="au1g-tw"/><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="2.1" ry="1" class="au1g-cap"/></g>`;
+    return `<div class="k-col au1i au1e" data-m="today">
+      <svg viewBox="0 0 460 262" class="k-svg au1i-svg" aria-label="The economy as a tilted disc of jobs, drawn like a city: each automated job rises as a tower, and AI research is the spire at the center. A magnifier opens the center: one researcher who sets priorities and judges results, a ring of agents, and a queue of experiments waiting for GPUs. Today OpenAI logs 3.1 agent-workdays per human workday. Each finished batch of experiments makes a new model generation, which sends a ripple across the disc and raises every tower. Ten times the agents only lengthens the queue; ten times the agents and the GPUs makes generations come about ten times faster, shown by the ticks on the timeline below.">
+        <defs><radialGradient id="au1iC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".5"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>
+          <linearGradient id="au1iSp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8de8df"/><stop offset="1" stop-color="#1d5f63"/></linearGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Automate the job that builds the rest</text>
+        <text x="14" y="33" font-size="10.5">Agents write experiments, GPUs run them, and each new model raises the skyline.</text>
+        <ellipse cx="${CX}" cy="${CY + 4}" rx="137" ry="44" class="au1g-edge"/><ellipse cx="${CX}" cy="${CY}" rx="137" ry="43" class="au1e-disc"/>${sp}
+        ${RG.map(([rx, ry]) => `<ellipse cx="${CX}" cy="${CY}" rx="${rx}" ry="${ry}" class="au1e-ring"/>`).join("")}
+        <g id="au1iRip"></g>
+        <g>${J.filter(p => p[1] < CY).map(tw).join("")}</g>
+        <ellipse cx="${CX}" cy="${CY}" rx="30" ry="10" fill="url(#au1iC)" class="au1e-glow"/><ellipse cx="${CX}" cy="${CY}" rx="17" ry="6" class="au1e-core"/>
+        <rect x="${CX - 4}" y="${CY - 10}" width="8" height="10" fill="url(#au1iSp)" class="au1g-spire" id="au1iSpire"/><ellipse cx="${CX}" cy="${CY - 10}" rx="4" ry="1.5" class="au1g-stop" id="au1iStop"/>
+        <g id="au1iAgC"></g>
+        <g>${J.filter(p => p[1] >= CY).map(tw).join("")}</g>
+        <circle cx="${CX}" cy="${CY - 8}" r="22" class="au1h-lens"/><path d="M${CX + 16} ${CY - 23} L292 46 M${CX + 16} ${CY + 7} L292 236" class="au1h-lk"/>
+        <rect x="292" y="44" width="160" height="192" rx="8" class="au1h-in"/>
+        <text x="302" y="58" font-size="8.5" class="au1e-k">INSIDE THE SPIRE: AI RESEARCH</text><text x="302" y="71" font-size="8.5" class="au1h-n" id="au1iN">3.1 agents per researcher</text>
+        <ellipse cx="372" cy="106" rx="52" ry="22" class="au1h-orb"/>
+        <g class="au1h-hm"><circle cx="372" cy="97" r="6"/><path d="M361 116 Q361 105 372 105 Q383 105 383 116 Z"/></g>
+        <g id="au1iAg"></g>
+        <text x="372" y="138" text-anchor="middle" font-size="9" class="t-strong">1 researcher</text><text x="372" y="148" text-anchor="middle" font-size="7.5">sets priorities, judges results</text>
+        <rect x="302" y="164" width="122" height="14" rx="3" class="au1h-q"/><g id="au1iQ"></g>
+        <g class="au1h-gpu" id="au1iGpu"><rect x="428" y="162" width="18" height="18" rx="2"/><rect x="432" y="166" width="10" height="10" rx="1" class="c"/></g>
+        <text x="302" y="191" font-size="8" id="au1iW">experiments waiting: 0</text><text x="446" y="191" text-anchor="end" font-size="8" id="au1iG">GPUs: 1×</text>
+        <text x="302" y="214" font-size="7.5">next model generation</text>
+        <rect x="302" y="219" width="144" height="5" rx="2.5" class="au1f-tr"/><rect x="302" y="219" width="144" height="5" rx="2.5" class="au1h-pf" id="au1iP"/>
+        <g id="au1iFly"></g>
+        <path d="M20 249 H276" class="au1g-rl"/><text x="20" y="242" font-size="7.5" class="au1e-k">EACH TICK IS A NEW MODEL</text><text x="276" y="242" text-anchor="end" font-size="8">generation <tspan class="au1h-g" id="au1iGen">3</tspan></text>
+        <g id="au1iTk"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="today">Today</button><button type="button" class="k-b" data-v="agents">10× agents</button><button type="button" class="k-b" data-v="both">10× agents and GPUs</button></div>
+      <p class="cf1-say" id="au1iSay"></p>
+    </div>${capLS("Schematic of Aschenbrenner’s argument, Situational Awareness, ch. II (June 2024), and my read that experiment compute sets the pace. Rates are illustrative. Agent-workdays: OpenAI, Research acceleration (Sept 2026).", "Aschenbrenner, 2024; OpenAI, Sept 2026. Illustrative.")}`; },
+  init: fr => {
+    const CX = 148, CY = 178, HMAX = 30;
+    const col = $(fr, ".au1i"), say = $(fr, "#au1iSay"), agG = $(fr, "#au1iAg"), qg = $(fr, "#au1iQ"), fly = $(fr, "#au1iFly"), rip = $(fr, "#au1iRip"), tk = $(fr, "#au1iTk");
+    const nEl = $(fr, "#au1iN"), wEl = $(fr, "#au1iW"), gEl = $(fr, "#au1iG"), pEl = $(fr, "#au1iP"), genEl = $(fr, "#au1iGen"), gpu = $(fr, "#au1iGpu"), spire = $(fr, "#au1iSpire"), stop = $(fr, "#au1iStop");
+    const T = $$(fr, ".au1g-t").map(g => ({ g, r: g.querySelector("rect"), c: g.querySelector("ellipse"), x: +g.dataset.x, y: +g.dataset.y, d: +g.dataset.r, h: 0, tgt: 0, hv: .5 + rnd() * .8 }));
+    const core = [...Array(4)].map(() => S("circle", { r: 1.8, class: "au1e-agt", cx: CX, cy: CY }, $(fr, "#au1iAgC")));
+    const M = { today: { n: 3, A: 1.6, G: 1.5, nt: "3.1 agents per researcher", gt: "GPUs: 1×" }, agents: { n: 30, A: 16, G: 1.5, nt: "31 agents per researcher", gt: "GPUs: 1×" }, both: { n: 30, A: 16, G: 15, nt: "31 agents per researcher", gt: "GPUs: 10×" } };
+    const SAY = {
+      today: "<b>Today:</b> one researcher sets priorities and judges results while agents write the experiments; OpenAI’s research org logs 3.1 agent-workdays for every human workday. Every experiment needs GPUs, and each new model generation raises every job on the disc a little.",
+      agents: "<b>10× agents:</b> ten times the agents write ten times the experiments, but the GPUs run them at the same pace. The queue piles up, the skyline rises no faster, and the ticks below stay just as far apart. Experiment compute is the speed limit.",
+      both: "<b>10× agents and GPUs:</b> with the compute to run the ideas, new models come about ten times faster and the skyline shoots up. When agent labor is nearly free, every idea gets tried, and the GPU queue becomes the research queue."
+    };
+    let mode = "today", ag = [], q = 0, accA = 0, accG = 0, prog = 0, gen = 3, hold = 0, a = 0, fl = [], rs = [], ticks = [], now = 0, spH = 10;
+    const level = () => (gen - 1) / 8;
+    const settle = () => T.forEach(t => { t.tgt = level() * HMAX * t.hv; });
+    const setAgents = n => { agG.innerHTML = ""; ag = [...Array(n)].map((_, i) => ({ e: S("circle", { r: n > 10 ? 1.5 : 2.4, class: "au1e-agt" }, agG), o: i / n * Math.PI * 2, rr: n > 10 ? .72 + (i % 3) * .14 : 1 })); };
+    const drawQ = () => { const vis = Math.min(q, 15); while (qg.childNodes.length > vis) qg.lastChild.remove(); while (qg.childNodes.length < vis) S("rect", { width: 6, height: 8, rx: 1.2, y: 167, class: "au1h-ex" }, qg); [...qg.childNodes].forEach((r, i) => r.setAttribute("x", f1(415 - i * 7.6))); wEl.textContent = q > 15 ? `experiments waiting: ${q}, piling up` : `experiments waiting: ${q}`; };
+    const tick = () => ticks.push({ t: now, e: S("path", { d: "M0 245 V253", class: "au1g-tick" }, tk) });
+    K.tabs(fr, ".k-b", v => {
+      mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; const m = M[v];
+      setAgents(m.n); nEl.textContent = m.nt; gEl.textContent = m.gt;
+      q = 0; prog = 0; hold = 0; gen = 3; genEl.textContent = gen; settle();
+      fl.forEach(f => f.e.remove()); fl = []; rs.forEach(r => r.e.remove()); rs = []; ticks.forEach(t => t.e.remove()); ticks = []; drawQ();
+    }, "today");
+    K.raf(fr, dt => {
+      const m = M[mode]; now += dt;
+      a += dt / 1000 * (.9 + gen * .1);
+      ag.forEach(x => { const t = a + x.o; x.x = 372 + 52 * x.rr * Math.cos(t); x.y = 106 + 22 * x.rr * Math.sin(t); x.e.setAttribute("cx", f1(x.x)); x.e.setAttribute("cy", f1(x.y)); });
+      core.forEach((e, i) => { const t = a * 1.6 + i * Math.PI / 2; e.setAttribute("cx", f1(CX + 23 * Math.cos(t))); e.setAttribute("cy", f1(CY - 3 + 7.5 * Math.sin(t))); });
+      accA += dt / 1000 * m.A;
+      while (accA >= 1) { accA -= 1; const s = ag[Math.floor(rnd() * ag.length)]; if (fl.length < 14) fl.push({ e: S("rect", { width: 5, height: 5, rx: 1, class: "au1h-ex f" }, fly), x0: s.x, y0: s.y, t: 0 }); else q++; }
+      fl = fl.filter(f => { f.t += dt / 800; const k = Math.min(1, f.t), e1 = E.io(Math.min(1, k / .5)), e2 = E.io(Math.max(0, (k - .5) / .5)), x = k < .5 ? f.x0 + (300 - f.x0) * e1 : 300 + 6 * e2, y = k < .5 ? f.y0 : f.y0 + (171 - f.y0) * e2; f.e.setAttribute("x", f1(x - 2.5)); f.e.setAttribute("y", f1(y - 2.5)); if (f.t >= 1) { f.e.remove(); q++; return false; } return true; });
+      if (q > 0) { accG += dt / 1000 * m.G; while (accG >= 1 && q > 0) { accG -= 1; q--; ping(gpu, "on"); if (hold <= 0) prog += 1 / 8; } } else accG = Math.min(accG, 1);
+      if (hold > 0) { hold -= dt; if (hold <= 0) { gen = 3; genEl.textContent = gen; settle(); } }
+      else if (prog >= 1) {
+        prog = 0; gen++; genEl.textContent = gen; ping(genEl); tick();
+        if (rs.length > 4) { rs[0].e.remove(); rs.shift(); }
+        rs.push({ e: S("ellipse", { cx: CX, cy: CY, rx: 17, ry: 6, class: "au1e-rp" }, rip), t: 0, lv: level() });
+        if (gen >= 9) hold = 2600;
+      }
+      rs = rs.filter(r => { r.t += dt / 1400; const k = E.out(Math.min(1, r.t)); r.e.setAttribute("rx", f1(17 + 120 * k)); r.e.setAttribute("ry", f1(6 + 37 * k)); r.e.style.opacity = (1 - r.t).toFixed(3); const rr = (17 + 120 * k) / 137; T.forEach(t => { if (rr >= t.d - .03 && t.tgt < r.lv * HMAX * t.hv) t.tgt = r.lv * HMAX * t.hv; }); if (r.t >= 1) { r.e.remove(); return false; } return true; });
+      ticks = ticks.filter(t => { const x = 276 - (now - t.t) / 24000 * 256; if (x < 20) { t.e.remove(); return false; } t.e.setAttribute("transform", `translate(${f1(x)} 0)`); return true; });
+      spH += (8 + gen * 6 - spH) * Math.min(1, dt / 400);
+      spire.setAttribute("y", f1(CY - spH)); spire.setAttribute("height", f1(spH)); stop.setAttribute("cy", f1(CY - spH));
+      T.forEach(t => { t.h += (t.tgt - t.h) * Math.min(1, dt / 350); const h = t.h; t.r.setAttribute("y", f1(t.y - h)); t.r.setAttribute("height", f1(h)); t.c.setAttribute("cy", f1(t.y - h)); t.g.style.setProperty("--l", Math.min(1, h / HMAX / .9).toFixed(3)); });
+      pEl.style.transform = `scaleX(${prog.toFixed(3)})`; drawQ();
+    });
+  } };
+})();
+
 // Swap the chosen visual into each slide. The original frame stays in the page, hidden, so its own wiring still finds what it expects.
 (function () {
-  const AX = window.AX, PICK = {"terafab":{"1":"terafab-1d","2":"terafab-2d","3":"terafab-3d"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1a","2":"health-2d","3":"health-3a"},"bias":{"1":"bias-1d","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1a","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1d","2":"robots-2a","3":"robots-3d"},"physical":{"1":"physical-1a","2":"physical-2d","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1d","2":"cuda-2a","3":"cuda-3b"},"circular":{"1":"circular-1a","2":"circular-2d","3":"circular-3c"},"paycheck":{"1":"paycheck-1d","2":"paycheck-2d","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2d","3":"contracts-3d"},"automate":{"1":"automate-1a","2":"automate-2a","3":"automate-3a"},"agent":{"1":"agent-1a","2":"agent-2a","3":"agent-3a"},"weights":{"2":"weights-2a","3":"weights-3a"},"ooms":{"1":"ooms-1a","2":"ooms-2b","3":"ooms-3b"},"molecules":{"1":"molecules-1a"},"bloom":{"1":"bloom-1a","2":"bloom-2a","3":"bloom-3a"},"fleet":{"1":"fleet-1a","2":"fleet-2a"},"gpulife":{"1":"gpulife-1a","2":"gpulife-2a","3":"gpulife-3a"},"saas":{"1":"saas-1a","2":"saas-2a","3":"saas-3a"},"neocloud":{"2":"neocloud-2a","3":"neocloud-3a"},"builders":{"1":"builders-1a"},"moat":{"1":"moat-1a","2":"moat-2b","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1a","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1a","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b"},"silicon":{"1":"silicon-1d","3":"silicon-3d"}};
+  const AX = window.AX, PICK = {"terafab":{"1":"terafab-1d","2":"terafab-2d","3":"terafab-3d"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1g","2":"health-2d","3":"health-3a"},"bias":{"1":"bias-1d","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1f","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1d","2":"robots-2a","3":"robots-3d"},"physical":{"1":"physical-1e","2":"physical-2d","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1d","2":"cuda-2a","3":"cuda-3b"},"circular":{"1":"circular-1a","2":"circular-2d","3":"circular-3c"},"paycheck":{"1":"paycheck-1d","2":"paycheck-2d","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2d","3":"contracts-3d"},"automate":{"1":"automate-1i","2":"automate-2a","3":"automate-3a"},"agent":{"1":"agent-1a","2":"agent-2a","3":"agent-3a"},"weights":{"2":"weights-2a","3":"weights-3a"},"ooms":{"1":"ooms-1a","2":"ooms-2b","3":"ooms-3b"},"molecules":{"1":"molecules-1a"},"bloom":{"1":"bloom-1e","2":"bloom-2a","3":"bloom-3a"},"fleet":{"1":"fleet-1a","2":"fleet-2a"},"gpulife":{"1":"gpulife-1e","2":"gpulife-2a","3":"gpulife-3a"},"saas":{"1":"saas-1a","2":"saas-2a","3":"saas-3a"},"neocloud":{"2":"neocloud-2a","3":"neocloud-3a"},"builders":{"1":"builders-1a"},"moat":{"1":"moat-1a","2":"moat-2b","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1a","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1a","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b"},"silicon":{"1":"silicon-1d","3":"silicon-3d"}};
   Object.keys(PICK).forEach(t => {
     const k = byId[t] && byId[t].viz; if (!k || !VIZ[k]) return;
     const base = VIZ[k], bi = VIZ_INIT[k], p = PICK[t];

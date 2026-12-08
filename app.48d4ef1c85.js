@@ -1242,7 +1242,7 @@ const DOODLES = {
 const DOODLE_VB = {"weights": "0 0 120 109.4", "quantum": "0 0 120.4 110.5", "silicon": "0 0 120 110.5", "agent": "0 0 120 107.4", "openclaw": "0 0 120 103.4", "automate": "-16.4 -7.8 156.7 108.3", "race": "-4 0 128 102", "ooms": "-5.5 0 130.2 108.6", "fleet": "-8.5 0 138.3 110.5", "gpulife": "0 0 132.8 100", "neocloud": "0 0 125.5 101.5", "tokens": "-12.1 0 132.1 100", "factory": "0 -4 127.2 104", "moat": "0 0 120 108.5", "memory": "0 0 120 104.4", "backend": "0 0 120 114.4", "heat": "0 0 120 110.5", "chipnames": "-7.1 0 135.2 106.4", "molecules": "0 0 128.8 114.4", "bloom": "0 -4.3 120 104.3", "builders": "0 -1 120 111.5", "ledger": "-15.7 0 152.1 106", "health": "-1.5 0 121.5 104", "robots": "0 0 120 104", "physical": "0 0 120 106", "bias": "0 0 120 111", "light": "0 0 120 106", "cuda": "-9.3 0 138.6 105", "asic": "0 0 120 104", "paycheck": "0 0 120 105", "contracts": "-0.8 0 122.2 105", "circular": "0 0 121.1 106"};
 const doodleVB = id => DOODLE_VB[id] || "0 0 120 100";
 const byId = Object.fromEntries(THESES.map(t => [t.id, t]));
-const LIST_ORDER = ["asic", "light", "quantum", "silicon", "circular", "health", "robots", "droids", "terafab", "cuda", "saas", "memory", "gpulife", "tokens", "physical", "neocloud", "molecules", "bloom", "ooms", "backend", "fleet", "factory", "bias", "builders", "paycheck", "contracts", "screentime", "openclaw", "heat", "moat", "chipnames", "agent", "weights", "automate", "race"];
+const LIST_ORDER = ["tokens", "terafab", "chipnames", "cuda", "asic", "light", "quantum", "silicon", "circular", "health", "robots", "droids", "saas", "memory", "gpulife", "physical", "neocloud", "molecules", "bloom", "ooms", "backend", "fleet", "factory", "bias", "builders", "paycheck", "contracts", "screentime", "openclaw", "heat", "moat", "agent", "weights", "automate", "race"];
 const LISTED = [...THESES.filter(t => !LIST_ORDER.includes(t.id)), ...LIST_ORDER.map(id => byId[id]).filter(Boolean)];
 const WIRES = {
   terafab: ["memory", "backend", "moat", "asic"],
@@ -1681,8 +1681,8 @@ function loadViz() {
     let left = 2;
     const done = () => { if (--left === 0) { vizReady = true; ok(); } };
     const bad = el => () => { el.remove(); vizWait = null; fail(); };
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "viz.54a9b0f63f.css"; l.onload = done; l.onerror = bad(l);
-    const s = document.createElement("script"); s.src = "viz.cba23eba55.js"; s.async = false; s.onload = done; s.onerror = bad(s);
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "viz.6c70ce3084.css"; l.onload = done; l.onerror = bad(l);
+    const s = document.createElement("script"); s.src = "viz.b616cfda24.js"; s.async = false; s.onload = done; s.onerror = bad(s);
     document.head.appendChild(l); document.body.appendChild(s);
   });
   return vizWait;
