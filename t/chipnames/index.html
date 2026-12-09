@@ -10,6 +10,7 @@
 <meta property="og:site_name" content="Andrew Ngai">
 <meta property="og:title" content="Every GPU name is a scientist and a year.">
 <meta property="og:description" content="H100, B200, Rubin: the alphabet soup is a family tree. Learn the letters and the roadmap reads itself.">
+<link rel="canonical" href="https://andrew-ngai.github.io/t/chipnames/">
 <meta property="og:url" content="https://andrew-ngai.github.io/t/chipnames/">
 <meta property="og:image" content="https://andrew-ngai.github.io/t/chipnames/card.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -29,6 +30,9 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07101
 main{max-width:34rem}
 p{color:#9fb3c4}
 a{color:#3fd6c8}
+h2{font-size:1rem;margin:2em 0 .4em}
+ul{padding-left:1.2em;color:#9fb3c4;font-size:15px}
+li{margin:.35em 0}
 </style>
 </head>
 <body>
@@ -36,6 +40,11 @@ a{color:#3fd6c8}
 <p>Andrew Ngai · Die (8, −5) · My read</p>
 <h1>Every GPU name is a scientist and a year.</h1>
 <p>H100, B200, Rubin: the alphabet soup is a family tree. Learn the letters and the roadmap reads itself.</p>
+<p>T4 → A100 → H100 → B200 → Rubin. Then read memory, bandwidth and how many act as one.</p>
+<p><b>The bet:</b> Ignore the name on the box and read three numbers: memory per chip, memory bandwidth, and how many chips act as one machine, 72 in an NVL72 rack or 9,216 in an Ironwood pod. That’s where the generations really differ. Back what wins whichever name is on the box: HBM suppliers, the interconnect that makes thousands of chips act as one, and software that moves models between GPUs and TPUs without a rewrite.</p>
+<p><b>I’m wrong if:</b> By 2028, a chip with less memory and a smaller scale-up domain than its rivals wins the frontier on raw compute alone.</p>
+<p>Builds on <a href="https://www.tomshardware.com/tech-industry/semiconductors/nvidia-enterprise-roadmap-rubin-rubin-ultra-feynman-and-silicon-photonics">Nvidia’s data-center GPU roadmap and Google’s TPU documentation, from Turing (2018) to Rubin (2026) and TPU v1 to TPU 8</a></p>
+<h2>Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/List_of_eponyms_of_Nvidia_GPU_microarchitectures">Wikipedia, eponyms of Nvidia GPU architectures</a></li><li><a href="https://www.baseten.co/inference-engineering/book/03-hardware/gpu-architecture-generations/">Baseten, GPU architecture generations</a></li><li><a href="https://bizon-tech.com/blog/nvidia-gtc-2026-key-announcements">Bizon on GTC 2026 and Vera Rubin specs (Mar 2026)</a></li><li><a href="https://www.tomshardware.com/tech-industry/semiconductors/nvidia-enterprise-roadmap-rubin-rubin-ultra-feynman-and-silicon-photonics">Tom’s Hardware, Nvidia’s data-center roadmap</a></li><li><a href="https://blogs.nvidia.com/blog/vera-rubin/">NVIDIA on Vera Rubin (July 2026)</a></li><li><a href="https://www.nvidia.com/en-us/data-center/tesla-t4/">NVIDIA, T4 specs</a></li><li><a href="https://www.nvidia.com/en-us/data-center/a100/">NVIDIA, A100 specs</a></li><li><a href="https://www.nvidia.com/en-us/data-center/l40s/">NVIDIA, L40S specs</a></li><li><a href="https://engineering.fb.com/2024/03/12/data-center-engineering/building-metas-genai-infrastructure/">Meta on its H100 clusters for Llama 3 (Mar 2024)</a></li><li><a href="https://www.tomshardware.com/pc-components/gpus/nvidias-next-gen-ai-gpu-revealed-blackwell-b200-gpu-delivers-up-to-20-petaflops-of-compute-and-massive-improvements-over-hopper-h100">Tom’s Hardware on B200 vs H100 (Mar 2024)</a></li><li><a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/">NVIDIA, GB200 NVL72 specs</a></li><li><a href="https://www.tomshardware.com/pc-components/gpus/nvidia-announces-blackwell-ultra-b300-1-5x-faster-than-b200-with-288gb-hbm3e-and-15-pflops-dense-fp4">Tom’s Hardware on B300 (Mar 2025)</a></li><li><a href="https://hothardware.com/news/nvidia-vera-rubin-ai-super-chip-on-stage-gtc">HotHardware on the Vera Rubin superchip (Oct 2025)</a></li><li><a href="https://en.wikipedia.org/wiki/Tensor_Processing_Unit">Wikipedia, Tensor Processing Unit</a></li><li><a href="https://docs.cloud.google.com/tpu/docs/tpu7x">Google Cloud, TPU7x (Ironwood) docs</a></li><li><a href="https://docs.cloud.google.com/tpu/docs/v4">Google Cloud, TPU v4 docs</a></li><li><a href="https://docs.cloud.google.com/tpu/docs/v5p">Google Cloud, TPU v5p docs</a></li><li><a href="https://docs.cloud.google.com/tpu/docs/v6e">Google Cloud, TPU v6e (Trillium) docs</a></li><li><a href="https://datacenterdynamics.com/en/news/google-unveils-eighth-generation-tpus-two-dedicated-training-and-inference-chips">DCD on TPU 8t and 8i (Apr 2026)</a></li><li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-signs-deal-with-google-cloud-to-expand-tpu-chip-capacity-ai-company-expects-to-have-over-1gw-of-processing-power-in-2026">Tom’s Hardware on Anthropic’s TPUs (Oct 2025)</a></li></ul>
 <p><a href="/#chipnames">Read the thesis</a></p>
 </main>
 </body>

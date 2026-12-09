@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scorecard · Andrew Ngai</title>
-<meta name="description" content="31 bets across the AI stack, from power plants to apps, each scored from −3 to +3 for now, 2028–30 and the 2030s.">
+<meta name="description" content="32 bets across the AI stack, from power plants to apps, each scored from −3 to +3 for now, 2028–30 and the 2030s.">
 <meta name="theme-color" content="#07101d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The AI stack, scored hot to cold">
-<meta property="og:description" content="31 bets across the AI stack, from power to apps: what I’d back, what I’d avoid, and how that changes into the 2030s.">
+<meta property="og:description" content="32 bets across the AI stack, from power to apps: what I’d back, what I’d avoid, and how that changes into the 2030s.">
 <meta property="og:url" content="https://andrew-ngai.github.io/map/">
 <meta property="og:image" content="https://andrew-ngai.github.io/map/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -399,7 +399,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
   <div>
    <p class="kicker">The scorecard <span class="draft" id="draftTag">Draft scores</span></p>
    <h1>The AI stack, scored <span class="hot">hot to cold.</span></h1>
-   <p class="lede">31 bets across the AI stack, from power plants to apps. Each one is scored from −3 to +3 for three stretches of time: now, 2028–30 and the 2030s. Teal means I’d back it, coral means I’d stay away.</p>
+   <p class="lede">32 bets across the AI stack, from power plants to apps. Each one is scored from −3 to +3 for three stretches of time: now, 2028–30 and the 2030s. Teal means I’d back it, coral means I’d stay away.</p>
   </div>
   <div class="space" id="space" aria-hidden="true"></div>
  </section>
@@ -515,6 +515,10 @@ const SEG = [
     th: { a: "asic", t: "GPUs discover the model. ASICs mass-produce it.", d: "(8, −3)", b: "build" },
     why: "Once a model is settled and served by the billion, a chip built only for it wins on cost.",
     trip: "Models change faster than chips: a new architecture strands this year’s custom silicon." },
+  { id: "c-tpu", L: "C", name: "TPU stacks & the clouds that run on them", short: "TPU stacks", s: [2, 2, 2],
+    th: { a: "tpu", t: "A TPU isn’t a faster GPU. It’s a better one.", d: "(8, −7)", b: "push" },
+    why: "A TPU fetches each number once and spends the saved energy on math, so whoever runs on one starts at the lowest cost per token.",
+    trip: "Maia, Trainium or MTIA posts a lower measured cost per token at frontier scale before 2030, or Google’s outside TPU sales stay small through 2028." },
   { id: "c-opt", L: "C", name: "Lasers & co-packaged optics", short: "Lasers & optics", s: [2, 2, 2],
     th: { a: "light", t: "Silicon can’t make light. Follow the laser.", d: "(2, −2)", b: "build" },
     why: "Co-packaged optics folds the transceiver into the switch, all but the laser.",
@@ -569,7 +573,7 @@ const SEG = [
   { id: "m-hum", L: "M", name: "Humanoid makers", short: "Humanoid makers", s: [-2, -1, 1],
     th: { a: "robots", t: "A humanoid is an EV with legs. Building it is the easy part.", d: "(8, 3)", b: "original" },
     why: "Deployment is a decade-long ramp. Building the robot is the easy part.",
-    trip: "General-purpose humanoids work in ordinary homes by 2028 with almost no human help." },
+    trip: "General-purpose humanoids work in ordinary homes by 2028 with almost no human help.", moved: "post-fleet count" },
   // APPS · I/O ring
   { id: "a-aid", L: "A", name: "Agent identity & security", short: "Agent identity", s: [3, 3, 2],
     th: { a: "openclaw", t: "OpenClaw gave the brain a body. Now it needs a badge.", d: "(1, 8)", b: "build" },

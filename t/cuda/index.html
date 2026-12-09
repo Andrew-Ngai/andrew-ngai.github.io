@@ -10,6 +10,7 @@
 <meta property="og:site_name" content="Andrew Ngai">
 <meta property="og:title" content="The CUDA moat is deepest where the money isn’t.">
 <meta property="og:description" content="Leo Jiang calls CUDA a 20-year trap. But switching costs barely scale, and most of Nvidia’s money comes from the few who can pay them.">
+<link rel="canonical" href="https://andrew-ngai.github.io/t/cuda/">
 <meta property="og:url" content="https://andrew-ngai.github.io/t/cuda/">
 <meta property="og:image" content="https://andrew-ngai.github.io/t/cuda/card.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -29,6 +30,9 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07101
 main{max-width:34rem}
 p{color:#9fb3c4}
 a{color:#3fd6c8}
+h2{font-size:1rem;margin:2em 0 .4em}
+ul{padding-left:1.2em;color:#9fb3c4;font-size:15px}
+li{margin:.35em 0}
 </style>
 </head>
 <body>
@@ -36,6 +40,11 @@ a{color:#3fd6c8}
 <p>Andrew Ngai · Die (4, −3) · Push back</p>
 <h1>The CUDA moat is deepest where the money isn’t.</h1>
 <p>Leo Jiang calls CUDA a 20-year trap. But switching costs barely scale, and most of Nvidia’s money comes from the few who can pay them.</p>
+<p>Switching costs are fixed costs. Nvidia’s top three customers are 44% of its sales, and buyers that size already build bridges: Gemini 3 trained on TPUs, Meta rents TPUs, OpenAI is turning on AMD.</p>
+<p><b>The bet:</b> The next CUDA is a translator. Back what makes chips interchangeable, like kernel agents, compilers and inference runtimes that run one model on any hardware. They sell the many what the few built in-house. Be wary of startups whose only edge is knowing one vendor’s stack best. And if the moat is moving into the rack, follow it into the wiring: Silicon can’t make light.</p>
+<p><b>I’m wrong if:</b> OpenAI’s AMD gigawatt slips, Meta’s TPUs stay a pilot, and the next frontier model trains only on Nvidia because nothing else keeps up. Then the moat held even at the top.</p>
+<p>Builds on <a href="https://www.youtube.com/watch?v=U99ILZc11HE">Leo Jiang, “Who’s Making Trillions Off the AI Boom?” (2026): CUDA’s 20 years of trained developers, and why switching is so hard</a></p>
+<h2>Sources</h2><ul><li><a href="https://www.youtube.com/watch?v=U99ILZc11HE">Leo Jiang, “Who’s Making Trillions Off the AI Boom?”</a></li><li><a href="https://biz.heraldcorp.com/article/10872762">The Information, via Herald Corp: Nvidia’s top three customers at 44% of sales</a></li><li><a href="https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the">SemiAnalysis: TPUv7 and the Anthropic deal</a></li><li><a href="https://venturebeat.com/ai/how-googles-tpus-are-reshaping-the-economics-of-large-scale-ai">VentureBeat: Gemini 3 and Claude Opus 4.5 trained on TPUs</a></li><li><a href="https://siliconangle.com/2026/02/26/google-meta-reportedly-strike-new-multibillion-dollar-ai-chip-deal/">SiliconANGLE: Meta to rent Google TPUs (Feb 2026)</a></li><li><a href="https://www.freemalaysiatoday.com/category/business/2026/02/27/meta-signs-multi-billion-dollar-deal-to-rent-google-ai-chips">Reuters, via Free Malaysia Today: Meta’s AMD and Google deals</a></li><li><a href="https://openai.com/index/openai-amd-strategic-partnership">OpenAI and AMD: 6 gigawatts, the first in 2H 2026</a></li><li><a href="https://www.constellationr.com/insights/news/amd-q3-shines-data-center-revenue-nearly-doubles">Constellation Research: AMD’s Q3 2026, first Helios racks online (Nov 2026)</a></li><li><a href="https://analyticsindiamag.com/global-tech/is-nvidias-golden-ageand-monopolycoming-to-an-end">AIM: Jensen Huang on TPU growth</a></li><li><a href="https://analyticsindiamag.com/global-tech/what-is-protecting-nvidia-from-googles-tpus">AIM: Anthropic’s TPU and compiler engineers</a></li><li><a href="https://rocm.blogs.amd.com/artificial-intelligence/kernel-optimization-agent/README.html">AMD’s GEAK kernel agents</a></li><li><a href="https://huggingface.co/papers/2609.04523">MaxKernel: agentic kernel generation for TPUs</a></li><li><a href="https://wccftech.com/the-claude-code-has-managed-to-port-nvidia-cuda-backend-to-rocm-in-just-30-minutes/">Wccftech: Claude Code ports a CUDA backend to ROCm</a></li></ul>
 <p><a href="/#cuda">Read the thesis</a></p>
 </main>
 </body>

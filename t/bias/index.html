@@ -10,6 +10,7 @@
 <meta property="og:site_name" content="Andrew Ngai">
 <meta property="og:title" content="AI bias isn’t only learned. Your first prompt steers it.">
 <meta property="og:description" content="Training builds a map where words sit near the ideas they were seen with, stereotypes included. Your first prompt picks the route through it.">
+<link rel="canonical" href="https://andrew-ngai.github.io/t/bias/">
 <meta property="og:url" content="https://andrew-ngai.github.io/t/bias/">
 <meta property="og:image" content="https://andrew-ngai.github.io/t/bias/card.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -29,6 +30,9 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07101
 main{max-width:34rem}
 p{color:#9fb3c4}
 a{color:#3fd6c8}
+h2{font-size:1rem;margin:2em 0 .4em}
+ul{padding-left:1.2em;color:#9fb3c4;font-size:15px}
+li{margin:.35em 0}
 </style>
 </head>
 <body>
@@ -36,6 +40,11 @@ a{color:#3fd6c8}
 <p>Andrew Ngai · Die (6, 1) · My read</p>
 <h1>AI bias isn’t only learned. Your first prompt steers it.</h1>
 <p>Training builds a map where words sit near the ideas they were seen with, stereotypes included. Your first prompt picks the route through it.</p>
+<p>Training bakes bias into the map: embedding models favored white-associated names in 85% of résumé tests. The chat steers the route: every new word looks back at what came before, so a first number, a pushback or a long talk pulls answers along. The same geometry lets labs measure the drift.</p>
+<p><b>The bet:</b> Back the instruments, not just the filters. Testing that asks the same question many ways, swapping the name, the order, the first number and the pushback, before a model touches hiring, lending or care. Monitoring that watches a model’s internal state, not only its words, as labs learn to read activations. And products that manage context: fresh starts and memory that don’t carry yesterday’s framing into today’s answer. Be wary of any “unbiased AI” claim that rests on one benchmark run with one prompt.</p>
+<p><b>I’m wrong if:</b> Bias turns out to be mostly a data problem. If better training makes answers stable however a chat starts, so the same question gets the same answer in any order, framing or length, then conversational drift is a bug that gets patched, not a lasting risk.</p>
+<p>Builds on <a href="https://www.anthropic.com/research/assistant-axis">Anthropic’s “Persona vectors” (2025) and “The assistant axis” (2026): traits are directions in a model’s activations, and chats move models along them</a></p>
+<h2>Sources</h2><ul><li><a href="https://www.washington.edu/news/2024/10/31/ai-bias-resume-screening-race-gender/">University of Washington: AI bias in résumé screening (Oct 2024)</a></li><li><a href="https://arxiv.org/abs/2407.20371">Wilson and Caliskan: the 85.1% and 11.1% (AIES 2024)</a></li><li><a href="https://www.geekwire.com/2024/ai-overwhelmingly-prefers-white-and-male-job-candidates-in-new-test-of-resume-screening-bias/">GeekWire: why removing names won’t fix it</a></li><li><a href="https://arxiv.org/abs/1301.3781">Mikolov et al.: word vectors (2013)</a></li><li><a href="https://arxiv.org/abs/1607.06520">Bolukbasi et al.: “Man is to computer programmer as woman is to homemaker?” (2016)</a></li><li><a href="https://openai.com/index/expanding-on-sycophancy/">OpenAI: what it missed with sycophancy (May 2025)</a></li><li><a href="https://venturebeat.com/technology/openai-rolls-back-chatgpts-sycophancy-and-explains-what-went-wrong/">VentureBeat: the GPT-4o rollback</a></li><li><a href="https://arxiv.org/abs/2310.13548">Sharma et al.: sycophancy in five AI assistants (ICLR 2024)</a></li><li><a href="https://arxiv.org/abs/2505.15392">Huang et al.: anchoring in LLMs (2025)</a></li><li><a href="https://arxiv.org/abs/2307.03172">Liu et al.: “Lost in the Middle” (2023)</a></li><li><a href="https://www.anthropic.com/research/persona-vectors">Anthropic: persona vectors (Aug 2025)</a></li><li><a href="https://www.anthropic.com/research/assistant-axis">Anthropic: the assistant axis (Jan 2026)</a></li><li><a href="https://arxiv.org/abs/2601.10387">Lu et al.: the assistant axis paper</a></li><li><a href="https://www.digit.in/features/general/anthropic-assistant-axis-explained-making-ai-more-helpful-in-llms.html">Digit: 275 character archetypes</a></li><li><a href="https://www.anthropic.com/research/many-shot-jailbreaking">Anthropic: many-shot jailbreaking (Apr 2024)</a></li></ul>
 <p><a href="/#bias">Read the thesis</a></p>
 </main>
 </body>

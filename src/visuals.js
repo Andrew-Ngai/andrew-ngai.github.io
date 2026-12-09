@@ -5155,10 +5155,10 @@ A["robots-1e"] = { html: () => {
     </div>${capLS("Schematic; motors drawn one per joint, about half of them. Humanoid shipments: Smart Analytics Global via TechRepublic. Optimus: Tesla’s statements. Waymo: its 2018 order and today’s fleet.", "Smart Analytics Global; Tesla; Waymo.")}`; },
   init: fr => {
     const col = $(fr, ".rb1e"), say = $(fr, "#rb1eSay"), ig = $(fr, "#rb1eItems"), door = $(fr, "#rb1eDoor");
-    const TX = { build: ["HUMANOIDS SHIPPED, H1 2026", "97%", "from Chinese makers", "China builds most of the world’s EVs, and most of its humanoids"], work: ["WAYMO, THE CURVE TO WATCH", "3,000", "running, of 82,000 ordered", "Building is fast. Finding each one a useful job is slow."] };
+    const TX = { build: ["HUMANOIDS SHIPPED, H1 2026", "97%", "from Chinese makers", "China builds most of the world’s EVs, and most of its humanoids"], work: ["WAYMO, THE CURVE TO WATCH", "~4,000", "running, of 82,000 ordered", "Building is fast. Finding each one a useful job is slow."] };
     const SAY = {
       build: "<b>Build it:</b> strip off the skin and the parts list is an EV’s: a battery, electric motors (about 30 in the joints instead of 2 at the axles), cameras and a computer. That’s why Chinese makers shipped more than 97% of humanoids in the first half of 2026, and why Tesla could turn its Fremont Model S and X line into an Optimus line in October 2026.",
-      work: "<b>Put it to work:</b> the slow part. In January 2026 Musk admitted no Optimus was doing useful work at Tesla, and sales are planned for the end of 2027. Waymo shows the curve: it ordered up to 82,000 cars in 2018 and runs about 3,000 today."
+      work: "<b>Put it to work:</b> the slow part. In January 2026 Musk admitted no Optimus was doing useful work at Tesla, and sales are planned for the end of 2027. Waymo shows the curve: it ordered up to 82,000 cars in 2018 and runs about 4,000 today."
     };
     let mode = "build", items = [], acc = 3600, q = [], rel = 0;
     const mk = () => {

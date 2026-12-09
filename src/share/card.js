@@ -1,7 +1,10 @@
 /* ---------------------------------------------------------------- share cards (only in share.py's render, never on the site) */
 // One 1200 x 630 card per thesis: its headline, its bin and its die lit on the wafer, with its Echo standing on it.
 window.__cards = {
-  list: () => THESES.map(t => ({ id: t.id, title: plain(t.title), hook: plain(t.hook), die: dieLabel(t.die), bin: BINS[t.stance].label, layer: layerName(t.layer) })),
+  list: () => THESES.map(t => ({ id: t.id, title: plain(t.title), hook: plain(t.hook), die: dieLabel(t.die), bin: BINS[t.stance].label, layer: layerName(t.layer),
+    // the share page shows search engines the gist, so each thesis can be found on its own
+    gist: t.tldr ? plain(t.tldr[1]) : "", bet: plain(t.bet || ""), wrong: plain(t.wrong || ""), ref: t.ref ? { label: plain(t.ref.label), href: t.ref.href } : null,
+    sources: (t.receipts || []).map(([label, href]) => ({ label: plain(label), href })) })),
   show(id) {
     const t = byId[id], b = BINS[t.stance], ds = 24;
     document.documentElement.style.setProperty("--u", "1px");
