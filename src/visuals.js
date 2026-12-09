@@ -4088,7 +4088,7 @@ A["gpulife-1e"] = { html: () => {
         <text x="${X(9) + 8}" y="${FY + 37}" font-size="8.5" class="gl1e-yr">yrs</text>
         ${line(3, "burry", "Burry: 3 yrs")}${line(6, "book", "books: 6 yrs")}${line(9, "mkt", "rented to 9", "end")}
         ${R.map(rack).join("")}
-        <g class="gl1e-new" id="gl1eNew" transform="translate(52 70)"><rect x="-12" y="-9" width="24" height="18" rx="2"/><path d="M-6 -9 V-13 M0 -9 V-13 M6 -9 V-13 M-6 9 V13 M0 9 V13 M6 9 V13"/><text y="-17" text-anchor="middle" font-size="8">next flagship</text></g>
+        <g class="gl1e-new" id="gl1eNew" transform="translate(52 83)"><rect x="-12" y="-9" width="24" height="18" rx="2"/><path d="M-6 -9 V-13 M0 -9 V-13 M6 -9 V-13 M-6 9 V13 M0 9 V13 M6 9 V13"/><text y="-17" text-anchor="middle" font-size="8">next flagship</text></g>
         <g class="gl1e-read" transform="translate(338 8)"><rect width="114" height="54" rx="6" class="gl1e-box"/>
           <text x="57" y="15" text-anchor="middle" font-size="9" id="gl1eK">useful life on the books</text>
           <text x="57" y="38" text-anchor="middle" font-size="21" class="gl1e-big" id="gl1eBig">5–6 yrs</text>
@@ -4111,7 +4111,7 @@ A["gpulife-1e"] = { html: () => {
       rk.forEach(r => { const val = V[v](+r.dataset.a); r.style.setProperty("--v", val.toFixed(3)); r.classList.toggle("dead", val === 0); });
     }, "books");
     let t = 0;
-    K.raf(fr, dt => { t = (t + dt) % 4400; const p = Math.min(1, t / 900); nw.setAttribute("transform", `translate(52 ${f1(70 + 26 * E.bounce(p))})`); nw.style.opacity = (t < 2800 ? 1 : Math.max(0, 1 - (t - 2800) / 700)).toFixed(3); });
+    K.raf(fr, dt => { t = (t + dt) % 4400; const p = Math.min(1, t / 900); nw.setAttribute("transform", `translate(52 ${f1(83 + 13 * E.bounce(p))})`); nw.style.opacity = (t < 2800 ? 1 : Math.max(0, 1 - (t - 2800) / 700)).toFixed(3); });
   } };
 
 // There's no internet for hands. Physical AI has to film one.
@@ -4163,7 +4163,7 @@ A["bloom-1e"] = { html: () => {
     const clips = AC.map(([a, b], i) => `<clipPath id="bl1eC${i}"><rect x="${a}" y="${Y1 - 9}" width="${b - a}" height="18"/></clipPath>`).join("");
     const acs = AC.map(([a, b], i) => `<path d="M${a} ${Y1} H${b}" class="bl1e-acb"/><g clip-path="url(#bl1eC${i})"><path class="bl1e-ac" d="${acD(a - 12, b + 12, Y1)}"/></g>`).join("");
     const dc = (x1, x2, y) => `<path d="M${x1} ${y} H${x2}" class="bl1e-dcb"/><path d="M${x1} ${y} H${x2}" class="bl1e-dc"/>`;
-    const st = (x, y, w, name, sub, icon, conv) => `<g class="bl1e-st${conv ? " cv" : ""}" transform="translate(${x} ${y})"><rect x="${-w / 2}" y="-17" width="${w}" height="34" rx="5"/>${icon}<text y="30" text-anchor="middle" font-size="9.5" class="t-strong">${name}</text><text y="40" text-anchor="middle" font-size="8.5">${sub}</text>${conv ? `<g class="bl1e-heat"><path d="M-6 -21 q-3 -5 0 -10 q3 -5 0 -10"/><path d="M0 -21 q-3 -5 0 -10 q3 -5 0 -10"/><path d="M6 -21 q-3 -5 0 -10 q3 -5 0 -10"/></g>` : ""}</g>`;
+    const st = (x, y, w, name, sub, icon, conv) => `<g class="bl1e-st${conv ? " cv" : ""}" transform="translate(${x} ${y})"><rect x="${-w / 2}" y="-17" width="${w}" height="34" rx="5"/>${icon}<text y="30" text-anchor="middle" font-size="9.5" class="t-strong">${name}</text><text y="40" text-anchor="middle" font-size="8.5">${sub}</text>${conv ? `<g class="bl1e-heat"><path d="M-6 -21 q-3 -3 0 -6 q3 -3 0 -6"/><path d="M0 -21 q-3 -3 0 -6 q3 -3 0 -6"/><path d="M6 -21 q-3 -3 0 -6 q3 -3 0 -6"/></g>` : ""}</g>`;
     const IC = {
       tower: `<path d="M-6 12 L0 -12 L6 12 M-4 4 H4 M-5 8 H5 M-3 -2 H3 M-9 -6 H9" class="bl1e-ic"/>`,
       xf: `<circle cx="-4" r="6" class="bl1e-ic"/><circle cx="4" r="6" class="bl1e-ic"/>`,
@@ -5285,12 +5285,12 @@ A["ooms-1b"] = { html: () => {
       const y = G - (f + 1) * H; let w = "";
       for (let k = 0; k < 8; k++) w += `<rect x="${X0 + 5 + k * 10.6}" y="${y + 4}" width="6.4" height="6" rx=".8" class="win" data-k="${k}"/>`;
       fl += `<g class="oo1b-f" data-f="${f}"><rect x="${X0}" y="${y}" width="${W}" height="${H}" class="fr"/><path d="M${X0 + W} ${y} l${DX} ${DY} v${H} l${-DX} ${-DY} Z" class="sd"/>${w}</g>`;
-      ax += `<text x="${X0 - 8}" y="${y + H - 3}" text-anchor="end" font-size="7.5" class="oo1b-ax">${f + 1}</text>`;
+      ax += `<text x="${X0 - 8}" y="${y + 3}" text-anchor="end" font-size="7.5" class="oo1b-ax">${f + 1}</text>`;
     }
     ax += `<text x="${X0 - 8}" y="${G - 2}" text-anchor="end" font-size="7.5" class="oo1b-ax">0</text>`;
-    const r = K.rng(9); for (let i = 0; i < 40; i++) sky += `<circle cx="${f1(r() * 460)}" cy="${f1(40 + r() * 150)}" r="${f1(.4 + r() * .8)}" class="oo1b-star"/>`;
-    let x = 0; while (x < 460) { const w = 14 + r() * 26, h = 10 + r() * 34; if (x + w < X0 - 30 || x > X0 + W + DX + 10) city += `<rect x="${f1(x)}" y="${f1(G - h)}" width="${f1(w)}" height="${f1(h)}" class="oo1b-cty"/>`; x += w + 2; }
-    const band = (a, b, cls, l1, l2, l3) => { const y1 = G - b * H, y2 = G - a * H; return `<g class="oo1b-band ${cls}"><path d="M246 ${y1} h6 V${y2} h-6" class="br"/><text x="258" y="${f1((y1 + y2) / 2 - 5)}" font-size="9.5" class="t-strong">${l1}</text><text x="258" y="${f1((y1 + y2) / 2 + 6)}" font-size="8">${l2}</text><text x="258" y="${f1((y1 + y2) / 2 + 16)}" font-size="8" class="oo1b-sub">${l3}</text></g>`; };
+    const r = K.rng(9); for (let i = 0; i < 40; i++) { const sx = r() * 460, sy = 40 + r() * 150, sr = .4 + r() * .8; if ((sx > 252 && sx < 404 && ((sy > 84 && sy < 120) || (sy > 158 && sy < 193))) || (sx > 88 && sx < 116)) continue; sky += `<circle cx="${f1(sx)}" cy="${f1(sy)}" r="${f1(sr)}" class="oo1b-star"/>`; }
+    let x = 0; while (x < 460) { const w = 14 + r() * 26, h = 10 + r() * 34; if (x + w < X0 - 30 || x > 372) city += `<rect x="${f1(x)}" y="${f1(G - h)}" width="${f1(w)}" height="${f1(h)}" class="oo1b-cty"/>`; x += w + 2; }
+    const band = (a, b, cls, l1, l2, l3) => { const y1 = G - b * H, y2 = G - a * H, ym = Math.min((y1 + y2) / 2, G - 14); return `<g class="oo1b-band ${cls}"><path d="M246 ${y1} h6 V${y2} h-6" class="br"/><text x="258" y="${f1(ym - 5)}" font-size="9.5" class="t-strong">${l1}</text><text x="258" y="${f1(ym + 6)}" font-size="8">${l2}</text><text x="258" y="${f1(ym + 16)}" font-size="8" class="oo1b-sub">${l3}</text></g>`; };
     return `<div class="k-col oo1b" data-m="y23">
       <svg viewBox="0 0 460 262" class="k-svg oo1b-svg" aria-label="A tower where every floor is ten times more effective compute than the one below, counted in orders of magnitude, or OOMs, above GPT-2. GPT-2 in 2019, a preschooler, sits at the ground floor. GPT-4 in 2023, a smart high schooler, sits 4.5 to 6 floors up. Aschenbrenner expects another jump that size by 2027, drawn as floors still under construction, and treats AGI there as the starting line.">
         <defs><linearGradient id="oo1bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101d"/><stop offset="1" stop-color="#0c2035"/></linearGradient>
@@ -5522,7 +5522,7 @@ A["screentime-1a"] = { html: () => {
         ${ticks}
         <circle cx="${cx}" cy="${cy}" r="48" class="sc1a-table"/><circle cx="${cx}" cy="${cy}" r="42" class="sc1a-wood"/>
         <g id="sc1aSeats"></g>
-        <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="24" class="sc1a-big" id="sc1aMin">20</text><text x="${cx}" y="${cy + 10}" text-anchor="middle" font-size="8.5">minutes a day</text><text x="${cx}" y="${cy + 21}" text-anchor="middle" font-size="8.5" class="sc1a-yr" id="sc1aYr">2020</text>
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="24" class="sc1a-big" id="sc1aMin">20</text><text x="${cx}" y="${cy + 10}" text-anchor="middle" font-size="8.5" id="sc1aU">minutes a day</text><text x="${cx}" y="${cy + 21}" text-anchor="middle" font-size="8.5" class="sc1a-yr" id="sc1aYr">2020</text>
         <g transform="translate(286 62)">
           <text x="0" y="0" font-size="8" class="sc1a-k">IN-PERSON TIME WITH FRIENDS</text>
           <text x="0" y="34" font-size="30" class="sc1a-n">60<tspan class="ar" dx="6">→</tspan><tspan class="b" dx="6" id="sc1aTo">20</tspan></text>
@@ -5554,7 +5554,7 @@ A["screentime-1a"] = { html: () => {
     };
     const ST = { y03: [60, "2003", 1], y20: [20, "2020", 1 / 3], yng: [18, "15–24", .3] };
     let mode = "y20", frac = 1 / 3, show = 20;
-    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; yEl.textContent = ST[v][1]; }, "y20");
+    K.tabs(fr, ".k-b", v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; yEl.textContent = ST[v][1]; $(fr, "#sc1aU").textContent = v === "yng" ? "of the 2003 level" : "minutes a day"; }, "y20");
     K.raf(fr, dt => {
       const tf = ST[mode][2]; frac += (tf - frac) * Math.min(1, dt / 500);
       arc.style.strokeDasharray = `${(C * frac).toFixed(1)} ${C.toFixed(1)}`;
@@ -6237,7 +6237,9 @@ A["paycheck-1i"] = { html: () => `<div class="k-col pc1i">
       const dep = (u, v) => D * Math.exp(-(u * u + v * v * 2.2) / 12); m.draw(dep);
       coin.setAttribute("transform", `translate(270 ${f1(150 + D - 3)}) scale(${(Math.max(.01, cs) / 10).toFixed(2)})`); coin.style.opacity = cs > .4 ? 1 : 0; const cl2 = $(fr, "#pc1iCl"); cl2.setAttribute("y", f1(150 + D - 10 - cs * 1.2)); cl2.style.opacity = today ? 0 : 1;
       a += dt / 1000 * .9 * cap;
-      obs.forEach(o => { const r = 3.6 + o.i * 1.5, th = a * (1.3 - o.i * .2) + o.i * 1.6, u = (1 - cap) * (-9 + o.i * 5.6 + .5 * Math.sin(now / 900 + o.i)) + cap * r * Math.cos(th), v = (1 - cap) * (-5 + .3 * Math.cos(now / 1100 + o.i)) + cap * r * .62 * Math.sin(th), [x, y] = m.P(u, v, dep); o.g.setAttribute("transform", `translate(${f1(x)} ${f1(y - 4)})`); o.g.classList.toggle("cap", cap > .5); });
+      obs.forEach(o => { const r = 3.6 + o.i * 1.5, th = a * (1.3 - o.i * .2) + o.i * 1.6, u = (1 - cap) * (-9 + o.i * 5.6 + .5 * Math.sin(now / 900 + o.i)) + cap * r * Math.cos(th), v = (1 - cap) * (-5 + .3 * Math.cos(now / 1100 + o.i)) + cap * r * .62 * Math.sin(th), [x, y] = m.P(u, v, dep); o.g.setAttribute("transform", `translate(${f1(x)} ${f1(y - 4)})`); o.g.classList.toggle("cap", cap > .5); o.x = x; o.y = y - 4; });
+      // in orbit, hide a label that would sit on another node's label or on the paycheck; the one in front keeps it
+      obs.forEach(o => { let vis = 1; if (cap > .5) { obs.forEach(p => { if (p !== o && Math.abs(o.x - p.x) < 34 && Math.abs(o.y - p.y) < 13 && o.y < p.y) vis = 0; }); if (Math.abs(o.x - 270) < 30 && Math.abs(o.y - (150 + D - 18)) < 20) vis = 0; } const t = o.t || (o.t = o.g.querySelector("text")); t.style.transition = "opacity .25s"; t.style.opacity = vis; });
       pt += dt; const k = cl(pt / 900); pay.setAttribute("transform", `translate(270 ${f1(60 + (150 + D - 14 - 60) * E.in(k))})`); pay.style.opacity = today ? 1 : 0;
       gl.setAttribute("cy", f1(150 + D)); gl.style.opacity = (.2 + .8 * cap).toFixed(2);
     });
@@ -6892,10 +6894,10 @@ A["saas-1n"] = { html: () => {
       BODY.forEach((b, i) => { let k = (v - 52) / 48; if ((i === 3 || i === 8) && t > 1.0 && t < 1.6) k -= .18 * Math.sin((t - 1) / .6 * Math.PI); const h = b.h * Math.max(.1, 1 + (k - 1) * b.j); b.g.setAttribute("transform", `translate(0 ${f1(150 - h)})`);
         if (wt > 300) b.w.forEach((w, j) => { const on = Math.sin(now / 900 + j * 1.7 + i) > (v < 90 ? .55 : .1); w.classList.toggle("on", on); }); }); if (wt > 300) wt = 0;
       iEl.textContent = (dv >= 0 ? "+" : "−") + Math.abs(dv).toFixed(0) + "%"; iEl.classList.toggle("co", dv < 0);
-      ph.setAttribute("cx", f1(30 + t * 42));
+      ph.setAttribute("cx", f1(30 + Math.min(t, 9.15) * 42));
       let ne = 0; EV.forEach((e, i) => { if (t >= e[0]) ne = i; });
       if (ne !== ev) { ev = ne; $(fr, "#sa1nEk").textContent = EV[ev][1]; $(fr, "#sa1nEt").textContent = EV[ev][2]; say.innerHTML = EV[ev][3]; ping($(fr, "#sa1nEv"), "nx-hit");
-        if (ev === 0) { const g = S("circle", { cx: 230, cy: 40, r: 2, class: "sa1n-shock" }, fx); let k = 0; const step = () => { k += .03; g.setAttribute("r", f1(2 + k * 260)); g.style.opacity = (1 - k).toFixed(2); if (k < 1) requestAnimationFrame(step); else g.remove(); }; requestAnimationFrame(step); } }
+        if (ev === 0) { const g = S("circle", { cx: 230, cy: 196, r: 2, class: "sa1n-shock" }, fx); let k = 0; const step = () => { k += .03; g.setAttribute("r", f1(2 + k * 100)); g.style.opacity = (1 - k).toFixed(2); if (k < 1) requestAnimationFrame(step); else g.remove(); }; requestAnimationFrame(step); } }
     });
   } };
 
@@ -6997,13 +6999,13 @@ A["neocloud-1n"] = { html: () => {
         <path d="M86 150 Q118 158 152 196" class="nc1n-wire z"/>
         <rect x="150" y="112" width="180" height="72" class="nc1n-mid"/>${racks}
         <rect x="150" y="186" width="180" height="40" class="nc1n-gnd"/><rect x="162" y="194" width="26" height="22" rx="2" class="nc1n-tf"/><path d="M168 205 l5 -7 v5 h4 l-5 7 v-5 h-4 Z" class="nc1n-bolt"/>
+        <g id="nc1nF"></g>
         <text x="240" y="203" text-anchor="middle" font-size="8" class="t-strong">LANDLORD</text><text x="240" y="214" text-anchor="middle" font-size="7">land, shell, power · owned or leased</text>
         <text x="338" y="146" font-size="8" class="t-strong">NEOCLOUD</text><text x="338" y="156" font-size="7">GPUs, network, software</text><text x="338" y="166" font-size="7">sells the GPU-hour</text>
         <g class="nc1n-roof"><rect x="148" y="108" width="184" height="5" class="slab"/>
           <g transform="translate(156 76)" class="ten ms"><rect width="78" height="32" rx="3"/><rect x="5" y="5" width="16" height="16" class="logo"/><text x="27" y="13" font-size="8.5" class="t-strong">Microsoft</text><text x="27" y="23" font-size="6.5">$17.4B · 5 yrs</text><text x="5" y="29" font-size="5.8" class="tn">TENANT · Vineland, NJ</text></g>
           <g transform="translate(246 76)" class="ten mt"><rect width="78" height="32" rx="3"/><circle cx="13" cy="13" r="8" class="logo"/><text x="27" y="13" font-size="8.5" class="t-strong">Meta</text><text x="27" y="23" font-size="6.5">up to $27B</text><text x="5" y="29" font-size="5.8" class="tn">TENANT · March 2026</text></g></g>
         <g class="nc1n-ann"><text x="338" y="84" font-size="7" class="nx-k">ON THE ROOF</text><text x="338" y="95" font-size="7.5">hyperscalers, renting</text></g>
-        <g id="nc1nF"></g>
         <g transform="translate(14 238)" class="nc1n-leg"><circle cx="3" cy="-3" r="2.4" class="u"/><text x="10" font-size="7.5">GPU-hours go up</text><text x="96" font-size="7.5" class="nx-co">$</text><text x="104" font-size="7.5">comes down</text></g>
       </svg>
       <p class="cf1-say">In September 2025, Microsoft, which runs the world’s second-largest cloud, agreed to pay Nebius $17.4 billion over five years, up to $19.4 billion, for dedicated GPU capacity at a new data center in Vineland, New Jersey. In March 2026, Meta signed with Nebius for up to $27 billion. The hyperscalers aren’t only competing with the neoclouds. They’re renting from them.</p>
@@ -7018,7 +7020,7 @@ A["neocloud-1n"] = { html: () => {
         const e = up ? S("circle", { r: 1.8, class: "nc1n-u" }, F) : S("text", { "font-size": 8, class: "nc1n-d", "text-anchor": "middle" }, F); if (!up) e.textContent = "$";
         ps.push({ e, up, x, tx: ti ? 285 : 195, t: 0, ti }); }
       ps = ps.filter(p => { p.t += dt / 1700; const k = cl(p.t); let x, y;
-        if (p.up) { x = p.x + (p.tx - p.x) * E.in(k); y = 220 - k * 122; } else { x = p.tx + (p.x - p.tx) * E.out(k); y = 100 + k * 112; }
+        if (p.up) { x = p.x + (p.tx - p.x) * E.in(k); y = 180 - k * 74; } else { x = p.tx + (p.x - p.tx) * E.out(k); y = 112 + k * 72; }
         p.e.setAttribute(p.up ? "cx" : "x", f1(x)); p.e.setAttribute(p.up ? "cy" : "y", f1(y)); p.e.style.opacity = (Math.sin(k * Math.PI)).toFixed(2);
         if (p.t >= 1) { if (p.up) ping(tens[p.ti], "nx-hit"); p.e.remove(); return false; } return true; });
     });
@@ -7153,7 +7155,7 @@ A["quantum-3n"] = { html: () => {
         <path d="M${f1(X(10))} 112 V198" class="qu3n-ten"/><text x="${f1(X(10)) + 4}" y="120" font-size="7">avg. block: 10 min</text>
         <g id="qu3nH"></g>
         <path d="M70 198 H430" class="qu3n-ax"/>${[0, 5, 10, 15, 20, 25, 30].map(m => `<text x="${f1(X(m))}" y="208" text-anchor="middle" font-size="7" class="qu3n-tk">${m}</text>`).join("")}<text x="430" y="218" text-anchor="end" font-size="7" class="qu3n-tk">minutes until the next block</text>
-        <g transform="translate(330 128)"><rect width="116" height="52" rx="6" class="nx-box hi"/><text x="8" y="13" font-size="7" class="nx-k">THIEF GOT THERE FIRST</text><text x="8" y="38" font-size="24" class="nx-big co" id="qu3nP">—</text><text x="108" y="38" text-anchor="end" font-size="7" id="qu3nN">0 races</text><text x="8" y="48" font-size="6.5">math: about 41%</text></g>
+        <g transform="translate(330 100)"><rect width="116" height="52" rx="6" class="nx-box hi"/><text x="8" y="13" font-size="7" class="nx-k">THIEF GOT THERE FIRST</text><text x="8" y="38" font-size="24" class="nx-big co" id="qu3nP">—</text><text x="108" y="38" text-anchor="end" font-size="7" id="qu3nN">0 races</text><text x="8" y="48" font-size="6.5">math: about 41%</text></g>
         <g transform="translate(14 230)"><rect x="0" y="-9" width="10" height="10" rx="2" class="qu3n-ex"/><text x="16" font-size="8"><tspan class="t-strong">6.26M BTC (31%)</tspan> need no race at all: their public keys are already on-chain.</text></g>
       </svg>
       <p class="cf1-say">Blocks arrive at random, about every 10 minutes, so the thief wins whenever the key breaks before the first confirmation. Google says a key takes “a few minutes”; Forbes reports about 9, which gives the thief about 41% odds. Quantum’s first trillion-dollar consequence is a migration, not a computer: back the post-quantum switchover.</p>
@@ -7162,7 +7164,7 @@ A["quantum-3n"] = { html: () => {
     const X = m => 70 + m / 30 * 360, H = $(fr, "#qu3nH"), bB = $(fr, "#qu3nB"), bT = $(fr, "#qu3nT"), bk = $(fr, "#qu3nBk"), pEl = $(fr, "#qu3nP"), nEl = $(fr, "#qu3nN");
     let bins = Array(31).fill(0), n = 0, w = 0, cur = null;
     const BR = bins.map((_, b) => S("rect", { x: f1(X(b) + 1), y: 198, width: f1(360 / 30 - 2), height: 0, rx: 1, class: "qu3n-d" + (b >= 9 ? " th" : "") }, H));
-    const drawBars = () => { const mx = Math.max(6, ...bins); BR.forEach((r, b) => { const h = bins[b] / mx * 76; r.setAttribute("y", f1(198 - h)); r.setAttribute("height", f1(h)); }); };
+    const drawBars = () => { const mx = Math.max(6, ...bins); BR.forEach((r, b) => { const h = Math.min(bins[b] / mx * 76, X(b) > 318 ? 43 : 76); r.setAttribute("y", f1(198 - h)); r.setAttribute("height", f1(h)); }); };
     const reset = () => { bins.fill(0); n = 0; w = 0; drawBars(); pEl.textContent = "—"; nEl.textContent = "0 races"; };
     const race = () => { let T = -10 * Math.log(1 - rnd()); cur = { T, t: 0, dur: 520 }; };
     K.onEnter(fr, () => { reset(); race(); }); race();
@@ -7700,7 +7702,7 @@ A["automate-3n"] = { html: () => {
           <text y="88" font-size="8" class="t-strong" id="au3nPct"></text><rect y="94" width="208" height="6" rx="3" class="au3n-tr"/><rect y="94" width="0" height="6" rx="3" class="au3n-fl" id="au3nPf"/></g>
         <g transform="translate(0 222)"><path d="M40 0 H420" class="au3n-tl"/>
           ${[[Date.UTC(2024, 5, 4), "Jun 2024", "Situational Awareness"], [Date.UTC(2026, 8, 15), "Sep 2026", "research intern: reached"], [Date.UTC(2028, 2, 1), "Mar 2028", "target"]].map(([d, a, b], i) => `<g transform="translate(${f1(X(d))} 0)" class="au3n-ms m${i}"><circle r="3.5"/><text y="-8" text-anchor="middle" font-size="7.5" class="t-strong">${a}</text><text y="13" text-anchor="middle" font-size="6.8">${b}</text></g>`).join("")}
-          <g id="au3nNow" class="au3n-now"><path d="M0 -12 V8"/><text y="-15" text-anchor="middle" font-size="7" class="nx-am">today</text></g></g>
+          <g id="au3nNow" class="au3n-now"><path d="M0 -12 V3"/><text y="-15" text-anchor="middle" font-size="7" class="nx-am">today</text></g></g>
       </svg>
       <p class="cf1-say">On September 6, 2026, OpenAI said it had an automated AI research intern and aims for an automated AI researcher by March 2028. Back the tooling for automated research: experiment schedulers, evals that agents can’t game, and verification that lets one person trust a hundred agents’ results. I’m wrong if agent-workdays grow 10× and the pace of frontier releases doesn’t change.</p>
     </div>${capLS("OpenAI’s stated milestones, September 6, 2026. The countdown runs to March 1, 2028, from your device’s clock.", "OpenAI, Sept 2026; live countdown.")}`; },
@@ -7727,10 +7729,11 @@ A["agent-3n"] = { html: () => {
         <text x="14" y="18" font-size="13" class="t-strong">Full circle: you only say yes</text>
         <text x="14" y="33" font-size="10.5">The model decides, the harness acts, and the confirm button stays with you.</text>
         <ellipse cx="150" cy="138" rx="92" ry="74" class="ag3n-ring"/><ellipse cx="150" cy="138" rx="92" ry="74" class="ag3n-ring-d"/>
+        <circle r="5" class="ag3n-tok" id="ag3nTok"/>
         ${ST.map(([a, b, ang], i) => { const [x, y] = P(ang); return `<g class="ag3n-st" data-i="${i}" transform="translate(${f1(x)} ${f1(y)})"><rect x="-38" y="-14" width="76" height="28" rx="6"/><text y="-2" text-anchor="middle" font-size="8.5" class="t-strong">${a}</text><text y="8" text-anchor="middle" font-size="7">${b}</text></g>`; }).join("")}
         <g id="ag3nBtn" class="ag3n-btn" transform="translate(150 138)"><circle r="30" class="halo"/><circle r="22" class="b"/><text y="3" text-anchor="middle" font-size="8.5">CONFIRM</text></g>
         <g id="ag3nFin" class="ag3n-fin"><path d="M0 0 C-2 -8 -2 -16 0 -22 C2 -26 6 -26 7 -22 V-6 L12 -8 C15 -9 17 -6 16 -3 L12 10 H2 Z"/></g>
-        <circle r="5" class="ag3n-tok" id="ag3nTok"/>
+        
         <g transform="translate(292 52)" class="ag3n-body"><text font-size="7" class="nx-k">THE HARNESS: BACK THE BODY</text>${["permissions and identity", "payment mandates", "connectors: calendars, stores", "memory between sessions"].map((s, i) => `<g class="ag3n-bp" data-i="${i}" transform="translate(0 ${12 + i * 20})"><rect width="154" height="16" rx="3"/><text x="8" y="11" font-size="7.5">${s}</text></g>`).join("")}</g>
         <g transform="translate(292 156)"><text font-size="7" class="nx-k">ORDERS PLACED</text><text y="26" font-size="24" class="nx-big" id="ag3nN">0</text><g id="ag3nBox"></g></g>
         <text x="292" y="232" font-size="7.5" class="ag3n-hint">Tap the button to confirm one yourself.</text>
