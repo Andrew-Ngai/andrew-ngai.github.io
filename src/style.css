@@ -1539,6 +1539,16 @@ html.paused .gng-list li{animation:none!important}
 .xmo-h1{animation-delay:1s}.xmo-h2{animation-delay:2s}.xmo-h3{animation-delay:3s}
 @keyframes xmo-h{0%{opacity:1}25%,100%{opacity:0}}
 
+/* Cardiologist: a stethoscope on a TPU whose grid beats corner to corner, in time with the ECG */
+.echo-pacer .echo-all{transform:translate(-22px,6px) scale(.74);animation:xpc-body 2.4s ease-in-out infinite}
+@keyframes xpc-body{0%,100%{transform:translate(-22px,6px) scale(.74)}50%{transform:translate(-22px,5px) scale(.74,.75)}}
+.xpc-c{fill:#14424a;animation:xpc-c 1.2s ease-out infinite}
+@keyframes xpc-c{0%,100%{fill:#14424a}12%{fill:#e8fffb}30%{fill:#3fd6c8}55%{fill:#14424a}}
+.xpc-chip{transform-box:fill-box;transform-origin:center;animation:xpc-beat 1.2s ease-out infinite}
+@keyframes xpc-beat{0%,100%{transform:scale(1)}10%{transform:scale(1.05)}22%{transform:scale(.99)}34%{transform:scale(1)}}
+.xpc-ecg{stroke-dasharray:16 100;animation:xpc-ecg 1.2s linear infinite}
+@keyframes xpc-ecg{from{stroke-dashoffset:16}to{stroke-dashoffset:-100}}
+
 /* Stamper: pull the lever, the ASIC press slams down, a chip appears, and the belt carries one more off: mass production */
 .echo-stamp .echo-all{animation:xst-body 2.4s ease-in-out infinite}
 @keyframes xst-body{0%,40%,100%{transform:translate(-20px,0) scale(.78)}14%,24%{transform:translate(-18px,2px) rotate(4deg) scale(.79,.75)}32%{transform:translate(-20px,-2px) scale(.78)}}
@@ -1745,7 +1755,7 @@ html.paused .gng-list li{animation:none!important}
 
 /* with Reduce motion on, the flips, pounces and leaps hold still; the props keep their gentle loops */
 @media (prefers-reduced-motion:reduce){
-  .xlf-rocket,.xlf-flame,.xlf-puff,.xlf-fly,.xlf-in,.xlf-held,.xlf-door,.xlf-star,.echo-launch .echo-fin-r,.echo-launch .echo-hand-r,.echo-launch .echo-fin-l,.echo-launch .echo-hand-l{animation:none}
+  .xpc-c,.xpc-chip,.xpc-ecg,.echo-pacer .echo-all,.xlf-rocket,.xlf-flame,.xlf-puff,.xlf-fly,.xlf-in,.xlf-held,.xlf-door,.xlf-star,.echo-launch .echo-fin-r,.echo-launch .echo-hand-r,.echo-launch .echo-fin-l,.echo-launch .echo-hand-l{animation:none}
   .xnm-fall,.xnm-held,.xnm-slot,.xnm-ring,.xnm-plus,.echo-slotin .echo-fin-r,.echo-slotin .echo-hand-r{animation:none}
   .echo-bitflip .echo-all{animation:none;transform:translate(0,-10px)}
   .echo-pounce .echo-all,.echo-pounce .echo-shadow,.echo-payday .echo-all,.echo-payday .echo-shadow{animation:none}

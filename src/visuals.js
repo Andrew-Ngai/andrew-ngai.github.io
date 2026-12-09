@@ -1686,7 +1686,7 @@ A["race-2b"] = { html: () => `<div class="k-col rcm"><svg viewBox="0 0 460 230" 
   init: fr => {
     const $ = s => fr.querySelector(s); let mode = "stock", drops = [], placed = [0, 0, 0], tgt = [72, 10, 18], acc = 0;
     const bx = [80, 230, 380];
-    const cell = (b, i) => `<rect x="${bx[b] - 58 + (i % 10) * 11.6}" y="${204 - Math.floor(i / 10) * 12.4}" width="10" height="10.8" rx="1.5" fill="${["var(--beat)", "var(--coral)", "var(--violet)"][b]}"/>`;
+    const cell = (b, i) => `<rect x="${bx[b] - 57.2 + (i % 10) * 11.6}" y="${194.4 - Math.floor(i / 10) * 12.4}" width="10" height="10.8" rx="1.5" fill="${["var(--beat)", "var(--coral)", "var(--violet)"][b]}"/>`;
     let picked = false, wait = 0;
     const tabs = K.tabs(fr, ".rcm .k-b", v => { mode = v; drops = []; placed = [0, 0, 0]; tgt = v === "stock" ? [72, 10, 18] : [78, 0, 22]; $("#rcmT").textContent = v === "stock" ? "OF EVERY 100 UNITS OF AI COMPUTE" : "OF EVERY 100 NEW UNITS, H1 2026";
       $("#rcmU").textContent = v === "stock" ? "72.2%" : "78%"; $("#rcmC").textContent = v === "stock" ? "9.6%" : "—"; $("#rcmO").textContent = v === "stock" ? "18.2%" : "22%"; fr.querySelector(".rcm").dataset.m = v; }, "stock");
@@ -1696,9 +1696,9 @@ A["race-2b"] = { html: () => `<div class="k-col rcm"><svg viewBox="0 0 460 230" 
     K.raf(fr, dt => { acc += dt; const tot = placed[0] + placed[1] + placed[2] + drops.length;
       if (!picked && mode === "stock" && placed[0] + placed[1] + placed[2] >= 100 && (wait += dt) > 1800) tabs(bs[1]);
       while (acc > 22 && tot < 100) { acc -= 22; const need = tgt.map((t, b) => Math.max(0, t - placed[b] - drops.filter(d => d.b === b).length)), sum = need[0] + need[1] + need[2]; if (!sum) break; let r = Math.random() * sum, b = 0; while (r >= need[b]) r -= need[b++]; drops.push({ b, i: placed[b] + drops.filter(d => d.b === b).length, y: 80 }); break; }
-      drops.forEach(d => d.y += dt * .5); const land = drops.filter(d => d.y >= 204 - Math.floor(d.i / 10) * 12.4); land.forEach(d => placed[d.b]++); drops = drops.filter(d => !land.includes(d));
+      drops.forEach(d => d.y += dt * .5); const land = drops.filter(d => d.y >= 194.4 - Math.floor(d.i / 10) * 12.4); land.forEach(d => placed[d.b]++); drops = drops.filter(d => !land.includes(d));
       $("#rcmBk").innerHTML = [0, 1, 2].map(b => Array.from({ length: placed[b] }, (_, i) => cell(b, i)).join("")).join("");
-      $("#rcmR").innerHTML = drops.map(d => `<rect x="${bx[d.b] - 58 + (d.i % 10) * 11.6}" y="${f1(d.y)}" width="10" height="10.8" rx="1.5" fill="${["var(--beat)", "var(--coral)", "var(--violet)"][d.b]}" opacity=".8"/>`).join(""); });
+      $("#rcmR").innerHTML = drops.map(d => `<rect x="${bx[d.b] - 57.2 + (d.i % 10) * 11.6}" y="${f1(d.y)}" width="10" height="10.8" rx="1.5" fill="${["var(--beat)", "var(--coral)", "var(--violet)"][d.b]}" opacity=".8"/>`).join(""); });
   } };
 
 
@@ -7035,7 +7035,7 @@ A["neocloud-2n"] = { html: () => {
         ${PU.map(([a, b, p, c], i) => { const x = 18 + i * 110; return `<g class="nc2n-pu ${c}" data-i="${i}" transform="translate(${x} 46)">
           <rect x="0" y="14" width="74" height="142" rx="6" class="body"/><rect x="-3" y="0" width="80" height="20" rx="4" class="sign"/><text x="37" y="14.5" text-anchor="middle" font-size="12" class="pr">$${p.toFixed(2)}/hr</text>
           <text x="8" y="34" font-size="8.5" class="t-strong">${a}</text><text x="8" y="44" font-size="7">${b}</text>
-          <rect x="6" y="52" width="62" height="48" rx="3" class="disp"/><text x="11" y="62" font-size="6" class="dk">TOTAL</text><text x="63" y="80" text-anchor="end" font-size="15" class="dv" id="nc2nT${i}">$0</text><text x="11" y="94" font-size="6" class="dk">GPU-HRS</text><text x="63" y="94" text-anchor="end" font-size="7" class="dh" id="nc2nH${i}">0</text>
+          <rect x="6" y="52" width="62" height="48" rx="3" class="disp"/><text x="11" y="62" font-size="6" class="dk">TOTAL</text><text x="63" y="81" text-anchor="end" font-size="16" class="dv" id="nc2nT${i}">$0.00M</text><text x="11" y="94" font-size="6" class="dk">GPU-HRS</text><text x="63" y="94" text-anchor="end" font-size="7" class="dh" id="nc2nH${i}">0</text>
           <rect x="22" y="110" width="30" height="16" rx="2" class="noz"/><path d="M74 118 C94 118 92 150 98 160" class="hose"/><path d="M74 118 C94 118 92 150 98 160" class="flow"/>
           <rect x="88" y="160" width="18" height="30" rx="2" class="rack"/>${[0, 1, 2, 3].map(j => `<path d="M91 ${166 + j * 6} h12" class="rl"/>`).join("")}
           <rect x="0" y="160" width="74" height="30" rx="3" class="base"/><text x="37" y="179" text-anchor="middle" font-size="7" class="sv" id="nc2nV${i}"></text></g>`; }).join("")}
@@ -7050,7 +7050,7 @@ A["neocloud-2n"] = { html: () => {
     K.raf(fr, dt => {
       if (hold > 0) { hold -= dt; if (hold <= 0) d = 0; } else { d = Math.min(30, d + dt / 1000 * 4.4); if (d >= 30) hold = 5200; }
       const hrs = 1000 * 24 * d; dEl.textContent = Math.floor(d);
-      PR.forEach((p, i) => { $(fr, "#nc2nT" + i).textContent = usd(p * hrs); $(fr, "#nc2nH" + i).textContent = cnt(hrs); $(fr, "#nc2nV" + i).textContent = d >= 30 && i ? `${Math.round((1 - p / PR[0]) * 100)}% below AWS` : d >= 30 ? "the list price" : ""; });
+      PR.forEach((p, i) => { $(fr, "#nc2nT" + i).textContent = "$" + (p * hrs / 1e6).toFixed(2) + "M"; $(fr, "#nc2nH" + i).textContent = Math.round(hrs / 1000) + "K"; $(fr, "#nc2nV" + i).textContent = d >= 30 && i ? `${Math.round((1 - p / PR[0]) * 100)}% below AWS` : d >= 30 ? "the list price" : ""; });
       w += dt; const pumping = d < 30; flows.forEach(f => { f.style.strokeDashoffset = f1(-w / 20); f.style.opacity = pumping ? 1 : .15; });
       ban.style.opacity = d >= 30 ? 1 : 0; pus.forEach((p, i) => p.classList.toggle("win", d >= 30 && i === 3));
     });
@@ -7694,7 +7694,7 @@ A["automate-3n"] = { html: () => {
         <text x="14" y="33" font-size="10.5">OpenAI’s stated target is March 2028. The countdown is live.</text>
         <g class="au3n-pad" transform="translate(40 0)"><path d="M20 200 H200" class="gr"/><rect x="96" y="192" width="68" height="8" class="base"/>
           <g class="au3n-gan"><path d="M74 192 V64 M90 192 V64 M74 64 H90 ${[0, 1, 2, 3, 4, 5, 6].map(i => `M74 ${80 + i * 16} L90 ${96 + i * 16} M90 ${80 + i * 16} L74 ${96 + i * 16}`).join(" ")}" class="tr"/>${SUP.map((s, i) => `<g transform="translate(90 ${96 + i * 34})" class="au3n-arm" data-i="${i}"><path d="M0 0 H38" class="a"/><text x="-20" y="-4" text-anchor="end" font-size="6.8">${s}</text></g>`).join("")}</g>
-          <g class="au3n-rk" id="au3nRk"><path d="M130 58 C144 76 146 100 146 150 V184 H114 V150 C114 100 116 76 130 58 Z" class="body"/><path d="M114 160 L100 188 H114 Z M146 160 L160 188 H146 Z" class="fin"/><circle cx="130" cy="104" r="7" class="win"/><text x="130" y="140" text-anchor="middle" font-size="5.6" class="lbl" transform="rotate(-90 130 140)">AUTOMATED AI RESEARCHER</text><path d="M120 184 Q130 ${200} 140 184" class="fl" id="au3nFl"/></g></g>
+          <g class="au3n-rk" id="au3nRk"><path d="M130 58 C144 76 146 100 146 150 V184 H114 V150 C114 100 116 76 130 58 Z" class="body"/><path d="M114 160 L100 188 H114 Z M146 160 L160 188 H146 Z" class="fin"/><circle cx="130" cy="84" r="6" class="win"/><text x="130" y="140" text-anchor="middle" dominant-baseline="central" font-size="5.6" class="lbl" transform="rotate(-90 130 140)">AUTOMATED AI RESEARCHER</text><path d="M120 184 Q130 ${200} 140 184" class="fl" id="au3nFl"/></g></g>
         <g transform="translate(218 64)"><text font-size="7" class="nx-k">T-MINUS TO MARCH 1, 2028</text>
           <g class="au3n-clk" transform="translate(0 10)">${[["d", "DAYS", 70], ["h", "HRS", 40], ["m", "MIN", 40], ["s", "SEC", 40]].map(([k, l, w], i) => `<g transform="translate(${[0, 76, 122, 168][i]} 0)"><rect width="${w}" height="38" rx="4" class="cb"/><text x="${w / 2}" y="28" text-anchor="middle" font-size="24" class="cd" id="au3n${k}">0</text><text x="${w / 2}" y="50" text-anchor="middle" font-size="6.5" class="nx-k">${l}</text></g>`).join("")}</g>
           <text y="88" font-size="8" class="t-strong" id="au3nPct"></text><rect y="94" width="208" height="6" rx="3" class="au3n-tr"/><rect y="94" width="0" height="6" rx="3" class="au3n-fl" id="au3nPf"/></g>
@@ -8176,6 +8176,648 @@ A["light-3n"] = { html: () => {
   } };
 
 })();
+// A TPU isn't a better GPU. It's a bigger heartbeat.
+(() => { const A = window.AX, { S, $, $$, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(2026); const cl = v => Math.max(0, Math.min(1, v));
+const autoTabs = (fr, fn, init, ms) => { const bs = $$(fr, ".k-b"); let man = false, t = 0, i = Math.max(0, bs.findIndex(b => b.dataset.v === String(init))); const set = K.tabs(fr, ".k-b", fn, init); bs.forEach(b => b.addEventListener("click", () => { man = true; i = bs.indexOf(b); })); K.onEnter(fr, () => { man = false; t = 0; }); return dt => { if (man) return; t += dt; if (t > ms) { t = 0; i = (i + 1) % bs.length; set(bs[i]); } }; };
+const cnt = v => Math.round(v).toLocaleString("en-US");
+
+// ============================================================ TPU 1: the heart monitor
+A["tpu-1a"] = { html: () => {
+    const N = 8, X0 = 64, Y0 = 62, P = 19;
+    let cells = ""; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) cells += `<g class="tp1-c" data-d="${r + c}" transform="translate(${X0 + c * P} ${Y0 + r * P})"><rect width="16" height="16" rx="2.5" class="b"/><circle cx="8" cy="8" r="2.3" class="w"/></g>`;
+    const BUY = [["Oct 2025", "Anthropic: up to 1M TPUs"], ["Feb 2026", "Meta agrees to rent them"], ["Apr 2026", "TPUs in customers’ own sites"], ["May 2026", "Blackstone: $5B TPU cloud"], ["2027", "Anthropic: 3.5 GW more"]];
+    return `<div class="k-col tp1" data-m="sy">
+      <svg viewBox="0 0 460 262" class="k-svg tp1-svg" aria-label="Fetch once, spend the energy on math. On the left, a systolic array: a grid of multiply-accumulate cells holding the model's weights, which stay put. Inputs pulse in from the left one clock tick at a time, running sums flow down, and results come out the bottom, so each number is read from memory once and reused across its row. Switch to fetch, multiply, write back, and every multiply goes back to memory. At the bottom, where the energy goes for one pass of a 128 by 128 grid: systolic, about 48% on the math; fetching for every multiply, under 1%. The monitor reads 16,384 multiply-adds a beat for a 128 by 128 grid, in bfloat16. The patient is Gemini 3, trained entirely on TPUs. Below it, the buyers who lined up for the heartbeat: Anthropic, Meta, customers' own data centers and Blackstone.">
+        <text x="14" y="18" font-size="13" class="t-strong">Fetch once. Spend the energy on math.</text>
+        <text x="14" y="33" font-size="10.5">A systolic array: the weights stay put, the numbers pulse through.</text>
+        <g class="tp1-mem"><rect x="14" y="58" width="26" height="160" rx="4" class="m"/><text x="27" y="54" text-anchor="middle" font-size="6.5" class="nx-k">MEMORY</text>${[...Array(8)].map((_, r) => `<rect x="18" y="${Y0 + r * P + 3}" width="18" height="10" rx="1.5" class="slot"/>`).join("")}</g>
+        <g id="tp1Lines"></g>
+        ${cells}
+        <g id="tp1Tok"></g>
+        <text x="${X0 - 4}" y="${Y0 - 6}" font-size="6.5" class="tp1-lab">weights stay put ↓ sums flow down</text>
+        <text x="${X0 + 76}" y="231" text-anchor="middle" font-size="6.8" class="tp1-lab">results out the bottom</text>
+        <g transform="translate(248 44)" class="tp1-mon"><rect width="198" height="76" rx="6" class="scr"/><text x="8" y="12" font-size="6.6" class="nx-k c">PATIENT · GEMINI 3 · TRAINED ENTIRELY ON TPUs</text>
+          <path id="tp1Ecg" class="ecg"/><text x="190" y="30" text-anchor="end" font-size="15" class="nx-big" id="tp1Bpm">16,384</text><text x="190" y="38" text-anchor="end" font-size="5.8" class="nx-k">MULTIPLY-ADDS / BEAT</text>
+          <text x="8" y="68" font-size="6.2" class="nx-k">128 × 128 GRID · bfloat16</text><text x="190" y="68" text-anchor="end" font-size="6.6" class="t-strong" id="tp1Rd">1 read per number</text></g>
+        <g transform="translate(248 128)" class="tp1-buy"><text font-size="6.6" class="nx-k">THEN THE BIG BUYERS LINED UP</text>${BUY.map(([d, t], i) => `<g class="tp1-b" data-i="${i}" transform="translate(0 ${12 + i * 17})"><rect width="198" height="14" rx="3"/><text x="6" y="10" font-size="6.6" class="d">${d}</text><text x="50" y="10" font-size="7.4">${t}</text></g>`).join("")}</g>
+        <text x="14" y="240" font-size="6.2" class="nx-k">WHERE THE ENERGY GOES · ONE PASS OF A 128 × 128 GRID</text>
+        <g class="tp1-er" data-k="sy" transform="translate(0 244)"><text x="14" y="5.4" font-size="6.8">Systolic</text><rect x="84" width="109.4" height="6.5" rx="1.4" class="fe"/><rect x="193.4" width="100.6" height="6.5" rx="1.4" class="ma"/><text x="300" y="5.6" font-size="6.8" class="pc">48% on the math</text></g>
+        <g class="tp1-er" data-k="fx" transform="translate(0 254)"><text x="14" y="5.4" font-size="6.8">Fetch each time</text><rect x="84" width="208.5" height="6.5" rx="1.4" class="fe"/><rect x="292.5" width="1.5" height="6.5" class="ma"/><text x="300" y="5.6" font-size="6.8" class="pc">under 1% on the math</text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="sy">Systolic: fetch once</button><button type="button" class="k-b" data-v="fx">Fetch, multiply, write back</button></div>
+      <p class="cf1-say" id="tp1Say"></p>
+    </div>${capLS("Schematic: an 8 × 8 corner of a 128 × 128 matrix unit. Energy split: Mark Horowitz’s 45 nm figures (640 pJ per DRAM read, 4.6 pJ per 32-bit multiply-add), one pass with the weights already loaded. 16,384 multiply-adds per cycle per unit: Google Cloud’s TPU docs. Gemini 3: SemiAnalysis (Nov 2025). Buyers: Anthropic, SiliconANGLE, The Register, Blackstone.", "Schematic; Horowitz; Google; SemiAnalysis.")}`; },
+  init: fr => {
+    const N = 8, X0 = 64, Y0 = 62, P = 19, col = $(fr, ".tp1"), cs = $$(fr, ".tp1-c"), T = $(fr, "#tp1Tok"), L = $(fr, "#tp1Lines"), ecg = $(fr, "#tp1Ecg"), bs = $$(fr, ".tp1-b"), say = $(fr, "#tp1Say");
+    const SAY = { sy: "<b>Systolic:</b> the model’s weights are loaded into the grid and stay put. Inputs pulse in from the left, one clock tick at a time; each cell multiplies its input by its weight, adds the running sum from the cell above, and hands both to its neighbors. Each number is fetched from memory once and reused across the whole row, 128 times in a 128 × 128 grid, so about half the energy goes into the math itself.",
+      fx: "<b>Fetch, multiply, write back:</b> a general-purpose processor goes back to memory for its operands, step after step. Reading a number from off-chip memory costs over 100 times the energy of multiplying it, so by Mark Horowitz’s numbers under 1% of the energy goes into the math." };
+    const ins = [...Array(N)].map(() => S("rect", { width: 7, height: 7, rx: 1.2, class: "tp1-in" }, T)), sums = [...Array(N)].map(() => S("circle", { r: 3, class: "tp1-sum" }, T)), outs = [...Array(N)].map(() => S("rect", { width: 9, height: 6, rx: 1.2, class: "tp1-out" }, T));
+    const lines = [...Array(N * N)].map(() => S("line", { x1: 38, class: "tp1-ln" }, L));
+    let mode = "sy", p = 0, r1 = 0, r2 = 0, beat = -1, shown = 0;
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; $(fr, "#tp1Rd").textContent = v === "sy" ? "1 read per number" : "1 read per multiply"; }, "sy", 7000);
+    K.onEnter(fr, () => { p = 0; r1 = 0; r2 = 0; shown = 0; bs.forEach(b => b.classList.remove("on")); });
+    const PER = 18, TK = 520;
+    K.raf(fr, (dt, now) => {
+      tick(dt); p += dt / TK; const q = p % PER;
+      cs.forEach(c => { const d = +c.dataset.d, a = Math.max(0, 1 - Math.abs(q - d - .5) * 1.6); c.style.setProperty("--a", a.toFixed(2)); c.classList.toggle("hot", a > .35); });
+      ins.forEach((e, r) => { const k = q - r; if (k >= -.6 && k <= N) { e.style.opacity = mode === "sy" ? 1 : 0; e.setAttribute("x", f1(X0 - 8 + k * P - 3.5)); e.setAttribute("y", f1(Y0 + r * P + 4.5)); } else e.style.opacity = 0; });
+      sums.forEach((e, c) => { const k = q - c; if (k >= 0 && k <= N) { e.style.opacity = 1; e.setAttribute("cx", f1(X0 + c * P + 8)); e.setAttribute("cy", f1(Y0 + k * P - 1)); } else e.style.opacity = 0; });
+      outs.forEach((e, c) => { const k = q - c - N; if (k >= 0 && k <= 1.6) { e.style.opacity = (1 - k / 1.6).toFixed(2); e.setAttribute("x", f1(X0 + c * P + 3.5)); e.setAttribute("y", f1(Y0 + N * P + k * 8)); } else e.style.opacity = 0; });
+      lines.forEach((l, i) => { const r = (i / N) | 0, c = i % N, a = Math.max(0, 1 - Math.abs(q - r - c - .5) * 1.6); l.style.opacity = mode === "fx" ? (a * .9).toFixed(2) : 0; if (mode === "fx") { l.setAttribute("y1", f1(Y0 + r * P + 8)); l.setAttribute("x2", f1(X0 + c * P + 8)); l.setAttribute("y2", f1(Y0 + r * P + 8)); } });
+      const b = Math.floor(p); if (b !== beat) { beat = b; if (b % 3 === 0 && shown < bs.length) { bs[shown].classList.add("on"); ping(bs[shown], "nx-hit"); shown++; } if (shown >= bs.length && b % 40 === 0) { shown = 0; bs.forEach(x => x.classList.remove("on")); } }
+      let d = ""; for (let x = 0; x <= 110; x += 2) { const t = (now - (110 - x) * 14) / TK, ph = ((t % 1) + 1) % 1; let y = 0; if (ph < .05) y = -ph / .05 * 4; else if (ph < .09) y = -4 + (ph - .05) / .04 * 26; else if (ph < .14) y = 22 - (ph - .09) / .05 * 40; else if (ph < .19) y = -18 + (ph - .14) / .05 * 22; else if (ph < .3) y = 4 - (ph - .19) / .11 * 4 + Math.sin((ph - .19) / .11 * Math.PI) * -5; d += (x ? "L" : "M") + f1(10 + x) + " " + f1(44 - y * .7); }
+      ecg.setAttribute("d", d); ecg.classList.toggle("fx", mode === "fx");
+    });
+  } };
+
+// ============================================================ TPU 2: improvise or follow the score; the pod; light that heals it
+A["tpu-2a"] = { html: () => {
+    let sm = ""; for (let i = 0; i < 224; i++) sm += `<rect x="${f1(24 + (i % 16) * 11.4)}" y="${f1(64 + ((i / 16) | 0) * 8.6)}" width="9.6" height="7" rx="1" class="tp2-sm"/>`;
+    let mx = ""; for (let k = 0; k <= 16; k++) mx += `M0 ${f1(k * 5.5)} H88 M${f1(k * 5.5)} 0 V88 `;
+    const sched = [["HBM → SRAM", 0], ["matrix units", 1], ["vector unit", 2]];
+    const RC = [150, 120], RING = [...Array(12)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI * 2 / 12; return [RC[0] + Math.cos(a) * 112, RC[1] + Math.sin(a) * 56]; });
+    const cube = (x, y, i, cls) => `<g class="tp2-cube ${cls}" data-i="${i}" transform="translate(${f1(x)} ${f1(y)})"><path d="M0 -8 L8 -4 L8 5 L0 9 L-8 5 L-8 -4 Z" class="f"/><path d="M-8 -4 L0 0 L8 -4 M0 0 V9" class="e"/><path d="M-5 -6 L5 4 M5 -6 L-5 4" class="x"/></g>`;
+    return `<div class="k-col tp2" data-m="chip">
+      <svg viewBox="0 0 460 262" class="k-svg tp2-svg" aria-label="Three views. On the chip: a GPU die with 224 small programmable processors, as on Nvidia's Rubin, where threads hop from processor to processor as the hardware schedules them on the fly; and a TPU die given over to a few giant matrix units, with a compiler timetable underneath that plans every data move before the program runs. Chip for chip, Rubin is faster: Nvidia rates it at up to 50 petaflops of FP4 for inference, against Google's 12.6 for a TPU 8t. In the pod: drawn to the same scale, one square per chip, Nvidia's NVL72 is a speck of 72 GPUs, rated 3.6 exaflops, next to a TPU 8t superpod of 9,600 chips, rated 121 exaflops with 2 petabytes of shared memory, beating in one rhythm. Rewired by light: cubes of 64 chips wired by beams to an optical circuit switch; when a cube fails, the mirrors turn and a spare is swapped in.">
+        <text x="14" y="18" font-size="13" class="t-strong" id="tp2T">A GPU improvises. A TPU follows the score.</text>
+        <text x="14" y="33" font-size="10.5" id="tp2S">One schedules thousands of threads on the fly. The other plans every move first.</text>
+        <g class="tp2-chip">
+          <rect x="18" y="58" width="194" height="128" rx="6" class="die"/>${sm}<g id="tp2Th"></g>
+          <text x="18" y="52" font-size="7" class="nx-k">GPU · RUBIN · 224 PROCESSORS</text>
+          <rect x="246" y="58" width="196" height="96" rx="6" class="die t"/><g transform="translate(254 62)"><path d="${mx}" class="mxu"/><rect width="88" height="88" class="mxb" id="tp2M1"/></g><g transform="translate(346 62)"><path d="${mx}" class="mxu"/><rect width="88" height="88" class="mxb" id="tp2M2"/></g>
+          <text x="246" y="52" font-size="7" class="nx-k c">TPU · A FEW GIANT MATRIX UNITS</text>
+          <g transform="translate(246 160)" class="tp2-xla"><text font-size="6.4" class="nx-k">XLA: EVERY MOVE PLANNED BEFORE THE RUN</text>${sched.map(([l, i]) => `<text x="0" y="${12 + i * 8.5}" font-size="5.8" class="ln">${l}</text>`).join("")}<g id="tp2X" clip-path="url(#tp2XC)"></g><clipPath id="tp2XC"><rect x="56" y="4" width="140" height="26"/></clipPath></g>
+          <g transform="translate(18 204)"><text font-size="7" class="nx-k">RUBIN, PER GPU</text><text y="20" font-size="18" class="nx-big p">50 PF</text><text x="58" y="15" font-size="7" class="nx-d">FP4 for inference,</text><text x="58" y="24" font-size="7" class="nx-d">35 for training</text></g>
+          <g transform="translate(246 204)"><text font-size="7" class="nx-k c">TPU 8t, PER CHIP</text><text y="20" font-size="18" class="nx-big">12.6 PF</text><text x="70" y="15" font-size="7" class="nx-d">FP4,</text><text x="70" y="24" font-size="7" class="nx-d">Google’s rating</text></g>
+          <text x="14" y="248" font-size="8.5" class="t-strong">Chip for chip, Nvidia is faster. <tspan class="nx-am">Token for token, the TPU has been cheaper.</tspan></text></g>
+        <g class="tp2-pod">
+          <defs><pattern id="tp2Pt" width="1.8" height="1.8" patternUnits="userSpaceOnUse"><rect width="1.35" height="1.35" class="sq"/></pattern><pattern id="tp2Ph" width="1.8" height="1.8" patternUnits="userSpaceOnUse"><rect width="1.35" height="1.35" class="sqh"/></pattern>
+            <linearGradient id="tp2Wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <mask id="tp2Mk" maskUnits="userSpaceOnUse" x="230" y="56" width="216" height="144"><rect id="tp2Wv" x="0" y="56" width="432" height="144" fill="url(#tp2Wg)"/></mask></defs>
+          <text x="14" y="52" font-size="7" class="nx-k">DRAWN TO THE SAME SCALE · ONE SQUARE PER CHIP</text>
+          <rect x="120" y="120" width="16.2" height="14.4" fill="url(#tp2Pt)" class="nv"/><circle cx="128" cy="127" r="22" class="tp2-ring"/>
+          <text x="128" y="160" text-anchor="middle" font-size="8.5" class="t-strong">Vera Rubin NVL72</text><text x="128" y="170" text-anchor="middle" font-size="7" class="nx-d">72 GPUs, one NVLink domain</text>
+          <text x="128" y="190" text-anchor="middle" font-size="16" class="nx-big p">3.6 EF</text>
+          <rect x="230" y="56" width="216" height="144" fill="url(#tp2Pt)" class="pod"/><rect x="230" y="56" width="216" height="144" fill="url(#tp2Ph)" mask="url(#tp2Mk)"/>
+          <text x="338" y="214" text-anchor="middle" font-size="8.5" class="t-strong">TPU 8t superpod: 9,600 chips</text><text x="338" y="224" text-anchor="middle" font-size="7" class="nx-d">2 PB of shared memory, one inter-chip network</text>
+          <text x="446" y="246" text-anchor="end" font-size="18" class="nx-big">121 EF</text>
+          <text x="14" y="232" font-size="7" class="nx-d">FP4 exaflops, each company’s rating.</text><text x="14" y="244" font-size="7" class="nx-d">Google’s Virgo fabric ties 134,000 together;</text><text x="14" y="254" font-size="7" class="nx-d">JAX and Pathways run one job on 1M+.</text></g>
+        <g class="tp2-lt">
+          <g id="tp2Bm"></g>
+          ${RING.map(([x, y], i) => cube(x, y, i, "")).join("")}${cube(RC[0], 204, 12, "spare")}
+          <text x="${RC[0]}" y="222" text-anchor="middle" font-size="6.5" class="nx-d">spare cube</text>
+          <g class="tp2-ocs" transform="translate(${RC[0]} ${RC[1]})"><rect x="-24" y="-21" width="48" height="42" rx="4" class="bx"/>${[...Array(16)].map((_, i) => `<rect x="${f1(-17 + (i % 4) * 9)}" y="${f1(-15 + ((i / 4) | 0) * 8)}" width="6.4" height="5.2" rx="1" class="mr"/>`).join("")}</g>
+          <text x="${RC[0]}" y="${RC[1] + 32}" text-anchor="middle" font-size="6.5" class="nx-k c">OPTICAL CIRCUIT SWITCH</text>
+          <g transform="translate(296 62)"><text font-size="7" class="nx-k">EACH CUBE: 64 CHIPS IN A 3D TORUS</text>
+            <text y="16" font-size="8" class="nx-d">Cubes are joined by switches of</text><text y="27" font-size="8" class="nx-d">tiny mirrors that steer light.</text>
+            <text y="52" font-size="13" class="t-strong" id="tp2St">Every cube beating</text><text y="65" font-size="7.6" class="nx-d" id="tp2St2">the pod runs as one machine</text>
+            <text y="96" font-size="7" class="nx-k">AND PAST THE POD</text><text y="110" font-size="8" class="nx-d">Virgo network: 134,000 TPU 8t chips</text><text y="121" font-size="8" class="nx-d">at 47 petabits a second</text><text y="136" font-size="8" class="nx-d">JAX and Pathways: one training</text><text y="147" font-size="8" class="nx-d">job on over 1 million chips</text></g></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="chip">On the chip</button><button type="button" class="k-b" data-v="pod">In the pod</button><button type="button" class="k-b" data-v="lt">Rewired by light</button></div>
+      <p class="cf1-say" id="tp2Say"></p>
+    </div>${capLS("Rubin: 224 streaming multiprocessors; 50 PF of FP4 for inference and 35 for training (Nvidia, via Tom’s Hardware and Network World); NVL72 at 3.6 EF. TPU 8t: 12.6 PF per chip, 9,600 chips, 2 PB, 121 EF per superpod, Virgo and 1M+ chips (Google, Apr 2026). Cubes and optical switching: Google on TPU v4 and Ironwood. Cost per token: SemiAnalysis, Ironwood vs B200 and B300. Floorplans are schematic.", "Nvidia; Google; SemiAnalysis; schematic.")}`; },
+  init: fr => {
+    const col = $(fr, ".tp2"), Th = $(fr, "#tp2Th"), X = $(fr, "#tp2X"), wv = $(fr, "#tp2Wv"), say = $(fr, "#tp2Say"), m1 = $(fr, "#tp2M1"), m2 = $(fr, "#tp2M2");
+    const SAY = { chip: "<b>On the chip:</b> a GPU is hundreds of programmable processors, each running thousands of threads that the hardware schedules on the fly. That’s why it runs almost anything. A TPU spends its silicon on a few giant matrix units, and its compiler, XLA, lays out every move before the program runs. Less flexible, but more of the chip, and more of every watt, goes into math.",
+      pod: "<b>In the pod:</b> Nvidia’s rack links 72 GPUs in one NVLink domain; past the rack, it joins racks over a separate, slower network. One TPU 8t superpod links 9,600 chips through Google’s own inter-chip interconnect. A TPU isn’t a better GPU. It’s a bet that AI is mostly matrix math, done by hardware built for exactly that, nearly 10,000 chips at a time.",
+      lt: "<b>Rewired by light:</b> since TPU v4, Google has built pods from cubes of 64 chips and joined the cubes with optical circuit switches, which steer beams with tiny mirrors instead of converting them to electrical signals. When a cube fails, the switch routes around it and a spare takes its place, so ten thousand chips keep one rhythm." };
+    const TT = { chip: ["A GPU improvises. A TPU follows the score.", "One schedules thousands of threads on the fly. The other plans every move first."], pod: ["Google’s unit isn’t the chip. It’s the pod.", "Nvidia’s rack links 72 GPUs. One TPU 8t superpod links 9,600 chips."], lt: ["Light rewires the pod around a failure.", "Optical switches reroute whole cubes of chips, so the pod keeps one rhythm."] };
+    const th = [...Array(26)].map(() => { const i = (rnd() * 224) | 0; return { e: S("circle", { r: 1.6, class: "tp2-th" }, Th), a: i, b: (rnd() * 224) | 0, t: rnd() }; });
+    const pos = i => [24 + (i % 16) * 11.4 + 4.8, 64 + ((i / 16) | 0) * 8.6 + 3.5];
+    const bars = []; let xt = 0;
+    const RC = [150, 120], RING = [...Array(12)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI * 2 / 12; return [RC[0] + Math.cos(a) * 112, RC[1] + Math.sin(a) * 56]; }).concat([[RC[0], 204]]);
+    const B = $(fr, "#tp2Bm"), cubes = $$(fr, ".tp2-cube"), mrs = $$(fr, ".tp2-ocs .mr");
+    const beams = RING.map(([x, y], i) => S("line", { x1: RC[0], y1: RC[1], x2: f1(x), y2: f1(y), class: "tp2-bm" }, B));
+    let lt = 0, fail = -1, ph = 0;
+    const reset = () => { lt = 0; ph = 0; fail = (rnd() * 12) | 0; cubes.forEach(c => c.classList.remove("bad", "live")); beams.forEach((b, i) => b.classList.toggle("off", i === 12)); mrs.forEach(m => m.classList.remove("turn")); $(fr, "#tp2St").textContent = "Every cube beating"; $(fr, "#tp2St2").textContent = "the pod runs as one machine"; };
+    let mode = "chip";
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; $(fr, "#tp2T").textContent = TT[v][0]; $(fr, "#tp2S").textContent = TT[v][1]; if (v === "lt") reset(); }, "chip", 8000);
+    reset();
+    K.raf(fr, (dt, now) => {
+      tick(dt);
+      if (mode === "chip") {
+        th.forEach(o => { o.t += dt / (300 + rnd() * 200); if (o.t >= 1) { o.t = 0; o.a = o.b; o.b = (o.a + ((rnd() * 60) | 0) - 30 + 224) % 224; } const [x1, y1] = pos(o.a), [x2, y2] = pos(o.b), k = E.io(cl(o.t)); o.e.setAttribute("cx", f1(x1 + (x2 - x1) * k)); o.e.setAttribute("cy", f1(y1 + (y2 - y1) * k)); });
+        const p = (now / 900) % 1; m1.style.opacity = m2.style.opacity = (.15 + .25 * Math.sin(p * Math.PI * 2) ** 2).toFixed(2);
+        xt += dt; if (xt > 260) { xt = 0; const lane = bars.length % 3, len = [26, 34, 18][lane]; bars.push({ e: S("rect", { x: 200, y: 6 + lane * 8.5, width: len, height: 5.4, rx: 1.4, class: "tp2-xb l" + lane }, X), x: 200 }); }
+        for (let i = bars.length - 1; i >= 0; i--) { const b = bars[i]; b.x -= dt * .045; b.e.setAttribute("x", f1(b.x)); if (b.x < 20) { b.e.remove(); bars.splice(i, 1); } }
+      } else if (mode === "pod") { const k = ((now / 1600) % 1); wv.setAttribute("x", f1(230 - 216 + k * 432)); }
+      else {
+        lt += dt;
+        if (ph === 0 && lt > 2000) { ph = 1; cubes[fail].classList.add("bad"); beams[fail].classList.add("off"); ping(cubes[fail], "nx-hit"); $(fr, "#tp2St").textContent = `Cube ${fail + 1} fails`; $(fr, "#tp2St2").textContent = "the switch routes around it…"; }
+        if (ph === 1 && lt > 3100) { ph = 2; mrs.forEach(m => m.classList.add("turn")); $(fr, "#tp2St2").textContent = "mirrors turn, new light paths form"; }
+        if (ph === 2 && lt > 4000) { ph = 3; beams[12].classList.remove("off"); cubes[12].classList.add("live"); ping(cubes[12], "nx-hit"); $(fr, "#tp2St").textContent = "Spare swapped in"; $(fr, "#tp2St2").textContent = "the pod keeps beating"; }
+        if (ph === 3 && lt > 7600) reset();
+        beams.forEach((b, i) => { if (!b.classList.contains("off")) b.style.strokeDashoffset = f1(-now / 30 - i * 3); });
+      }
+    });
+  } };
+
+// ============================================================ TPU 3: one heart, two rhythms. Training lifts; serving waits on memory.
+A["tpu-3a"] = { html: () => {
+    const G = 8, GX = 162, GY = 92, GP = 9;
+    let cells = ""; for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) cells += `<rect class="tp3-c" x="${GX + c * GP}" y="${GY + r * GP}" width="7.6" height="7.6" rx="1.2"/>`;
+    let wts = ""; for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) wts += `<rect x="${18 + c * 11.4}" y="${130 + r * 7.4}" width="9.6" height="5.8" rx="1" class="tp3-w"/>`;
+    const ROWS = [["4-bit math", 12.6, 10.1, " PF", " PF", "t"], ["HBM capacity", 216, 288, " GB", " GB", "i"], ["HBM speed", 6.5, 8.6, " TB/s", " TB/s", "i"], ["On-chip SRAM", 128, 384, " MB", " MB", "i"], ["Worst-case hops*", 16, 7, " torus", " Boardfly", "i"], ["Chips per pod", 9600, 1152, "", "", "t"]];
+    const BX = 330, BW = 80;
+    const rows = ROWS.map(([l, a, b, ua, ub, w], i) => { const m = Math.max(a, b), y = 60 + i * 23; return `<g class="tp3-r" data-w="${w}" transform="translate(0 ${y})"><text x="262" y="8" font-size="6.8" class="lb">${l}</text><rect x="${BX}" y="0" width="${f1(BW * a / m)}" height="6" rx="1.5" class="bt"/><rect x="${BX}" y="9" width="${f1(BW * b / m)}" height="6" rx="1.5" class="bi"/><text x="${f1(BX + BW * a / m + 3)}" y="5.6" font-size="6.2" class="vt">${a % 1 ? a : cnt(a)}${ua}</text><text x="${f1(BX + BW * b / m + 3)}" y="14.6" font-size="6.2" class="vi">${b % 1 ? b : cnt(b)}${ub}</text></g>`; }).join("");
+    return `<div class="k-col tp3" data-m="train" data-c="t">
+      <svg viewBox="0 0 460 262" class="k-svg tp3-svg" aria-label="One heart, two rhythms. Left, a schematic chip: memory on the left feeds a pipe into a chip with on-chip SRAM and a matrix unit. In training, each tile of weights is loaded once and a long batch of tokens streams through it, so the time bar is mostly math. In serving, every new word reloads the weights and the conversation's key-value cache for a single token, so the bar is mostly waiting on memory; TPU 8i widens the pipe, triples the SRAM and keeps the cache on the chip. Right, the two chips side by side: TPU 8t has 12.6 petaflops of 4-bit math, 216 gigabytes of HBM at 6.5 terabytes a second, 128 megabytes of SRAM and 9,600-chip pods; TPU 8i has 10.1 petaflops, 288 gigabytes at 8.6 terabytes a second, 384 megabytes of SRAM, 1,152-chip pods and a Boardfly network that cuts the worst case across 1,024 chips from 16 hops to 7. Nvidia splits too: Rubin GPUs read the prompt and SRAM-packed Groq 3 chips write the answer.">
+        <text x="14" y="18" font-size="13" class="t-strong">One heart, two rhythms</text>
+        <text x="14" y="33" font-size="10.5">Training is bound by math. Serving is bound by memory. So TPU 8 split in two.</text>
+        <text x="34" y="52" text-anchor="middle" font-size="6.6" class="nx-k">HBM</text>
+        <rect x="14" y="56" width="40" height="120" rx="4" class="tp3-tank"/>${wts}<rect x="16" y="126" width="36" height="0" rx="1" class="tp3-kv" id="tp3Kv"/>
+        <text x="34" y="186" text-anchor="middle" font-size="5.8" class="nx-d">weights</text>
+        <path d="M54 112 H96" class="tp3-pipe" id="tp3Pipe"/><g id="tp3Pk"></g>
+        <rect x="96" y="56" width="150" height="120" rx="5" class="tp3-chip"/>
+        <text x="171" y="52" text-anchor="middle" font-size="7" class="nx-k c" id="tp3Name">TPU 8t</text>
+        <rect x="102" y="62" width="46" height="16" rx="2" class="tp3-sram" id="tp3Sr"/><rect x="104" y="64" width="0" height="12" rx="1" class="tp3-kv" id="tp3Kv2"/>
+        <text x="105" y="72.6" font-size="5.8" class="tp3-srl" id="tp3SrL">SRAM 128 MB</text>
+        <text x="130" y="88" text-anchor="middle" font-size="6" class="nx-k" id="tp3Bt">BATCH</text>
+        ${cells}<g id="tp3Tk"></g>
+        <text x="${GX + 36}" y="172" text-anchor="middle" font-size="5.8" class="nx-d">matrix unit</text>
+        <text x="102" y="172" font-size="5.6" class="nx-d" id="tp3Sp">+ SparseCore</text>
+        <rect x="14" y="190" width="232" height="8" rx="2" class="tp3-tl"/><rect x="14" y="190" width="0" height="8" rx="2" class="tp3-tm" id="tp3Tm"/><rect x="246" y="190" width="0" height="8" rx="2" class="tp3-tc" id="tp3Tc"/>
+        <text x="14" y="207" font-size="6.2" class="nx-co">■ waiting on memory</text><text x="246" y="207" text-anchor="end" font-size="6.2" class="nx-am">doing math ■</text>
+        <text x="14" y="222" font-size="7.6" class="t-strong" id="tp3L1"></text><text x="14" y="233" font-size="7" class="nx-d" id="tp3L2"></text>
+        <text x="262" y="48" font-size="6.6" class="nx-k">SAME GENERATION, TWO CHIPS</text><rect x="${BX}" y="52" width="7" height="4" rx="1" class="bt"/><text x="${BX + 10}" y="56" font-size="6.2" class="vt">8t: train</text><rect x="${BX + 46}" y="52" width="7" height="4" rx="1" class="bi"/><text x="${BX + 56}" y="56" font-size="6.2" class="vi">8i: serve</text>
+        ${rows}
+        <text x="262" y="206" font-size="6" class="nx-d">8t: SparseCore for embeddings · 8i: an engine</text><text x="262" y="214" font-size="6" class="nx-d">that cuts on-chip collective latency 5×</text><text x="262" y="224" font-size="5.6" class="nx-d">*across 1,024 chips, per Google</text>
+        <text x="14" y="252" font-size="7.6" class="t-strong">Nvidia splits too: <tspan font-weight="400" class="nx-d">Rubin GPUs read the prompt; SRAM-packed Groq 3 chips write the answer.</tspan></text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="train">Training: TPU 8t</button><button type="button" class="k-b" data-v="serve">Serving: TPU 8i</button></div>
+      <p class="cf1-say" id="tp3Say"></p>
+    </div>${capLS("Schematic timings. Chip specs: Google’s TPU 8t and 8i deep dive (Apr 2026). Compute- vs memory-bound: Google’s “How to Scale Your Model”. Nvidia’s split: The Register and Tom’s Hardware on Groq 3 LPX (2026).", "Schematic; Google (Apr 2026); Nvidia.")}`; },
+  init: fr => {
+    const G = 8, GX = 162, GY = 92, GP = 9, col = $(fr, ".tp3"), cs = $$(fr, ".tp3-c"), Tk = $(fr, "#tp3Tk"), Pk = $(fr, "#tp3Pk"), say = $(fr, "#tp3Say"), rws = $$(fr, ".tp3-r");
+    const kv = $(fr, "#tp3Kv"), kv2 = $(fr, "#tp3Kv2"), sr = $(fr, "#tp3Sr"), pipe = $(fr, "#tp3Pipe"), tm = $(fr, "#tp3Tm"), tc = $(fr, "#tp3Tc");
+    const SAY = { train: "<b>Training is compute-bound.</b> Each tile of weights is loaded once and a batch of millions of tokens streams through it, so the math units stay busy; the chips mostly need raw math and fast links to share gradients every step. TPU 8t brings 12.6 petaflops of 4-bit math, a 3D torus of 9,600 chips, SparseCores for embeddings and storage access 10 times faster than Ironwood.",
+      serve: "<b>Serving is memory-bound.</b> To write each word, a model rereads its weights and the whole conversation so far, its KV cache, doing about two operations per number it reads. A TPU 8t needs nearly 2,000 per byte to stay busy. TPU 8i gives up a fifth of the math for a third more memory bandwidth, three times the SRAM to keep the KV cache on the chip, and Boardfly, which shortens the all-to-all paths mixture-of-experts models need." };
+    const pkts = [...Array(10)].map(() => ({ e: S("rect", { width: 6, height: 4, rx: 1, class: "tp3-pk" }, Pk), x: -1 }));
+    const dots = [...Array(40)].map(() => S("circle", { r: 2, class: "tp3-tok" }, Tk));
+    let mode = "train", chip = "t", ph = "load", t = 0, memT = 0, mathT = 0, kvN = 0, cyc = 0, spawn = 0, waves = [];
+    const CFG = () => mode === "train" ? { L: 1100, K: 0, M: 4800 } : chip === "t" ? { L: 1500, K: 1000, M: 520 } : { L: 1140, K: 260, M: 520 };
+    const LINES = { train: ["Training: load each weight once, then run a whole batch through it.", "Compute-bound: the math units stay busy, so 8t spends its silicon on math and scale."], s8t: ["Serving on a training-shaped chip: reload it all for every new word.", "About 2 operations per number read; an 8t needs ~1,930 per byte to stay busy."], s8i: ["TPU 8i: a third more bandwidth, 3× the SRAM, the KV cache kept on chip.", "Still bound by memory, but the wait shrinks, and Boardfly cuts the hops."] };
+    const setChip = c => { chip = c; col.dataset.c = c; $(fr, "#tp3Name").textContent = c === "t" ? "TPU 8t" : "TPU 8i"; sr.setAttribute("width", c === "t" ? 46 : 138); $(fr, "#tp3SrL").textContent = c === "t" ? "SRAM 128 MB" : "SRAM 384 MB · KV cache"; pipe.style.strokeWidth = c === "t" ? 7 : 9.3; $(fr, "#tp3Sp").textContent = c === "t" ? "+ SparseCore" : "+ collectives engine"; const L = mode === "train" ? LINES.train : c === "t" ? LINES.s8t : LINES.s8i; $(fr, "#tp3L1").textContent = L[0]; $(fr, "#tp3L2").textContent = L[1]; memT = 0; mathT = 0; if (c === "i") { kv.setAttribute("height", 0); kv.setAttribute("y", 126); } };
+    const restart = () => { ph = "load"; t = 0; cyc = 0; kvN = 0; waves = []; memT = 0; mathT = 0; kv.setAttribute("height", 0); kv.setAttribute("y", 126); kv2.setAttribute("width", 0); };
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; $(fr, "#tp3Bt").textContent = v === "train" ? "BATCH" : "1 TOKEN"; rws.forEach(r => r.classList.toggle("on", r.dataset.w === (v === "train" ? "t" : "i"))); restart(); setChip("t"); }, "train", 13000);
+    K.onEnter(fr, () => { restart(); setChip("t"); });
+    K.raf(fr, dt => {
+      tick(dt); const C = CFG(); t += dt;
+      if (ph === "load" || ph === "kv") memT += dt; else mathT += dt;
+      // packets in the pipe while loading weights (blue) or the KV cache (coral), only while the pipe is the path
+      spawn += dt; const piping = ph === "load" || (ph === "kv" && chip === "t");
+      if (piping && spawn > 85) { spawn = 0; const p = pkts.find(q => q.x < 0); if (p) { p.x = 0; p.e.setAttribute("class", "tp3-pk" + (ph === "kv" ? " k" : "")); } }
+      pkts.forEach(p => { if (p.x < 0) { p.e.style.opacity = 0; return; } p.x += dt * (chip === "t" ? .07 : .09); p.e.style.opacity = 1; p.e.setAttribute("x", f1(54 + p.x)); p.e.setAttribute("y", 110); if (p.x > 40) p.x = -1; });
+      const nLoad = ph === "load" ? Math.floor(G * G * cl(t / C.L)) : G * G;
+      if (ph === "math") { if (mode === "train") { if (!waves.length || t - waves[waves.length - 1] > 210) waves.push(t); } else if (!waves.length) waves.push(t); }
+      const TKk = 30;
+      cs.forEach((c, i) => { const r = (i / G) | 0, cc = i % G; let fire = false; if (ph === "math") for (const s of waves) { const q = (t - s) / TKk; if (Math.abs(q - r - cc) < .9) { fire = true; break; } } c.setAttribute("class", "tp3-c" + (fire ? " f" : i < nLoad ? " w" : "")); });
+      let di = 0; if (ph === "math") for (const s of waves) for (let r = 0; r < G; r++) { const q = (t - s) / TKk - r; if (q > -5 && q < G && di < dots.length) { const d = dots[di++]; d.style.opacity = q < 0 ? 1 : .55; d.setAttribute("cx", f1(GX + q * GP + 3.8)); d.setAttribute("cy", f1(GY + r * GP + 3.8)); } }
+      if (mode === "train" && ph !== "math") for (let k = 0; k < 4; k++) for (let r = 0; r < G; r++) if (di < dots.length) { const d = dots[di++]; d.style.opacity = .35; d.setAttribute("cx", f1(GX - 10 - k * 9)); d.setAttribute("cy", f1(GY + r * GP + 3.8)); }
+      for (; di < dots.length; di++) dots[di].style.opacity = 0;
+      if (ph === "load" && t > C.L) { ph = C.K ? "kv" : "math"; t = 0; waves = []; }
+      else if (ph === "kv" && t > C.K) { ph = "math"; t = 0; waves = []; kvN = Math.min(kvN + 1, 14); if (chip === "t") { kv.setAttribute("height", f1(kvN * 2.6)); kv.setAttribute("y", f1(126 - kvN * 2.6)); } else { const w = Math.min(60, 14 + kvN * 3.4); kv2.setAttribute("width", f1(w)); kv2.setAttribute("x", f1(238 - w)); } ping(chip === "t" ? kv : kv2, "nx-hit"); }
+      else if (ph === "math" && t > C.M) { ph = "load"; t = 0; waves = []; cyc++; if (mode === "serve" && chip === "t" && cyc >= 2) setChip("i"); }
+      const tot = memT + mathT || 1; tm.setAttribute("width", f1(232 * memT / tot)); tc.setAttribute("width", f1(232 * mathT / tot)); tc.setAttribute("x", f1(246 - 232 * mathT / tot));
+    });
+  } };
+})();
+// TPU thesis, nine more options: per slide, the existing design improved (b) and two new takes (c, d)
+(() => { const A = window.AX, { S, $, $$, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(77); const cl = v => Math.max(0, Math.min(1, v));
+const autoTabs = (fr, fn, init, ms) => { const bs = $$(fr, ".k-b"); let man = false, t = 0, i = Math.max(0, bs.findIndex(b => b.dataset.v === String(init))); const set = K.tabs(fr, ".k-b", fn, init); bs.forEach(b => b.addEventListener("click", () => { man = true; i = bs.indexOf(b); })); K.onEnter(fr, () => { man = false; t = 0; }); return dt => { if (man) return; t += dt; if (t > ms) { t = 0; i = (i + 1) % bs.length; set(bs[i]); } }; };
+const cnt = v => Math.round(v).toLocaleString("en-US");
+const ecgY = ph => { let y = 0; if (ph < .05) y = -ph / .05 * 4; else if (ph < .09) y = -4 + (ph - .05) / .04 * 26; else if (ph < .14) y = 22 - (ph - .09) / .05 * 40; else if (ph < .19) y = -18 + (ph - .14) / .05 * 22; else if (ph < .3) y = 4 - (ph - .19) / .11 * 4 + Math.sin((ph - .19) / .11 * Math.PI) * -5; return y; };
+const BUYERS = [["Oct 2025", "Anthropic: up to 1M TPUs"], ["Feb 2026", "Meta rents TPUs"], ["Apr 2026", "TPUs in buyers’ own sites"], ["May 2026", "Blackstone: $5B TPU cloud"], ["2027", "Anthropic: +3.5 GW"]];
+
+// ============================================================ 1b · the heart monitor, rebuilt: bigger grid, an energy bill, a buyer ticker
+A["tpu-1b"] = { html: () => {
+    const N = 8, X0 = 60, Y0 = 62, P = 20;
+    let cells = ""; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) cells += `<g class="t1b-c" data-d="${r + c}" transform="translate(${X0 + c * P} ${Y0 + r * P})"><rect width="17" height="17" rx="3" class="b"/><circle cx="8.5" cy="8.5" r="2.6" class="w"/></g>`;
+    return `<div class="k-col t1b" data-m="sy">
+      <svg viewBox="0 0 460 262" class="k-svg" aria-label="A systolic array of multiply-accumulate cells. The weights stay put in the cells; activations pulse in from the left and sums flow down. Switch to fetch, multiply, write back, and every multiply goes back to off-chip memory. A monitor shows the patient, Gemini 3, trained entirely on TPUs, at 16,384 multiply-adds per beat. An energy panel shows one pass of a 128 by 128 grid: systolic spends about 48% of its energy on the math, fetching for every multiply spends under 1%, so the systolic array does about 67 times more math per joule in this toy model. A ticker lists the buyers who lined up.">
+        <text x="14" y="18" font-size="13.5" class="t-strong">Fetch once. Spend the energy on math.</text>
+        <text x="14" y="33" font-size="10.5">The weights stay put in the grid; the numbers pulse through it.</text>
+        <rect x="14" y="58" width="28" height="164" rx="4" class="t1b-mem"/>${[...Array(8)].map((_, r) => `<rect x="18.5" y="${Y0 + r * P + 3.5}" width="19" height="10" rx="1.5" class="t1b-slot"/>`).join("")}
+        <text x="28" y="52" text-anchor="middle" font-size="7" class="nx-k">MEMORY</text><text x="28" y="234" text-anchor="middle" font-size="6.8" class="nx-d">off-chip</text>
+        <g id="t1bLn"></g>${cells}<g id="t1bTk"></g>
+        <text x="${X0}" y="54" font-size="7.2" class="t1b-lab">weights stay put · sums flow down ↓</text>
+        <text x="${X0 + 78}" y="236" text-anchor="middle" font-size="7.2" class="t1b-lab">results out the bottom</text>
+        <text x="14" y="252" font-size="7.4" class="nx-d">Memory reads, this 8 × 8 grid:</text><text x="132" y="252" font-size="11" class="nx-big" id="t1bR1">0</text><text x="150" y="252" font-size="7.4" class="nx-d">systolic ·</text><text x="188" y="252" font-size="11" class="nx-big co" id="t1bR2">0</text><text x="210" y="252" font-size="7.4" class="nx-d">fetching each time</text>
+        <g transform="translate(250 44)"><rect width="196" height="62" rx="6" class="t1b-scr"/><text x="9" y="13" font-size="7" class="nx-k c">GEMINI 3 · TRAINED ENTIRELY ON TPUs</text><path id="t1bEcg" class="t1b-ecg"/><text x="188" y="37" text-anchor="end" font-size="17" class="nx-big">16,384</text><text x="188" y="48" text-anchor="end" font-size="6.6" class="nx-k">MULTIPLY-ADDS PER BEAT</text><text x="188" y="57" text-anchor="end" font-size="6.2" class="nx-d">one 128 × 128 grid</text></g>
+        <g transform="translate(250 114)"><rect width="196" height="98" rx="6" class="t1b-card"/><text x="9" y="14" font-size="7" class="nx-k">ENERGY FOR ONE PASS, 128 × 128 GRID</text>
+          <g class="t1b-er" data-k="sy" transform="translate(9 22)"><text y="8" font-size="7.6">Systolic</text><rect x="62" width="64.8" height="10" rx="2" class="fe"/><rect x="126.8" width="59.6" height="10" rx="2" class="ma"/><text x="62" y="21" font-size="6.8" class="pc">48% on the math</text></g>
+          <g class="t1b-er" data-k="fx" transform="translate(9 50)"><text y="8" font-size="7.6">Fetch each time</text><rect x="62" width="123.4" height="10" rx="2" class="fe"/><rect x="185.4" width="1.6" height="10" class="ma"/><text x="62" y="21" font-size="6.8" class="pc">under 1% on the math</text></g>
+          <text x="9" y="93" font-size="7" class="nx-d"><tspan class="t1b-sw fe">■</tspan> moving numbers  <tspan class="t1b-sw ma">■</tspan> math</text><text x="187" y="92" text-anchor="end" font-size="15" class="nx-big">67×</text><text x="150" y="92" text-anchor="end" font-size="6.4" class="nx-d">math per joule</text></g>
+        <g transform="translate(250 220)"><rect width="196" height="24" rx="5" class="t1b-card"/><text x="9" y="15" font-size="6.8" class="nx-k c">BUYERS</text><text x="52" y="15.5" font-size="7.6" class="nx-am" id="t1bBd"></text><text x="92" y="15.5" font-size="7.6" class="t-strong" id="t1bBt"></text></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="sy">Systolic: fetch once</button><button type="button" class="k-b" data-v="fx">Fetch, multiply, write back</button></div>
+      <p class="cf1-say" id="t1bSay"></p>
+    </div>${capLS("Schematic: an 8 × 8 corner of a 128 × 128 matrix unit. Energy: Mark Horowitz’s 45 nm figures (640 pJ per off-chip read, 4.6 pJ per 32-bit multiply-add), one pass with the weights already loaded; a toy model, not a chip measurement. Gemini 3: SemiAnalysis. Buyers: Anthropic, SiliconANGLE, The Register, Blackstone.", "Schematic; Horowitz; Google; SemiAnalysis.")}`; },
+  init: fr => {
+    const N = 8, X0 = 60, Y0 = 62, P = 20, col = $(fr, ".t1b"), cs = $$(fr, ".t1b-c"), T = $(fr, "#t1bTk"), L = $(fr, "#t1bLn"), ecg = $(fr, "#t1bEcg"), say = $(fr, "#t1bSay");
+    const SAY = { sy: "<b>Systolic:</b> the weights are loaded into the grid once and stay put. Each activation is read from memory once and reused by every cell in its row, so in a 128 × 128 grid about half of the energy goes into the multiply-adds themselves.",
+      fx: "<b>Fetch, multiply, write back:</b> go back to off-chip memory for every operand and the math becomes a rounding error. One trip costs about 170 multiplies’ worth of energy, so under 1% of the bill is math." };
+    const ins = [...Array(N)].map(() => S("rect", { width: 8, height: 8, rx: 1.4, class: "t1b-in" }, T)), sums = [...Array(N)].map(() => S("circle", { r: 3.2, class: "t1b-sum" }, T)), outs = [...Array(N)].map(() => S("rect", { width: 10, height: 6, rx: 1.4, class: "t1b-out" }, T));
+    const lines = [...Array(N * N)].map(() => S("line", { x1: 40, class: "t1b-ln" }, L));
+    let mode = "sy", p = 0, r1 = 0, r2 = 0, beat = -1, bi = 0, bt = 0;
+    const showB = () => { $(fr, "#t1bBd").textContent = BUYERS[bi][0]; $(fr, "#t1bBt").textContent = BUYERS[bi][1]; ping($(fr, "#t1bBt"), "nx-hit"); };
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; }, "sy", 7500);
+    K.onEnter(fr, () => { p = 0; r1 = 0; r2 = 0; bi = 0; bt = 0; showB(); });
+    showB();
+    const PER = 18, TK = 520;
+    K.raf(fr, (dt, now) => {
+      tick(dt); p += dt / TK; const q = p % PER;
+      bt += dt; if (bt > 2600) { bt = 0; bi = (bi + 1) % BUYERS.length; showB(); }
+      cs.forEach(c => { const d = +c.dataset.d, a = Math.max(0, 1 - Math.abs(q - d - .5) * 1.6); c.style.setProperty("--a", a.toFixed(2)); });
+      ins.forEach((e, r) => { const k = q - r; if (k >= -.6 && k <= N) { e.style.opacity = mode === "sy" ? 1 : 0; e.setAttribute("x", f1(X0 - 9 + k * P - 4)); e.setAttribute("y", f1(Y0 + r * P + 4.5)); } else e.style.opacity = 0; });
+      sums.forEach((e, c) => { const k = q - c; if (k >= 0 && k <= N) { e.style.opacity = 1; e.setAttribute("cx", f1(X0 + c * P + 8.5)); e.setAttribute("cy", f1(Y0 + k * P - 1.5)); } else e.style.opacity = 0; });
+      outs.forEach((e, c) => { const k = q - c - N; if (k >= 0 && k <= 1.6) { e.style.opacity = (1 - k / 1.6).toFixed(2); e.setAttribute("x", f1(X0 + c * P + 3.5)); e.setAttribute("y", f1(Y0 + N * P + k * 7)); } else e.style.opacity = 0; });
+      lines.forEach((l, i) => { const r = (i / N) | 0, c = i % N, a = Math.max(0, 1 - Math.abs(q - r - c - .5) * 1.6); l.style.opacity = mode === "fx" ? (a * .9).toFixed(2) : 0; if (mode === "fx") { l.setAttribute("y1", f1(Y0 + r * P + 8.5)); l.setAttribute("x2", f1(X0 + c * P + 8.5)); l.setAttribute("y2", f1(Y0 + r * P + 8.5)); } });
+      const b = Math.floor(p); if (b !== beat) { beat = b; if (b % PER < N) { r1 += 1; r2 += N; } $(fr, "#t1bR1").textContent = cnt(r1); $(fr, "#t1bR2").textContent = cnt(r2); }
+      let d = ""; for (let x = 0; x <= 112; x += 2) { const t = (now - (112 - x) * 14) / TK, ph = ((t % 1) + 1) % 1; d += (x ? "L" : "M") + f1(9 + x) + " " + f1(38 - ecgY(ph) * .65); }
+      ecg.setAttribute("d", d); ecg.classList.toggle("fx", mode === "fx");
+    });
+  } };
+
+// ============================================================ 1c · the warehouse walk: same trips, twelve times the work
+A["tpu-1c"] = { html: () => {
+    const house = (y) => `<g transform="translate(14 ${y})"><path d="M0 22 L25 4 L50 22 V64 H0 Z" class="t1c-wh"/><rect x="17" y="40" width="16" height="24" class="t1c-door"/><text x="25" y="33" text-anchor="middle" font-size="6.6" class="nx-k">MEMORY</text></g>`;
+    let cells = ""; for (let i = 0; i < 12; i++) cells += `<rect class="t1c-c" x="${104 + i * 18}" y="190" width="15" height="15" rx="2.4"/><text x="${111.5 + i * 18}" y="200.6" text-anchor="middle" font-size="6.4" class="t1c-x">×</text>`;
+    const board = (y, id, e) => `<g transform="translate(336 ${y})"><rect width="110" height="70" rx="5" class="t1c-card"/><text x="8" y="14" font-size="6.6" class="nx-k">TRIPS TO MEMORY</text><text x="102" y="14" text-anchor="end" font-size="10" class="nx-big co" id="${id}T">0</text><text x="8" y="32" font-size="6.6" class="nx-k">MULTIPLIES</text><text x="102" y="32" text-anchor="end" font-size="10" class="nx-big" id="${id}M">0</text><text x="8" y="50" font-size="6.6" class="nx-k">ENERGY PER MULTIPLY</text><text x="102" y="62" text-anchor="end" font-size="13" class="nx-big ${e}" id="${id}E">—</text></g>`;
+    return `<div class="k-col t1c">
+      <svg viewBox="0 0 460 262" class="k-svg" aria-label="Two workers and the same warehouse. Top: fetch for every multiply. A courier walks to off-chip memory, brings back one number, and the bench does one multiply, so every multiply costs a full trip, about 645 picojoules by Mark Horowitz's numbers. Bottom: systolic. The courier makes the same trips, but each number is passed down a line of 12 multiply cells, so each trip pays for 12 multiplies, about 58 picojoules each. A real TPU row is 128 or 256 cells long, about 10 or 7 picojoules a multiply.">
+        <text x="14" y="18" font-size="13.5" class="t-strong">Walk to the warehouse, or pass it down the line</text>
+        <text x="14" y="33" font-size="10.5">A trip to off-chip memory costs about 170 multiplies’ worth of energy.</text>
+        <text x="14" y="52" font-size="7.2" class="nx-k co">FETCH FOR EVERY MULTIPLY</text>
+        ${house(56)}<path d="M66 108 H286" class="t1c-road"/><g transform="translate(288 88)"><rect width="34" height="34" rx="5" class="t1c-bench" id="t1cBench"/><text x="17" y="23" text-anchor="middle" font-size="15" class="t1c-bx">×</text></g>
+        <g id="t1cA" class="t1c-cour"><circle r="5.4" class="hd"/><rect x="-4" y="5" width="8" height="9" rx="2" class="bd"/><rect x="5" y="-1" width="7" height="7" rx="1.4" class="it"/></g>
+        ${board(56, "t1cA", "co")}
+        <text x="14" y="148" font-size="7.2" class="nx-k c">SYSTOLIC: FETCH ONCE, PASS IT DOWN THE LINE</text>
+        ${house(152)}<path d="M66 198 H100" class="t1c-road"/>${cells}<g id="t1cItems"></g>
+        <g id="t1cB" class="t1c-cour"><circle r="5.4" class="hd"/><rect x="-4" y="5" width="8" height="9" rx="2" class="bd"/><rect x="5" y="-1" width="7" height="7" rx="1.4" class="it"/></g>
+        ${board(152, "t1cB", "")}
+        <text x="14" y="244" font-size="7.6" class="t-strong">Same trips, 12 times the work.</text><text x="14" y="256" font-size="7.2" class="nx-d">A real TPU row is 128 or 256 cells long: about 10 or 7 pJ a multiply.</text>
+      </svg>
+    </div>${capLS("Toy model with Mark Horowitz’s 45 nm figures: 640 pJ per off-chip read, 4.6 pJ per 32-bit multiply-add. Real chips stage data in on-chip memory, so neither lane is a chip measurement. The warehouse is the analogy from “How TPUs Work” (2026).", "Toy model; Horowitz; schematic.")}`; },
+  init: fr => {
+    const ca = $(fr, "#t1cA"), cb = $(fr, "#t1cB"), IT = $(fr, "#t1cItems"), cs = $$(fr, ".t1c-c"), bench = $(fr, "#t1cBench");
+    let t = 0, ta = 0, ma = 0, tb = 0, mb = 0, items = [];
+    const reset = () => { t = 0; ta = ma = tb = mb = 0; items.forEach(o => o.e.remove()); items = []; upd(); };
+    const upd = () => { $(fr, "#t1cAT").textContent = cnt(ta); $(fr, "#t1cAM").textContent = cnt(ma); $(fr, "#t1cAE").textContent = ma ? cnt(644.6) + " pJ" : "—"; $(fr, "#t1cBT").textContent = cnt(tb); $(fr, "#t1cBM").textContent = cnt(mb); $(fr, "#t1cBE").textContent = mb ? cnt((ma * 640 + mb * 4.6) / mb) + " pJ" : "—"; };
+    K.onEnter(fr, reset); reset();
+    const TRIP = 1500;
+    K.raf(fr, dt => {
+      t += dt; const ph = (t % TRIP) / TRIP, out = ph < .5, k = E.io(out ? ph * 2 : 2 - ph * 2);
+      const xa = 70 + k * 212, xb = 70 + k * 28;
+      ca.setAttribute("transform", `translate(${f1(xa)} 100)`); ca.querySelector(".it").style.opacity = out ? 0 : 1; ca.classList.toggle("back", !out);
+      cb.setAttribute("transform", `translate(${f1(xb)} 190)`); cb.querySelector(".it").style.opacity = out ? 0 : 1;
+      // a trip is counted when the courier reaches memory and turns back with a number
+      const trips = Math.floor(t / TRIP + .5);
+      while (ta < trips) { ta++; tb++; }
+      // arrivals at the bench / the line happen at the end of each trip
+      const arrivals = Math.floor(t / TRIP);
+      while (ma < arrivals) { ma++; ping(bench, "nx-hit"); items.push({ e: S("rect", { width: 7, height: 7, rx: 1.4, class: "t1c-item" }, IT), x: 0 }); }
+      items = items.filter(o => { o.x += dt / 120; const i = Math.floor(o.x); if (i !== o.i && i < 12) { o.i = i; mb++; ping(cs[i], "nx-hit"); } o.e.setAttribute("x", f1(104 + Math.min(o.x, 12) * 18 + 4)); o.e.setAttribute("y", 194); if (o.x > 12.6) { o.e.remove(); return false; } return true; });
+      upd();
+      if (t > TRIP * 14) reset();
+    });
+  } };
+
+// ============================================================ 1d · follow one joule: where the energy goes, and what Google measured
+A["tpu-1d"] = { html: () => {
+    let mx = ""; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) mx += `<rect x="${348 + c * 9}" y="${160 + r * 9}" width="7.4" height="7.4" rx="1.2" class="t1d-mc"/>`;
+    const FACTS = [["TPU v1 · 2015", "30–80× the ops per watt", "of 2015’s GPUs and CPUs"], ["TPU v4", "1.3–1.9× less power", "than Nvidia’s A100"], ["Ironwood · 2025", "2× Trillium’s", "performance per watt"], ["TPU 8 · 2026", "2× Ironwood’s", "performance per watt"]];
+    return `<div class="k-col t1d" data-m="fx">
+      <svg viewBox="0 0 460 262" class="k-svg" aria-label="Follow one joule. Energy flows from a plug and splits into two streams: moving numbers to and from memory, and math. Fetching each operand sends over 99% of the joule into moving numbers. A systolic array sends about 52% there and 48% into math, about 67 times more multiply-adds per joule in this toy model. Below, what Google has measured: its first TPU had 30 to 80 times the operations per watt of 2015's GPUs and CPUs; TPU v4 used 1.3 to 1.9 times less power than Nvidia's A100; Ironwood doubled Trillium's performance per watt; and TPU 8 doubles Ironwood's.">
+        <text x="14" y="18" font-size="13.5" class="t-strong">Follow one joule</text>
+        <text x="14" y="33" font-size="10.5">Where the energy goes decides how much math a watt buys.</text>
+        <g transform="translate(16 96)"><rect width="40" height="58" rx="7" class="t1d-plug"/><path d="M12 0 V-10 M28 0 V-10" class="t1d-prong"/><text x="20" y="26" text-anchor="middle" font-size="12" class="nx-big">1 J</text><text x="20" y="40" text-anchor="middle" font-size="6.4" class="nx-k">IN</text></g>
+        <path id="t1dTop" class="t1d-rib fe"/><path id="t1dBot" class="t1d-rib ma"/><g id="t1dP"></g>
+        <g transform="translate(332 52)"><rect width="52" height="44" rx="5" class="t1d-mem"/>${[0, 1, 2, 3].map(i => `<rect x="${8 + i * 10}" y="10" width="7" height="24" rx="1.4" class="t1d-hbm"/>`).join("")}<text x="26" y="56" text-anchor="middle" font-size="6.6" class="nx-k co">MOVING NUMBERS</text></g>
+        <g><rect x="340" y="152" width="52" height="52" rx="5" class="t1d-mxu"/>${mx}<text x="366" y="216" text-anchor="middle" font-size="6.6" class="nx-k c">MATH</text></g>
+        <text x="300" y="46" text-anchor="end" font-size="14" class="nx-big co" id="t1dPf"></text><text x="300" y="214" text-anchor="end" font-size="14" class="nx-big" id="t1dPm"></text>
+        <g transform="translate(402 60)"><text font-size="6.4" class="nx-k">MATH / JOULE</text><rect y="10" width="10" height="130" rx="3" class="t1d-gt"/><rect y="140" width="10" height="0" rx="3" class="t1d-gf" id="t1dG"/><text x="16" y="146" font-size="15" class="nx-big" id="t1dGx">1×</text></g>
+        <text x="14" y="224" font-size="6.8" class="nx-k">AND WHAT GOOGLE HAS MEASURED, CHIP AGAINST CHIP</text>
+        ${FACTS.map(([a, b, c], i) => `<g class="t1d-f" transform="translate(${14 + i * 109} 228)"><rect width="104" height="32" rx="4"/><text x="6" y="10" font-size="6.2" class="nx-k c">${a}</text><text x="6" y="20" font-size="7.4" class="t-strong">${b}</text><text x="6" y="28.5" font-size="6.4" class="nx-d">${c}</text></g>`).join("")}
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="fx">Fetch each operand</button><button type="button" class="k-b" data-v="sy">Systolic: fetch once</button></div>
+      <p class="cf1-say" id="t1dSay"></p>
+    </div>${capLS("Top: a toy model, one pass of a 128 × 128 grid with Mark Horowitz’s 45 nm figures. Bottom: Jouppi et al. (ISCA 2017, ISCA 2023) and Google (2025, 2026), each on its own terms; they don’t stack into one number.", "Toy model; Horowitz; Google.")}`; },
+  init: fr => {
+    const col = $(fr, ".t1d"), top = $(fr, "#t1dTop"), bot = $(fr, "#t1dBot"), P = $(fr, "#t1dP"), say = $(fr, "#t1dSay"), fs = $$(fr, ".t1d-f");
+    const SAY = { fx: "<b>Fetch each operand:</b> every multiply sends a number on a round trip to memory, and that trip costs about 170 times the multiply. Over 99% of the joule goes into moving numbers.", sy: "<b>Systolic:</b> each number is read once and reused across a 128-cell row, so about half of the joule reaches the math: roughly 67 times more multiply-adds for the same energy. That is the whole idea of the TPU." };
+    const SH = { fx: .993, sy: .52 }, GX = { fx: 1, sy: 67 };
+    let mode = "fx", sh = .993, g = 1, parts = [], sp = 0, ft = 0, fi = 0;
+    const W = 46, path = (y0, y1, w) => `M60 ${f1(y0)} C150 ${f1(y0)} 200 ${f1(y1)} 330 ${f1(y1)}`;
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; }, "fx", 7000);
+    K.onEnter(fr, () => { sh = .993; g = 1; fi = 0; ft = 0; fs.forEach(f => f.classList.remove("on")); });
+    K.raf(fr, dt => {
+      tick(dt); sh += (SH[mode] - sh) * Math.min(1, dt / 300); g += (GX[mode] - g) * Math.min(1, dt / 400);
+      const wf = Math.max(1.4, W * sh), wm = Math.max(1.4, W * (1 - sh));
+      top.setAttribute("d", path(125 - W / 2 + wf / 2, 74, wf)); top.style.strokeWidth = f1(wf);
+      bot.setAttribute("d", path(125 + W / 2 - wm / 2, 178, wm)); bot.style.strokeWidth = f1(wm);
+      $(fr, "#t1dPf").textContent = (sh * 100).toFixed(sh > .99 ? 1 : 0) + "%"; $(fr, "#t1dPm").textContent = ((1 - sh) * 100).toFixed(sh > .99 ? 1 : 0) + "%";
+      const gh = 130 * Math.log(g) / Math.log(67); $(fr, "#t1dG").setAttribute("height", f1(Math.max(4, gh))); $(fr, "#t1dG").setAttribute("y", f1(140 - Math.max(4, gh))); $(fr, "#t1dGx").textContent = Math.round(g) + "×"; $(fr, "#t1dGx").setAttribute("y", f1(Math.min(140, 148 - gh)));
+      sp += dt; if (sp > 45) { sp = 0; const isF = rnd() < sh; parts.push({ e: S("circle", { r: 1.8, class: "t1d-pt " + (isF ? "fe" : "ma") }, P), p: isF ? top : bot, t: 0 }); }
+      parts = parts.filter(o => { o.t += dt / 1300; if (o.t >= 1) { o.e.remove(); return false; } const L = o.p.getTotalLength(), q = o.p.getPointAtLength(L * o.t); o.e.setAttribute("cx", f1(q.x)); o.e.setAttribute("cy", f1(q.y + (rnd() - .5) * 2)); return true; });
+      ft += dt; if (ft > 1500 && fi < fs.length) { ft = 0; fs[fi].classList.add("on"); ping(fs[fi], "nx-hit"); fi++; }
+    });
+  } };
+
+// ============================================================ 2b · chip, pod and light, rebuilt: a visible scheduler, a cost-per-token row, bigger type
+A["tpu-2b"] = { html: () => {
+    let sm = ""; for (let i = 0; i < 224; i++) sm += `<rect x="${f1(24 + (i % 16) * 11.4)}" y="${f1(78 + ((i / 16) | 0) * 7.4)}" width="9.6" height="6" rx="1" class="t2b-sm"/>`;
+    let mx = ""; for (let k = 0; k <= 12; k++) mx += `M0 ${f1(k * 6.5)} H78 M${f1(k * 6.5)} 0 V78 `;
+    const RC = [150, 122], RING = [...Array(12)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI * 2 / 12; return [RC[0] + Math.cos(a) * 112, RC[1] + Math.sin(a) * 56]; });
+    const cube = (x, y, i, cls) => `<g class="t2b-cube ${cls}" transform="translate(${f1(x)} ${f1(y)})"><path d="M0 -9 L9 -4.5 L9 5.5 L0 10 L-9 5.5 L-9 -4.5 Z" class="f"/><path d="M-9 -4.5 L0 0 L9 -4.5 M0 0 V10" class="e"/><path d="M-5.5 -6 L5.5 5 M5.5 -6 L-5.5 5" class="x"/></g>`;
+    const COST = [["Ironwood TPU", .181, "c"], ["Nvidia B200", .222, "b"], ["Nvidia B300", .276, "b"]];
+    return `<div class="k-col t2b" data-m="chip">
+      <svg viewBox="0 0 460 262" class="k-svg" aria-label="Three views. On the chip: a GPU whose central scheduler hands threads to 224 processors on the fly, beside a TPU given over to two giant matrix units that a compiler timetable feeds. Per chip, Nvidia rates Rubin at 50 petaflops and Google rates TPU 8t at 12.6. Per million tokens at the same speed per user, SemiAnalysis measured Ironwood at about 18 cents, B200 at 22 and B300 at 28. In the pod: 72 GPUs in Nvidia's NVL72 against 9,600 chips in a TPU 8t superpod, drawn to scale. Rewired by light: cubes of 64 chips joined by an optical circuit switch that swaps in a spare when a cube fails.">
+        <text x="14" y="18" font-size="13.5" class="t-strong" id="t2bT"></text>
+        <text x="14" y="33" font-size="10.5" id="t2bS"></text>
+        <g class="t2b-chip">
+          <text x="18" y="52" font-size="7.4" class="nx-k">GPU · RUBIN · 224 PROCESSORS</text>
+          <rect x="18" y="58" width="194" height="114" rx="6" class="die"/><rect x="88" y="62" width="54" height="11" rx="2" class="t2b-sch"/><text x="115" y="70" text-anchor="middle" font-size="6.2" class="t2b-schl">SCHEDULER</text>${sm}<g id="t2bTh"></g>
+          <text x="246" y="52" font-size="7.4" class="nx-k c">TPU · TWO GIANT MATRIX UNITS</text>
+          <rect x="246" y="58" width="196" height="88" rx="6" class="die t"/>${[0, 1].map(i => `<g transform="translate(${258 + i * 92} 63)"><path d="${mx}" class="mxu"/><path class="t2b-wave" id="t2bW${i}" d=""/></g>`).join("")}
+          <g transform="translate(246 152)" class="t2b-xla"><text font-size="6.8" class="nx-k">XLA: EVERY MOVE PLANNED BEFORE THE RUN</text><g id="t2bX" clip-path="url(#t2bXC)"></g><clipPath id="t2bXC"><rect x="0" y="5" width="196" height="16"/></clipPath></g>
+          <text x="18" y="188" font-size="7" class="nx-k">PER CHIP · EACH COMPANY’S RATING</text>
+          <g transform="translate(18 194)"><text y="8" font-size="7.6">Rubin</text><rect x="52" y="0" width="150" height="9" rx="2" class="t2b-bb"/><text x="198" y="7.6" text-anchor="end" font-size="7" class="t2b-in">50 PF</text>
+            <text y="22" font-size="7.6">TPU 8t</text><rect x="52" y="14" width="37.8" height="9" rx="2" class="t2b-bc"/><text x="94" y="21.6" font-size="7" class="nx-am">12.6 PF</text></g>
+          <text x="246" y="188" font-size="7" class="nx-k">PER MILLION TOKENS · SAME SPEED PER USER</text>
+          <g transform="translate(246 194)">${COST.map(([n, v, c], i) => `<text y="${8 + i * 12}" font-size="7.6">${n}</text><rect x="68" y="${i * 12}" width="${f1(v / .276 * 100)}" height="9" rx="2" class="t2b-b${c}"/><text x="${f1(72 + v / .276 * 100)}" y="${7.6 + i * 12}" font-size="7" class="${c === "c" ? "nx-am" : "nx-d"}">$${v.toFixed(2)}</text>`).join("")}</g>
+          <text x="14" y="254" font-size="9" class="t-strong">Chip for chip, Nvidia is faster. <tspan class="nx-am">Token for token, the TPU has been cheaper.</tspan></text></g>
+        <g class="t2b-pod">
+          <defs><pattern id="t2bPt" width="1.8" height="1.8" patternUnits="userSpaceOnUse"><rect width="1.35" height="1.35" class="sq"/></pattern><pattern id="t2bPh" width="1.8" height="1.8" patternUnits="userSpaceOnUse"><rect width="1.35" height="1.35" class="sqh"/></pattern>
+            <linearGradient id="t2bWg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <mask id="t2bMk" maskUnits="userSpaceOnUse" x="230" y="56" width="216" height="144"><rect id="t2bWv" x="0" y="56" width="432" height="144" fill="url(#t2bWg)"/></mask></defs>
+          <text x="14" y="52" font-size="7.4" class="nx-k">DRAWN TO THE SAME SCALE · ONE SQUARE PER CHIP</text>
+          <rect x="120" y="120" width="16.2" height="14.4" fill="url(#t2bPt)" class="nv"/><circle cx="128" cy="127" r="22" class="t2b-ring"/>
+          <text x="128" y="164" text-anchor="middle" font-size="9" class="t-strong">Vera Rubin NVL72</text><text x="128" y="175" text-anchor="middle" font-size="7.4" class="nx-d">72 GPUs, one NVLink domain</text><text x="128" y="196" text-anchor="middle" font-size="16" class="nx-big p">3.6 EF</text>
+          <rect x="230" y="56" width="216" height="144" fill="url(#t2bPt)" class="pod"/><rect x="230" y="56" width="216" height="144" fill="url(#t2bPh)" mask="url(#t2bMk)"/>
+          <text x="338" y="214" text-anchor="middle" font-size="9" class="t-strong">TPU 8t superpod: <tspan id="t2bN">9,600</tspan> chips</text><text x="338" y="225" text-anchor="middle" font-size="7.4" class="nx-d">2 PB of shared memory, one inter-chip network</text>
+          <text x="446" y="250" text-anchor="end" font-size="18" class="nx-big">121 EF</text>
+          <text x="14" y="234" font-size="7.4" class="nx-d">FP4 exaflops, each company’s rating.</text><text x="14" y="246" font-size="7.4" class="nx-d">Virgo ties 134,000 TPU 8t chips together;</text><text x="14" y="257" font-size="7.4" class="nx-d">JAX and Pathways run one job on 1M+.</text></g>
+        <g class="t2b-lt">
+          <g id="t2bBm"></g>${RING.map(([x, y], i) => cube(x, y, i, "")).join("")}${cube(RC[0], 208, 12, "spare")}
+          <text x="${RC[0]}" y="228" text-anchor="middle" font-size="7" class="nx-d">spare cube</text>
+          <g class="t2b-ocs" transform="translate(${RC[0]} ${RC[1]})"><rect x="-26" y="-22" width="52" height="44" rx="4" class="bx"/>${[...Array(16)].map((_, i) => `<rect x="${f1(-18.5 + (i % 4) * 9.6)}" y="${f1(-16 + ((i / 4) | 0) * 8.4)}" width="7" height="5.6" rx="1" class="mr"/>`).join("")}</g>
+          <text x="${RC[0]}" y="${RC[1] + 34}" text-anchor="middle" font-size="6.8" class="nx-k c">OPTICAL CIRCUIT SWITCH</text>
+          <g transform="translate(296 62)"><text font-size="7.2" class="nx-k">EACH CUBE: 64 CHIPS</text><text y="17" font-size="8.6" class="nx-d">Switches of tiny mirrors steer</text><text y="29" font-size="8.6" class="nx-d">light from cube to cube.</text>
+            <text y="58" font-size="14" class="t-strong" id="t2bSt">Every cube beating</text><text y="72" font-size="8.2" class="nx-d" id="t2bSt2">the pod runs as one machine</text>
+            <text y="104" font-size="7.2" class="nx-k">PAST THE POD</text><text y="119" font-size="8.6" class="nx-d">Virgo: 134,000 TPU 8t chips</text><text y="131" font-size="8.6" class="nx-d">at 47 petabits a second</text><text y="147" font-size="8.6" class="nx-d">JAX + Pathways: one job,</text><text y="159" font-size="8.6" class="nx-d">over 1 million chips</text></g></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="chip">On the chip</button><button type="button" class="k-b" data-v="pod">In the pod</button><button type="button" class="k-b" data-v="lt">Rewired by light</button></div>
+      <p class="cf1-say" id="t2bSay"></p>
+    </div>${capLS("Ratings: Nvidia (via Tom’s Hardware) and Google (Apr 2026). Cost per million tokens: SemiAnalysis InferenceX, one FP8 model at 100 tokens a second per user, external prices. Pod and cubes: Google. Floorplans are schematic.", "Nvidia; Google; SemiAnalysis; schematic.")}`; },
+  init: fr => {
+    const col = $(fr, ".t2b"), Th = $(fr, "#t2bTh"), X = $(fr, "#t2bX"), wv = $(fr, "#t2bWv"), say = $(fr, "#t2bSay"), W0 = $(fr, "#t2bW0"), W1 = $(fr, "#t2bW1");
+    const SAY = { chip: "<b>On the chip:</b> a GPU’s scheduler hands thousands of threads to hundreds of processors on the fly, which is why it runs almost anything, and why some of every watt goes to running the show. A TPU gives the space to matrix units, and its compiler plans every move before the run. Nvidia is faster per chip. In SemiAnalysis’s tests, the TPU was cheaper per token.",
+      pod: "<b>In the pod:</b> Nvidia’s rack links 72 GPUs in one NVLink domain and joins racks over a separate, slower network. A TPU 8t superpod links 9,600 chips through Google’s own interconnect, with 2 petabytes of shared memory.",
+      lt: "<b>Rewired by light:</b> since TPU v4, Google has built pods from cubes of 64 chips joined by optical circuit switches, which steer beams with tiny mirrors. When a cube fails, the switch routes around it and a spare takes its place." };
+    const TT = { chip: ["Nvidia is faster. The TPU is cheaper.", "A GPU spends silicon running the show. A TPU spends it on math."], pod: ["Google’s unit isn’t the chip. It’s the pod.", "Nvidia’s rack links 72 GPUs. One TPU 8t superpod links 9,600 chips."], lt: ["Light rewires the pod around a failure.", "Optical switches reroute whole cubes of chips, so 9,600 keep one rhythm."] };
+    const pos = i => [24 + (i % 16) * 11.4 + 4.8, 78 + ((i / 16) | 0) * 7.4 + 3];
+    const th = [...Array(24)].map(() => ({ e: S("circle", { r: 1.7, class: "t2b-th" }, Th), l: S("line", { class: "t2b-tl" }, Th), b: (rnd() * 224) | 0, t: rnd() }));
+    const bars = []; let xt = 0;
+    const RC = [150, 122], RING = [...Array(12)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI * 2 / 12; return [RC[0] + Math.cos(a) * 112, RC[1] + Math.sin(a) * 56]; }).concat([[RC[0], 208]]);
+    const B = $(fr, "#t2bBm"), cubes = $$(fr, ".t2b-cube"), mrs = $$(fr, ".t2b-ocs .mr");
+    const beams = RING.map(([x, y]) => S("line", { x1: RC[0], y1: RC[1], x2: f1(x), y2: f1(y), class: "t2b-bm" }, B));
+    let lt = 0, fail = 0, ph = 0, pt = 0, mode = "chip";
+    const reset = () => { lt = 0; ph = 0; fail = (rnd() * 12) | 0; cubes.forEach(c => c.classList.remove("bad", "live")); beams.forEach((b, i) => b.classList.toggle("off", i === 12)); mrs.forEach(m => m.classList.remove("turn")); $(fr, "#t2bSt").textContent = "Every cube beating"; $(fr, "#t2bSt2").textContent = "the pod runs as one machine"; };
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; $(fr, "#t2bT").textContent = TT[v][0]; $(fr, "#t2bS").textContent = TT[v][1]; if (v === "lt") reset(); if (v === "pod") pt = 0; }, "chip", 8500);
+    reset();
+    K.raf(fr, (dt, now) => {
+      tick(dt);
+      if (mode === "chip") {
+        th.forEach(o => { o.t += dt / 520; if (o.t >= 1) { o.t = 0; o.b = (rnd() * 224) | 0; } const [x2, y2] = pos(o.b), k = E.io(cl(o.t * 1.6)); const x1 = 115, y1 = 73; o.e.setAttribute("cx", f1(x1 + (x2 - x1) * k)); o.e.setAttribute("cy", f1(y1 + (y2 - y1) * k)); o.l.setAttribute("x1", x1); o.l.setAttribute("y1", y1); o.l.setAttribute("x2", f1(x2)); o.l.setAttribute("y2", f1(y2)); o.l.style.opacity = f1(.5 * (1 - cl(o.t * 1.6))); });
+        const q = (now / 1400) % 1, d = s => { const u = s * 156; return `M${f1(Math.max(0, u - 78))} ${f1(Math.min(78, u))} L${f1(Math.min(78, u))} ${f1(Math.max(0, u - 78))}`; }; W0.setAttribute("d", d(q)); W1.setAttribute("d", d((q + .5) % 1));
+        xt += dt; if (xt > 240) { xt = 0; const lane = bars.length % 3; bars.push({ e: S("rect", { x: 200, y: 7 + lane * 4.6, width: [24, 34, 16][lane], height: 3.6, rx: 1, class: "t2b-xb l" + lane }, X), x: 200 }); }
+        for (let i = bars.length - 1; i >= 0; i--) { const b = bars[i]; b.x -= dt * .05; b.e.setAttribute("x", f1(b.x)); if (b.x < -40) { b.e.remove(); bars.splice(i, 1); } }
+      } else if (mode === "pod") { wv.setAttribute("x", f1(14 + ((now / 1600) % 1) * 432)); pt += dt; $(fr, "#t2bN").textContent = cnt(9600 * E.io(cl(pt / 1400))); }
+      else {
+        lt += dt;
+        if (ph === 0 && lt > 2000) { ph = 1; cubes[fail].classList.add("bad"); beams[fail].classList.add("off"); ping(cubes[fail], "nx-hit"); $(fr, "#t2bSt").textContent = `Cube ${fail + 1} fails`; $(fr, "#t2bSt2").textContent = "the switch routes around it…"; }
+        if (ph === 1 && lt > 3100) { ph = 2; mrs.forEach(m => m.classList.add("turn")); $(fr, "#t2bSt2").textContent = "mirrors turn, new light paths form"; }
+        if (ph === 2 && lt > 4000) { ph = 3; beams[12].classList.remove("off"); cubes[12].classList.add("live"); ping(cubes[12], "nx-hit"); $(fr, "#t2bSt").textContent = "Spare swapped in"; $(fr, "#t2bSt2").textContent = "the pod keeps beating"; }
+        if (ph === 3 && lt > 7600) reset();
+        beams.forEach((b, i) => { if (!b.classList.contains("off")) b.style.strokeDashoffset = f1(-now / 30 - i * 3); });
+      }
+    });
+  } };
+
+// ============================================================ 2c · same speed, different meter: three cabs, one fare each
+A["tpu-2c"] = { html: () => {
+    const L = [["Ironwood", "Google TPU", .181, "c"], ["B200", "Nvidia GPU", .222, "b"], ["B300", "Nvidia GPU", .276, "b"]];
+    return `<div class="k-col t2c">
+      <svg viewBox="0 0 460 262" class="k-svg" aria-label="Three lanes serving the same open model at the same speed, 100 tokens a second per user: Google's Ironwood TPU and Nvidia's B200 and B300 GPUs. The token streams move at the same pace, but the fare meters run at different rates. After a billion tokens, Ironwood costs about $181, B200 about $222 and B300 about $276, about 19% and 34% less, by SemiAnalysis's InferenceX test at external prices.">
+        <text x="14" y="18" font-size="13.5" class="t-strong">Same speed per user. Different bill.</text>
+        <text x="14" y="33" font-size="10.5">One open model, 100 tokens a second per user, three chips.</text>
+        <text x="330" y="52" text-anchor="end" font-size="7" class="nx-k">TOKENS SERVED</text><text x="446" y="53" text-anchor="end" font-size="12" class="nx-big" id="t2cN">0</text>
+        ${L.map(([n, v, p, c], i) => { const y = 64 + i * 52; return `<g class="t2c-ln ${c}" data-i="${i}" transform="translate(0 ${y})"><rect x="14" y="0" width="80" height="40" rx="5" class="tag"/><text x="22" y="17" font-size="10" class="t-strong">${n}</text><text x="22" y="30" font-size="7" class="nx-d">${v}</text>
+          <rect x="100" y="6" width="226" height="28" rx="4" class="road"/><path d="M104 20 H322" class="mid"/><g class="toks" id="t2cK${i}"></g>
+          <g transform="translate(334 0)"><rect width="112" height="40" rx="5" class="meter"/><text x="8" y="12" font-size="6.4" class="nx-k">FARE · $${p.toFixed(3)} PER 1M</text><text x="104" y="32" text-anchor="end" font-size="16" class="nx-big ${c === "c" ? "" : "p"}" id="t2cF${i}">$0</text><text x="8" y="32" font-size="6.6" class="nx-co t2c-sv" id="t2cS${i}"></text></g></g>`; }).join("")}
+        <text x="14" y="236" font-size="7.6" class="t-strong">To own one, the gap is wider: <tspan font-weight="400" class="nx-d">SemiAnalysis puts an Ironwood’s cost to Google about 44% below</tspan></text>
+        <text x="14" y="248" font-size="7.6" class="nx-d">a GB200 server’s, and about 30% below for an outside customer like Anthropic.</text>
+      </svg>
+    </div>${capLS("SemiAnalysis InferenceX: one FP8 open model, 8k tokens in and 1k out, 100 tokens a second per user, external prices: $0.181, $0.222 and $0.276 per million tokens. Ownership costs: SemiAnalysis, via The Decoder. Lanes are schematic.", "SemiAnalysis; schematic.")}`; },
+  init: fr => {
+    const R = [.181, .222, .276], K3 = [0, 1, 2].map(i => $(fr, "#t2cK" + i));
+    let t = 0, toks = [[], [], []], sp = 0;
+    const DUR = 7000, HOLD = 2600;
+    K.onEnter(fr, () => { t = 0; [0, 1, 2].forEach(i => $(fr, "#t2cS" + i).textContent = ""); });
+    K.raf(fr, dt => {
+      t += dt; const k = cl(t / DUR), n = 1e9 * E.io(k);
+      $(fr, "#t2cN").textContent = cnt(n);
+      R.forEach((r, i) => { $(fr, "#t2cF" + i).textContent = "$" + cnt(r * n / 1e6); });
+      if (t > DUR && !$(fr, "#t2cS1").textContent) { $(fr, "#t2cS0").textContent = "cheapest"; $(fr, "#t2cS1").textContent = "+23% vs TPU"; $(fr, "#t2cS2").textContent = "+52% vs TPU"; [0, 1, 2].forEach(i => ping($(fr, "#t2cF" + i), "nx-hit")); }
+      if (t > DUR + HOLD) { t = 0; [0, 1, 2].forEach(i => $(fr, "#t2cS" + i).textContent = ""); }
+      sp += dt; if (sp > 260 && t < DUR) { sp = 0; toks.forEach((a, i) => a.push({ e: S("rect", { width: 8, height: 8, rx: 1.6, class: "t2c-tk" }, K3[i]), x: 0 })); }
+      toks = toks.map(a => a.filter(o => { o.x += dt * .085; if (o.x > 210) { o.e.remove(); return false; } o.e.setAttribute("x", f1(106 + o.x)); o.e.setAttribute("y", 16); return true; }));
+    });
+  } };
+
+// ============================================================ 2d · ten years of compounding: performance per watt as a heartbeat that climbs
+A["tpu-2d"] = { html: () => {
+    const X = y => 62 + (y - 2015) * 31, Y = v => 214 - Math.log10(v / .5) / Math.log10(200) * 150;
+    const PTS = [[2018, 1, "TPU v2 · first Cloud TPU", "1×"], [2024, 15, "Trillium", "≈15×"], [2025, 30, "Ironwood", "≈30×"], [2026, 60, "TPU 8t / 8i", "≈60×"]];
+    let d = ""; PTS.forEach(([yr, v], i) => { const x = X(yr), y = Y(v); if (!i) { d = `M${f1(x - 14)} ${f1(y)}`; } const pv = i ? PTS[i - 1] : null, px = pv ? X(pv[0]) : x - 14, py = pv ? Y(pv[1]) : y, k = (x - 7 - px) / (x - px), ay = py + (y - py) * k; d += ` L${f1(x - 7)} ${f1(ay)} l2.5 5 l2.5 -16 l2 11`; }); d += ` L${f1(X(2026) + 14)} ${f1(Y(60))}`;
+    const yrs = []; for (let y = 2015; y <= 2027; y += 2) yrs.push(y);
+    return `<div class="k-col t2d">
+      <svg viewBox="0 0 460 262" class="k-svg" aria-label="A heartbeat line that climbs each time Google ships a TPU: performance per watt relative to Google's first Cloud TPU of 2018. Trillium is about 15 times, Ironwood nearly 30 times, and TPU 8 about 60 times, using Google's own ratios. Notes mark that Google's first TPU, in its data centers since 2015, had 30 to 80 times the operations per watt of the GPUs and CPUs of its day, and that TPU v4 used 1.3 to 1.9 times less power than Nvidia's A100. Below, when each hyperscaler's own AI chip arrived: Google's TPU in 2015, Amazon's Trainium announced in 2020, Microsoft's Maia in 2023.">
+        <text x="14" y="18" font-size="13.5" class="t-strong">Ten years of compounding, one beat at a time</text>
+        <text x="14" y="33" font-size="10.5">Performance per watt vs Google’s first Cloud TPU (2018), by Google’s own ratios.</text>
+        ${[1, 10, 100].map(v => `<path d="M${X(2015)} ${f1(Y(v))} H${X(2027)}" class="t2d-g"/><text x="${X(2015) - 6}" y="${f1(Y(v) + 3)}" text-anchor="end" font-size="7" class="nx-d">${v}×</text>`).join("")}
+        ${yrs.map(y => `<text x="${X(y)}" y="226" text-anchor="middle" font-size="7" class="nx-d">${y}</text>`).join("")}
+        <path d="${d}" class="t2d-ln0"/><path d="${d}" class="t2d-ln" id="t2dLn"/><circle r="3.4" class="t2d-dot" id="t2dDot"/>
+        ${PTS.map(([yr, v, n, l], i) => { const P = [[8, -10, ""], [8, 16, ""], [8, 16, ""], [-8, -16, 'text-anchor="end"']][i]; return `<g class="t2d-p" data-i="${i}" transform="translate(${X(yr)} ${f1(Y(v))})"><circle r="4" class="pt"/><text x="${P[0]}" y="${P[1]}" ${P[2]} font-size="12" class="nx-big">${l}</text><text x="${P[0]}" y="${P[1] + 10}" ${P[2]} font-size="7" class="nx-d">${n}</text></g>`; }).join("")}
+        <text x="${f1((X(2018) + X(2024)) / 2 + 20)}" y="${f1((Y(1) + Y(15)) / 2 + 14)}" font-size="6.6" class="nx-d" transform="rotate(-22 ${f1((X(2018) + X(2024)) / 2 + 20)} ${f1((Y(1) + Y(15)) / 2 + 14)})">v3, v4, v5 in between, not plotted</text>
+        <g class="t2d-n" data-i="0" transform="translate(${X(2015)} 52)"><path d="M0 4 V150" class="t2d-v"/><rect x="4" y="-4" width="118" height="30" rx="4" class="nb"/><text x="10" y="7" font-size="6.8" class="nx-k c">2015 · TPU v1 IN SERVICE</text><text x="10" y="19" font-size="7.4">30–80× the ops per watt of its day</text></g>
+        <g class="t2d-n" data-i="1" transform="translate(${X(2020.5)} 112)"><rect x="-58" y="-4" width="124" height="30" rx="4" class="nb"/><text x="-52" y="7" font-size="6.8" class="nx-k c">TPU v4 VS NVIDIA A100</text><text x="-52" y="19" font-size="7.4">1.3–1.9× less power (ISCA 2023)</text></g>
+        <text x="14" y="242" font-size="6.8" class="nx-k">FIRST IN-HOUSE AI CHIP</text>
+        <path d="M${X(2015)} 248 H${X(2027)}" class="t2d-tl"/>${[[2015, "Google TPU, 2015", "c", 11], [2020.9, "AWS Trainium, announced 2020", "b", -6], [2023, "Microsoft Maia, 2023", "b", 11]].map(([y, n, c, dy]) => `<g transform="translate(${f1(X(y))} 248)"><circle r="3.2" class="t2d-m ${c}"/><text x="5" y="${dy}" font-size="7.2" class="${c === "c" ? "nx-am" : "nx-d"}">${n}</text></g>`).join("")}
+      </svg>
+    </div>${capLS("Google’s ratios: Ironwood nearly 30× the first Cloud TPU (2018) and 2× Trillium per watt; TPU 8 up to 2× Ironwood. Trillium and TPU 8 points are derived from those ratios. Notes: Jouppi et al. (ISCA 2017, ISCA 2023). Dates: Google, TechCrunch (Trainium), Constellation Research (Maia).", "Google; Jouppi et al.; TechCrunch.")}`; },
+  init: fr => {
+    const ln = $(fr, "#t2dLn"), dot = $(fr, "#t2dDot"), ps = $$(fr, ".t2d-p"), ns = $$(fr, ".t2d-n"), Lt = ln.getTotalLength();
+    ln.style.strokeDasharray = Lt; let t = 0;
+    const X = y => 62 + (y - 2015) * 31, PY = [2018, 2024, 2025, 2026].map(y => X(y) - 2);
+    K.onEnter(fr, () => { t = 0; ps.forEach(p => p.classList.remove("on")); ns.forEach(n => n.classList.remove("on")); });
+    K.raf(fr, dt => {
+      t += dt; const k = cl(t / 6000), L = Lt * k; ln.style.strokeDashoffset = f1(Lt - L);
+      const q = ln.getPointAtLength(L); dot.setAttribute("cx", f1(q.x)); dot.setAttribute("cy", f1(q.y));
+      ps.forEach((p, i) => { if (!p.classList.contains("on") && q.x >= PY[i] - 1) { p.classList.add("on"); ping(p, "nx-hit"); } });
+      ns.forEach((n, i) => { if (!n.classList.contains("on") && q.x >= (i ? X(2020.5) : X(2015))) n.classList.add("on"); });
+      if (t > 9500) { t = 0; ps.forEach(p => p.classList.remove("on")); ns.forEach(n => n.classList.remove("on")); }
+    });
+  } };
+
+// ============================================================ 3b · one heart, two rhythms, rebuilt: phases named on the chip, fewer and fatter bars
+A["tpu-3b"] = { html: () => {
+    const G = 8, GX = 164, GY = 98, GP = 8.6;
+    let cells = ""; for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) cells += `<rect class="t3b-c" x="${f1(GX + c * GP)}" y="${f1(GY + r * GP)}" width="7.2" height="7.2" rx="1.2"/>`;
+    let wts = ""; for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) wts += `<rect x="${18 + c * 11.4}" y="${136 + r * 7}" width="9.6" height="5.4" rx="1" class="t3b-w"/>`;
+    const ROWS = [["Math (4-bit)", 12.6, 10.1, "12.6 PF", "10.1 PF", "t"], ["HBM speed", 6.5, 8.6, "6.5 TB/s", "8.6 TB/s", "i"], ["On-chip SRAM", 128, 384, "128 MB", "384 MB", "i"], ["Worst-case hops*", 16, 7, "16", "7", "i"], ["Chips per pod", 9600, 1152, "9,600", "1,152", "t"]];
+    const BX = 334, BW = 84;
+    return `<div class="k-col t3b" data-m="train" data-c="t">
+      <svg viewBox="0 0 460 262" class="k-svg" aria-label="One heart, two rhythms. A schematic chip names each phase as it happens: loading weights from HBM, reading the KV cache, doing the math. Training loads each tile of weights once and runs a long batch through it, so the time bar is mostly math. Serving reloads the weights and the KV cache for every word, so the bar is mostly waiting; TPU 8i widens the pipe, triples the SRAM and keeps the cache on the chip. Right, TPU 8t against 8i: 12.6 against 10.1 petaflops, 6.5 against 8.6 terabytes a second, 128 against 384 megabytes of SRAM, 16 against 7 worst-case hops, and 9,600 against 1,152 chips per pod.">
+        <text x="14" y="18" font-size="13.5" class="t-strong">One heart, two rhythms</text>
+        <text x="14" y="33" font-size="10.5">Training is bound by math. Serving is bound by memory. So TPU 8 split in two.</text>
+        <text x="171" y="51" text-anchor="middle" font-size="8.2" class="t3b-ph" id="t3bPh"></text>
+        <text x="34" y="58" text-anchor="middle" font-size="7" class="nx-k">HBM</text>
+        <rect x="14" y="62" width="40" height="122" rx="4" class="t3b-tank"/>${wts}<rect x="16" y="132" width="36" height="0" rx="1" class="t3b-kv" id="t3bKv"/>
+        <path d="M54 116 H98" class="t3b-pipe" id="t3bPipe"/><g id="t3bPk"></g>
+        <rect x="98" y="58" width="148" height="126" rx="5" class="t3b-chip"/>
+        <rect x="104" y="64" width="46" height="18" rx="2" class="t3b-sram" id="t3bSr"/><rect x="104" y="66" width="0" height="14" rx="1" class="t3b-kv" id="t3bKv2"/><text x="108" y="75.6" font-size="6.6" class="t3b-srl" id="t3bSrL">SRAM 128 MB</text>
+        <text x="132" y="94" text-anchor="middle" font-size="6.8" class="nx-k" id="t3bBt">BATCH</text>
+        ${cells}<g id="t3bTk"></g>
+        <text x="104" y="179" font-size="6.6" class="nx-d" id="t3bNm">TPU 8t</text><text x="${GX + 34}" y="179" text-anchor="middle" font-size="6.6" class="nx-d">matrix unit</text>
+        <rect x="14" y="194" width="232" height="10" rx="2.5" class="t3b-tl"/><rect x="14" y="194" width="0" height="10" rx="2.5" class="t3b-tm" id="t3bTm"/><rect x="246" y="194" width="0" height="10" rx="2.5" class="t3b-tc" id="t3bTc"/>
+        <text x="14" y="215" font-size="7.2" class="nx-co">■ waiting on memory</text><text x="246" y="215" text-anchor="end" font-size="7.2" class="nx-am">doing math ■</text>
+        <text x="14" y="232" font-size="8.4" class="t-strong" id="t3bL1"></text><text x="14" y="244" font-size="7.6" class="nx-d" id="t3bL2"></text>
+        <text x="262" y="51" font-size="7" class="nx-k">TPU 8t</text><rect x="292" y="45.5" width="9" height="6" rx="1.5" class="bt"/><text x="${BX + 12}" y="51" font-size="7" class="nx-k">TPU 8i</text><rect x="${BX + 40}" y="45.5" width="9" height="6" rx="1.5" class="bi"/>
+        ${ROWS.map(([l, a, b, va, vb, w], i) => { const m = Math.max(a, b), y = 60 + i * 28; return `<g class="t3b-r" data-w="${w}" transform="translate(0 ${y})"><text x="262" y="13" font-size="7.6" class="lb">${l}</text><rect x="${BX}" y="2" width="${f1(BW * a / m)}" height="8" rx="2" class="bt"/><rect x="${BX}" y="12" width="${f1(BW * b / m)}" height="8" rx="2" class="bi"/><text x="${f1(BX + BW * a / m + 3)}" y="9" font-size="6.8" class="vt">${va}</text><text x="${f1(BX + BW * b / m + 3)}" y="19" font-size="6.8" class="vi">${vb}</text></g>`; }).join("")}
+        <text x="262" y="210" font-size="6.6" class="nx-d">*Across 1,024 chips: 3D torus vs Boardfly.</text>
+        <text x="14" y="257" font-size="7.6" class="t-strong">Nvidia and AWS split too: <tspan font-weight="400" class="nx-d">Rubin with Groq 3 LPUs; Trainium3 with an SRAM chip.</tspan></text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="train">Training: TPU 8t</button><button type="button" class="k-b" data-v="serve">Serving: TPU 8i</button></div>
+      <p class="cf1-say" id="t3bSay"></p>
+    </div>${capLS("Schematic timings. Chip specs: Google’s TPU 8t and 8i deep dive (Apr 2026). Compute- vs memory-bound: Google’s “How to Scale Your Model”. Nvidia: The Register and Tom’s Hardware on Groq 3 LPX; AWS: Trainium3SR at re:Invent (Dec 2026).", "Schematic; Google; Nvidia; AWS.")}`; },
+  init: fr => {
+    const G = 8, GX = 164, GY = 98, GP = 8.6, col = $(fr, ".t3b"), cs = $$(fr, ".t3b-c"), Tk = $(fr, "#t3bTk"), Pk = $(fr, "#t3bPk"), say = $(fr, "#t3bSay"), rws = $$(fr, ".t3b-r");
+    const kv = $(fr, "#t3bKv"), kv2 = $(fr, "#t3bKv2"), sr = $(fr, "#t3bSr"), pipe = $(fr, "#t3bPipe"), tm = $(fr, "#t3bTm"), tc = $(fr, "#t3bTc"), phl = $(fr, "#t3bPh");
+    const SAY = { train: "<b>Training is compute-bound.</b> Each tile of weights is loaded once and a batch of millions of tokens streams through it, so the math stays busy. TPU 8t spends its silicon on math: 12.6 petaflops of 4-bit math, 9,600-chip pods and SparseCores for embeddings.",
+      serve: "<b>Serving is memory-bound.</b> To write each word, a model rereads its weights and the conversation so far, its KV cache, doing about two operations per number read; a TPU 8t needs nearly 2,000 per byte to stay busy. TPU 8i trades a fifth of the math for a third more bandwidth, three times the SRAM to keep the cache on the chip, and Boardfly’s shorter paths." };
+    const pkts = [...Array(10)].map(() => ({ e: S("rect", { width: 6.4, height: 4.4, rx: 1, class: "t3b-pk" }, Pk), x: -1 }));
+    const dots = [...Array(40)].map(() => S("circle", { r: 2.1, class: "t3b-tok" }, Tk));
+    let mode = "train", chip = "t", ph = "load", t = 0, memT = 0, mathT = 0, kvN = 0, cyc = 0, spawn = 0, waves = [];
+    const CFG = () => mode === "train" ? { L: 1100, K: 0, M: 4800 } : chip === "t" ? { L: 1500, K: 1000, M: 520 } : { L: 1140, K: 260, M: 520 };
+    const PH = { load: "① loading weights from HBM", kv: "② reading the KV cache", math: "③ doing the math" };
+    const LINES = { train: ["Load each weight once, run a whole batch through it.", "Compute-bound: the math stays busy, so 8t spends its silicon on math and scale."], s8t: ["On a training-shaped chip, every new word reloads it all.", "About 2 operations per number read; an 8t needs ~1,930 per byte to stay busy."], s8i: ["TPU 8i: a third more bandwidth, 3× the SRAM, the cache kept on chip.", "Still bound by memory, but the wait shrinks."] };
+    const setChip = c => { chip = c; col.dataset.c = c; $(fr, "#t3bNm").textContent = c === "t" ? "TPU 8t" : "TPU 8i"; sr.setAttribute("width", c === "t" ? 46 : 136); $(fr, "#t3bSrL").textContent = c === "t" ? "SRAM 128 MB" : "SRAM 384 MB · KV cache"; pipe.style.strokeWidth = c === "t" ? 8 : 10.6; const L = mode === "train" ? LINES.train : c === "t" ? LINES.s8t : LINES.s8i; $(fr, "#t3bL1").textContent = L[0]; $(fr, "#t3bL2").textContent = L[1]; memT = 0; mathT = 0; if (c === "i") { kv.setAttribute("height", 0); kv.setAttribute("y", 132); } };
+    const restart = () => { ph = "load"; t = 0; cyc = 0; kvN = 0; waves = []; memT = 0; mathT = 0; kv.setAttribute("height", 0); kv.setAttribute("y", 132); kv2.setAttribute("width", 0); };
+    const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; say.innerHTML = SAY[v]; $(fr, "#t3bBt").textContent = v === "train" ? "BATCH" : "1 TOKEN"; rws.forEach(r => r.classList.toggle("on", r.dataset.w === (v === "train" ? "t" : "i"))); restart(); setChip("t"); }, "train", 13000);
+    K.onEnter(fr, () => { restart(); setChip("t"); });
+    K.raf(fr, dt => {
+      tick(dt); const C = CFG(); t += dt; phl.textContent = PH[ph]; phl.setAttribute("class", "t3b-ph " + ph);
+      if (ph === "load" || ph === "kv") memT += dt; else mathT += dt;
+      spawn += dt; const piping = ph === "load" || (ph === "kv" && chip === "t");
+      if (piping && spawn > 85) { spawn = 0; const p = pkts.find(q => q.x < 0); if (p) { p.x = 0; p.e.setAttribute("class", "t3b-pk" + (ph === "kv" ? " k" : "")); } }
+      pkts.forEach(p => { if (p.x < 0) { p.e.style.opacity = 0; return; } p.x += dt * (chip === "t" ? .07 : .09); p.e.style.opacity = 1; p.e.setAttribute("x", f1(54 + p.x)); p.e.setAttribute("y", 113.8); if (p.x > 40) p.x = -1; });
+      const nLoad = ph === "load" ? Math.floor(G * G * cl(t / C.L)) : G * G;
+      if (ph === "math") { if (mode === "train") { if (!waves.length || t - waves[waves.length - 1] > 210) waves.push(t); } else if (!waves.length) waves.push(t); }
+      const TKk = 30;
+      cs.forEach((c, i) => { const r = (i / G) | 0, cc = i % G; let fire = false; if (ph === "math") for (const s of waves) { if (Math.abs((t - s) / TKk - r - cc) < .9) { fire = true; break; } } c.setAttribute("class", "t3b-c" + (fire ? " f" : i < nLoad ? " w" : "")); });
+      let di = 0; if (ph === "math") for (const s of waves) for (let r = 0; r < G; r++) { const q = (t - s) / TKk - r; if (q > -5 && q < G && di < dots.length) { const d = dots[di++]; d.style.opacity = q < 0 ? 1 : .55; d.setAttribute("cx", f1(GX + q * GP + 3.6)); d.setAttribute("cy", f1(GY + r * GP + 3.6)); } }
+      if (mode === "train" && ph !== "math") for (let k = 0; k < 4; k++) for (let r = 0; r < G; r++) if (di < dots.length) { const d = dots[di++]; d.style.opacity = .35; d.setAttribute("cx", f1(GX - 10 - k * 9)); d.setAttribute("cy", f1(GY + r * GP + 3.6)); }
+      for (; di < dots.length; di++) dots[di].style.opacity = 0;
+      if (ph === "load" && t > C.L) { ph = C.K ? "kv" : "math"; t = 0; waves = []; }
+      else if (ph === "kv" && t > C.K) { ph = "math"; t = 0; waves = []; kvN = Math.min(kvN + 1, 14); if (chip === "t") { kv.setAttribute("height", f1(kvN * 2.6)); kv.setAttribute("y", f1(132 - kvN * 2.6)); } else { const w = Math.min(56, 14 + kvN * 3.2); kv2.setAttribute("width", f1(w)); kv2.setAttribute("x", f1(238 - w)); } }
+      else if (ph === "math" && t > C.M) { ph = "load"; t = 0; waves = []; cyc++; if (mode === "serve" && chip === "t" && cyc >= 2) setChip("i"); }
+      const tot = memT + mathT || 1; tm.setAttribute("width", f1(232 * memT / tot)); tc.setAttribute("width", f1(232 * mathT / tot)); tc.setAttribute("x", f1(246 - 232 * mathT / tot));
+    });
+  } };
+
+// ============================================================ 3c · two chambers: 8t pumps slow and heavy, 8i beats fast and light
+A["tpu-3c"] = { html: () => {
+    const H = "M230 208 C188 176 134 140 134 98 C134 68 157 50 183 50 C205 50 222 63 230 80 C238 63 255 50 277 50 C303 50 326 68 326 98 C326 140 272 176 230 208 Z";
+    let blk = ""; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) blk += `<rect x="${164 + c * 11}" y="${104 + r * 11}" width="9" height="9" rx="1.6" class="t3c-bk"/>`;
+    return `<div class="k-col t3c">
+      <svg viewBox="0 0 460 262" class="k-svg" aria-label="A heart drawn as a chip with two chambers. The left chamber is TPU 8t, which trains: it pumps slowly and heavily, a whole batch of tokens per beat, sending gradients out to 9,600 chips. Training is compute-bound: 12.6 petaflops of 4-bit math, 3D torus pods. The right chamber is TPU 8i, which serves: it beats fast and light, one token per beat, out to users and agents who call back in a loop, with a reservoir of 384 megabytes of on-chip SRAM holding the KV cache. Serving is memory-bound: 8.6 terabytes a second of HBM, Boardfly pods of 1,152 chips. Two ECG strips below show the rhythms: slow tall beats for training, fast small ones for serving.">
+        <defs><clipPath id="t3cH"><path d="${H}"/></clipPath></defs>
+        <text x="14" y="18" font-size="13.5" class="t-strong">One heart, two chambers</text>
+        <text x="14" y="33" font-size="10.5">TPU 8t pumps slow and heavy. TPU 8i beats fast and light.</text>
+        <g clip-path="url(#t3cH)"><rect x="120" y="40" width="110" height="180" class="t3c-l" id="t3cL"/><rect x="230" y="40" width="110" height="180" class="t3c-r" id="t3cR"/></g>
+        <path d="${H}" class="t3c-out"/><path d="M230 80 C224 122 236 164 230 208" class="t3c-sep"/>
+        <g id="t3cBl" class="t3c-blk">${blk}</g>
+        <g transform="translate(250 140)"><rect width="46" height="30" rx="4" class="t3c-res"/><rect x="3" y="27" width="40" height="0" rx="2" class="t3c-kv" id="t3cKv"/><text x="23" y="-4" text-anchor="middle" font-size="6.2" class="nx-k">SRAM · KV</text></g>
+        <path d="M150 64 C120 50 90 56 60 56" class="t3c-art l" id="t3cAL"/><path d="M310 64 C340 50 370 56 404 56" class="t3c-art r" id="t3cAR"/>
+        <path d="M404 64 C430 84 420 120 330 124" class="t3c-loop" id="t3cLp"/><text x="436" y="94" text-anchor="end" font-size="6.4" class="nx-d">agents</text><text x="436" y="103" text-anchor="end" font-size="6.4" class="nx-d">call again</text>
+        <g id="t3cF"></g>
+        <text x="14" y="50" font-size="6.6" class="nx-d">← gradients to 9,600 chips</text><text x="446" y="46" text-anchor="end" font-size="6.6" class="nx-d">tokens to users and agents →</text>
+        <g transform="translate(14 82)"><text font-size="15" class="nx-big">TPU 8t</text><text y="13" font-size="8.4" class="t-strong">trains</text><text y="27" font-size="7.2" class="nx-k c">COMPUTE-BOUND</text><text y="41" font-size="7.6" class="nx-d">12.6 PF of 4-bit math</text><text y="52" font-size="7.6" class="nx-d">9,600-chip pods</text><text y="63" font-size="7.6" class="nx-d">3D torus</text><text y="74" font-size="7.6" class="nx-d">SparseCore</text></g>
+        <g transform="translate(446 132)" text-anchor="end"><text font-size="15" class="nx-big t3c-i">TPU 8i</text><text y="13" font-size="8.4" class="t-strong">serves</text><text y="27" font-size="7.2" class="nx-k co">MEMORY-BOUND</text><text y="41" font-size="7.6" class="nx-d">8.6 TB/s of HBM</text><text y="52" font-size="7.6" class="nx-d">384 MB of SRAM</text><text y="63" font-size="7.6" class="nx-d">1,152-chip Boardfly pods</text></g>
+        <rect x="14" y="222" width="210" height="34" rx="4" class="t3c-strip"/><path id="t3cE1" class="t3c-ecg l"/><text x="20" y="231" font-size="6.2" class="nx-k c">8t · ONE BIG BATCH PER BEAT</text>
+        <rect x="236" y="222" width="210" height="34" rx="4" class="t3c-strip"/><path id="t3cE2" class="t3c-ecg r"/><text x="242" y="231" font-size="6.2" class="nx-k t3c-i">8i · ONE TOKEN PER BEAT</text>
+      </svg>
+    </div>${capLS("Chip specs: Google’s TPU 8t and 8i deep dive (Apr 2026). Compute- vs memory-bound: Google’s “How to Scale Your Model”. Rhythms are schematic.", "Google; schematic.")}`; },
+  init: fr => {
+    const bl = $(fr, "#t3cBl"), L = $(fr, "#t3cL"), R = $(fr, "#t3cR"), F = $(fr, "#t3cF"), aL = $(fr, "#t3cAL"), aR = $(fr, "#t3cAR"), lp = $(fr, "#t3cLp"), kv = $(fr, "#t3cKv"), e1 = $(fr, "#t3cE1"), e2 = $(fr, "#t3cE2");
+    const P1 = 1800, P2 = 620; let parts = [], b1 = -1, b2 = -1, kvh = 0;
+    K.raf(fr, (dt, now) => {
+      const p1 = (now % P1) / P1, p2 = (now % P2) / P2, s1 = Math.exp(-Math.pow((p1 - .08) / .07, 2)), s2 = Math.exp(-Math.pow((p2 - .1) / .08, 2));
+      L.style.opacity = f1(.32 + .45 * s1); R.style.opacity = f1(.28 + .4 * s2);
+      bl.setAttribute("transform", `translate(${f1(186 - 186 * (1 + .06 * s1))} ${f1(126 - 126 * (1 + .06 * s1))}) scale(${f1(1 + .06 * s1)})`);
+      const n1 = Math.floor(now / P1), n2 = Math.floor(now / P2);
+      if (n1 !== b1) { b1 = n1; parts.push({ e: S("rect", { width: 11, height: 11, rx: 2, class: "t3c-pb" }, F), p: aL, t: 0, d: 1500 }); }
+      if (n2 !== b2) { b2 = n2; parts.push({ e: S("circle", { r: 2.6, class: "t3c-pt" }, F), p: aR, t: 0, d: 700, loop: true }); kvh = Math.min(26, kvh + 1.3); if (kvh >= 26) kvh = 4; kv.setAttribute("height", f1(kvh)); kv.setAttribute("y", f1(27 - kvh)); }
+      parts = parts.filter(o => { o.t += dt / o.d; if (o.t >= 1) { if (o.loop) { o.loop = false; o.p = lp; o.t = 0; o.d = 900; return true; } o.e.remove(); return false; } const Lg = o.p.getTotalLength(), q = o.p.getPointAtLength(Lg * o.t); if (o.e.tagName === "rect") { o.e.setAttribute("x", f1(q.x - 5.5)); o.e.setAttribute("y", f1(q.y - 5.5)); } else { o.e.setAttribute("cx", f1(q.x)); o.e.setAttribute("cy", f1(q.y)); } return true; });
+      const strip = (x0, P, amp) => { let d = ""; for (let x = 0; x <= 196; x += 2) { const t = (now - (196 - x) * 22) / P, ph = ((t % 1) + 1) % 1; d += (x ? "L" : "M") + f1(x0 + x) + " " + f1(246 - ecgY(ph) * amp); } return d; };
+      e1.setAttribute("d", strip(21, P1, .42)); e2.setAttribute("d", strip(243, P2, .22));
+    });
+  } };
+
+// ============================================================ 3d · the roofline: where each job lives, and which chip wins there
+A["tpu-3d"] = { html: () => {
+    const X0 = 58, X1 = 432, Y0 = 208, Y1 = 54, lx = I => X0 + Math.log10(I) / 4 * (X1 - X0), ly = P => Y0 - Math.log10(P / .005) / Math.log10(20 / .005) * (Y0 - Y1);
+    const roof = (bw, pk) => { const r = pk / bw; return `M${f1(lx(1))} ${f1(ly(bw))} L${f1(lx(r))} ${f1(ly(pk))} L${f1(lx(1e4))} ${f1(ly(pk))}`; };
+    return `<div class="k-col t3d" data-m="serve">
+      <svg viewBox="0 0 460 262" class="k-svg" aria-label="A roofline chart. Across: operations per byte read from memory, from 1 to 10,000. Up: petaflops achieved. Each chip's line slopes up while memory is the limit, then flattens at its peak math. TPU 8t's roof is higher, 12.6 petaflops, and its slope turns flat at about 1,930 operations per byte. TPU 8i's roof is lower, 10.1, but its slope is higher because its memory is a third faster, turning flat at about 1,170. Serving one user sits far left, at about 4 operations per byte, where 8i is about 32% faster. Training sits far right, on the roof, where 8t is about 25% faster.">
+        <text x="14" y="18" font-size="13.5" class="t-strong">Where each job lives on the roofline</text>
+        <text x="14" y="33" font-size="10.5">On the slope, memory sets the speed. On the roof, math does.</text>
+        <rect x="${X0}" y="${Y1}" width="${f1(lx(1500) - X0)}" height="${Y0 - Y1}" class="t3d-zm"/><rect x="${f1(lx(1500))}" y="${Y1}" width="${f1(X1 - lx(1500))}" height="${Y0 - Y1}" class="t3d-zc"/>
+        <text x="${X0 + 6}" y="${Y1 + 12}" font-size="7" class="nx-k co">MEMORY-BOUND</text><text x="${X1 - 6}" y="${Y0 - 6}" text-anchor="end" font-size="7" class="nx-k c">COMPUTE-BOUND</text>
+        ${[1, 10, 100, 1000, 10000].map(v => `<path d="M${f1(lx(v))} ${Y1} V${Y0}" class="t3d-g"/><text x="${f1(lx(v))}" y="${Y0 + 11}" text-anchor="middle" font-size="7" class="nx-d">${cnt(v)}</text>`).join("")}
+        ${[.01, .1, 1, 10].map(v => `<path d="M${X0} ${f1(ly(v))} H${X1}" class="t3d-g"/><text x="${X0 - 4}" y="${f1(ly(v) + 3)}" text-anchor="end" font-size="7" class="nx-d">${v}</text>`).join("")}
+        <text x="${(X0 + X1) / 2}" y="${Y0 + 23}" text-anchor="middle" font-size="7.4" class="nx-d">operations per byte read from memory →</text><text x="14" y="${(Y0 + Y1) / 2}" font-size="7.4" class="nx-d" transform="rotate(-90 14 ${(Y0 + Y1) / 2})" text-anchor="middle">petaflops achieved →</text>
+        <path d="${roof(.006528, 12.6)}" class="t3d-rt"/><path d="${roof(.008601, 10.1)}" class="t3d-ri"/>
+        <g transform="translate(${f1(lx(1700))} ${Y0 - 50})"><path d="M0 0 H16" class="t3d-rt"/><text x="21" y="3" font-size="7.4" class="nx-am">TPU 8t · roof 12.6 PF</text><path d="M0 13 H16" class="t3d-ri"/><text x="21" y="16" font-size="7.4" class="t3d-li">TPU 8i · roof 10.1 PF</text></g>
+        <text x="${f1(lx(30))}" y="${f1(ly(.008601 * 30) - 8)}" font-size="7" class="t3d-li" transform="rotate(-25 ${f1(lx(30))} ${f1(ly(.008601 * 30) - 8)})">8i · 8.6 TB/s</text><text x="${f1(lx(40))}" y="${f1(ly(.006528 * 40) + 13)}" font-size="7" class="nx-am" transform="rotate(-25 ${f1(lx(40))} ${f1(ly(.006528 * 40) + 13)})">8t · 6.5 TB/s</text>
+        <g id="t3dJ"><path class="t3d-v" id="t3dV"/><circle r="4.2" class="t3d-dt" id="t3dDt"/><circle r="4.2" class="t3d-di" id="t3dDi"/><g id="t3dCo"><rect width="128" height="40" rx="5" class="t3d-co"/><text x="7" y="13" font-size="7" class="nx-k" id="t3dC1"></text><text x="7" y="26" font-size="8.4" class="t-strong" id="t3dC2"></text><text x="7" y="36" font-size="6.8" class="nx-d" id="t3dC3"></text></g></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="serve">Serving one user</button><button type="button" class="k-b" data-v="train">Training a big batch</button></div>
+      <p class="cf1-say" id="t3dSay"></p>
+    </div>${capLS("Rooflines from Google’s specs: 8t 12.6 PF and 6.5 TB/s; 8i 10.1 PF and 8.6 TB/s (Apr 2026). Serving point: one user, 4-bit weights, about 4 operations per byte, my arithmetic; method from Google’s “How to Scale Your Model”.", "Google; my arithmetic.")}`; },
+  init: fr => {
+    const X0 = 58, X1 = 432, Y0 = 208, Y1 = 54, lx = I => X0 + Math.log10(I) / 4 * (X1 - X0), ly = P => Y0 - Math.log10(P / .005) / Math.log10(20 / .005) * (Y0 - Y1);
+    const pt = I => Math.min(12.6, .006528 * I), pi = I => Math.min(10.1, .008601 * I);
+    const col = $(fr, ".t3d"), dt8 = $(fr, "#t3dDt"), di8 = $(fr, "#t3dDi"), v = $(fr, "#t3dV"), co = $(fr, "#t3dCo"), say = $(fr, "#t3dSay");
+    const SAY = { serve: "<b>Serving one user</b> reads every weight and the whole KV cache to write one word, about 4 operations per byte with 4-bit weights. That’s far left, on the slope, where speed is bandwidth: 8i’s faster memory makes it about 32% quicker than 8t. Batching users helps with the weights, but every conversation brings its own cache, so serving stays on the slope.",
+      train: "<b>Training a big batch</b> reuses each weight across millions of tokens, thousands of operations per byte. That’s on the roof, where speed is peak math: 8t’s extra compute makes it about 25% quicker. Two jobs, two places on the chart, so two chips." };
+    const CO = { serve: ["SERVING · ~4 OPS PER BYTE", "8i is ~32% faster here", "speed = memory bandwidth"], train: ["TRAINING · 1,000s OF OPS PER BYTE", "8t is ~25% faster here", "speed = peak math"] };
+    let mode = "serve", I = 4, tgt = 4;
+    const tick = autoTabs(fr, m => { mode = m; col.dataset.m = m; say.innerHTML = SAY[m]; tgt = m === "serve" ? 4 : 5000; $(fr, "#t3dC1").textContent = CO[m][0]; $(fr, "#t3dC2").textContent = CO[m][1]; $(fr, "#t3dC3").textContent = CO[m][2]; }, "serve", 7500);
+    K.raf(fr, dt => {
+      tick(dt); const li = Math.log10(I), lt = Math.log10(tgt); I = Math.pow(10, li + (lt - li) * Math.min(1, dt / 420));
+      const x = lx(I), yt = ly(pt(I)), yi = ly(pi(I));
+      dt8.setAttribute("cx", f1(x)); dt8.setAttribute("cy", f1(yt)); di8.setAttribute("cx", f1(x)); di8.setAttribute("cy", f1(yi));
+      v.setAttribute("d", `M${f1(x)} ${Y0} V${f1(Math.min(yt, yi) - 4)}`);
+      const cx = x < 250 ? x + 14 : x - 142, cy = Math.max(Y1 + 22, Math.min(yt, yi) + (x < 250 ? -8 : 18));
+      co.setAttribute("transform", `translate(${f1(cx)} ${f1(Math.min(Y0 - 44, cy))})`);
+    });
+  } };
+})();
+
+
 (() => { const A = window.AX, { S, $, $$, ping, E, capLS } = KX; const f1 = v => (+v).toFixed(1); const rnd = K.rng(808); const cl = v => Math.max(0, Math.min(1, v));
 const autoTabs = (fr, fn, init, ms) => { const bs = $$(fr, ".k-b"); let man = false, t = 0, i = Math.max(0, bs.findIndex(b => b.dataset.v === String(init))); const set = K.tabs(fr, ".k-b", fn, init); bs.forEach(b => b.addEventListener("click", () => { man = true; i = bs.indexOf(b); })); K.onEnter(fr, () => { man = false; t = 0; }); return dt => { if (man) return; t += dt; if (t > ms) { t = 0; i = (i + 1) % bs.length; set(bs[i]); } }; };
 const cnt = v => Math.round(v).toLocaleString("en-US");
@@ -8457,7 +9099,7 @@ A["heat-2n"] = { html: () => {
 })();
 // Swap the chosen visual into each slide. The original frame stays in the page, hidden, so its own wiring still finds what it expects.
 (function () {
-  const AX = window.AX, PICK = {"terafab":{"1":"terafab-1d","2":"terafab-2d","3":"terafab-3d"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1g","2":"health-2d","3":"health-3a"},"bias":{"1":"bias-1d","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1f","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1e","2":"robots-2a","3":"robots-3d"},"physical":{"1":"physical-1e","2":"physical-2d","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1d","2":"cuda-2a","3":"cuda-3b"},"circular":{"1":"circular-1c","2":"circular-2d","3":"circular-3c"},"paycheck":{"1":"paycheck-1i","2":"paycheck-2d","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2d","3":"contracts-3d"},"automate":{"1":"automate-1i","2":"automate-2n","3":"automate-3n"},"agent":{"1":"agent-1l","2":"agent-2a","3":"agent-3n"},"weights":{"2":"weights-2a","3":"weights-3a"},"ooms":{"1":"ooms-1b","2":"ooms-2b","3":"ooms-3n"},"molecules":{"1":"molecules-1a","3":"molecules-3n"},"bloom":{"1":"bloom-1e","2":"bloom-2a","3":"bloom-3n"},"fleet":{"1":"fleet-1b","2":"fleet-2a"},"gpulife":{"1":"gpulife-1e","2":"gpulife-2a","3":"gpulife-3a"},"saas":{"1":"saas-1n","2":"saas-2a","3":"saas-3n"},"neocloud":{"2":"neocloud-2n","3":"neocloud-3n","1":"neocloud-1n"},"builders":{"1":"builders-1b"},"moat":{"1":"moat-1b","2":"moat-2b","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1b","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a","3":"quantum-3n"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1a","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b"},"silicon":{"1":"silicon-1d","3":"silicon-3d"},"droids":{"1":"droids-1a"},"screentime":{"1":"screentime-1a"}};
+  const AX = window.AX, PICK = {"tpu":{"1":"tpu-1a","2":"tpu-2a","3":"tpu-3a"},"terafab":{"1":"terafab-1d","2":"terafab-2d","3":"terafab-3d"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1g","2":"health-2d","3":"health-3a"},"bias":{"1":"bias-1d","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1f","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1e","2":"robots-2a","3":"robots-3d"},"physical":{"1":"physical-1e","2":"physical-2d","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1d","2":"cuda-2a","3":"cuda-3b"},"circular":{"1":"circular-1c","2":"circular-2d","3":"circular-3c"},"paycheck":{"1":"paycheck-1i","2":"paycheck-2d","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2d","3":"contracts-3d"},"automate":{"1":"automate-1i","2":"automate-2n","3":"automate-3n"},"agent":{"1":"agent-1l","2":"agent-2a","3":"agent-3n"},"weights":{"2":"weights-2a","3":"weights-3a"},"ooms":{"1":"ooms-1b","2":"ooms-2b","3":"ooms-3n"},"molecules":{"1":"molecules-1a","3":"molecules-3n"},"bloom":{"1":"bloom-1e","2":"bloom-2a","3":"bloom-3n"},"fleet":{"1":"fleet-1b","2":"fleet-2a"},"gpulife":{"1":"gpulife-1e","2":"gpulife-2a","3":"gpulife-3a"},"saas":{"1":"saas-1n","2":"saas-2a","3":"saas-3n"},"neocloud":{"2":"neocloud-2n","3":"neocloud-3n","1":"neocloud-1n"},"builders":{"1":"builders-1b"},"moat":{"1":"moat-1b","2":"moat-2b","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1b","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a","3":"quantum-3n"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1a","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b"},"silicon":{"1":"silicon-1d","3":"silicon-3d"},"droids":{"1":"droids-1a"},"screentime":{"1":"screentime-1a"}};
   Object.keys(PICK).forEach(t => {
     const k = byId[t] && byId[t].viz; if (!k || !VIZ[k]) return;
     const base = VIZ[k], bi = VIZ_INIT[k], p = PICK[t];

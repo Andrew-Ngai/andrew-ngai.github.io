@@ -1416,6 +1416,14 @@ html.paused .gng-list li{animation:none!important}
 .xmo-h{opacity:0;animation:xmo-h 4s steps(1,end) infinite}
 .xmo-h1{animation-delay:1s}.xmo-h2{animation-delay:2s}.xmo-h3{animation-delay:3s}
 @keyframes xmo-h{0%{opacity:1}25%,100%{opacity:0}}
+.echo-pacer .echo-all{transform:translate(calc(-22*var(--u)),calc(6*var(--u))) scale(.74);animation:xpc-body 2.4s ease-in-out infinite}
+@keyframes xpc-body{0%,100%{transform:translate(calc(-22*var(--u)),calc(6*var(--u))) scale(.74)}50%{transform:translate(calc(-22*var(--u)),calc(5*var(--u))) scale(.74,.75)}}
+.xpc-c{fill:#14424a;animation:xpc-c 1.2s ease-out infinite}
+@keyframes xpc-c{0%,100%{fill:#14424a}12%{fill:#e8fffb}30%{fill:#3fd6c8}55%{fill:#14424a}}
+.xpc-chip{transform-box:fill-box;transform-origin:center;animation:xpc-beat 1.2s ease-out infinite}
+@keyframes xpc-beat{0%,100%{transform:scale(1)}10%{transform:scale(1.05)}22%{transform:scale(.99)}34%{transform:scale(1)}}
+.xpc-ecg{stroke-dasharray:16 100;animation:xpc-ecg 1.2s linear infinite}
+@keyframes xpc-ecg{from{stroke-dashoffset:16}to{stroke-dashoffset:-100}}
 .echo-stamp .echo-all{animation:xst-body 2.4s ease-in-out infinite}
 @keyframes xst-body{0%,40%,100%{transform:translate(calc(-20*var(--u)),0) scale(.78)}14%,24%{transform:translate(calc(-18*var(--u)),calc(2*var(--u))) rotate(4deg) scale(.79,.75)}32%{transform:translate(calc(-20*var(--u)),calc(-2*var(--u))) scale(.78)}}
 .echo-stamp .echo-fin-r{animation:xst-r 2.4s ease-in-out infinite}
@@ -1606,7 +1614,7 @@ html.paused .gng-list li{animation:none!important}
 .xnm-plus{opacity:0;animation:xnm-plus 6s ease-out infinite}
 .echo-slotin .echo-all{animation:echo-bob 3s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){
-  .xlf-rocket,.xlf-flame,.xlf-puff,.xlf-fly,.xlf-in,.xlf-held,.xlf-door,.xlf-star,.echo-launch .echo-fin-r,.echo-launch .echo-hand-r,.echo-launch .echo-fin-l,.echo-launch .echo-hand-l{animation:none}
+  .xpc-c,.xpc-chip,.xpc-ecg,.echo-pacer .echo-all,.xlf-rocket,.xlf-flame,.xlf-puff,.xlf-fly,.xlf-in,.xlf-held,.xlf-door,.xlf-star,.echo-launch .echo-fin-r,.echo-launch .echo-hand-r,.echo-launch .echo-fin-l,.echo-launch .echo-hand-l{animation:none}
   .xnm-fall,.xnm-held,.xnm-slot,.xnm-ring,.xnm-plus,.echo-slotin .echo-fin-r,.echo-slotin .echo-hand-r{animation:none}
   .echo-bitflip .echo-all{animation:none;transform:translate(0,calc(-10*var(--u)))}
   .echo-pounce .echo-all,.echo-pounce .echo-shadow,.echo-payday .echo-all,.echo-payday .echo-shadow{animation:none}
@@ -3282,9 +3290,9 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
 }
 @supports (-moz-appearance:none){html{scrollbar-color:var(--amber) var(--ink);scrollbar-width:thin}}
 
-</style><link rel="preload" href="viz.008376df84.css" as="style" fetchpriority="low">
-<link rel="preload" href="viz.abb4be89cf.js" as="script" fetchpriority="low">
-<script defer src="app.a91c41e76e.js"></script>
+</style><link rel="preload" href="viz.0676108397.css" as="style" fetchpriority="low">
+<link rel="preload" href="viz.d664963645.js" as="script" fetchpriority="low">
+<script defer src="app.da8d09eed6.js"></script>
 
 <script data-goatcounter="https://andrewngai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
