@@ -8,11 +8,11 @@
 @keyframes hop{0.00%,11.71%{transform:translate(204.0px,76.5px)}14.29%,26.00%{transform:translate(0.0px,204.0px)}28.57%,40.29%{transform:translate(-204.0px,127.5px)}42.86%,54.57%{transform:translate(-204.0px,-76.5px)}57.14%,68.86%{transform:translate(76.5px,-204.0px)}71.43%,83.14%{transform:translate(153.0px,-127.5px)}85.71%,97.43%{transform:translate(0.0px,0.0px)}100%{transform:translate(204.0px,76.5px)}}
 .ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
 @keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-.dot{animation:dot 1.2s ease-in-out infinite alternate}
+.dot{animation:dot 1.26s ease-in-out infinite alternate}
 @keyframes dot{0%{opacity:1}100%{opacity:.25}}
-.scan{animation:scan 7s linear infinite}
+.scan{animation:scan 8.4s linear infinite}
 @keyframes scan{0%{transform:translateY(-290px)}100%{transform:translateY(290px)}}
-.bob{animation:bob 3.2s ease-in-out infinite alternate}
+.bob{animation:bob 3.15s ease-in-out infinite alternate}
 @keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-7px)}}
 @media (prefers-reduced-motion:reduce){.fr,.tk,.probe,.ping,.dot,.scan,.bob{animation:none}.fr:first-of-type,.tk:first-of-type{opacity:1}}
 </style>
