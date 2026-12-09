@@ -1611,9 +1611,11 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
     const cells = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) cells.push(`<rect class="xpc-c" style="animation-delay:${((r + c) * .1).toFixed(1)}s" x="${f1n(74.6 + c * 8.4)}" y="${f1n(65.6 + r * 8.4)}" width="7" height="7" rx="1.2"/>`);
     const ecg = "M65 2 H76 l2 -3 l2 3 H85 l2 4 l3 -16 l3 20 l2 -8 H99 l2 -3 l3 3 H111";
     accBack = `<ellipse cx="15" cy="108.5" rx="27" ry="2.4" fill="#000" opacity=".24"/><ellipse cx="89" cy="108.5" rx="24" ry="2.2" fill="#000" opacity=".22"/>`;
-    accIn = `<path d="M16 10 Q50 -8 84 10" stroke="#2b3b4f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="50" cy="1.5" r="8" fill="#d4e3f0" stroke="#62798d" stroke-width="1.4"/><circle cx="50" cy="1.5" r="2.6" fill="#62798d"/><path d="M24 54 Q50 76 76 54" stroke="#2b3b4f" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+    const ss = `stroke-linecap="round" fill="none"`;
+    accIn = `<path d="M8.4 43 C10 53 30 60 47.6 65.2 M91.6 43 C90 53 70 60 52.4 65.2" stroke="#62798d" stroke-width="2.6" ${ss}/><path d="M8.4 43 C10 53 30 60 47.6 65.2 M91.6 43 C90 53 70 60 52.4 65.2" stroke="#c9d6e2" stroke-width="1.3" ${ss}/>` +
+      `<ellipse cx="7.4" cy="41.6" rx="2.6" ry="3" fill="#2b3b4f"/><ellipse cx="92.6" cy="41.6" rx="2.6" ry="3" fill="#2b3b4f"/><circle cx="50" cy="66" r="2.6" fill="#c9d6e2" stroke="#62798d" stroke-width="1"/>`;
     accExtra = `<g class="xpc-chip"><rect x="68" y="59" width="42" height="42" rx="4" fill="#0f3a40" stroke="#3fd6c8" stroke-width="1.2"/>${[0, 1, 2, 3].map(i => `<path d="M${74 + i * 9.5} 59 v-4 M${74 + i * 9.5} 101 v4 M68 ${65 + i * 9.5} h-4 M110 ${65 + i * 9.5} h4" stroke="#9fb3c4" stroke-width="1.4"/>`).join("")}${cells.join("")}</g>` +
-      `<path d="M46 70 C51 84 56 97 64 98" stroke="#2b3b4f" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="68" cy="98.5" r="4.4" fill="#d4e3f0" stroke="#62798d" stroke-width="1.2"/>` +
+      `<path d="M28 82.4 C29 92 48 96 62 91.6 C70 89 75 85.6 78.6 82.6" stroke="#2b3b4f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M77.4 83.4 L80.6 81.2" stroke="#62798d" stroke-width="2.6" stroke-linecap="round"/><circle cx="84" cy="80" r="5.6" fill="#d4e3f0" stroke="#62798d" stroke-width="1.3"/><circle cx="84" cy="80" r="3.2" fill="none" stroke="#9fb3c4" stroke-width=".9"/>` +
       `<g><rect x="61" y="-18" width="53" height="31" rx="3" fill="#050b14" stroke="#22405c"/><path d="${ecg}" stroke="#3fd6c8" stroke-opacity=".28" stroke-width="1.4" fill="none"/><path class="xpc-ecg" pathLength="100" d="${ecg}" stroke="#8de8df" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="64" y="-10" font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="6" font-weight="800" fill="#3fd6c8">♥ 16,384</text><path d="M88 13 V20" stroke="#22405c" stroke-width="2"/></g>`;
   } else if (acc === "hurdle") {
     const hurdle = (cls, h, c, label) => `<g class="${cls}"><g class="${cls}-tip"><path d="M0 110 V${110 - h} M30 110 V${110 - h}" stroke="#9fb3c4" stroke-width="1.8"/><rect x="-3" y="${108 - h}" width="36" height="6" rx="1" fill="${c}"/><path d="M5 ${108 - h} v6 M14 ${108 - h} v6 M23 ${108 - h} v6" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M-4 110 h8 M26 110 h8" stroke="#9fb3c4" stroke-width="2"/>` +
@@ -1747,8 +1749,8 @@ function loadViz() {
     let left = 2;
     const done = () => { if (--left === 0) { vizReady = true; ok(); } };
     const bad = el => () => { el.remove(); vizWait = null; fail(); };
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "viz.0676108397.css"; l.onload = done; l.onerror = bad(l);
-    const s = document.createElement("script"); s.src = "viz.d664963645.js"; s.async = false; s.onload = done; s.onerror = bad(s);
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "viz.13f3a6c536.css"; l.onload = done; l.onerror = bad(l);
+    const s = document.createElement("script"); s.src = "viz.5bbd9ed42b.js"; s.async = false; s.onload = done; s.onerror = bad(s);
     document.head.appendChild(l); document.body.appendChild(s);
   });
   return vizWait;
