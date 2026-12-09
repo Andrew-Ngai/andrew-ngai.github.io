@@ -2,7 +2,7 @@
 
 **[andrew-ngai.github.io](https://andrew-ngai.github.io/)** · Andrew Ngai, building [EchoTempo](https://echotempo.github.io/)
 
-[![A silicon wafer where every lit die is a thesis](og.png)](https://andrew-ngai.github.io/)
+[![A wafer prober reading the theses: one die in each of seven layers, with the person each thesis agrees with, builds on or pushes back on](.github/readme-hero.svg)](https://andrew-ngai.github.io/)
 
 AI stopped being only software. It runs on turbines, transformers, HBM stacks, lasers, concrete and credit, and whoever moves those fastest sets the pace. This site is where I work that out in public: short, sourced theses on the power, chips and labs behind AI, each one a die on a silicon wafer, binned by how my take compares with the person whose idea it starts from.
 
