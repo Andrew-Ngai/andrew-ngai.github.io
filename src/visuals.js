@@ -598,9 +598,9 @@ A["bloom-1a"] = { html: () => {
 
 
 // ---------------------------------------------------------- slide 2
-A["bloom-2a"] = { html: () => `<div class="k-col ta"><svg viewBox="0 0 460 330" class="k-svg" aria-label="Time to power: Bloom delivered to Oracle in 55 days, while a gas turbine ordered in 2026 arrives around 2031. Below, a solid oxide cell: oxygen ions cross a ceramic electrolyte and react with fuel without combustion, releasing electrons as DC.">
+A["bloom-2a"] = { html: () => `<div class="k-col ta"><svg viewBox="0 0 460 330" class="k-svg" aria-label="Time to power: Bloom delivered to Oracle in 55 days, while a gas turbine ordered in 2026 arrives around 2032. Below, a solid oxide cell: oxygen ions cross a ceramic electrolyte and react with fuel without combustion, releasing electrons as DC.">
       <text x="14" y="22" class="t-strong" font-size="15">Time to power</text>
-      ${[2026, 2027, 2028, 2029, 2030, 2031].map((y, i) => `<text x="${110 + i * 66}" y="110" text-anchor="middle" font-size="11">${y}</text>`).join("")}
+      ${[2027, 2028, 2029, 2030, 2031, 2032].map((y, i) => `<text x="${110 + i * 66}" y="110" text-anchor="middle" font-size="11">${y}</text>`).join("")}
       <text x="100" y="52" text-anchor="end" font-size="12.5" class="t-strong">Fuel cells</text><rect x="110" y="40" height="16" rx="3" fill="var(--beat)" id="taF" width="0"/><text x="120" y="53" font-size="12" style="fill:var(--beat)" font-weight="700" id="taFt"></text>
       <text x="100" y="82" text-anchor="end" font-size="12.5" class="t-strong">Gas turbine</text><rect x="110" y="70" height="16" rx="3" fill="var(--coral)" id="taT" width="0"/><text x="116" y="83" font-size="11.5" style="fill:var(--ink)" font-weight="700" id="taTt"></text>
       <text x="14" y="148" class="t-strong" font-size="15">Inside a solid oxide cell</text>
@@ -620,7 +620,7 @@ A["bloom-2a"] = { html: () => `<div class="k-col ta"><svg viewBox="0 0 460 330" 
     K.raf(fr, dt => {
       t += dt;
       const fd = Math.min(55, t / 1400 * 55); fr.querySelector("#taF").setAttribute("width", Math.max(3, fd / 365 * 66).toFixed(1)); fr.querySelector("#taFt").textContent = Math.round(fd) + " days" + (fd >= 55 ? " (Oracle)" : ""); fr.querySelector("#taFt").setAttribute("x", (116 + Math.max(3, fd / 365 * 66)).toFixed(1));
-      const ty = Math.min(5, t / 5200 * 5); fr.querySelector("#taT").setAttribute("width", (ty * 66).toFixed(1)); fr.querySelector("#taTt").textContent = ty > 1.6 ? (ty >= 5 ? "ordered now, ships ~2031" : `${ty.toFixed(1)} years and counting`) : "";
+      const ty = Math.min(5, t / 5200 * 5); fr.querySelector("#taT").setAttribute("width", (ty * 66).toFixed(1)); fr.querySelector("#taTt").textContent = ty > 1.6 ? (ty >= 5 ? "ordered now, ships ~2032" : `${ty.toFixed(1)} years and counting`) : "";
       if (t > 9000) t = 0;
       acc += dt; if (fuel && acc > 220) { acc = 0; ions.push({ x: 85 + Math.random() * 220, y: 196 }); }
       ions.forEach(i => { i.y += dt * .03; if (i.y > 236 && !i.done) { i.done = true; el.push({ d: 0 }); } });
