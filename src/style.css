@@ -102,6 +102,8 @@ h2.big{font-family:var(--display);font-weight:800;font-size:clamp(46px,6.4vw,92p
 @media (max-width:480px){.nav{gap:10px}.nav-links{gap:10px;font-size:16px}.pads{margin-left:0;padding-left:8px;gap:5px}.nav-links a.pad{width:25px;height:23px;font-size:14px}.mark{font-size:17px;gap:7px}.mark svg{width:22px;height:22px}}
 @media (max-width:430px){.nav{gap:8px}.nav-links{gap:9px;font-size:15px}.pads{padding-left:7px;gap:4px}.mark{font-size:16px;gap:6px}}
 @media (max-width:380px){.mark span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+/* Touch screens: the logo-only mark and the in/ig pads are small to tap; grow what the finger can hit, not what you see */
+@media (pointer:coarse) and (max-width:480px){.nav-links a.pad{width:28px;height:27px}.mark{padding:6px;margin:-6px}}
 
 /* ---------------------------------------------------------------- hero */
 /* The hero is the first screen, so its headline is capped by window height. At the page scale, name, headline, intro
@@ -636,6 +638,9 @@ blockquote.pull .qc{color:var(--bin)}
 .memo-upd-panel li span{font-family:var(--serif);font-size:17px;line-height:1.45;color:var(--dim)}
 .memo-upd-panel li .upd-was{font-family:var(--label);font-size:15px;line-height:1.35;color:var(--beat)}
 .t-item .t-die{grid-row:1 / span 2;align-self:start}
+/* A die with an "Updated" tag runs taller than the title and hook beside it: let that extra height fall below the bin,
+   not open a gap between the title and its hook */
+@media (min-width:521px){.t-item{grid-template-rows:auto auto 1fr}.t-item .t-die{grid-row:1 / -1}.t-item .bin{align-self:start}}
 .t-item .t-upd{display:block;width:fit-content;max-width:100%;margin-top:10px;font-family:var(--label);font-weight:600;font-size:13px;line-height:1.2;letter-spacing:.03em;color:var(--upd);border:1px solid var(--upd-line);border-radius:7px;padding:3px 8px 4px;font-variant-numeric:normal}
 .t-item .t-upd-k{display:block}
 @media (max-width:520px){.t-item .t-die{grid-row:auto}.t-item .t-upd{display:inline-block;margin:0 0 0 10px;padding:1px 8px 2px;border-radius:999px;white-space:nowrap;vertical-align:1px}.t-item .t-upd-k{display:inline}}
@@ -643,6 +648,12 @@ blockquote.pull .qc{color:var(--bin)}
 .slide.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 104px),transparent calc(100% - 54px));mask-image:linear-gradient(#000 calc(100% - 104px),transparent calc(100% - 54px))}
 .slides-more{position:absolute;z-index:2;left:var(--gutter);bottom:14px;display:inline-flex;align-items:center;gap:6px;font-family:var(--label);font-weight:700;font-size:15px;letter-spacing:.03em;color:var(--paper);background:rgba(12,26,43,.94);border:1px solid var(--rule);border-radius:999px;padding:6px 14px 7px;cursor:pointer}
 .slides-more span{color:var(--bin)}
+/* Phones: once the reader scrolls into the text, the slide rides up over the chart (openMemo sets the margin) */
+.memo-body .slides{position:relative;z-index:2;transition:margin-top .35s var(--ease),box-shadow .35s}
+.memo.reading .slides{background:var(--ink);box-shadow:0 -1px 0 var(--rule),0 -16px 28px rgba(0,0,0,.5)}
+.slides-fig{left:auto;right:var(--gutter)}
+.memo.reading .slide{padding-bottom:76px}
+@media (prefers-reduced-motion:reduce){.memo-body .slides{transition:none}}
 .slides-more:hover{border-color:var(--paper)}
 @media (max-width:860px){
   .pkg-rot{--ps:.62}
@@ -699,6 +710,8 @@ blockquote.pull .qc{color:var(--bin)}
 
 /* viz frames */
 .viz{position:relative;width:100%;height:100%;max-width:560px;max-height:600px}
+/* A big monitor leaves the chart a small island in its pane; let it grow there */
+@media (min-width:1700px) and (min-height:1000px){.viz{max-width:760px;max-height:800px}}
 .frame{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .6s var(--ease);pointer-events:none}
 .viz[data-step="1"] .f1,.viz[data-step="2"] .f2,.viz[data-step="3"] .f3{opacity:1;transform:none;pointer-events:auto}
 .frame svg{width:100%;height:100%;overflow:visible;display:block;min-height:0}
@@ -3205,7 +3218,7 @@ html.paused .theater{animation:none}
   .th-stage,.th-stops{min-height:auto}
   .th-stops{grid-template-rows:auto auto}
   .th-stage{padding:14px 12px 10px}
-  .th-screen{max-width:100%}
+  .th-screen{max-width:min(100%,calc((100svh - 150px) * 16 / 9))}
   .th-body.tall .th-screen{height:min(62svh,640px)}
   .th-log{font-size:15px}
   .th-stops{border-left:0;border-top:1px solid var(--rule)}
@@ -3490,7 +3503,7 @@ html.paused .sq-ring,html.paused .sq-flip.sq-da{animation:none}
 .hq-nd{fill:var(--amber)}
 .hq-hung .hero-q{position:absolute;left:0;top:0;margin:0;pointer-events:auto;white-space:nowrap}
 .hq-layer:has(.hero-q:hover) .hq-tr,.hq-layer:has(.hero-q:focus-visible) .hq-tr{stroke-opacity:1}
-.hq-hung .hq-layer{animation:hq-in 1s 1.1s both}
+.hq-hung .hq-layer{animation:hq-in 1s 1.1s backwards}
 @keyframes hq-in{from{opacity:0}to{opacity:1}}
 .hq-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.hq-pl{display:none}.hq-z::after,.hq-p,.hm-ring,.hq-wafer,.hq-line,.hq-nr,.hq-hung .hq-layer,.sq-back,.sq-card.sq-modal{animation:none;transition:none}}

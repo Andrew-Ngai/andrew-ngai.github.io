@@ -46,7 +46,7 @@ button{font:inherit;color:inherit}
 .mark{display:inline-flex;align-items:center;gap:calc(10*var(--u));color:var(--paper);text-decoration:none;white-space:nowrap;font-family:var(--label);font-weight:800;font-size:calc(21*var(--u));letter-spacing:.02em}
 .mark svg{width:calc(26*var(--u));height:calc(26*var(--u))}
 .nav-links{display:flex;align-items:center;gap:clamp(calc(14*var(--u)),2.4vw,calc(30*var(--u)));font-family:var(--label);font-weight:600;font-size:calc(18*var(--u))}
-.nav-links a{position:relative;text-decoration:none;color:var(--dim);transition:color .2s}
+.nav-links a{position:relative;text-decoration:none;color:var(--dim);transition:color .2s;white-space:nowrap}
 .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--paper)}
 .nav-links a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:calc(-6*var(--u));height:2px;border-radius:1px;background:var(--teal);box-shadow:0 0 8px rgba(63,214,200,.6)}
 .nav-tldr::after{content:"";display:inline-block;width:calc(6*var(--u));height:calc(6*var(--u));margin-left:calc(5*var(--u));border-radius:50%;background:var(--teal);vertical-align:.5em;box-shadow:0 0 8px var(--teal)}

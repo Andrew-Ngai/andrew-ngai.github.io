@@ -4139,7 +4139,7 @@ const memo = $("#memo");
 // the browser tab names the open thesis, so a reader with many tabs can find it again
 const BASE_TITLE = document.title;
 const tabTitle = s => { const d = document.createElement("textarea"); d.innerHTML = plain(s); return `${BASE_TITLE} · ${d.value.trim()}`; };
-let memoId = null, lastFocus = null, memoKeys = null, markMore = () => {}, refitWired = () => {}, refitSlides = () => {};
+let memoId = null, lastFocus = null, memoKeys = null, markMore = () => {}, refitWired = () => {}, refitSlides = () => {}, dropLift = () => {};
 
 // Line-break helpers for slide 1. A title, pull quote or claim breaks between phrases, never inside one.
 // "|" marks where a line may break: with a space when the pipe has one beside it, with none right after a dash.
@@ -4309,6 +4309,7 @@ function memoHTML(t) {
         </section>
       </div>
       <button class="slides-more" id="slidesMore" type="button" tabindex="-1" aria-hidden="true" hidden>More <span>↓</span></button>
+      <button class="slides-more slides-fig" id="slidesFig" type="button" tabindex="-1" aria-hidden="true" hidden>Figure <span>↑</span></button>
       <div class="viz-pane">${VIZ[t.viz]()}</div>
     </div>
     <div class="memo-foot">
@@ -4442,7 +4443,9 @@ const hugPills = root => root.querySelectorAll(".hug").forEach(g => {
 });
 const fitViz = root => { setType(root); shapeSvgs(root); sizePane(root); fitFrames(root); fitPkg(root); hugPills(root); };
 let fitRaf = 0;
-addEventListener("resize", () => { if (memo.hidden) return; cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(() => { fitViz(memo); refitSlides(); refitWired(); }); });
+let liftW = innerWidth;
+// a phone's toolbars coming and going fire resize too; only a real change of width (a turn) drops the lift
+addEventListener("resize", () => { if (memo.hidden) return; if (innerWidth !== liftW) { liftW = innerWidth; dropLift(); } cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(() => { fitViz(memo); refitSlides(); refitWired(); }); });
 
 /* visit counts: the home page is one page, so each thesis, the TL;DR board and each film is counted as an event.
    No cookies and nothing that identifies a reader. The counter loads late, so a deep link waits for it. */
@@ -4461,6 +4464,8 @@ function openMemo(id) {
   if (memo.hidden) lastFocus = document.activeElement;
   memoId = id;
   document.title = tabTitle(t.title);
+  dropLift = () => {};
+  memo.classList.remove("reading");
   memo.innerHTML = memoHTML(t);
   memo.hidden = false;
   if (VIZ_INIT[t.viz]) VIZ_INIT[t.viz](memo);
@@ -4477,6 +4482,7 @@ function openMemo(id) {
   const set = s => {
     if (s === step) return;
     step = s;
+    dropLift();
     if (viz) viz.dataset.step = s;
     // the caption (and anything a step adds) can change height with the step, so refit once it lands
     setTimeout(() => { if (!memo.hidden) { fitViz(memo); markMore(); } }, 650);
@@ -4506,6 +4512,7 @@ function openMemo(id) {
   ["pointerdown", "wheel", "touchstart"].forEach(ev => slides.addEventListener(ev, () => { touched = true; }, { passive: true }));
   const go = s => {
     touched = false;
+    dropLift();
     slides.scrollTo({ left: (s - 1) * slides.clientWidth, behavior: calm ? "auto" : "smooth" });
     clearTimeout(goT);
     goT = setTimeout(() => { if (!memo.hidden && !touched && Math.round(slides.scrollLeft / slides.clientWidth) + 1 !== s) slides.scrollTo({ left: (s - 1) * slides.clientWidth, behavior: "auto" }); }, 1100);
@@ -4520,8 +4527,32 @@ function openMemo(id) {
     slideEls.forEach(s => s.classList.toggle("more", s.scrollHeight - s.clientHeight - s.scrollTop > 28));
     more.hidden = !cur().classList.contains("more");
   };
-  slideEls.forEach(s => s.addEventListener("scroll", markMore, { passive: true }));
+  // On a phone the chart sits above the slide, which leaves the slide a few lines on a short screen. Once the reader
+  // scrolls into the text, the slide rides up over the chart and gets the screen; back at the top of the text, the
+  // chart comes back. Side by side, nothing lifts.
+  const pane = $(".viz-pane", memo), figBtn = $("#slidesFig");
+  let lift = 0;
+  const stacked = () => matchMedia("(max-width: 860px)").matches && !matchMedia("(orientation: landscape) and (max-height: 520px)").matches;
+  const setLift = px => {
+    px = Math.max(0, Math.round(px));
+    if (px === lift) return;
+    lift = px;
+    slides.style.marginTop = px ? `${-px}px` : "";
+    memo.classList.toggle("reading", px > 0);
+    figBtn.hidden = !px;
+  };
+  dropLift = () => setLift(0);
+  const readLift = s => {
+    if (!lift) {
+      if (s.scrollTop < 16 || !stacked()) return;
+      // keep some text below the fold after the lift, so the slide doesn't land back at its top and drop again
+      const want = Math.min(pane.getBoundingClientRect().height, s.scrollHeight - s.clientHeight - 40);
+      if (want >= 80) setLift(want);
+    } else if (s.scrollTop <= 2 || !stacked()) setLift(0);
+  };
+  slideEls.forEach(s => s.addEventListener("scroll", () => { markMore(); if (s === cur()) readLift(s); }, { passive: true }));
   more.addEventListener("click", () => cur().scrollBy({ top: cur().clientHeight * .8, behavior: calm ? "auto" : "smooth" }));
+  figBtn.addEventListener("click", () => cur().scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }));
   // Side by side, a slide that runs a little long steps its type down (two small steps at most) before showing "More"
   const over = s => s.scrollHeight - s.clientHeight > 28;
   const fitSlides = () => {
@@ -5463,7 +5494,14 @@ function onScroll() {
   if (y < hh * 1.2) {
     if (!touch.matches) canvas.style.transform = `translate3d(0,${(y * 0.38).toFixed(1)}px,0)`;
     else if (canvas.style.transform) canvas.style.transform = "";
-    if (hqLayer) hqLayer.style.transform = canvas.style.transform;
+    if (hqLayer) {
+      hqLayer.style.transform = canvas.style.transform;
+      // the quote hangs off the wafer and rides down with it; fade it out before it drifts over the featured theses
+      const q = hqLayer.querySelector(".hero-q"), f = $(".feat-wrap");
+      const o = q && f ? Math.min(1, Math.max(0, (f.getBoundingClientRect().top - q.getBoundingClientRect().bottom) / 40)) : 1;
+      hqLayer.style.opacity = o < 1 ? o.toFixed(2) : "";
+      hqLayer.style.visibility = o > 0 ? "" : "hidden";
+    }
     if (wafer) wafer.setScroll(Math.min(1, y / hh));
   }
   for (const el of depthEls) {

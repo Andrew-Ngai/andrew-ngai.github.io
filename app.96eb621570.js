@@ -1757,7 +1757,7 @@ function loadViz() {
     const done = () => { if (--left === 0) { vizReady = true; ok(); } };
     const bad = el => () => { el.remove(); vizWait = null; fail(); };
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "viz.13f3a6c536.css"; l.onload = done; l.onerror = bad(l);
-    const s = document.createElement("script"); s.src = "viz.f50be003b8.js"; s.async = false; s.onload = done; s.onerror = bad(s);
+    const s = document.createElement("script"); s.src = "viz.1e94726758.js"; s.async = false; s.onload = done; s.onerror = bad(s);
     document.head.appendChild(l); document.body.appendChild(s);
   });
   return vizWait;
@@ -2183,7 +2183,7 @@ function buildMap() {
 const memo = $("#memo");
 const BASE_TITLE = document.title;
 const tabTitle = s => { const d = document.createElement("textarea"); d.innerHTML = plain(s); return `${BASE_TITLE} · ${d.value.trim()}`; };
-let memoId = null, lastFocus = null, memoKeys = null, markMore = () => {}, refitWired = () => {}, refitSlides = () => {};
+let memoId = null, lastFocus = null, memoKeys = null, markMore = () => {}, refitWired = () => {}, refitSlides = () => {}, dropLift = () => {};
 const plain = s => s.replace(/<[^>]+>/g, "").replace(/\s*\|\s*/g, " ");
 const phrases = (txt, tail = "") => {
   const bits = txt.replace(/—(?!\|)/g, "⁠—⁠").split("|");
@@ -2331,6 +2331,7 @@ function memoHTML(t) {
         </section>
       </div>
       <button class="slides-more" id="slidesMore" type="button" tabindex="-1" aria-hidden="true" hidden>More <span>↓</span></button>
+      <button class="slides-more slides-fig" id="slidesFig" type="button" tabindex="-1" aria-hidden="true" hidden>Figure <span>↑</span></button>
       <div class="viz-pane">${VIZ[t.viz]()}</div>
     </div>
     <div class="memo-foot">
@@ -2441,7 +2442,8 @@ const hugPills = root => root.querySelectorAll(".hug").forEach(g => {
 });
 const fitViz = root => { setType(root); shapeSvgs(root); sizePane(root); fitFrames(root); fitPkg(root); hugPills(root); };
 let fitRaf = 0;
-addEventListener("resize", () => { if (memo.hidden) return; cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(() => { fitViz(memo); refitSlides(); refitWired(); }); });
+let liftW = innerWidth;
+addEventListener("resize", () => { if (memo.hidden) return; if (innerWidth !== liftW) { liftW = innerWidth; dropLift(); } cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(() => { fitViz(memo); refitSlides(); refitWired(); }); });
 function track(name, title, tries = 0) {
   const gc = window.goatcounter;
   if (gc && gc.count) { try { gc.count({ path: name, title, event: true }); } catch (e) {} return; }
@@ -2460,6 +2462,8 @@ function openMemo(id) {
   if (memo.hidden) lastFocus = document.activeElement;
   memoId = id;
   document.title = tabTitle(t.title);
+  dropLift = () => {};
+  memo.classList.remove("reading");
   memo.innerHTML = memoHTML(t);
   memo.hidden = false;
   if (VIZ_INIT[t.viz]) VIZ_INIT[t.viz](memo);
@@ -2475,6 +2479,7 @@ function openMemo(id) {
   const set = s => {
     if (s === step) return;
     step = s;
+    dropLift();
     if (viz) viz.dataset.step = s;
     setTimeout(() => { if (!memo.hidden) { fitViz(memo); markMore(); } }, 650);
     prog.forEach((p, i) => p.classList.toggle("on", i < s));
@@ -2499,6 +2504,7 @@ function openMemo(id) {
   ["pointerdown", "wheel", "touchstart"].forEach(ev => slides.addEventListener(ev, () => { touched = true; }, { passive: true }));
   const go = s => {
     touched = false;
+    dropLift();
     slides.scrollTo({ left: (s - 1) * slides.clientWidth, behavior: calm ? "auto" : "smooth" });
     clearTimeout(goT);
     goT = setTimeout(() => { if (!memo.hidden && !touched && Math.round(slides.scrollLeft / slides.clientWidth) + 1 !== s) slides.scrollTo({ left: (s - 1) * slides.clientWidth, behavior: "auto" }); }, 1100);
@@ -2511,8 +2517,28 @@ function openMemo(id) {
     slideEls.forEach(s => s.classList.toggle("more", s.scrollHeight - s.clientHeight - s.scrollTop > 28));
     more.hidden = !cur().classList.contains("more");
   };
-  slideEls.forEach(s => s.addEventListener("scroll", markMore, { passive: true }));
+  const pane = $(".viz-pane", memo), figBtn = $("#slidesFig");
+  let lift = 0;
+  const stacked = () => matchMedia("(max-width: 860px)").matches && !matchMedia("(orientation: landscape) and (max-height: 520px)").matches;
+  const setLift = px => {
+    px = Math.max(0, Math.round(px));
+    if (px === lift) return;
+    lift = px;
+    slides.style.marginTop = px ? `${-px}px` : "";
+    memo.classList.toggle("reading", px > 0);
+    figBtn.hidden = !px;
+  };
+  dropLift = () => setLift(0);
+  const readLift = s => {
+    if (!lift) {
+      if (s.scrollTop < 16 || !stacked()) return;
+      const want = Math.min(pane.getBoundingClientRect().height, s.scrollHeight - s.clientHeight - 40);
+      if (want >= 80) setLift(want);
+    } else if (s.scrollTop <= 2 || !stacked()) setLift(0);
+  };
+  slideEls.forEach(s => s.addEventListener("scroll", () => { markMore(); if (s === cur()) readLift(s); }, { passive: true }));
   more.addEventListener("click", () => cur().scrollBy({ top: cur().clientHeight * .8, behavior: calm ? "auto" : "smooth" }));
+  figBtn.addEventListener("click", () => cur().scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }));
   const over = s => s.scrollHeight - s.clientHeight > 28;
   const fitSlides = () => {
     if (memo.hidden) return;
@@ -3375,7 +3401,13 @@ function onScroll() {
   if (y < hh * 1.2) {
     if (!touch.matches) canvas.style.transform = `translate3d(0,${(y * 0.38).toFixed(1)}px,0)`;
     else if (canvas.style.transform) canvas.style.transform = "";
-    if (hqLayer) hqLayer.style.transform = canvas.style.transform;
+    if (hqLayer) {
+      hqLayer.style.transform = canvas.style.transform;
+      const q = hqLayer.querySelector(".hero-q"), f = $(".feat-wrap");
+      const o = q && f ? Math.min(1, Math.max(0, (f.getBoundingClientRect().top - q.getBoundingClientRect().bottom) / 40)) : 1;
+      hqLayer.style.opacity = o < 1 ? o.toFixed(2) : "";
+      hqLayer.style.visibility = o > 0 ? "" : "hidden";
+    }
     if (wafer) wafer.setScroll(Math.min(1, y / hh));
   }
   for (const el of depthEls) {
