@@ -3604,3 +3604,4 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
   html::-webkit-scrollbar-thumb:hover{background-color:#12263d}
 }
 @supports (-moz-appearance:none){html{scrollbar-color:var(--amber) var(--ink);scrollbar-width:thin}}
+.vx-col{display:block}

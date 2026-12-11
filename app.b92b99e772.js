@@ -539,14 +539,14 @@ const ALL_THESES = [
       <p>That’s Nvidia explaining why its racks move to 800-volt DC with Kyber in 2027. Today, power reaches a data center as AC, gets stepped down and converted several times, and arrives at the chips as DC.</p>
       <p>A fuel cell makes DC in the first place. Bloom Energy builds them, and it already wins on speed.</p>`,
     takes: [
-      ["Speed is the product.", "Bloom delivered a working fuel cell system to Oracle in 55 days, more than a month early. A gas turbine ordered today ships around 2031. Oracle has since agreed to buy up to 2.8 GW, and Bloom’s quarterly revenue has topped $1 billion two quarters running: $1.24 billion in Q3 2026, up 138%."],
+      ["Speed is the product.", "Bloom delivered a working fuel cell system to Oracle in 55 days, more than a month early. A gas turbine ordered today ships around 2032. Oracle has since agreed to buy up to 2.8 GW, and Bloom’s quarterly revenue has topped $1 billion two quarters running: $1.24 billion in Q3 2026, up 138%."],
       ["It scales like compute, not like a power plant.", "Each Energy Server is a 325 kW block about 9 meters long, so capacity grows as racks arrive, and Bloom planned to double production capacity to 2 GW a year by the end of 2026. No combustion, almost no NOx, no water in normal operation. The catch: it runs mostly on natural gas, and efficiency fades from 65% to 53% as the cells age."],
       ["DC is the sleeper.", "A fuel cell can feed DC straight to the row, skipping transformers and switchgear that are themselves backlogged. Bloom says that cuts non-compute capex for a 1 GW site by $3.6 billion, about 27%. That’s the company’s own math, but the direction is right."]
     ],
     bet: "Onsite power stops being a stopgap and becomes how AI campuses are designed: factory-built, modular and DC from the start. Fuel cells are the clearest early winner. Back the DC stack around it: 800 V distribution, solid-state transformers, DC protection, and storage that smooths GPU load swings.",
     wrong: "By 2028, turbine and grid lead times fall back under two years, fuel-cell power still costs more per MWh, and Bloom goes back to being backup power.",
-    updates: [{ on: "Oct 22, 2026", tag: "post-Q3", why: "Bloom’s Q3 results: revenue of $1.24 billion, up 138%. Take 1 now cites two straight quarters above $1 billion.", was: "Originally written with Q2 results, Bloom’s first $1 billion quarter, up 166%." }],
-    receipts: [["NVIDIA on 800 VDC (May 2025)", SRC.nv800], ["Bloom and Oracle (Apr 2026)", SRC.bloomOracle], ["Bloom Q3 2026 results (Oct 2026)", SRC.bloomQ3], ["Bloom Q2 2026 results (July 2026)", SRC.bloomQ2], ["Utility Dive on Bloom’s 2 GW plan (Oct 2025)", SRC.bloomCap], ["Energy Server 6.5 datasheet (Feb 2026)", SRC.bloomSheet], ["Bloom on 800 V DC power (Sept 2026)", SRC.bloomDC], ["Utility Dive on GE Vernova (July 2026)", SRC.utility]],
+    updates: [{ on: "Oct 22, 2026", tag: "post-Q3", why: "Bloom’s Q3 results: revenue of $1.24 billion, up 138%. Take 1 now cites two straight quarters above $1 billion.", was: "Originally written with Q2 results, Bloom’s first $1 billion quarter, up 166%." }, { on: "Dec 10, 2026", tag: "turbine queue", why: "GE Vernova said on Dec 3 that it’s already selling gas turbine slots into 2032. Take 1 and slide 2 now say a turbine ordered today ships around 2032, matching the molecules thesis.", was: "Originally said around 2031, from GE Vernova’s mid-2026 backlog." }],
+    receipts: [["NVIDIA on 800 VDC (May 2025)", SRC.nv800], ["Bloom and Oracle (Apr 2026)", SRC.bloomOracle], ["Bloom Q3 2026 results (Oct 2026)", SRC.bloomQ3], ["Bloom Q2 2026 results (July 2026)", SRC.bloomQ2], ["Utility Dive on Bloom’s 2 GW plan (Oct 2025)", SRC.bloomCap], ["Energy Server 6.5 datasheet (Feb 2026)", SRC.bloomSheet], ["Bloom on 800 V DC power (Sept 2026)", SRC.bloomDC], ["Utility Dive on GE Vernova (July 2026)", SRC.utility], ["GE Vernova at Goldman Sachs, transcript (Dec 2026)", SRC.gevGs]],
     viz: "bloom", echo: { pose: "plugin", acc: "plugin", name: "Power Plant" }
   },
   {
@@ -1757,7 +1757,7 @@ function loadViz() {
     const done = () => { if (--left === 0) { vizReady = true; ok(); } };
     const bad = el => () => { el.remove(); vizWait = null; fail(); };
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "viz.13f3a6c536.css"; l.onload = done; l.onerror = bad(l);
-    const s = document.createElement("script"); s.src = "viz.5a94b15c71.js"; s.async = false; s.onload = done; s.onerror = bad(s);
+    const s = document.createElement("script"); s.src = "viz.1e94726758.js"; s.async = false; s.onload = done; s.onerror = bad(s);
     document.head.appendChild(l); document.body.appendChild(s);
   });
   return vizWait;
