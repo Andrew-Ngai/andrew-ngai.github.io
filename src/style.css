@@ -3602,11 +3602,11 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
 @media (max-width:520px){.t-item .t-loc{display:inline-block;width:28px;height:28px;margin:0 0 0 8px;vertical-align:-9px}}
 
 /* on a desktop the page's scrollbar is a scribe lane: a hairline rail, and a slim thumb with the wafer's notch in its side.
-   The thumb is narrower than the lane and never shorter than 64px, so on this long page it reads as a handle, not a chip */
+   The thumb is narrower than the lane and never shorter than 32px, so on this long page it reads as a handle, not a chip */
 @media (hover:hover) and (pointer:fine){
   html::-webkit-scrollbar{width:14px;background:var(--ink)}
   html::-webkit-scrollbar-track{background:linear-gradient(90deg,transparent 6.5px,#22405c 6.5px,#22405c 7.5px,transparent 7.5px) var(--ink)}
-  html::-webkit-scrollbar-thumb{min-height:64px;border:solid transparent;border-width:1px 3.5px;border-radius:3px;background-clip:padding-box;background:
+  html::-webkit-scrollbar-thumb{min-height:32px;border:solid transparent;border-width:1px 3.5px;border-radius:3px;background-clip:padding-box;background:
     radial-gradient(circle at 0 50%,transparent 2.3px,var(--amber) 2.4px,var(--amber) 3.3px,transparent 3.5px) padding-box,
     linear-gradient(var(--amber),var(--amber)) 0 0/100% 1px no-repeat padding-box,
     linear-gradient(var(--amber),var(--amber)) 0 100%/100% 1px no-repeat padding-box,
