@@ -5529,7 +5529,7 @@ function waferLayout(w, h) {
     const right = Math.min(w, (w + 1240 * zm) / 2) - gutter;
     R = Math.min((stageH - top) * .44, w * .26, 520 * zm);
     cx = Math.min(right - R * .6, w - R * .8);
-    cy = top + (stageH - top) * .45;
+    cy = waferY(R, top + 18 * zm, stageH - 18 * zm, w, zm, true);
     const fit = clearOfCopy(w, top, stageH, R, cx, cy, zm);
     if (fit) ({ R, cx, cy } = fit);
   } else if (w > 700) {
@@ -5546,9 +5546,22 @@ function waferLayout(w, h) {
   const center = [(cx - w / 2) / h, (h / 2 - cy) / h];
   return { R, center, dist: 1.75 * h / R, cx, cy, w, h };
 }
+// Up and down, the wafer lines up with the words beside it: its middle sits a little below theirs, so it reads as
+// standing beside the headline and the paragraph rather than floating up by the nav. Tilted, it draws about 0.48 R
+// above its center and 0.63 R below, and on wide screens the quote hangs about 90px under its rim, so that needs room
+// above the featured theses. In a band too short to move in, it stays centered in the band.
+const WAFER_UP = .48, WAFER_DOWN = .63;
+function waferY(R, y0, y1, w, zm, quote) {
+  const hb = heroEl.getBoundingClientRect(), a = $(".who", heroEl), b = $(".ctas", heroEl);
+  const lo = y0 + WAFER_UP * R, hi = y1 - WAFER_DOWN * R - (quote && w >= 1000 ? 120 * zm : 0);
+  if (!a || !b || lo > hi) return (y0 + y1) / 2;
+  const t = a.getBoundingClientRect().top - hb.top, bot = b.getBoundingClientRect().bottom - hb.top;
+  const want = (t + bot) / 2 + (bot - t) * .05 - (WAFER_DOWN - WAFER_UP) / 2 * R;
+  return Math.max(lo, Math.min(want, hi));
+}
 // Keep the wafer off the words. If its usual spot would sit under the headline or the paragraph (narrow laptops,
 // zoomed-in browsers, phones on their side), move it beside the headline and above the paragraph, or beside both,
-// whichever lets it stay bigger. Returns null when the usual spot is clear or nothing fits well.
+// preferring beside both unless that makes it clearly smaller. Returns null when the usual spot is clear or nothing fits well.
 function clearOfCopy(w, top, stageH, R0, cx0, cy0, zm) {
   const hb = heroEl.getBoundingClientRect();
   const box = el => {   // the words themselves, not the element's box: a headline line can stop well short of its box
@@ -5565,11 +5578,13 @@ function clearOfCopy(w, top, stageH, R0, cx0, cy0, zm) {
   const pad = 18 * zm, AX = .95, AY = .5, CLIP = .25;
   const hits = (cx, cy, R, b) => cx - AX * R < b.r + pad && cx + AX * R > b.l - pad && cy + AY * R > b.t - pad && cy - AY * R < b.b + pad;
   if (!hits(cx0, cy0, R0, h1) && !hits(cx0, cy0, R0, le)) return null;
-  let best = null;
-  for (const g of [{ x0: h1.r + pad, y0: top + pad, y1: le.t - pad }, { x0: Math.max(h1.r, le.r) + pad, y0: top + pad, y1: stageH - pad }]) {
+  // two places to try: beside the headline and above the paragraph, or beside both. Beside both wins unless it
+  // would make the wafer clearly smaller, since it lets the wafer sit level with the words instead of up by the nav
+  const fits = [{ x0: h1.r + pad, y0: top + pad, y1: le.t - pad, quote: false }, { x0: Math.max(h1.r, le.r) + pad, y0: top + pad, y1: stageH - pad, quote: true }].map(g => {
     const R = Math.min(R0, (w - g.x0) / (2 * AX - CLIP), (g.y1 - g.y0) / (2 * AY));
-    if (R > 0 && (!best || R > best.R)) best = { R, cx: Math.max(g.x0 + AX * R, Math.min(cx0, w + CLIP * R - AX * R)), cy: (g.y0 + g.y1) / 2 };
-  }
+    return R > 0 ? { R, cx: Math.max(g.x0 + AX * R, Math.min(cx0, w + CLIP * R - AX * R)), cy: g.quote ? waferY(R, g.y0, g.y1, w, zm, true) : Math.max((g.y0 + g.y1) / 2, waferY(R, g.y0, g.y1, w, zm, false)) } : null;
+  });
+  const [above, beside] = fits, best = beside && (!above || beside.R >= .9 * above.R) ? beside : above;
   return best && best.R >= .55 * R0 ? best : null;
 }
 
