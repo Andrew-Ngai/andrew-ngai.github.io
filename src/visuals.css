@@ -722,6 +722,16 @@ html.paused .k-draw{animation:none!important;stroke-dashoffset:0}
 @keyframes fh-hot{0%,100%{fill-opacity:.35}50%{fill-opacity:1}}
 .fh-th{animation:k-pulse 3s ease-in-out infinite}
 .tr2-b{cursor:pointer}
+/* the stacked chip, drawn as a see-through blueprint */
+.ts-f{fill:#07101d;fill-opacity:.7;stroke:#5a7a96;stroke-width:.7;stroke-linejoin:round}
+.ts-t{stroke:#5a7a96;stroke-width:.7;stroke-linejoin:round}
+.ts-t.ts-0{fill:#f4977a;fill-opacity:.42;stroke:#f4977a}.ts-t.ts-1{fill:#f4977a;fill-opacity:.24}.ts-t.ts-2{fill:#f4977a;fill-opacity:.1}.ts-t.ts-3{fill:#6aa8ff;fill-opacity:.12;stroke:#6aa8ff}
+.ts-ln{stroke:#22405c;stroke-width:1}
+.ts-bump{fill:none;stroke:#9fb3c4;stroke-width:.6;opacity:.7}
+.ts-k{fill:#07101d;stroke:#3fd6c8;stroke-width:.7;stroke-linejoin:round}
+.ts-gd{fill:none;stroke:#5a7a96;stroke-width:.7;stroke-dasharray:2 3}
+.ts-th{fill:none;stroke:#5a7a96}
+.viz text.ts-l0,.viz text.ts-lh{fill:#f4977a}.viz text.ts-l1{fill:#d99482}.viz text.ts-l2{fill:#a7a2ad}.viz text.ts-l3{fill:#6aa8ff}.viz text.ts-lk{fill:#8de8df}.viz text.ts-lc{fill:#3fd6c8}
 .tr2-say{margin:0;min-height:1.5em;font-size:15px;color:var(--dim)}
 .tr2-say b{color:var(--paper)}
 .nb.hot .nb-n b{color:var(--coral)}
@@ -1027,7 +1037,16 @@ html.paused .k-draw{animation:none!important;stroke-dashoffset:0}
 .owp-g.open .owp-sh{animation:owp-o .65s ease}
 @keyframes owp-o{30%,70%{transform:translateY(-4px)}}
 .owp-g.off{opacity:.25}
-.owp-g:hover rect:first-child,.owp-g:focus-visible rect:first-child{stroke:var(--paper)}
+.owp-g:hover .owp-face,.owp-g:focus-visible .owp-face{stroke:var(--paper)}
+/* a tap: the lock dips and a ring pulses out from it; "beckon" repeats the ring until a lock is tried */
+.owp-ring{fill:none;stroke:var(--amber);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+.owp-face{transform-box:fill-box;transform-origin:center}
+.owp-g.press .owp-face{animation:owp-dip .45s ease-out}
+.owp-g.press .owp-ring{animation:owp-ring .8s ease-out}
+.owp-g.beckon .owp-ring{animation:owp-ring 2.4s ease-out infinite}
+@keyframes owp-dip{30%{transform:scale(.9)}}
+@keyframes owp-ring{0%{opacity:.9;transform:scale(1)}55%,100%{opacity:0;transform:scale(1.7)}}
+@media (prefers-reduced-motion:reduce){.owp-g.beckon .owp-ring{animation:none;opacity:.5;transform:scale(1.15)}}
 .owp-c{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;font-family:var(--label)}
 .owp-s{margin:0;font-size:14px;color:var(--dim)}
 .owp-s b{font-family:var(--display);font-size:20px;color:var(--paper)}

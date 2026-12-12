@@ -2111,6 +2111,13 @@ html.paused .cn-wb.write *{animation:none!important}
 .bf-b:hover{transform:translateY(-2px)}
 .bf-b.flip{background:var(--coral);border-color:var(--coral);color:var(--ink)}
 .bf-b.hint{animation:bf-hint 1.4s ease-in-out infinite}
+.bf-b{position:relative}
+.bf-b::after{content:"";position:absolute;inset:-3px;border:2px solid var(--coral);border-radius:7px;opacity:0;pointer-events:none}
+.bf-b.press{animation:bf-dip .45s ease-out}
+.bf-b.press::after{animation:bf-ring .8s ease-out}
+.bf-b.beckon::after{animation:bf-ring 2.4s ease-out infinite}
+@keyframes bf-dip{30%{transform:translateY(2px) scale(.92)}}
+@keyframes bf-ring{0%{opacity:.9;transform:scale(1)}55%,100%{opacity:0;transform:scale(1.5)}}
 @keyframes bf-hint{50%{box-shadow:0 0 0 4px rgba(244,151,122,.45)}}
 .bf-grp{display:grid;grid-template-columns:1fr 5fr 10fr;gap:3px;margin:0;font-family:var(--label);font-size:13px;color:var(--faint);text-align:center}
 .bf-grp span{padding-top:3px;border-top:2px solid var(--rule)}

@@ -1203,23 +1203,25 @@ const heatCol = t => { const S = [[43, 90, 120], [242, 184, 75], [255, 96, 80]],
 const ISO = (() => { const cx = 108, cy = 142, C = .866, S = .5, t = 10, gap = 12, step = t + gap, top = 4 * step;
   return { P: (x, y, z) => [cx + (x - y) * C, cy + (x + y) * S - z], t, gap, step, top, w: 100, d: 60 }; })();
 const stack3d = () => {
+  // Drawn as a see-through blueprint: outlined layers, the trapped heat showing through them in coral, strongest
+  // at the bottom die, and dashed exploded-view guides tying the stack to the heat sink.
   const { P, t, gap, step, top, w, d } = ISO, pt = (x, y, z) => P(x, y, z).map(v => v.toFixed(1)).join(",");
-  const L = [["#ff5a3c", "#b8321c", "#8f2614", "logic die"], ["#ff8c6b", "#c25b3f", "#9a452f", "logic die"], ["#f2b84b", "#b8862c", "#8e661f", "logic die"], ["#5b8ff0", "#3d64b0", "#2c4a85", "memory"]];
-  let h = `<defs><radialGradient id="trHg"><stop offset="0" stop-color="#ffd2a8" stop-opacity=".95"/><stop offset=".5" stop-color="#ff5a3c" stop-opacity=".55"/><stop offset="1" stop-color="#ff5a3c" stop-opacity="0"/></radialGradient><filter id="trGl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="trT" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a3c"/><stop offset=".5" stop-color="#f2b84b"/><stop offset="1" stop-color="#5b8ff0"/></linearGradient></defs>`;
-  L.forEach(([top_, side, dark, lab], i) => { const z = i * step;
-    h += `<polygon points="${pt(0, d, z)} ${pt(w, d, z)} ${pt(w, d, z + t)} ${pt(0, d, z + t)}" fill="${side}"/>`;
-    h += `<polygon points="${pt(w, 0, z)} ${pt(w, d, z)} ${pt(w, d, z + t)} ${pt(w, 0, z + t)}" fill="${dark}"/>`;
-    h += `<polygon points="${pt(0, 0, z + t)} ${pt(w, 0, z + t)} ${pt(w, d, z + t)} ${pt(0, d, z + t)}" fill="${top_}" fill-opacity="${i ? .62 : .95}" stroke="#07101d" stroke-width=".8"/>`;
-    for (let k = 1; k < 8; k++) { const [x1, y1] = P(k * w / 8, d, z), [, y2] = P(k * w / 8, d, z + t); h += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#07101d" stroke-opacity=".45" stroke-width="1"/>`; }
-    if (i < 3) for (let k = 0; k < 9; k++) { const [bx, by] = P(6 + k * (w - 12) / 8, d, z + t + gap / 2); h += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="1.5" fill="#d4e3f0" opacity=".7"/>`; }
-    const [lx, ly] = P(w, 0, z + t / 2); h += `<text x="${(lx + 6).toFixed(1)}" y="${(ly + 4).toFixed(1)}" font-size="9.5" style="fill:${top_}">${lab}</text>`;
+  const L = ["logic die", "logic die", "logic die", "memory"];
+  let h = `<defs><radialGradient id="trHg"><stop offset="0" stop-color="#ffd9cc" stop-opacity=".8"/><stop offset=".45" stop-color="#f4977a" stop-opacity=".45"/><stop offset="1" stop-color="#f4977a" stop-opacity="0"/></radialGradient></defs>`;
+  L.forEach((lab, i) => { const z = i * step;
+    h += `<polygon points="${pt(0, d, z)} ${pt(w, d, z)} ${pt(w, d, z + t)} ${pt(0, d, z + t)}" class="ts-f"/>`;
+    h += `<polygon points="${pt(w, 0, z)} ${pt(w, d, z)} ${pt(w, d, z + t)} ${pt(w, 0, z + t)}" class="ts-f"/>`;
+    h += `<polygon points="${pt(0, 0, z + t)} ${pt(w, 0, z + t)} ${pt(w, d, z + t)} ${pt(0, d, z + t)}" class="ts-t ts-${i}"/>`;
+    for (let k = 1; k < 8; k++) { const [x1, y1] = P(k * w / 8, d, z), [, y2] = P(k * w / 8, d, z + t); h += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y2.toFixed(1)}" class="ts-ln"/>`; }
+    if (i < 3) for (let k = 0; k < 9; k++) { const [bx, by] = P(6 + k * (w - 12) / 8, d, z + t + gap / 2); h += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="1.5" class="ts-bump"/>`; }
+    const [lx, ly] = P(w, 0, z + t / 2); h += `<text x="${(lx + 6).toFixed(1)}" y="${(ly + 4).toFixed(1)}" font-size="9.5" class="ts-lab ts-l${i}">${lab}</text>`;
     if (i === 0) { const [hx, hy] = P(w * .45, d * .5, z + t); h += `<ellipse id="trHot" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="40" ry="22" fill="url(#trHg)"/>`; } });
   const zs = top + 2;
-  h += `<polygon points="${pt(0, 0, zs + 6)} ${pt(w, 0, zs + 6)} ${pt(w, d, zs + 6)} ${pt(0, d, zs + 6)}" fill="#7f9bb8"/><polygon points="${pt(0, d, zs)} ${pt(w, d, zs)} ${pt(w, d, zs + 6)} ${pt(0, d, zs + 6)}" fill="#5b7a99"/><polygon points="${pt(w, 0, zs)} ${pt(w, d, zs)} ${pt(w, d, zs + 6)} ${pt(w, 0, zs + 6)}" fill="#4a6580"/>`;
-  for (let k = 0; k < 8; k++) { const x = 4 + k * (w - 8) / 7; h += `<polygon points="${pt(x, d, zs + 6)} ${pt(x, 0, zs + 6)} ${pt(x, 0, zs + 24)} ${pt(x, d, zs + 24)}" fill="#3d5873" stroke="#7f9bb8" stroke-width=".6"/>`; }
-  h += `<text x="${(P(w, 0, zs + 22)[0] + 6).toFixed(1)}" y="${(P(w, 0, zs + 22)[1]).toFixed(1)}" font-size="9.5" style="fill:#9cb8d4">heat sink</text>`;
-  h += `<rect x="14" y="40" width="6" height="150" rx="3" fill="url(#trT)"/><text x="24" y="46" font-size="9" style="fill:#5b8ff0">cool</text><text x="24" y="190" font-size="9" style="fill:#ff5a3c">hot</text>`;
+  h += [[w, 0], [0, d], [w, d]].map(([x, y]) => { const [x0, y0] = P(x, y, 0), [, y1] = P(x, y, zs); return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} V${y1.toFixed(1)}" class="ts-gd"/>`; }).join("");
+  h += `<polygon points="${pt(0, 0, zs + 6)} ${pt(w, 0, zs + 6)} ${pt(w, d, zs + 6)} ${pt(0, d, zs + 6)}" class="ts-k"/><polygon points="${pt(0, d, zs)} ${pt(w, d, zs)} ${pt(w, d, zs + 6)} ${pt(0, d, zs + 6)}" class="ts-k"/><polygon points="${pt(w, 0, zs)} ${pt(w, d, zs)} ${pt(w, d, zs + 6)} ${pt(w, 0, zs + 6)}" class="ts-k"/>`;
+  for (let k = 0; k < 8; k++) { const x = 4 + k * (w - 8) / 7; h += `<polygon points="${pt(x, d, zs + 6)} ${pt(x, 0, zs + 6)} ${pt(x, 0, zs + 24)} ${pt(x, d, zs + 24)}" class="ts-k"/>`; }
+  h += `<text x="${(P(w, 0, zs + 22)[0] + 6).toFixed(1)}" y="${(P(w, 0, zs + 22)[1]).toFixed(1)}" font-size="9.5" class="ts-lab ts-lk">heat sink</text>`;
+  h += `<rect x="14" y="40" width="6" height="150" rx="3" class="ts-th"/><text x="24" y="46" font-size="9" class="ts-lab ts-lc">cool</text><text x="24" y="190" font-size="9" class="ts-lab ts-lh">hot</text>`;
   return h; };
 
 // ---------------------------------------------------------- slide 1
@@ -1265,7 +1267,7 @@ A["heat-2a"] = { html: () => `<div class="k-col tr2"><svg viewBox="0 0 460 280" 
       acc += dt; if (acc > 90) { acc = 0; ps.push({ x: 25 + Math.random() * 50, y: 15 + Math.random() * 30, z: 6, v: 0 }); }
       ps.forEach(p => { const zz = p.z % ISO.step, slow = zz > ISO.t ? .35 : 1; p.z += dt * .022 * slow * (1 - p.z / 140); });
       ps = ps.filter(p => p.z < ISO.top + 18);
-      fr.querySelector("#trP").innerHTML = ps.map(p => { const [x, y] = ISO.P(p.x, p.y, p.z), k = Math.min(1, p.z / ISO.top); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3.2 - k * 1.4).toFixed(1)}" fill="${k < .35 ? "#ffd2a8" : k < .7 ? "#ffe9c9" : "#ffffff"}" opacity="${(p.z > ISO.top ? Math.max(0, 1 - (p.z - ISO.top) / 18) : .95).toFixed(2)}" filter="url(#trGl)"/>`; }).join("");
+      fr.querySelector("#trP").innerHTML = ps.map(p => { const [x, y] = ISO.P(p.x, p.y, p.z), k = Math.min(1, p.z / ISO.top); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.4 - k * .8).toFixed(1)}" fill="#f4977a" opacity="${(p.z > ISO.top ? Math.max(0, 1 - (p.z - ISO.top) / 18) : .95).toFixed(2)}"/>`; }).join("");
       const g = fr.querySelector("#trHot"); g && g.setAttribute("opacity", (.55 + .35 * Math.sin(now / 380)).toFixed(2));
       lv = Math.min(1, lv + dt / 2400); const top = 220 - 150 * lv; const pts = []; for (let x = 360; x <= 416; x += 4) pts.push(`${x} ${(top + Math.sin(x / 6 + now / 260) * 3).toFixed(1)}`);
       fr.querySelector("#trW").setAttribute("d", `M${pts.join(" L")} L416 222 L360 222 Z`);
@@ -1615,13 +1617,13 @@ A["openclaw-2a"] = { html: () => {
     const G = [["identity", "who is acting?"], ["sandbox", "what can it break?"], ["approval", "does a person agree?"], ["audit", "can we replay it?"]];
     const xs = [40, 116, 192, 268, 344, 420];
     return `<div class="k-col owp"><svg viewBox="0 0 460 250" class="k-svg" aria-label="Two lanes. The startup's tasks go straight through. The big company's tasks stop at gates for identity, sandbox, approval and audit.">
-      <text x="14" y="22" class="t-strong" font-size="16">Same agent, two speeds</text>
+      <text x="14" y="22" class="t-strong" font-size="16">Same agent, two speeds</text><text x="14" y="36" font-size="10">Tap a lock to lift that check.</text>
       <text x="14" y="52" font-size="12" font-weight="800" style="fill:var(--beat)">LEAN STARTUP</text><line x1="40" x2="420" y1="80" y2="80" stroke="var(--rule)" stroke-width="2"/>
       ${[[40, "task"], [230, "agent"], [420, "done"]].map(([x, n]) => `<circle cx="${x}" cy="80" r="13" fill="var(--ink-2)" stroke="var(--beat)" stroke-width="1.5"/><text x="${x}" y="108" text-anchor="middle" font-size="10.5">${n}</text>`).join("")}
       <text x="14" y="146" font-size="12" font-weight="800" style="fill:var(--amber)">BIG COMPANY</text><line x1="40" x2="420" y1="178" y2="178" stroke="var(--rule)" stroke-width="2"/>
       <circle cx="40" cy="178" r="13" fill="var(--ink-2)" stroke="var(--amber)" stroke-width="1.5"/><text x="40" y="208" text-anchor="middle" font-size="10.5">task</text>
       <circle cx="420" cy="178" r="13" fill="var(--ink-2)" stroke="var(--amber)" stroke-width="1.5"/><text x="420" y="208" text-anchor="middle" font-size="10.5">done</text>
-      ${G.map(([n, q], i) => `<g class="owp-g" data-i="${i}" transform="translate(${[116, 192, 268, 344][i] + (i === 3 ? 0 : 0)} 178)" tabindex="0" role="button"><rect x="-17" y="-17" width="34" height="34" rx="6" fill="var(--ink-2)" stroke="var(--amber)" stroke-width="1.5"/><path class="owp-sh" d="M-5 -2 V-6 A5 5 0 0 1 5 -6 V-2" fill="none" stroke="var(--amber)" stroke-width="1.8"/><rect x="-7" y="-2" width="14" height="10" rx="2" fill="var(--amber)"/><text y="32" text-anchor="middle" font-size="10.5">${n}</text><text y="45" text-anchor="middle" font-size="9" style="fill:var(--faint)">${q}</text></g>`).join("")}
+      ${G.map(([n, q], i) => `<g class="owp-g" data-i="${i}" transform="translate(${[116, 192, 268, 344][i] + (i === 3 ? 0 : 0)} 178)" tabindex="0" role="button" aria-label="${n} check: tap to lift or restore it"><rect x="-17" y="-17" width="34" height="34" rx="6" class="owp-ring"/><rect x="-17" y="-17" width="34" height="34" rx="6" fill="var(--ink-2)" stroke="var(--amber)" stroke-width="1.5" class="owp-face"/><path class="owp-sh" d="M-5 -2 V-6 A5 5 0 0 1 5 -6 V-2" fill="none" stroke="var(--amber)" stroke-width="1.8"/><rect x="-7" y="-2" width="14" height="10" rx="2" fill="var(--amber)"/><text y="32" text-anchor="middle" font-size="10.5">${n}</text><text y="45" text-anchor="middle" font-size="9" style="fill:var(--faint)">${q}</text></g>`).join("")}
       <g id="owpD"></g>
     </svg>
     <div class="owp-c"><p class="owp-s">Done: startup <b id="owpA">0</b> · big company <b id="owpB">0</b></p><div class="owp-risk"><span>Risk</span><i><u id="owpR"></u></i><em id="owpRt">badged</em></div></div></div>${cap("The enterprise version adds a badge at every step. NemoClaw (Nvidia, Mar 2026); OpenShell on Red Hat (Oct 2026). Speeds and risk are illustrative.")}`;
@@ -1630,8 +1632,19 @@ A["openclaw-2a"] = { html: () => {
     const gx = [116, 192, 268, 344], up = [true, true, true, true]; let a = [], b = [], acc = 0, nA = 0, nB = 0;
     const gs = [...fr.querySelectorAll(".owp-g")];
     const risk = () => { const off = up.filter(x => !x).length; fr.querySelector("#owpR").style.width = (8 + off * 23) + "%"; fr.querySelector("#owpRt").textContent = off ? `${off} gate${off > 1 ? "s" : ""} lifted` : "badged"; fr.querySelector(".owp-risk").classList.toggle("hot", off > 1); };
-    gs.forEach((g, i) => { const t = () => { up[i] = !up[i]; g.classList.toggle("off", !up[i]); risk(); }; g.addEventListener("click", t); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } }); });
-    K.onEnter(fr, () => { a = []; b = []; nA = nB = 0; });
+    // Show once that the locks are buttons: the first lock is tapped (a ring pulses out), lifts, and is restored a
+    // few seconds later; then a soft ring keeps calling from it until someone taps a lock.
+    let touched = false, demoOff = false, timers = [];
+    const set = (i, v) => { up[i] = v; gs[i].classList.toggle("off", !up[i]); risk(); };
+    const press = g => { g.classList.remove("press"); void g.getBBox(); g.classList.add("press"); };
+    gs.forEach((g, i) => { const t = () => { if (!touched) { touched = true; timers.forEach(clearTimeout); gs[0].classList.remove("beckon"); if (demoOff) { demoOff = false; set(0, true); } } press(g); set(i, !up[i]); };
+      g.addEventListener("click", t); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } }); });
+    K.onEnter(fr, () => { a = []; b = []; nA = nB = 0;
+      if (touched) return; timers.forEach(clearTimeout); gs[0].classList.remove("beckon"); if (demoOff) { demoOff = false; set(0, true); }
+      if (K.paused()) { gs[0].classList.add("beckon"); return; }
+      timers = [setTimeout(() => { if (touched || !fr.isConnected || !K.active(fr)) return; press(gs[0]); demoOff = true; set(0, false); }, 1600),
+        setTimeout(() => { if (touched || !demoOff || !fr.isConnected) return; press(gs[0]); demoOff = false; set(0, true); }, 4600),
+        setTimeout(() => { if (!touched) gs[0].classList.add("beckon"); }, 5300)]; });
     K.raf(fr, dt => { acc += dt; if (acc > 900) { acc = 0; a.push({ x: 40 }); b.push({ x: 40, hold: 0, gi: 0 }); }
       a.forEach(p => p.x += dt * .19); a = a.filter(p => { if (p.x > 420) { nA++; return false; } return true; });
       b.forEach(p => { if (p.hold > 0) { p.hold -= dt; return; } const nx = p.x + dt * .19; const g = gx.findIndex(x => p.x < x && nx >= x); if (g >= 0 && up[g]) { p.x = gx[g]; p.hold = 650; gs[g].classList.remove("open"); void gs[g].getBBox(); gs[g].classList.add("open"); p.x += .01; } else p.x = nx; });
@@ -9351,11 +9364,30 @@ const a2 = (() => {
   <text x="18" y="252" class="T s" font-size="7.5">Illustrative contract, poll and trades. Vlad Tenev calls prediction markets “truth machines”: skin in the game, and the price moves with every trade.</text>`;
   const run = el => {
     const bm = $(el, ".a2-bm"), nd = $(el, ".a2-nd"), pr = $(el, ".a2-pr"), p2 = $(el, ".a2-p2"), nw = $(el, ".a2-nw"), CYC = 12, R = seeded(8), TR = Array.from({ length: 30 }, (_, i) => [.3 + i * .34, R() < (i > 16 ? .82 : .58) ? 1 : 0, 1 + Math.floor(R() * 3)]);
+    // Where a pan's j-th coin sits, for a pan hanging from (x, yy). The dish is the curve y = 34 + 36u(1 - u) across
+    // x - 32 .. x + 32, with its rim at y = 34. The bottom row rests on that curve (each coin as low as it can go
+    // without crossing it) and the second row nests in the gaps above, centre first, so all 15 coins stay inside
+    // the dish, the top ones level with the rim.
+    const CR = 2.3, dish = dx => { const u = (dx + 32) / 64; return 34 + 36 * u * (1 - u) - .6; };
+    const rest = dx => { let y = 99; for (let s = -CR; s <= CR; s += .1) y = Math.min(y, dish(dx + s) - Math.sqrt(Math.max(0, CR * CR - s * s))); return y; };
+    const R0 = {}; [-20, -15, -10, -5, 0, 5, 10, 15, 20].forEach(dx => R0[dx] = rest(dx));
+    const nest = dx => (R0[dx - 2.5] + R0[dx + 2.5]) / 2 - Math.sqrt(4 * CR * CR - 6.25) - .1;
+    const SL = [[0], [-5], [5], [-2.5, 1], [2.5, 1], [-10], [10], [-7.5, 1], [7.5, 1], [-15], [15], [-12.5, 1], [12.5, 1], [-20], [20]].map(([dx, up]) => [dx, up ? nest(dx) : R0[dx]]);
+    const slot = (x, yy, j) => [x + SL[j][0], yy + SL[j][1]];
     return loop(s => {
-      const t = s % CYC, E = t > CYC - .4; let y = 6, n = 6, fly = "";
-      TR.forEach(([t0, yes, q]) => { if (E || t < t0) return; const a = t - t0; if (a > .5) { if (yes) y += q; else n += q; } else { const u = a / .5; fly += `<circle cx="${yes ? lerp(60, PV[0] - BL + 10, u) : lerp(400, PV[0] + BL - 10, u)}" cy="${lerp(110, 160, u)}" r="4" fill="${yes ? "#3fd6c8" : "#f4977a"}"/>`; } });
+      const t = s % CYC, E = t > CYC - .4; let y = 6, n = 6; const air = [];
+      TR.forEach(([t0, yes, q]) => { if (E || t < t0) return; const a = t - t0; if (a > .5) { if (yes) y += q; else n += q; } else air.push([a / .5, yes, q]); });
       const p = y / (y + n), tilt = (n - y) / (y + n) * 18, rad = tilt * Math.PI / 180, lx = PV[0] - Math.cos(rad) * BL, ly = PV[1] - Math.sin(rad) * BL, rx = PV[0] + Math.cos(rad) * BL, ry = PV[1] + Math.sin(rad) * BL;
-      const pan = (x, yy, c, k) => `<path d="M${x} ${yy}L${x - 26} ${yy + 34}M${x} ${yy}L${x + 26} ${yy + 34}" stroke="#4a5d72"/><path d="M${x - 32} ${yy + 34}Q${x} ${yy + 52} ${x + 32} ${yy + 34}Z" fill="#0d2038" stroke="${c}"/>${Array.from({ length: Math.min(14, Math.round(k / 2)) }, (_, j) => `<circle cx="${x - 18 + (j % 7) * 6}" cy="${yy + 40 - Math.floor(j / 7) * 5}" r="2.8" fill="${c}"/>`).join("")}`;
+      // Each coin is tossed in an arc that ends on the spot it will take in its pan, wherever the pan has swung to,
+      // and comes down from above the rim, so it never cuts across the basket's edge or lands short and snaps back.
+      let fly = "";
+      air.forEach(([u, yes, q]) => {
+        const [x, yy, k] = yes ? [lx, ly, y] : [rx, ry, n], j = Math.max(0, Math.min(14, Math.round((k + q) / 2)) - 1);
+        const [tx, ty] = slot(x, yy, j), sx = yes ? 60 : 400, sy = 110, cx = tx, cy = Math.min(sy, yy) - 30, v = 1 - (1 - u) * (1 - u);
+        const bx = (1 - v) * (1 - v) * sx + 2 * (1 - v) * v * cx + v * v * tx, by = (1 - v) * (1 - v) * sy + 2 * (1 - v) * v * cy + v * v * ty;
+        fly += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(3.6 - (3.6 - CR) * v).toFixed(2)}" fill="${yes ? "#3fd6c8" : "#f4977a"}"/>`;
+      });
+      const pan = (x, yy, c, k) => `<path d="M${x} ${yy}L${x - 26} ${yy + 34}M${x} ${yy}L${x + 26} ${yy + 34}" stroke="#4a5d72"/><path d="M${x - 32} ${yy + 34}Q${x} ${yy + 52} ${x + 32} ${yy + 34}Z" fill="#0d2038" stroke="${c}"/>${Array.from({ length: Math.min(14, Math.round(k / 2)) }, (_, j) => { const [cx, cy] = slot(x, yy, j); return `<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${CR}" fill="${c}"/>`; }).join("")}`;
       bm.innerHTML = `<path d="M${lx} ${ly}L${rx} ${ry}" stroke="#8fb3d1" stroke-width="5" stroke-linecap="round"/><circle cx="${PV[0]}" cy="${PV[1]}" r="5" fill="#eef4f8"/>${pan(lx, ly, "#3fd6c8", y)}${pan(rx, ry, "#f4977a", n)}${fly}`;
       const ang = Math.PI * (1 - p); nd.setAttribute("d", `M${PV[0]} 98L${(PV[0] - Math.cos(ang) * 36).toFixed(1)} ${(98 - Math.sin(ang) * 36).toFixed(1)}`);
       pr.textContent = Math.round(p * 100) + "¢"; p2.textContent = Math.round(p * 100) + "¢"; nw.setAttribute("opacity", !E && t > 6 && t < 9 ? 1 : 0);
@@ -9685,17 +9717,21 @@ const a3 = (() => {
     <text x="${x}" y="${Y - 24}" class="T" font-size="9.5" font-weight="700" text-anchor="middle">${n}</text><text x="${x}" y="${Y + 30}" class="T s" font-size="8" text-anchor="middle">${sub}</text></g>`).join("")}
   ${jack(34, Y + 8, .62, "#3fd6c8", 0)}${turbine(128, Y, .8, "#c8d5e0")}<path d="M214 ${Y - 8}h16v16h-16zM218 ${Y - 4}h8M218 ${Y}h8M218 ${Y + 4}h8" fill="none" stroke="#c8d5e0" stroke-width="1.1"/><path d="M306 ${Y + 8}V${Y - 4}L316 ${Y - 10}L326 ${Y - 4}V${Y + 8}M311 ${Y + 8}V${Y}H321V${Y + 8}" fill="none" stroke="#c8d5e0" stroke-width="1.1"/>${`<rect x="410" y="${Y - 10}" width="16" height="20" rx="2" fill="none" stroke="#c8d5e0" stroke-width="1.1"/><path d="M413 ${Y - 5}h10M413 ${Y}h10M413 ${Y + 5}h10" stroke="#c8d5e0" stroke-width="1"/>`}
   <g class="a3-qs"></g>
-  <rect x="18" y="176" width="72" height="22" rx="4" class="a3-b0" fill="#3fd6c8"/><text x="54" y="191" class="T a3-l0" font-size="9" font-weight="700" text-anchor="middle" style="fill:#06222e">Today</text>
-  <rect x="94" y="176" width="110" height="22" rx="4" class="a3-b1" fill="#14304d"/><text x="149" y="191" class="T a3-l1" font-size="9" font-weight="700" text-anchor="middle">Shorten the path</text>
+  <style>.a3-bt{cursor:pointer}.a3-bt:hover rect,.a3-bt:focus-visible rect{stroke:#7fe6dc;stroke-width:1.2}.a3-bt:focus{outline:none}</style>
+  <g class="a3-bt" data-m="0" tabindex="0" role="button" aria-label="Today"><rect x="18" y="176" width="72" height="22" rx="4" class="a3-b0" fill="#3fd6c8"/><text x="54" y="191" class="T a3-l0" font-size="9" font-weight="700" text-anchor="middle" style="fill:#06222e">Today</text></g>
+  <g class="a3-bt" data-m="1" tabindex="0" role="button" aria-label="Shorten the path"><rect x="94" y="176" width="110" height="22" rx="4" class="a3-b1" fill="#14304d"/><text x="149" y="191" class="T a3-l1" font-size="9" font-weight="700" text-anchor="middle">Shorten the path</text></g>
   <text x="440" y="180" class="T s" font-size="8" text-anchor="end" letter-spacing=".08em">TOKENS OUT</text><text class="D tl a3-tok" x="440" y="206" font-size="24" font-weight="800" text-anchor="end">0</text>
   <text class="T m a3-bet" x="18" y="222" font-size="9"> </text>
   <text x="18" y="252" class="T s" font-size="8">The bets: modular and behind-the-meter generation, faster grid interconnection, more tokens per watt at sites with power.</text>`;
   const run = el => {
     const dots = $(el, ".a3-dots"), qs = $(el, ".a3-qs"), by = $(el, ".a3-by"), ons = $(el, ".a3-ons"), tok = $(el, ".a3-tok"), bet = $(el, ".a3-bet"), b0 = $(el, ".a3-b0"), b1 = $(el, ".a3-b1"), l0 = $(el, ".a3-l0"), l1 = $(el, ".a3-l1");
-    let tokens = 0, prev = null, lastMode = -1;
+    let tokens = 0, prev = null, lastMode = -1, pick = null;
+    // the two states take turns until the reader picks one; then it stays on their pick
+    $$(el, ".a3-bt").forEach(g => { const go = () => { pick = +g.dataset.m; };
+      g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
     return loop(s => {
       const dt = prev === null ? 0 : Math.min(s - prev, .1); prev = s;
-      const mode = Math.floor(s / 7) % 2; if (mode !== lastMode) { lastMode = mode; tokens = 0; }
+      const mode = pick ?? Math.floor(s / 7) % 2; if (mode !== lastMode) { lastMode = mode; tokens = 0; }
       b0.setAttribute("fill", mode ? "#14304d" : "#3fd6c8"); b1.setAttribute("fill", mode ? "#3fd6c8" : "#14304d"); l0.setAttribute("style", mode ? "" : "fill:#06222e"); l1.setAttribute("style", mode ? "fill:#06222e" : "");
       by.setAttribute("opacity", mode ? .9 : .15); ons.setAttribute("opacity", mode ? 1 : .2);
       // main line: fast to the turbine, then a trickle

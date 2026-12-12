@@ -90,6 +90,10 @@ try:
 except OSError:
     _live = ""
 KEEP = set(re.findall(r'(?:app|viz)\.[0-9a-f]{10}\.(?:js|css)', _live))
+# the published app loads its own visuals files, so keep the ones it names too
+for _n in [n for n in KEEP if n.startswith("app.")]:
+    _app = subprocess.run(["git", "-C", str(OUT), "show", f"HEAD:{_n}"], capture_output=True, text=True).stdout
+    KEEP |= set(re.findall(r'viz\.[0-9a-f]{10}\.(?:js|css)', _app))
 
 
 def write_hashed(stem, ext, text):

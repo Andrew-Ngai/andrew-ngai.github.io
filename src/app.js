@@ -1973,14 +1973,14 @@ const VIZ = {
         <g transform="translate(440 302)"><circle cx="-128" cy="0" r="3.4" fill="var(--beat)"/><text x="-120" y="4" font-size="11.5">live today</text><circle cx="-56" cy="0" r="3.4" fill="var(--amber)"/><text x="-48" y="4" font-size="11.5">planned</text></g>
         ${strip}
       </svg><p class="cap">Stargate today, per Epoch AI (Apr 2026): seven US sites, 9+ GW planned by 2029. OpenAI moved Abilene’s extra 2.1 GW to other sites.</p></div>
-      <div class="frame f3"><svg viewBox="0 0 460 346" role="img" aria-label="The same seven sites linked by long-haul fiber, with training and inference jobs flowing between them and a scheduler routing work by power.">
+      <div class="frame f3"><svg viewBox="0 0 460 352" role="img" aria-label="The same seven sites linked by long-haul fiber, with training and inference jobs flowing between them and a scheduler routing work by power.">
         ${usMap("fl3")}
         <text x="20" y="22" class="t-strong" font-size="17">One fleet, scheduled like one computer</text>
         ${LINKS.map((d, i) => `<path class="fl-fiber" d="${d}"/><path class="fl-fiber-glow" d="${d}" style="animation-delay:${(i * -.35).toFixed(2)}s"/>`).join("")}
         ${S.map((s, i) => siteMark(s, i, "glow")).join("")}
         ${PKT.map(([l, dur, begin, kind]) => `<circle r="2.8" class="fl-pkt ${kind}"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${LINKS[l]}"/></circle>`).join("")}
         <g transform="translate(12 252)"><rect width="164" height="62" rx="6" class="fl-card"/><text x="10" y="15" font-size="9.5" class="fl-k">FLEET SCHEDULER</text><rect class="fl-hl" x="5" y="20" width="154" height="13" rx="3"/>${jobs.map(([k, v], i) => `<text x="10" y="${30 + i * 13}" font-size="9.5" class="fl-tag ${k.toLowerCase()}">${k}</text><text x="44" y="${30 + i * 13}" font-size="10" class="t-strong">${v}</text>`).join("")}</g>
-        ${chips.map(([l, ic], i) => `<g class="fl-chip" style="--cd:${i * 1.5}s" transform="translate(${12 + i * 147} 322)"><rect width="141" height="22" rx="11"/><g transform="translate(15 11)">${ic}</g><text x="28" y="15" font-size="12" class="t-strong">${l}</text></g>`).join("")}
+        ${chips.map(([l, ic], i) => `<g class="fl-chip" style="--cd:${i * 1.5}s" transform="translate(${12 + i * 147} 328)"><rect width="141" height="22" rx="11"/><g transform="translate(15 11)">${ic}</g><text x="28" y="15" font-size="12" class="t-strong">${l}</text></g>`).join("")}
       </svg><p class="cap">The fleet: placed by power, linked by fiber, scheduled by software. Links and jobs are illustrative.</p></div>
     </div>`;
   },
@@ -3458,8 +3458,29 @@ const VIZ_INIT = {
         : broke ? `<b class="dn">×${k >= 1e6 || !isFinite(k) ? "∞" : Math.round(k).toLocaleString("en-US")}</b><span>The weight blows up, and with it the model.</span>`
         : `<b>×${k < 10 ? k.toFixed(k < 1 ? 3 : 2).replace(/\.?0+$/, "") : Math.round(k)}</b><span>A nudge the model can mostly absorb. The danger is the top of the exponent.</span>`;
     };
-    btns.forEach((b, i) => b.addEventListener("click", () => { bits[i] ^= 1; btns[1].classList.remove("hint"); upd(); }));
+    // Show once that the bits are buttons: when this slide opens, the first exponent bit is tapped (a ring pulses
+    // out), the weight blows up, and a few seconds later it flips back; then a soft ring keeps calling from that
+    // bit until someone taps one.
+    let touched = false, demoOn = false, timers = [];
+    const press = b => { b.classList.remove("press"); void b.offsetWidth; b.classList.add("press"); };
+    btns.forEach((b, i) => b.addEventListener("click", () => {
+      if (!touched) { touched = true; timers.forEach(clearTimeout); btns[1].classList.remove("hint", "beckon"); if (demoOn) { demoOn = false; bits[1] ^= 1; } }
+      press(b); bits[i] ^= 1; upd(); }));
     upd();
+    const viz = $("#bfBits", root).closest(".viz"), fr = $("#bfBits", root).closest(".frame");
+    if (viz && fr) {
+      const on = () => fr.isConnected && fr.classList.contains("f" + viz.dataset.step);
+      let was = false;
+      const demo = () => {
+        timers.forEach(clearTimeout); btns[1].classList.remove("beckon"); if (demoOn) { demoOn = false; bits[1] ^= 1; upd(); }
+        if (document.documentElement.classList.contains("paused")) { btns[1].classList.remove("hint"); btns[1].classList.add("beckon"); return; }
+        timers = [setTimeout(() => { if (touched || !on()) return; btns[1].classList.remove("hint"); press(btns[1]); demoOn = true; bits[1] ^= 1; upd(); }, 1300),
+          setTimeout(() => { if (touched || !demoOn || !fr.isConnected) return; demoOn = false; bits[1] ^= 1; upd(); }, 5200),
+          setTimeout(() => { if (!touched) btns[1].classList.add("beckon"); }, 5600)];
+      };
+      const chk = () => { const a = on(); if (a && !was && !touched) demo(); was = a; };
+      new MutationObserver(chk).observe(viz, { attributes: true, attributeFilter: ["data-step"] }); chk();
+    }
   },
   neocloud(root) {
     const r = $("#ncRange", root);
