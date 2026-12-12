@@ -66,10 +66,13 @@ def strip_js(src):
 ESBUILD = shutil.which("esbuild") or next((str(x) for x in [pathlib.Path("/opt/npm-tools/node_modules/esbuild/bin/esbuild")] if x.exists()), None)
 
 
-def minify(text, loader):
+def minify(text, loader, names=False):
+    """names=True also shortens the script's own names; the app keeps them, because share.py runs its card code
+    inside the app and reaches for them (THESES and the rest)."""
     if not ESBUILD or os.environ.get("NOMINIFY"):
         return text
-    out = subprocess.run([ESBUILD, "--minify", f"--loader={loader}", "--target=esnext", "--charset=utf8", "--legal-comments=none", "--log-level=error"],
+    squeeze = ["--minify"] if names or loader == "css" else ["--minify-whitespace", "--minify-syntax"]
+    out = subprocess.run([ESBUILD, *squeeze, f"--loader={loader}", "--target=esnext", "--charset=utf8", "--legal-comments=none", "--log-level=error"],
                          input=text, capture_output=True, text=True)
     if out.returncode:
         raise SystemExit(f"esbuild failed on the {loader}:\n{out.stderr}")
@@ -123,7 +126,7 @@ viz_js = ("(() => {\n\"use strict\";\nconst __APP = window.__APP;\n"
           f"const {{ {', '.join(BRIDGE)} }} = __APP;\n"
           f"Object.assign(VIZ, {viz_lit[:-1]});\nObject.assign(VIZ_INIT, {init_lit[:-1]});\n{visuals}}})();\n")
 viz_css_name = write_hashed("viz", "css", minify(css_viz, "css"))
-viz_js_name = write_hashed("viz", "js", minify(viz_js, "js"))
+viz_js_name = write_hashed("viz", "js", minify(viz_js, "js", names=True))
 
 getters = ", ".join(f"get {n}() {{ return {n}; }}" for n in BRIDGE + LIVE)
 loader = f"""

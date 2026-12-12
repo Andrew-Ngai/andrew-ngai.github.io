@@ -14,6 +14,7 @@ SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent
 SITE = "https://andrew-ngai.github.io"
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
+CARDS = "http://cards.local/"
 
 head = (SRC / "head.html").read_text()
 icon = re.search(r'<link rel="icon" href="[^"]+">', head).group(0)
@@ -96,7 +97,18 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     src.write_text(page)
     browser = pw.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None)
     tab = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
-    tab.goto(src.as_uri())
+    # The cards page is served from a made-up address so it can load the site's own fonts (fonts/...): a page
+    # opened from a file isn't allowed to.
+    def serve(route):
+        path = route.request.url.split(CARDS, 1)[1].split("?")[0]
+        if path == "cards.html":
+            return route.fulfill(path=str(src), content_type="text/html")
+        f = OUT / path
+        if f.is_file() and f.resolve().is_relative_to(OUT):
+            return route.fulfill(path=str(f))
+        route.fulfill(status=404, body="")
+    tab.route(CARDS + "**", serve)
+    tab.goto(CARDS + "cards.html")
     tab.evaluate("document.fonts.ready")
     tab.wait_for_timeout(600)
     theses = tab.evaluate("__cards.list()")
