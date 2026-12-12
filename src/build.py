@@ -1,7 +1,7 @@
 """Build index.html from the files in src/.
 
 Run from anywhere: python3 src/build.py"""
-import hashlib, pathlib, re, subprocess
+import hashlib, os, pathlib, re, shutil, subprocess
 
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent
@@ -61,6 +61,21 @@ def strip_js(src):
     return re.sub(r"\n{2,}", "\n", "\n".join(out)).strip() + "\n"
 
 
+# esbuild squeezes the shipped JS and CSS (shorter names, no spaces); the source files stay as written. Without it,
+# or with NOMINIFY=1 set (handy when reading the shipped files), the build still works and ships them unsqueezed.
+ESBUILD = shutil.which("esbuild") or next((str(x) for x in [pathlib.Path("/opt/npm-tools/node_modules/esbuild/bin/esbuild")] if x.exists()), None)
+
+
+def minify(text, loader):
+    if not ESBUILD or os.environ.get("NOMINIFY"):
+        return text
+    out = subprocess.run([ESBUILD, "--minify", f"--loader={loader}", "--target=esnext", "--charset=utf8", "--legal-comments=none", "--log-level=error"],
+                         input=text, capture_output=True, text=True)
+    if out.returncode:
+        raise SystemExit(f"esbuild failed on the {loader}:\n{out.stderr}")
+    return out.stdout
+
+
 def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
@@ -97,7 +112,7 @@ js = strip_js((SRC / "app.js").read_text())
 visuals = strip_js((SRC / "visuals.js").read_text())
 
 # Lift the slide visuals (VIZ, VIZ_INIT and visuals.js) out of the app. The home page doesn't need them,
-# so they download alongside it and a thesis opens once they're in.
+# so they download after it, and a thesis opens once they're in.
 i, j, k = js.index("\nconst VIZ = {"), js.index("\nconst VIZ_INIT = {"), js.index("\nfunction renderHome() {")
 viz_lit, init_lit = js[i + len("\nconst VIZ = "):j].rstrip(), js[j + len("\nconst VIZ_INIT = "):k].rstrip()
 assert viz_lit.startswith("{") and viz_lit.endswith("};") and init_lit.startswith("{") and init_lit.endswith("};")
@@ -107,15 +122,15 @@ for n in LIVE:
 viz_js = ("(() => {\n\"use strict\";\nconst __APP = window.__APP;\n"
           f"const {{ {', '.join(BRIDGE)} }} = __APP;\n"
           f"Object.assign(VIZ, {viz_lit[:-1]});\nObject.assign(VIZ_INIT, {init_lit[:-1]});\n{visuals}}})();\n")
-viz_css_name = write_hashed("viz", "css", css_viz + "\n")
-viz_js_name = write_hashed("viz", "js", viz_js)
+viz_css_name = write_hashed("viz", "css", minify(css_viz, "css"))
+viz_js_name = write_hashed("viz", "js", minify(viz_js, "js"))
 
 getters = ", ".join(f"get {n}() {{ return {n}; }}" for n in BRIDGE + LIVE)
 loader = f"""
 const VIZ = {{}}, VIZ_INIT = {{}};
 window.__APP = {{ {getters} }};
 let vizReady = false, vizWait = null;
-// the slide visuals and their styles, fetched as soon as the app starts; a thesis opens once both are in
+// the slide visuals and their styles; a thesis opens once both are in
 function loadViz() {{
   if (!vizWait) vizWait = new Promise((ok, fail) => {{
     let left = 2;
@@ -127,7 +142,15 @@ function loadViz() {{
   }});
   return vizWait;
 }}
-loadViz().catch(() => {{}});
+// They're only for theses, so the home page doesn't wait on them: they come down once the page has loaded and gone
+// quiet, or as soon as a reader points at, taps or tabs toward something. Opening a thesis also asks for them.
+{{
+  const soon = () => loadViz().catch(() => {{}});
+  const idle = () => (window.requestIdleCallback ? requestIdleCallback(soon, {{ timeout: 2500 }}) : setTimeout(soon, 1200));
+  if (document.readyState === "complete") idle(); else addEventListener("load", idle, {{ once: true }});
+  for (const ev of ["pointerdown", "keydown", "touchstart"]) addEventListener(ev, soon, {{ once: true, passive: true }});
+  document.addEventListener("pointerover", e => {{ if (e.target.closest && e.target.closest('a[href^="#"]')) soon(); }}, {{ passive: true }});
+}}
 """
 core = js[:i] + loader + js[k:]
 
@@ -139,15 +162,13 @@ core = core.replace(anchor, anchor + """  if (!vizReady) {
     return;
   }
 """, 1)
-app_name = write_hashed("app", "js", core)
+app_name = write_hashed("app", "js", minify(core, "js"))
 
 body = (SRC / "body.html").read_text()
 head = (SRC / "head.html").read_text()
 head_tail = (SRC / "head-tail.html").read_text()
-hints = (f'<link rel="preload" href="{viz_css_name}" as="style" fetchpriority="low">\n'
-         f'<link rel="preload" href="{viz_js_name}" as="script" fetchpriority="low">\n'
-         f'<script defer src="{app_name}"></script>\n')
-index = f"{head}<style>\n{css_main}\n</style>{hints}{head_tail}{body}\n</body>\n</html>\n"
+hints = f'<script defer src="{app_name}"></script>\n'
+index = f"{head}<style>\n{minify(css_main, 'css').strip()}\n</style>{hints}{head_tail}{body}\n</body>\n</html>\n"
 (OUT / "index.html").write_text(index)
 for f in ["index.html", app_name, viz_js_name, viz_css_name]:
     print("built", f, (OUT / f).stat().st_size, "bytes")

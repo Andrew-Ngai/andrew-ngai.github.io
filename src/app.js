@@ -6002,9 +6002,11 @@ function buildLine() {
   // x places the arriving set; the DOM index of arrival k is N-1-k
   const centerOf = k => mod(x + (N - 1 - k) * sp + sp / 2 - S / 2 + W / 2, W) - W / 2 + S / 2;
   const xFor = k => mod(S / 2 - (N - 1 - k) * sp - sp / 2, W);
+  // the belt's offset goes on the belt itself: set on the stage, it would make every Echo on the line restyle each frame
+  const belt = $(".belt", stage) || stage;
   const apply = () => {
     track.style.transform = `translate3d(${(mod(x, W) - W).toFixed(1)}px,0,0)`;
-    stage.style.setProperty("--bx", `${mod(x, 40 * zoom()).toFixed(1)}px`);
+    belt.style.setProperty("--bx", `${mod(x, 40 * zoom()).toFixed(1)}px`);
   };
   const probe = () => {
     let best = -1, bd = Infinity;
@@ -7057,6 +7059,60 @@ function setMotion(paused, save) {
   if (paused) $$(".films .pv").forEach(v => v.pause());
 }
 
+/* ---------------------------------------------------------------- motion out of sight */
+// The home page runs about thirteen hundred looping CSS animations, most of them on the Echos in the test line, and
+// every one costs a style pass on every frame even when it's a screen away or under a thesis. Blocks more than a
+// screen from view hold theirs (so do Echos that have ridden off the side of the line), and so does the whole page
+// once a thesis, the board or the film player has covered it. When a block comes back, each loop is put back to
+// where it would have been had it never stopped, so Echos that bob in step with each other still do.
+function holdHiddenMotion() {
+  if (!window.IntersectionObserver || !window.MutationObserver || !document.getAnimations) return;
+  const started = new WeakMap();
+  // Each batch reads every animation once, then writes: reading animations brings styles up to date, so reading
+  // after each change would restyle the page once per block.
+  const flip = (els, on) => {
+    els = els.filter(el => el.classList.contains("mo-hold") !== on);
+    if (!els.length) return;
+    const set = new Set(els);
+    const inSet = a => { for (let n = a.effect && a.effect.target; n; n = n.parentElement) if (set.has(n)) return true; return false; };
+    if (on) {
+      // a loop that hasn't drawn its first frame yet has no start time; it's about to start now
+      for (const a of document.getAnimations()) if (a.playState === "running" && inSet(a)) started.set(a, a.startTime ?? document.timeline.currentTime);
+      els.forEach(el => el.classList.add("mo-hold"));
+      return;
+    }
+    els.forEach(el => el.classList.remove("mo-hold"));
+    // still held by an outer block, or by the Pause motion button: leave those be
+    const back = [];
+    for (const a of document.getAnimations()) { const t = started.get(a); if (t !== undefined && a.playState === "running" && inSet(a)) back.push([a, t]); }
+    for (const [a, t] of back) { a.startTime = t; started.delete(a); }
+  };
+  const io = new IntersectionObserver(es => {
+    flip(es.filter(e => e.isIntersecting).map(e => e.target), false);
+    flip(es.filter(e => !e.isIntersecting).map(e => e.target), true);
+  }, { rootMargin: "100% 25%" });
+  const SEL = "main > section, #echoes .li-item, #theses .t-item";
+  // start watching once the page's loops have had their first frame, so each one has its start time to go back to
+  requestAnimationFrame(() => requestAnimationFrame(() => $$(SEL).forEach(el => io.observe(el))));
+  // the thesis list and the line can be rebuilt; watch the new pieces too
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+    if (n.nodeType !== 1) return;
+    if (n.matches(SEL)) io.observe(n);
+    n.querySelectorAll(SEL).forEach(el => io.observe(el));
+  }))).observe($("main"), { childList: true, subtree: true });
+  const main = $("main"), covers = ["#memo", "#board", "#theater"].map(s => $(s)).filter(Boolean);
+  let t = 0;
+  const check = () => {
+    clearTimeout(t);
+    // wait for the cover's own entrance to finish, so nothing behind it stops while it can still be seen
+    if (covers.some(c => !c.hidden)) t = setTimeout(() => flip([main], covers.some(c => !c.hidden)), 900);
+    else flip([main], false);
+  };
+  const mo = new MutationObserver(check);
+  covers.forEach(c => mo.observe(c, { attributes: true, attributeFilter: ["hidden"] }));
+  check();
+}
+
 /* ---------------------------------------------------------------- boot */
 renderHome();
 renderFilms();
@@ -7075,4 +7131,5 @@ let scrollQueued = false;
 addEventListener("scroll", () => { if (scrollQueued) return; scrollQueued = true; requestAnimationFrame(() => { scrollQueued = false; onScroll(); }); }, { passive: true });
 addEventListener("hashchange", route);
 route();
+holdHiddenMotion();
 })();
