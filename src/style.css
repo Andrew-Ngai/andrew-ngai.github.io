@@ -2081,6 +2081,8 @@ html.paused .cn-wb.write *{animation:none!important}
 .rb-out,.bf-out{min-height:2.6em}
 .sx-out .s-m{display:none}
 @media (max-width:860px){.sx-out span.s-m{display:inline}}
+/* short screens (a laptop zoomed in, say) get the same one-line result as phones, so it never runs into the caption */
+@media (max-height:560px){.sx-out span{display:none}.sx-out span.s-m{display:inline}}
 .rc-k,.rccalc .oc-l b{color:var(--beat)}
 .rc-range{accent-color:var(--beat)}
 .frame .rc-chart,.frame .sl-chart{height:auto;max-height:100%}

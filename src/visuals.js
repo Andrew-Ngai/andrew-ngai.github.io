@@ -29,7 +29,7 @@ window.K = (() => {
   };
   function count(el, to, { dur = 1400, fmt = FMT.int, from = 0 } = {}) {
     const t0 = performance.now();
-    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3; el.textContent = fmt(from + (to - from) * e); if (k < 1 && el.isConnected) requestAnimationFrame(step); };
+    const step = now => { const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - (1 - k) ** 3; el.textContent = fmt(from + (to - from) * e); if (k < 1 && el.isConnected) requestAnimationFrame(step); };
     if (paused()) { el.textContent = fmt(to); return; }
     requestAnimationFrame(step);
   }

@@ -4088,7 +4088,7 @@ function buildMap() {
     gliding = true;
     const step = now => {
       if (!gliding) return;
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
       window.scrollTo(0, start + dist * e);
       if (k < 1) tween = requestAnimationFrame(step); else stopGlide();
     };
