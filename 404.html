@@ -52,6 +52,7 @@ html,body{height:100%}
 body{margin:0;background:var(--ink);color:var(--paper);font-family:"Newsreader",Georgia,serif;display:grid;place-items:center;padding:calc(24*var(--u));text-align:center}
 main{display:grid;justify-items:center;gap:calc(18*var(--u));max-width:32rem}
 .echo{width:calc(150*var(--u))}
+@media (max-height:420px){.echo{width:calc(84*var(--u))}main{gap:calc(10*var(--u))}}
 h1{margin:0;font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:900;font-size:clamp(calc(48*var(--u)),10vw,calc(96*var(--u)));line-height:.9;text-transform:uppercase}
 p{margin:0;color:var(--dim);font-size:calc(19*var(--u))}
 a{display:inline-block;margin-top:calc(8*var(--u));font-family:"Big Shoulders Text","Arial Narrow",sans-serif;font-weight:700;font-size:calc(19*var(--u));color:#07101d;background:var(--amber);padding:calc(12*var(--u)) calc(20*var(--u)) calc(13*var(--u));border-radius:calc(3*var(--u));text-decoration:none}
