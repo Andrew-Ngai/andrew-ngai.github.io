@@ -3296,6 +3296,18 @@ html.paused .theater{animation:none}
   .th-stops{border-left:0;border-top:1px solid var(--rule)}
   .th-list{overflow:visible}
 }
+/* A very short window (zoomed to 300% or more): the whole player scrolls, so the film can take nearly the full height
+   instead of the sliver left under the top bar */
+@media (max-height:340px){
+  .theater{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .th-body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:max-content max-content;overflow:visible}
+  .th-stage,.th-stops{min-height:auto}
+  .th-stops{grid-template-rows:auto auto;border-left:0;border-top:1px solid var(--rule)}
+  .th-list{overflow:visible}
+  .th-stage{padding:10px 12px}
+  .th-screen{max-width:min(100%,calc((100svh - 24px) * 16 / 9))}
+  .th-body.tall .th-screen{height:calc(100svh - 24px)}
+}
 .echo-clockmaker .echo-all{animation:echo-bob 2.6s ease-in-out infinite}
 .echo-clockmaker .echo-fin-l,.echo-clockmaker .echo-hand-l{animation:echo-sway-l 2.6s ease-in-out infinite}
 .xck-hand{transform-origin:2px 68px;animation:xck-hand 3s linear infinite reverse}
