@@ -652,7 +652,7 @@ blockquote.pull .qc{color:var(--bin)}
   .bet-row .memo-note{margin:0 0 4px;font-size:14px;line-height:1.4}
   .slide{padding-top:clamp(24px,4.5vh,60px);padding-bottom:26px}
 }
-.viz-pane{position:relative;border-left:1px solid var(--rule);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:clamp(18px,3vw,40px);overflow:hidden;min-height:0}
+.viz-pane{position:relative;z-index:1;border-left:1px solid var(--rule);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:clamp(18px,3vw,40px);overflow:hidden;min-height:0}
 .memo-foot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--gutter);border-top:1px solid var(--rule)}
 .memo-foot .count{font-family:var(--label);font-size:16px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
 .memo-foot .btn{font-size:17px;padding:9px 16px 10px;white-space:nowrap}
@@ -673,7 +673,7 @@ blockquote.pull .qc{color:var(--bin)}
 .m-upd{appearance:none;font-family:var(--label);font-weight:700;letter-spacing:.03em;text-transform:none;color:var(--upd);background:none;border:1px solid var(--upd-line);border-radius:999px;cursor:pointer;white-space:nowrap}
 .m-upd{font-size:13px;padding:1px 9px 2px;margin-left:12px;vertical-align:1px}
 /* a long label never runs under the buttons beside it: it stops at the edge of the title column with an ellipsis (tap it for the full note) */
-.m-upd{max-width:calc(100% - 4px);overflow:hidden;text-overflow:ellipsis}
+.m-upd{max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis}
 .memo-meta{grid-template-columns:minmax(0,1fr)}
 .memo-meta .m-die{min-width:0}
 .m-upd:hover,.m-upd[aria-expanded="true"]{background:rgba(159,179,196,.05);border-color:var(--upd-hi);color:var(--dim)}
@@ -754,6 +754,19 @@ blockquote.pull .qc{color:var(--bin)}
   .bet-row .echo{width:84px}
   .slides-more{bottom:8px;font-size:13px;padding:4px 11px 5px}
   .viz .cap{font-size:12px}
+}
+/* A very short window (a laptop zoomed to 300% or more, say) has no room to fit the chart and a slide side by side or
+   stacked. The thesis then scrolls as one page: the chart on top at nearly a screen tall, the slide under it at its
+   full length, and the bottom bar pinned so Back and Next stay in reach */
+@media (max-height:340px){
+  .memo{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .memo-head{position:relative}
+  .memo-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+  .viz-pane{order:-1;height:max(200px,calc(100svh - 56px));border-left:0;border-bottom:1px solid var(--rule)}
+  .slide{overflow:visible;padding-bottom:20px}
+  .slide.more{-webkit-mask-image:none;mask-image:none}
+  .slides-more{display:none!important}
+  .memo-foot{position:sticky;bottom:0;z-index:4;background:var(--ink)}
 }
 
 /* viz frames */

@@ -302,7 +302,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .console-h::before{content:"";position:absolute;left:50%;top:5px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--rule)}
   .panel{padding:0 18px 28px}
   .lb b{font-size:15px;padding:3px 8px 0}.lb small{font-size:12px;padding:0 8px 4px}
-  .notes{grid-template-columns:1fr}
+  .notes{grid-template-columns:minmax(0,1fr)}
 }
 .chaps{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent 100%)}
 .chaps.fl{--ml:22px}.chaps.fr{--mr:22px}

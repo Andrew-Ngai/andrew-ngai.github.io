@@ -4505,13 +4505,14 @@ function openMemo(id) {
     step = s;
     dropLift();
     if (viz) viz.dataset.step = s;
+    // when the whole thesis scrolls (a very short window), a new slide starts at its top, not partway down the last one's
+    if (memo.scrollHeight > memo.clientHeight + 1) { const top = slides.getBoundingClientRect().top - memo.getBoundingClientRect().top; if (top < 0) memo.scrollBy({ top, behavior: "auto" }); }
     // the caption (and anything a step adds) can change height with the step, so refit once it lands
     setTimeout(() => { if (!memo.hidden) { fitViz(memo); markMore(); } }, 650);
     prog.forEach((p, i) => p.classList.toggle("on", i < s));
     count.textContent = `${s} of 3`;
     prev.disabled = s === 1;
-    next.textContent = s === 3 ? (innerWidth < 600 ? "Next thesis" : `Next thesis: ${nextT.short}`) : "Next";
-    fitWired();
+    fitFoot();
   };
   // On the last slide the footer lists what this thesis is wired to, keeping only the links that fit beside the buttons
   const wiredBar = $("#memoWired"), foot = $(".memo-foot", memo);
@@ -4524,7 +4525,15 @@ function openMemo(id) {
     for (let i = links.length - 1; i >= 0 && foot.scrollWidth > foot.clientWidth + 1; i--) links[i].hidden = true;
     wiredBar.hidden = links.every(a => a.hidden);
   }
-  refitWired = fitWired;
+  // The last slide's Next names the next thesis. If the bar still runs wide once the wired links are gone (a narrow
+  // phone, or a page zoomed in a long way), the label shortens instead of pushing the button off the screen.
+  function fitFoot() {
+    const labels = step !== 3 ? ["Next"] : innerWidth < 600 ? ["Next thesis", "Next"] : [`Next thesis: ${nextT.short}`, "Next thesis", "Next"];
+    next.textContent = labels[0];
+    fitWired();
+    for (const l of labels.slice(1)) { if (foot.scrollWidth <= foot.clientWidth + 1) break; next.textContent = l; }
+  }
+  refitWired = fitFoot;
   set(1);
   // a layout change on the slide (the type refits a moment after each step) can stop a smooth scroll partway, and the
   // snap then pulls it back a slide. If the slide asked for isn't the one showing a beat later, and the reader hasn't
@@ -4619,7 +4628,8 @@ function openMemo(id) {
     else if (e.key === "Escape") closeMemo(true);
     else if (e.target === slides && ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(e.key)) {
       e.preventDefault();
-      const s = cur(), page = s.clientHeight * .85, line = 60;
+      // a slide scrolls inside itself, except on a very short window, where the whole thesis scrolls instead
+      const s = over(cur()) || memo.scrollHeight <= memo.clientHeight + 1 ? cur() : memo, page = s.clientHeight * .85, line = 60;
       const by = { ArrowDown: line, ArrowUp: -line, PageDown: page, " ": e.shiftKey ? -page : page, PageUp: -page, Home: -s.scrollHeight, End: s.scrollHeight }[e.key];
       s.scrollBy({ top: by, behavior: calm ? "auto" : "smooth" });
     }

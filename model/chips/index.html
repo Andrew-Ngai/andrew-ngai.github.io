@@ -229,7 +229,7 @@ button{font:inherit;color:inherit}
 .src a{color:var(--paper);text-decoration-color:var(--rule);text-underline-offset:3px}
 .src a:hover{text-decoration-color:var(--teal)}
 .src li span{display:block;margin-top:2px;color:var(--faint);font-weight:600;font-size:13.5px}
-.cx-gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 28px;margin-top:22px}
+.cx-gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:4px 28px;margin-top:22px}
 .cx-g h4{margin:14px 0 2px;font-family:var(--label);font-weight:800;font-size:15px;color:var(--paper)}
 .cx-g .src li{padding:7px 0}.cx-g .src a{font-weight:600}
 .cx-gap{margin-top:16px!important;font-size:15px!important;font-style:italic;color:var(--faint)!important}
@@ -266,7 +266,7 @@ button{font:inherit;color:inherit}
   .shade{background:linear-gradient(180deg,rgba(4,10,19,.9) 0,rgba(4,10,19,.3) 22%,rgba(4,10,19,0) 38%),linear-gradient(0deg,rgba(4,10,19,.7) 0,rgba(4,10,19,0) 18%)}
   .cx-dock{position:relative;left:auto;right:auto;bottom:auto;margin:10px var(--gutter) 0}
   .cx-spec{position:relative;top:auto;right:auto;bottom:auto;width:auto;margin:10px var(--gutter) 0;overflow:visible}
-  .notes,.cite{grid-template-columns:1fr}
+  .notes,.cite{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:480px){.views a{padding:5px 10px 6px;font-size:13px}.cx-ex span.l{display:none}}
 @media (max-width:330px){.views svg{display:none}.views a{padding:5px 8px 6px;font-size:12.5px}}
