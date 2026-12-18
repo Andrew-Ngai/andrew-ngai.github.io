@@ -4522,7 +4522,7 @@ function openMemo(id) {
     if (wiredBar.hidden) return;
     const links = $$(".mf-a", wiredBar);
     links.forEach(a => (a.hidden = false));
-    for (let i = links.length - 1; i >= 0 && foot.scrollWidth > foot.clientWidth + 1; i--) links[i].hidden = true;
+    for (let i = links.length - 1; i >= 0 && footOver(); i--) links[i].hidden = true;
     wiredBar.hidden = links.every(a => a.hidden);
   }
   // The last slide's Next names the next thesis. If the bar still runs wide once the wired links are gone (a narrow
@@ -4531,7 +4531,13 @@ function openMemo(id) {
     const labels = step !== 3 ? ["Next"] : innerWidth < 600 ? ["Next thesis", "Next"] : [`Next thesis: ${nextT.short}`, "Next thesis", "Next"];
     next.textContent = labels[0];
     fitWired();
-    for (const l of labels.slice(1)) { if (foot.scrollWidth <= foot.clientWidth + 1) break; next.textContent = l; }
+    for (const l of labels.slice(1)) { if (!footOver()) break; next.textContent = l; }
+  }
+  // the bar runs wide when anything in it, the links included, reaches into its right padding (scrollWidth misses a
+  // link squeezed inside the wired list, and the padding)
+  function footOver() {
+    const edge = foot.getBoundingClientRect().right - parseFloat(getComputedStyle(foot).paddingRight) + 1;
+    return [...foot.querySelectorAll(".btn, .mf-a")].some(el => !el.hidden && el.offsetParent && el.getBoundingClientRect().right > edge);
   }
   refitWired = fitFoot;
   set(1);
