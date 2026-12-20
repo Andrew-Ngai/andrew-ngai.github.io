@@ -438,20 +438,21 @@ const BINS = {
 const ALL_THESES = [
   {
     id: "automate", die: [6, 5], stance: "agree",
-    layer: "M", tldr: ["Automate the researcher, not the economy", "OpenAI: 3.1 agent-workdays per human workday. Experiment compute is the speed limit; taste is the scarce input."],
+    layer: "M", tldr: ["Automate the researcher, not the economy", "Automate the AI researcher and you get recursive self-improvement (RSI). OpenAI: 3.1 agent-workdays per human workday. Experiment compute is the speed limit; taste is the scarce input."],
     title: "Automate the researcher, not the economy.",
     h2: "Automate the researcher, | not the economy.",
     short: "Automate the researcher",
     hook: "The fastest path to transformative AI runs through one job. The labs are already on it.",
     ref: { label: "Leopold Aschenbrenner, Situational Awareness, ch. II, “From AGI to Superintelligence” (June 2024)", href: SRC.saII },
     signal: `<blockquote class="pull">We don’t need | to automate everything—|just AI research.</blockquote>
-      <p>In 2024 that read like science fiction. On September 6, 2026, OpenAI said it had reached its goal of an “automated research intern” on schedule, and that its research org now logs 3.1 agent-workdays for every human workday.</p>`,
+      <p>In 2024 that read like science fiction. On September 6, 2026, OpenAI said it had reached its goal of an “automated research intern” on schedule, and that its research org now logs 3.1 agent-workdays for every human workday.</p>
+      <p>That’s recursive self-improvement (RSI) starting to turn: AI doing the research that builds the next AI. Automate the researcher, and each model helps make its successor.</p>`,
     takes: [
-      ["The loop is closing at the intern level.", "Agents already run multi-day, well-scoped research tasks. Getting from intern to researcher is a judgment problem, not a labor problem."],
+      ["The loop is closing at the intern level.", "Agents already run multi-day, well-scoped research tasks. Getting from intern to researcher, the step where RSI starts to compound, is a judgment problem, not a labor problem."],
       ["Experiment compute sets the speed limit.", "Aschenbrenner calls limited compute for experiments probably the most important bottleneck, then argues the loop runs anyway. I think it sets the pace. When agent labor is nearly free, every idea gets tried, and the GPU queue becomes the research queue."],
       ["Taste becomes the scarcest input.", "OpenAI says humans still set priorities and judge results. One researcher with great taste, supervising a hundred agents, is the new unit of a frontier lab."]
     ],
-    bet: "Back the tooling for automated research: experiment schedulers, evals that agents can’t game, and verification that lets one person trust a hundred agents’ results.",
+    bet: "Back the tooling that runs the RSI loop: experiment schedulers, evals that agents can’t game, and verification that lets one person trust a hundred agents’ results.",
     wrong: "Agent-workdays grow 10x and the pace of frontier releases doesn’t change. Then labor was never the bottleneck.",
     receipts: [["Situational Awareness, ch. II", SRC.saII], ["OpenAI, Research acceleration (Sept 2026)", SRC.openai]],
     viz: "automate", echo: { pose: "labcoat", acc: "labcoat", name: "Researcher" }
@@ -6650,7 +6651,7 @@ mercor, brendan foody > Mercor, wearable-camera, Figure, Index
   return { keys: k.split(",").map(s => s.trim().toLowerCase()).filter(Boolean), terms: v.split(",").map(s => s.trim()).filter(Boolean) };
 });
 const ABOUT = {
-  automate: "AI research automation, automated researcher, AGI, superintelligence, intelligence explosion, AI labs, OpenAI, research, scientists, experiments, compute, taste, jobs, future of work, economy, Aschenbrenner",
+  automate: "AI research automation, automated researcher, recursive self-improvement, RSI, AGI, superintelligence, intelligence explosion, AI labs, OpenAI, research, scientists, experiments, compute, taste, jobs, future of work, economy, Aschenbrenner",
   agent: "AI agents, agentic AI, assistants, ChatGPT, OpenAI, Anthropic, Claude, Google, payments, checkout, shopping, ecommerce, consumer AI, apps, personal assistant, computer use",
   weights: "AI security, model weights, cybersecurity, national security, espionage, China, theft, distillation, open-weight models, DeepSeek, Llama, Meta, Anthropic, RAND, insider threat, frontier models, training cost",
   ooms: "data centers, compute, scaling, AGI, Aschenbrenner, Situational Awareness, orders of magnitude, Nvidia, Stargate, OpenAI, Google TPU, racks, power, infrastructure, hyperscalers, buildout, AI infrastructure",
