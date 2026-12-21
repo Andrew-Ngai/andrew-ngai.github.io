@@ -3737,3 +3737,40 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
 @keyframes xpc-tk{0%{transform:translate(0);opacity:1}to{transform:translate(-20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.xlf2-bar,.xpc-tk,.echo-lifter .echo-fin-l,.echo-lifter .echo-fin-r,.echo-pitcrew .echo-fin-r,.echo-pitcrew .echo-hand-r{animation:none}}
 html.paused .xlf2-bar,html.paused .xpc-tk{animation:none}
+/* Feeling Lucky: a query types in, the right fin comes down on "I'm Feeling Lucky", three finished errands pop out */
+.echo-lucky .echo-all{animation:echo-bob 2.3s ease-in-out infinite}
+.echo-lucky .echo-fin-l{animation:echo-sway-l 2.3s ease-in-out infinite}
+.echo-lucky .echo-fin-r,.echo-lucky .echo-hand-r{animation:xlk-press 4.6s ease-in-out infinite}
+@keyframes xlk-press{0%,20%,40%,100%{transform:none}27%,32%{transform:translate(-5px,6px)}}
+.xlk-btn{animation:xlk-btn 4.6s ease-in-out infinite}
+@keyframes xlk-btn{0%,26%,34%,100%{transform:none}28%,32%{transform:translateY(1.2px)}}
+.xlk-ty{opacity:0;animation:xlk-ty 4.6s step-end infinite}
+@keyframes xlk-ty{0%{opacity:0}3%,90%{opacity:1}91%,100%{opacity:0}}
+.xlk-card{opacity:0;animation:xlk-card 4.6s cubic-bezier(.2,.9,.3,1.25) infinite}.xlk-c1{animation-delay:.16s}.xlk-c2{animation-delay:.32s}
+@keyframes xlk-card{0%,31%{opacity:0;transform:translate(0,0) scale(.3)}33%{opacity:1}44%{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}84%{opacity:1;transform:translate(var(--x),calc(var(--y) - 2px)) scale(1)}92%,100%{opacity:0;transform:translate(var(--x),calc(var(--y) - 6px)) scale(.9)}}
+.xlk-sp{opacity:0;animation:xlk-sp 4.6s ease-out infinite}
+@keyframes xlk-sp{0%,30%{opacity:0;transform:none}32%{opacity:1;transform:translate(calc(var(--dx) * .4),-3px) scale(1.3)}44%,100%{opacity:0;transform:translate(var(--dx),-13px) scale(.5)}}
+/* Gucci or Walmart: shirt sleeves under the vest; Echo leans toward each end, the little bag swings and sparkles, the cart rocks */
+.echo-pickend .echo-fin-l,.echo-pickend .echo-fin-r{fill:#a9c6ec;stroke:#6f93c4;stroke-width:.8px}
+.echo-pickend .echo-all{animation:xpe-lean 4s ease-in-out infinite}
+@keyframes xpe-lean{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+.xpe-bag{animation:xpe-bag 1.8s ease-in-out infinite}
+@keyframes xpe-bag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.xpe-tw{opacity:0;animation:xpe-tw 2s ease-out infinite}
+@keyframes xpe-tw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}20%{opacity:1;transform:scale(1.1) rotate(45deg)}40%{opacity:0;transform:scale(.3) rotate(90deg)}}
+.xpe-cart{animation:xpe-cart 4s ease-in-out infinite}
+@keyframes xpe-cart{0%,100%{transform:translateX(-1px)}50%{transform:translateX(1.6px)}}
+/* Marshaller: one wand waves the FAST call left, then the other waves the BATCH call right */
+.echo-marshal .echo-all{animation:echo-bob 1.2s ease-in-out infinite}
+.echo-marshal .echo-fin-l,.echo-marshal .echo-hand-l{animation:xms-arm-l 2.8s ease-in-out infinite}
+.echo-marshal .echo-fin-r,.echo-marshal .echo-hand-r{animation:xms-arm-r 2.8s ease-in-out infinite}
+@keyframes xms-arm-l{0%,44%,100%{transform:rotate(0)}10%,30%{transform:rotate(10deg)}}
+@keyframes xms-arm-r{0%,50%,94%,100%{transform:rotate(0)}60%,80%{transform:rotate(-10deg)}}
+.xms-wl{animation:xms-wl 2.8s ease-in-out infinite}.xms-wr{animation:xms-wr 2.8s ease-in-out infinite}
+@keyframes xms-wl{0%,44%,100%{transform:rotate(-26deg)}11%,31%{transform:rotate(-62deg)}21%{transform:rotate(-34deg)}}
+@keyframes xms-wr{0%,50%,94%,100%{transform:rotate(26deg)}61%,81%{transform:rotate(62deg)}71%{transform:rotate(34deg)}}
+.xms-pl{opacity:0;animation:xms-p0 2.8s ease-in infinite}.xms-p1{animation-name:xms-p1}
+@keyframes xms-p0{0%,6%{opacity:0;transform:none}12%{opacity:1}40%{opacity:1;transform:translateX(-34px)}46%,100%{opacity:0;transform:translateX(-40px)}}
+@keyframes xms-p1{0%,56%{opacity:0;transform:none}62%{opacity:1}90%{opacity:1;transform:translateX(34px)}96%,100%{opacity:0;transform:translateX(40px)}}
+@media (prefers-reduced-motion:reduce){.echo-lucky .echo-fin-r,.echo-lucky .echo-hand-r,.xlk-btn,.xlk-ty,.xlk-card,.xlk-sp,.echo-pickend .echo-all,.xpe-bag,.xpe-tw,.xpe-cart,.echo-marshal .echo-fin-l,.echo-marshal .echo-hand-l,.echo-marshal .echo-fin-r,.echo-marshal .echo-hand-r,.xms-wl,.xms-wr,.xms-pl{animation:none}
+  .xlk-ty{opacity:1}.xlk-card{opacity:1;transform:translate(var(--x),var(--y))}.xms-wl{transform:rotate(-40deg)}.xms-wr{transform:rotate(40deg)}}

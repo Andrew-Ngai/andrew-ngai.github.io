@@ -10863,7 +10863,8 @@ A["searchbox-2e"] = { html: () => {
       const [x, y] = ringPt(r, deg), c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
       const mid = Math.abs(c) < .4, anchor = mid ? "middle" : c > 0 ? "start" : "end", lx = mid ? x : x + (c > 0 ? 7 : -7), ly = mid ? (s < 0 ? y - 8 : y + 13) : y + 3;
       return `<g class="gs2-moon" data-m="${m}" style="--d:${(i % 3) * .07}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r === 0 ? 4 : 3.5}" fill="url(#${sid})" class="gs2-bead"/><circle cx="${(x - 1.2).toFixed(1)}" cy="${(y - 1.3).toFixed(1)}" r="1" class="gs2-glint"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="8.4">${t}</text></g>`; }).join("");
-    const tube = (x, y, w, k, cls, val) => `<text x="${x}" y="${y}" font-size="8.5" class="gq1-sl">${k}</text><text x="${x + w}" y="${y}" text-anchor="end" font-size="8.5" class="gs2-v ${cls}">${val}</text>
+    // label above the meter, value under it: the two never share a line, so a long value can't run into the label
+    const tube = (x, y, w, k, cls, val) => `<text x="${x}" y="${y}" font-size="8.5" class="gq1-sl">${k}</text><text x="${x}" y="${y + 25}" font-size="8.5" class="gs2-v ${cls}">${val}</text>
       <rect x="${x}" y="${y + 4}" width="${w}" height="9" rx="4.5" class="gs2-to"/><rect x="${x + 1.5}" y="${y + 5.5}" width="${w - 3}" height="6" rx="3" class="gs2-ti"/><rect x="${x + 1.5}" y="${y + 5.5}" width="${w - 3}" height="6" rx="3" fill="url(#${sid}h)" class="gs2-fill ${cls}"/>`;
     return `<div class="k-col gs2">
       <svg viewBox="0 0 460 252" class="k-svg" aria-label="Escape velocity, drawn in glass and sand. Left: Search is an empty glass globe on a brass stand; it holds nothing, so leaving takes one tap, which is why Google paid 26.3 billion dollars in 2021 to be the default. Right: the agent is a glass globe that fills with sand as the months pass, and what it learns about you, Gmail and Calendar on day one, then home and work, an aisle seat, vegetarian, sixty-dollar dinners, a Tuesday one-on-one, a card with a 200 dollar cap, Mom’s birthday, school pickup, a passport renewal and two years of errands, orbits it as sand-filled beads. Every few seconds another app tries to tow you away: early on you escape, later the pull drags you back.">
@@ -10894,8 +10895,8 @@ A["searchbox-2e"] = { html: () => {
         <g class="gs2-ship"><path d="M0 -6 L12 0 L0 6 L3 0 Z" class="gs2-hull"/><path d="M-2 -3 L-8 0 L-2 3" class="gs2-flame"/></g><text x="424" y="190" text-anchor="middle" font-size="8.4" class="gs2-st">another app</text>
         <circle class="gs2-you" r="3"/><text x="446" y="56" text-anchor="end" font-size="8.4" class="gs2-yl">● you</text>
         <text x="446" y="152" text-anchor="end" font-size="8.6" class="gs2-res"></text>
-        ${tube(14, 212, 206, "COST TO LEAVE", "lv", "one tap")}
-        ${tube(240, 212, 206, "COMPUTE IT RUNS FOR YOU", "cp", "a few answers a day")}
+        ${tube(14, 206, 206, "COST TO LEAVE", "lv", "one tap")}
+        ${tube(240, 206, 206, "COMPUTE IT RUNS FOR YOU", "cp", "a few answers a day")}
         <text x="14" y="246" font-size="9" class="gq1-n gs2-fl">Search: one tap to leave</text><text x="240" y="246" font-size="9" class="gq1-n g">Agent: <tspan class="gs2-kn">2</tspan> things it knows about you</text>
       </svg>
       <div class="k-row"><span>Months with the agent</span><input type="range" min="0" max="24" step="1" value="0" aria-label="Months using the agent"><b class="gs2-m">0</b></div>
@@ -11207,8 +11208,12 @@ A["fasttok-3z"] = { html: () => {
     let on = true, ang = 0, since = 0, sinceStd = 0, booked = [0, 0, 0], late = 0, over = 0;
     const B = [], F = [], P = [];
     const status = () => {
+      // the tally starts a new shift every 100 calls, so the numbers stay two digits and the line never outgrows its bar
+      if (booked[0] + booked[1] + booked[2] >= 100) { booked = [0, 0, 0]; late = 0; over = 0; }
       stat.textContent = on ? `Router on · booked: ${booked[0]} fast, ${booked[1]} standard, ${booked[2]} batch · 0 late · 0 overpaid`
         : `Router off · ${booked[1]} flew standard · ${late} agent steps landed late · ${over} evals paid full fare`;
+      stat.removeAttribute("textLength"); stat.removeAttribute("lengthAdjust");
+      try { if (stat.getComputedTextLength() > 418) { stat.setAttribute("textLength", 418); stat.setAttribute("lengthAdjust", "spacingAndGlyphs"); } } catch (e) {}
       say.innerHTML = on ? "<b>The router is the business.</b> Agent steps get the fast cabin and pay for it; evals wait for the overnight flight at half fare. Every call lands on time, and nobody overpays."
         : "<b>Without a router, one class fits nobody.</b> Agent steps miss their window, and work that could have waited until morning pays the full fare.";
       rw[2].rs.textContent = on ? `boarding ${rw[2].pax.length}/6 · departs when full` : "";
