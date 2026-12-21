@@ -9957,7 +9957,7 @@ A["weights-3x"] = port(a3, 7);
 // <<< redesign gallery picks
 // Swap the chosen visual into each slide. The original frame stays in the page, hidden, so its own wiring still finds what it expects.
 (function () {
-  const AX = window.AX, PICK = {"tpu":{"1":"tpu-1a","2":"tpu-2a","3":"tpu-3a"},"terafab":{"1":"terafab-1d","2":"terafab-2d","3":"terafab-3d"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1g","2":"health-2d","3":"health-3a"},"bias":{"1":"bias-1d","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1f","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1e","2":"robots-2a","3":"robots-3d"},"physical":{"1":"physical-1e","2":"physical-2d","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1d","2":"cuda-2x","3":"cuda-3b"},"circular":{"1":"circular-1c","2":"circular-2d","3":"circular-3c"},"paycheck":{"1":"paycheck-1i","2":"paycheck-2d","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2x","3":"contracts-3d"},"automate":{"1":"automate-1i","2":"automate-2x","3":"automate-3x"},"agent":{"1":"agent-1l","2":"agent-2a","3":"agent-3x"},"weights":{"2":"weights-2a","3":"weights-3x"},"ooms":{"1":"ooms-1b","2":"ooms-2b","3":"ooms-3n"},"molecules":{"1":"molecules-1a","3":"molecules-3x","2":"molecules-2x"},"bloom":{"1":"bloom-1e","2":"bloom-2a","3":"bloom-3n"},"fleet":{"1":"fleet-1b","2":"fleet-2x"},"gpulife":{"1":"gpulife-1e","2":"gpulife-2a","3":"gpulife-3x"},"saas":{"1":"saas-1n","2":"saas-2x","3":"saas-3n"},"neocloud":{"2":"neocloud-2n","3":"neocloud-3x","1":"neocloud-1n"},"builders":{"1":"builders-1b"},"moat":{"1":"moat-1b","2":"moat-2x","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1b","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a","3":"quantum-3n"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1x","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b","3":"race-3x"},"silicon":{"1":"silicon-1d","3":"silicon-3d"},"droids":{"1":"droids-1a"},"screentime":{"1":"screentime-1a"}};
+  const AX = window.AX, PICK = {"barbell":{"1":"barbell-1z","2":"barbell-2x","3":"barbell-3z"},"fasttok":{"1":"fasttok-1z","2":"fasttok-2y","3":"fasttok-3z"},"searchbox":{"1":"searchbox-1a","2":"searchbox-2e","3":"searchbox-3e"},"tpu":{"1":"tpu-1a","2":"tpu-2a","3":"tpu-3a"},"terafab":{"1":"terafab-1d","2":"terafab-2d","3":"terafab-3d"},"aging":{"1":"aging-1a","2":"aging-2a","3":"aging-3a"},"health":{"1":"health-1g","2":"health-2d","3":"health-3a"},"bias":{"1":"bias-1d","2":"bias-2a","3":"bias-3a"},"asic":{"1":"asic-1f","2":"asic-2a","3":"asic-3a"},"ledger":{"1":"ledger-1a","2":"ledger-2a","3":"ledger-3a"},"robots":{"1":"robots-1e","2":"robots-2a","3":"robots-3d"},"physical":{"1":"physical-1e","2":"physical-2d","3":"physical-3a"},"light":{"1":"light-1a","2":"light-2a","3":"light-3a"},"cuda":{"1":"cuda-1d","2":"cuda-2x","3":"cuda-3b"},"circular":{"1":"circular-1c","2":"circular-2d","3":"circular-3c"},"paycheck":{"1":"paycheck-1i","2":"paycheck-2d","3":"paycheck-3a"},"contracts":{"1":"contracts-1a","2":"contracts-2x","3":"contracts-3d"},"automate":{"1":"automate-1i","2":"automate-2x","3":"automate-3x"},"agent":{"1":"agent-1l","2":"agent-2a","3":"agent-3x"},"weights":{"2":"weights-2a","3":"weights-3x"},"ooms":{"1":"ooms-1b","2":"ooms-2b","3":"ooms-3n"},"molecules":{"1":"molecules-1a","3":"molecules-3x","2":"molecules-2x"},"bloom":{"1":"bloom-1e","2":"bloom-2a","3":"bloom-3n"},"fleet":{"1":"fleet-1b","2":"fleet-2x"},"gpulife":{"1":"gpulife-1e","2":"gpulife-2a","3":"gpulife-3x"},"saas":{"1":"saas-1n","2":"saas-2x","3":"saas-3n"},"neocloud":{"2":"neocloud-2n","3":"neocloud-3x","1":"neocloud-1n"},"builders":{"1":"builders-1b"},"moat":{"1":"moat-1b","2":"moat-2x","3":"moat-3a"},"memory":{"1":"memory-1a","2":"memory-2a","3":"memory-3a"},"heat":{"1":"heat-1b","2":"heat-2a","3":"heat-3a"},"quantum":{"1":"quantum-1a","2":"quantum-2a","3":"quantum-3n"},"tokens":{"1":"tokens-1a","3":"tokens-3a"},"factory":{"1":"factory-1x","2":"factory-2a"},"openclaw":{"2":"openclaw-2a","3":"openclaw-3a"},"race":{"2":"race-2b","3":"race-3x"},"silicon":{"1":"silicon-1d","3":"silicon-3d"},"droids":{"1":"droids-1a"},"screentime":{"1":"screentime-1a"}};
   Object.keys(PICK).forEach(t => {
     const k = byId[t] && byId[t].viz; if (!k || !VIZ[k]) return;
     const base = VIZ[k], bi = VIZ_INIT[k], p = PICK[t];
@@ -9975,4 +9975,1700 @@ A["weights-3x"] = port(a3, 7);
       root.querySelectorAll(".v2-frame").forEach(fr => { const o = AX[fr.dataset.v2]; if (!o) return; K.counters(fr); try { o.init && o.init(fr, root); } catch (e) { console.warn(e); } });
     };
   });
+})();
+// ===================================================================== 39 · searchbox: first set of visuals (two roads, memory shelf, tower), kept as alternates
+(() => {
+const A = window.AX;
+const capLS = (l, s) => `<p class="cap"><span class="cap-l">${l}</span><span class="cap-s">${s}</span></p>`;
+
+// ---------------------------------------------------------- slide 1: same searcher, two roads to an agent
+// The labs' road: four sign-up steps, and some people drop off at each (illustrative). Google's road: the same four
+// steps, already done. Searches: Google, "more than 5 trillion a year" (Jan 2025 data), about 14 billion a day.
+const GX = [176, 236, 296, 356];
+const TOPS = ["new app", "new account", "link your mail", "new habit"];
+const BOTS = ["installed", "signed in", "mail linked", "daily habit"];
+const Y_T = 96, Y_B = 180, SRC_T = 128, SRC_B = 148, X0 = 106, X1 = 392;
+A["searchbox-1b"] = { html: () => {
+    const gatesT = GX.map((x, i) => `<g class="gqa1-gt" data-i="${i}"><rect x="${x - 3}" y="${Y_T - 16}" width="6" height="32" rx="2"/><path class="gqa1-x" d="M${x - 4} ${Y_T - 30} l8 8 M${x + 4} ${Y_T - 30} l-8 8"/></g><text x="${x}" y="${Y_T + 29}" text-anchor="middle" font-size="9" class="gqa1-gl">${TOPS[i]}</text>`).join("");
+    const gatesB = GX.map((x, i) => `<g class="gqa1-gb" data-i="${i}"><rect x="${x - 3}" y="${Y_B - 16}" width="6" height="7" rx="2"/><rect x="${x - 3}" y="${Y_B + 9}" width="6" height="7" rx="2"/><path class="gqa1-ck" d="M${x - 5} ${Y_B - 25} l3.5 3.5 l7 -7.5"/></g><text x="${x}" y="${Y_B + 29}" text-anchor="middle" font-size="9" class="gqa1-gl ok">${BOTS[i]}</text>`).join("");
+    const crowd = [...Array(18)].map((_, i) => `<circle cx="${29 + (i % 6) * 12}" cy="${156 + Math.floor(i / 6) * 8.5}" r="2.6" class="gqa1-p"/>`).join("");
+    return `<div class="k-col gq1">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="Same searcher, two roads to an agent. On the left, everyone who already searches on Google. The top road is the labs': to reach a chatbot that has learned to search, a person has to install a new app, make an account, link their mail and calendar, and build a new habit, and some people drop off at each gate. The bottom road is Google's: the same four gates are already open, because its users already have the app, are signed in, have their mail and calendar linked, and search about 14 billion times a day. Its agent is one tap away.">
+        <text x="14" y="18" font-size="13" class="t-strong">Same searcher, two roads to an agent</text>
+        <text x="14" y="33" font-size="10.5">The labs have to pull people out of the search box. Google can put the agent in it.</text>
+        <text x="150" y="58" font-size="9.5" class="gqa1-k lab">THE LABS · CHATBOT → SEARCH</text><text x="446" y="58" text-anchor="end" font-size="9.5" class="gqa1-n lab">4 new steps</text>
+        <text x="150" y="232" font-size="9.5" class="gqa1-k g">GOOGLE · SEARCH → AGENT</text><text x="446" y="232" text-anchor="end" font-size="9.5" class="gqa1-n g">0 new steps · 1 tap</text>
+        <rect x="12" y="100" width="${X0 - 12}" height="84" rx="10" class="gqa1-src"/>
+        <rect x="20" y="110" width="78" height="17" rx="8.5" class="gqa1-bar"/><circle cx="30" cy="118.5" r="3.6" class="gqa1-mag"/><path d="M32.6 121.1 L35.4 123.9" class="gqa1-mag"/><path d="M42 118.5 H86" class="gqa1-typed"/>
+        <text x="59" y="139" text-anchor="middle" font-size="8.5" class="gqa1-sl">EVERYONE WHO</text><text x="59" y="149" text-anchor="middle" font-size="8.5" class="gqa1-sl">ALREADY SEARCHES</text>
+        ${crowd}<text x="59" y="198" text-anchor="middle" font-size="9" class="gqa1-n">5T+ searches a year</text>
+        <path d="M${X0} ${SRC_T} C${X0 + 34} ${SRC_T} ${X0 + 26} ${Y_T} ${X0 + 60} ${Y_T} H${X1}" class="gqa1-road lab"/>
+        <path d="M${X0} ${SRC_B} C${X0 + 34} ${SRC_B} ${X0 + 26} ${Y_B} ${X0 + 60} ${Y_B} H${X1}" class="gqa1-road g"/>
+        ${gatesT}${gatesB}
+        <g class="gqa1-dots"></g>
+        <g class="gqa1-end lab"><path d="M398 76 h48 a6 6 0 0 1 6 6 v22 a6 6 0 0 1 -6 6 h-30 l-8 7 v-7 h-10 a6 6 0 0 1 -6 -6 v-22 a6 6 0 0 1 6 -6 Z"/><text x="422" y="90" text-anchor="middle" font-size="8.5">a chatbot</text><text x="422" y="101" text-anchor="middle" font-size="8.5">that searches</text></g>
+        <g class="gqa1-end g"><rect x="394" y="164" width="62" height="32" rx="16"/><path class="gqa1-endck" d="M403 180 l4 4 l8 -9"/><text x="435" y="178" text-anchor="middle" font-size="8.5">search</text><text x="435" y="189" text-anchor="middle" font-size="8.5">that acts</text></g>
+      </svg>
+      <p class="cf1-say"><b>Same person, two roads.</b> To use a chatbot that searches, a Google user has to install a new app, make an account, link their mail and calendar and build a new habit, and some give up at every step. Google’s road has the same four steps, already done. Its agent is one tap away.</p>
+    </div>${capLS("Searches: Google’s “more than 5 trillion a year” (2025), via Search Engine Land, about 14 billion a day. No separate sign-in for the Gemini agent: Google, via 9to5Google (Dec 2026). Drop-off at each step is illustrative.", "Google; Search Engine Land; 9to5Google.")}`; },
+  init: fr => {
+    const g = fr.querySelector(".gqa1-dots"), gt = [...fr.querySelectorAll(".gqa1-gt")], gb = [...fr.querySelectorAll(".gqa1-gb")];
+    const NS = "http://www.w3.org/2000/svg", rnd = K.rng(29), KEEP = .64, SPEED = .075;
+    const dots = [];
+    const ease = t => t * t * (3 - 2 * t);
+    const yAt = (lane, x) => { const s = lane ? SRC_B : SRC_T, e = lane ? Y_B : Y_T, t = Math.max(0, Math.min(1, (x - X0) / 60)); return s + (e - s) * ease(t); };
+    const flash = (el, c) => { el.classList.remove(c); void el.getBBox(); el.classList.add(c); };
+    const spawn = lane => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", "3"); c.setAttribute("class", "gqa1-d " + (lane ? "g" : "lab")); g.appendChild(c); dots.push({ lane, x: X0 - 6, y: yAt(lane, X0), gate: 0, fall: 0, vx: 0, vy: 0, o: 1, c }); };
+    let acc = 0, side = 0;
+    // a few already on the road, so a paused or reduced-motion page still shows the idea
+    for (let i = 0; i < 9; i++) { [0, 1].forEach(l => { spawn(l); const d = dots[dots.length - 1]; d.x = X0 + 14 + i * 30; d.y = yAt(l, d.x); d.gate = GX.filter(x => x < d.x).length; if (!l && d.gate > 1 && i % 3 === 0) d.c.remove(); }); }
+    dots.forEach(d => { d.c.setAttribute("cx", d.x.toFixed(1)); d.c.setAttribute("cy", d.y.toFixed(1)); });
+    K.raf(fr, dt => {
+      acc += dt; if (acc > 240) { acc = 0; spawn(side); side = 1 - side; }
+      for (let i = dots.length - 1; i >= 0; i--) {
+        const d = dots[i];
+        if (!d.c.isConnected) { dots.splice(i, 1); continue; }
+        if (d.fall) { d.vy += .0009 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.o -= .0016 * dt; }
+        else {
+          d.x += SPEED * dt; d.y = yAt(d.lane, d.x);
+          if (d.gate < GX.length && d.x >= GX[d.gate] - 4) {
+            if (d.lane === 0 && rnd() > KEEP) { d.fall = 1; d.vx = -.03; d.vy = -.05; flash(gt[d.gate], "hit"); }
+            else { if (d.lane === 1) flash(gb[d.gate], "go"); d.gate++; }
+          }
+          if (d.x > X1) d.o -= .004 * dt;
+        }
+        if (d.o <= 0) { d.c.remove(); dots.splice(i, 1); continue; }
+        d.c.setAttribute("cx", d.x.toFixed(1)); d.c.setAttribute("cy", d.y.toFixed(1)); d.c.style.opacity = Math.max(0, d.o).toFixed(2);
+      }
+    });
+  } };
+
+// ---------------------------------------------------------- slide 2: search forgets you, an agent can't
+// What a personal agent learns month by month (illustrative). Search starts each query fresh, so leaving it costs a
+// tap, which is why Google paid $26.3B in 2021 to be the default (CNBC, from the US v. Google trial).
+const MEM = [[0, "Gmail linked"], [0, "Calendar linked"], [1, "home and work"], [2, "aisle seat, no red-eyes"], [3, "vegetarian"], [4, "dinner budget: $60"], [6, "Tuesday 1:1, every week"], [8, "card on file, $200 cap"], [10, "Mom’s birthday, Mar 3"], [13, "school pickup, 3:15"], [17, "passport renews in May"], [22, "two years of errands"]];
+A["searchbox-2b"] = { html: () => {
+    const chips = MEM.map(([m, t], i) => { const x = 246 + (i % 2) * 101, y = 68 + Math.floor(i / 2) * 22; return `<g class="gqa2-chip" data-m="${m}" style="--d:${(i % 2) * .06}s"><rect x="${x}" y="${y}" width="96" height="17" rx="3"/><text x="${x + 6}" y="${y + 11.8}" font-size="8.8">${t}</text></g>`; }).join("");
+    const slots = MEM.map((_, i) => { const x = 246 + (i % 2) * 101, y = 68 + Math.floor(i / 2) * 22; return `<rect x="${x}" y="${y}" width="96" height="17" rx="3" class="gqa2-slot"/>`; }).join("");
+    const meter = (x, y, w, k, cls, val) => `<text x="${x}" y="${y}" font-size="8.5" class="gqa2-mk">${k}</text><text x="${x + w}" y="${y}" text-anchor="end" font-size="8.5" class="gqa2-v ${cls}">${val}</text><rect x="${x}" y="${y + 4}" width="${w}" height="6" rx="3" class="gqa2-track"/><rect x="${x}" y="${y + 4}" width="${w}" height="6" rx="3" class="gqa2-fill ${cls}"/>`;
+    return `<div class="k-col gq2">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="Search forgets you; an agent can't. Left: Search, whose memory shelf stays empty because every query starts fresh, so leaving costs one tap, which is why Google paid 26.3 billion dollars in 2021 to be the default. Right: a personal agent whose shelf fills as the months pass: Gmail and Calendar on day one, then home and work, seat and food preferences, a dinner budget, a standing meeting, a card with a spending cap, birthdays, school pickup, a passport renewal, two years of errands. Its cost to leave and the compute it runs for you both climb with the months.">
+        <text x="14" y="18" font-size="13" class="t-strong">Search forgets you. An agent can’t.</text>
+        <text x="14" y="33" font-size="10.5">What each one keeps about you, and what that does to the cost of leaving</text>
+        <text x="14" y="56" font-size="9.5" class="gqa2-k">SEARCH</text><text x="246" y="56" font-size="9.5" class="gqa2-k a">A PERSONAL AGENT · MONTH <tspan class="gqa2-mo">0</tspan></text>
+        <rect x="14" y="66" width="210" height="128" rx="6" class="gqa2-shelf"/>
+        <rect x="30" y="80" width="178" height="19" rx="9.5" class="gqa2-bar"/><circle cx="42" cy="89.5" r="4" class="gqa2-mag"/><path d="M45 92.5 L48 95.5" class="gqa2-mag"/><path d="M56 89.5 H${120}" class="gqa2-q"/>
+        <text x="119" y="126" text-anchor="middle" font-size="10" class="gqa2-empty">every query starts fresh</text>
+        <text x="119" y="142" text-anchor="middle" font-size="8.8" class="gqa2-dim">nothing to lose by trying another engine,</text>
+        <text x="119" y="154" text-anchor="middle" font-size="8.8" class="gqa2-dim">so Google paid <tspan class="gqa2-hot">$26.3B</tspan> in 2021</text>
+        <text x="119" y="166" text-anchor="middle" font-size="8.8" class="gqa2-dim">to be the default</text>
+        ${slots}${chips}
+        ${meter(14, 210, 210, "COST TO LEAVE", "s lv", "one tap")}
+        ${meter(14, 234, 210, "COMPUTE", "s cp", "one answer per question")}
+        ${meter(246, 210, 200, "COST TO LEAVE", "a lv", "one tap")}
+        ${meter(246, 234, 200, "COMPUTE", "a cp", "a few answers a day")}
+      </svg>
+      <div class="k-row"><span>Months with the agent</span><input type="range" min="0" max="24" step="1" value="0" aria-label="Months using the agent"><b class="gqa2-m">0</b></div>
+      <p class="cf1-say gqa2-say"><b>Day one:</b> it can already read your mail and calendar, with no new sign-in. Drag the months: every errand teaches it something, and leaving means teaching a stranger your life again.</p>
+    </div>${capLS("Default payments: $26.3 billion in 2021, from the US v. Google trial, via CNBC. Gmail and Calendar with no separate sign-in: Google’s Gemini agent (Dec 2026). The shelf and meters are illustrative.", "CNBC; Google; illustrative.")}`; },
+  init: fr => {
+    const chips = [...fr.querySelectorAll(".gqa2-chip")], mo = fr.querySelector(".gqa2-mo"), mb = fr.querySelector(".gqa2-m");
+    const leave = fr.querySelector(".gqa2-fill.a.lv"), cpu = fr.querySelector(".gqa2-fill.a.cp"), lv = fr.querySelector(".gqa2-v.a.lv"), cv = fr.querySelector(".gqa2-v.a.cp"), say = fr.querySelector(".gqa2-say");
+    const SAYS = [[0, "<b>Day one:</b> it can already read your mail and calendar, with no new sign-in. Drag the months: every errand teaches it something."],
+      [4, "<b>A few months in:</b> it books the seat you like and the dinner you can afford without asking. Another engine would start from zero."],
+      [10, "<b>A year in:</b> it knows your week, your people and the card it may spend. Leaving means teaching a stranger your life again."],
+      [18, "<b>Two years in:</b> this is why people stay in Gmail and Photos, where their history lives, now applied to everything they ask for."]];
+    const CPU = [[0, "a few answers a day"], [4, "errands, checked before they run"], [10, "errands running in the background"], [18, "a model working for you all day"]];
+    const LV = [[0, "one tap"], [3, "a few settings"], [8, "months of habits"], [14, "re-teach it your life"]];
+    const pick = (L, v) => L.reduce((a, [m, t]) => (v >= m ? t : a), L[0][1]);
+    const set = v => {
+      chips.forEach(c => c.classList.toggle("on", v >= +c.dataset.m));
+      mo.textContent = v; mb.textContent = v;
+      const k = .04 + .96 * Math.min(1, chips.filter(c => v >= +c.dataset.m).length / chips.length);
+      leave.style.setProperty("--k", k.toFixed(3)); cpu.style.setProperty("--k", (.06 + .94 * Math.pow(v / 24, .8)).toFixed(3));
+      lv.textContent = pick(LV, v); cv.textContent = pick(CPU, v); say.innerHTML = pick(SAYS, v);
+    };
+    const r = K.slider(fr, "input[type=range]", v => set(v));
+    K.onEnter(fr, () => {
+      if (!r || K.paused()) { r && (r.value = 12, set(12)); return; }
+      let v = 0; r.value = 0; set(0);
+      const iv = setInterval(() => { if (!fr.isConnected || +r.value !== v) return clearInterval(iv); v++; r.value = v; set(v); if (v >= 12) clearInterval(iv); }, 140);
+    });
+  } };
+
+// ---------------------------------------------------------- slide 3: the landlord moves into its own building
+// Schematic floors. Tenants: Anthropic (up to 1M TPUs, Oct 2025) and Meta (renting since Feb 2026). SpaceX: about
+// $920M a month for ~110,000 Nvidia GPUs, Oct 2026 to June 2029. Capex: $195-205B in 2026, up significantly in 2027.
+// Google's model APIs: 7B tokens a minute in Q3 2025, nearly 32B in Q3 2026.
+const PH = [
+  { k: "Landlord", own: 3, ten: 5, top: 0, next: 0, say: "<b>Landlord.</b> Google rents TPUs to rival labs, Anthropic and Meta among them, and keeps only part of the building for Gemini." },
+  { k: "Brin’s call", own: 5, ten: 4, top: 0, next: 0, say: "<b>Brin’s call.</b> Ejaaz Ahamadeen’s account: Google was renting out too much, so Sergey Brin kept more compute for Gemini and rebuilt how it trains." },
+  { k: "The agent moves in", own: 8, ten: 4, top: 2, next: 0, say: "<b>The agent moves in.</b> Once Search runs errands, they fill Google’s own floors, and the crane adds more: $195–205 billion of capex this year, more in 2027." },
+  { k: "Rent next door", own: 8, ten: 4, top: 2, next: 1, say: "<b>Rent next door.</b> It still can’t build fast enough, so it pays SpaceX about $920 million a month for some 110,000 Nvidia GPUs." }];
+A["searchbox-3b"] = { html: () => {
+    const FL = 12, H = 10.4, X = 172, W = 104, BASE = 206;
+    const floors = [...Array(FL)].map((_, i) => `<rect class="gqa3-f" data-i="${i}" x="${X}" y="${(BASE - (i + 1) * H).toFixed(1)}" width="${W}" height="${(H - 2).toFixed(1)}" rx="1.5"/>`).join("");
+    const win = [...Array(FL)].map((_, i) => [...Array(7)].map((_, j) => `<rect class="gqa3-w" x="${X + 8 + j * 13}" y="${(BASE - (i + 1) * H + 3).toFixed(1)}" width="6.5" height="2.8" rx=".8" style="animation-delay:${(-((i * 7 + j * 3) % 11) / 4).toFixed(2)}s"/>`).join("")).join("");
+    const steps = PH.map((p, i) => `<g class="gqa3-st" data-i="${i}" role="button" tabindex="0" aria-label="Step ${i + 1}: ${p.k}"><rect x="14" y="${58 + i * 24}" width="128" height="19" rx="9.5"/><text x="26" y="${71 + i * 24}" font-size="9.5"><tspan class="gqa3-sn">${i + 1}</tspan>  ${p.k}</text></g>`).join("");
+    return `<div class="k-col gq3">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="The landlord moves into its own building. A tower stands for Google's compute, drawn schematically. Step 1, landlord: most floors are rented to rival labs such as Anthropic and Meta. Step 2, Brin's call: Google keeps more floors for Gemini. Step 3, the agent moves in: errands from Search users flow in from the street and fill Google's own floors while a crane adds two more, for 195 to 205 billion dollars of capex this year. Step 4, rent next door: a skybridge connects to a building rented from SpaceX, about 920 million dollars a month for some 110,000 Nvidia GPUs. Google's model APIs went from 7 billion to nearly 32 billion tokens a minute in a year.">
+        <text x="14" y="18" font-size="13" class="t-strong">The landlord moves into its own building</text>
+        <text x="14" y="33" font-size="10.5">Google’s compute, drawn as a tower: who each floor serves as the agent arrives</text>
+        ${steps}
+        <g class="gqa3-leg"><rect x="14" y="160" width="9" height="9" rx="1.5" class="gqa3-sw own"/><text x="28" y="168" font-size="8.8">Google: Gemini, Search, the agent</text><rect x="14" y="174" width="9" height="9" rx="1.5" class="gqa3-sw ten"/><text x="28" y="182" font-size="8.8">tenants: Anthropic, Meta</text><rect x="14" y="188" width="9" height="9" rx="1.5" class="gqa3-sw emp"/><text x="28" y="196" font-size="8.8">free</text></g>
+        <path d="M150 ${BASE + 2} H446" class="gqa3-st-line"/>
+        ${floors}<g class="gqa3-wins">${win}</g>
+        <g class="gqa3-crane"><path d="M${X + W - 12} ${BASE - FL * H} V${BASE - FL * H - 30} M${X + 18} ${BASE - FL * H - 26} H${X + W + 14} M${X + W - 12} ${BASE - FL * H - 30} L${X + 18} ${BASE - FL * H - 26} M${X + W - 12} ${BASE - FL * H - 30} L${X + W + 14} ${BASE - FL * H - 26}"/><path class="gqa3-hook" d="M${X + 40} ${BASE - FL * H - 26} V${BASE - FL * H - 12}"/><rect class="gqa3-load" x="${X + 30}" y="${BASE - FL * H - 12}" width="20" height="6" rx="1"/></g>
+        <g class="gqa3-elev"><rect x="${X + W + 2}" y="${BASE - FL * H}" width="8" height="${FL * H}" class="gqa3-shaft"/><rect class="gqa3-car" x="${X + W + 3}" y="${BASE - 10}" width="6" height="8" rx="1"/></g>
+        <g class="gqa3-next"><path d="M${X + W + 10} ${BASE - 6 * H} H352" class="gqa3-bridge"/><rect x="352" y="${BASE - 8 * H}" width="88" height="${8 * H}" rx="2" class="gqa3-nb"/>${[...Array(7)].map((_, i) => `<rect x="358" y="${(BASE - (i + 1) * H + 1.6).toFixed(1)}" width="76" height="${(H - 3.4).toFixed(1)}" rx="1.2" class="gqa3-nf"/>`).join("")}<text x="396" y="${BASE - 8 * H - 20}" text-anchor="middle" font-size="9" class="gqa3-nt">RENTED: SPACEX</text><text x="396" y="${BASE - 8 * H - 8}" text-anchor="middle" font-size="8.5" class="gqa3-ns">~110K Nvidia GPUs · $920M/mo</text></g>
+        <g class="gqa3-street"><rect x="300" y="${BASE - 16}" width="0" height="0"/><path d="M446 ${BASE - 5} H${X + W + 12}" class="gqa3-flow"/>${[...Array(6)].map((_, i) => `<circle r="2.6" class="gqa3-q" style="offset-path:path('M446 ${BASE - 5} H${X + W + 12} V${BASE - FL * H + 4}');animation-delay:${(-i * .55).toFixed(2)}s"/>`).join("")}<text x="446" y="${BASE - 10}" text-anchor="end" font-size="8.5" class="gqa3-qt">errands from Search →</text></g>
+        <text x="14" y="234" font-size="9" class="gqa3-tk">Google’s model APIs: <tspan class="gqa3-hot">7B → ~32B</tspan> tokens a minute in a year</text>
+        <text x="14" y="246" font-size="9" class="gqa3-tk">Capex: <tspan class="gqa3-hot">$195–205B</tspan> in 2026, rising again in 2027</text>
+      </svg>
+      <p class="cf1-say gqa3-say">${PH[0].say}</p>
+    </div>${capLS("Floors are schematic. Tenants: Anthropic (Oct 2025) and Meta (Feb 2026). SpaceX: TechCrunch (June 2026). Capex: Bloomberg Law; The Next Web. Tokens: Alphabet, via PPC Land. Brin’s call: Ejaaz Ahamadeen, In the Loop AI (Dec 2026).", "Anthropic; TechCrunch; Bloomberg Law; PPC Land.")}`; },
+  init: fr => {
+    const fl = [...fr.querySelectorAll(".gqa3-f")], st = [...fr.querySelectorAll(".gqa3-st")], svg = fr.querySelector("svg"), say = fr.querySelector(".gqa3-say");
+    let cur = -1, hold = 0;
+    const show = n => {
+      cur = n; const p = PH[n], total = 10 + p.top;
+      fl.forEach((f, i) => { f.classList.toggle("gone", i >= total); f.classList.toggle("own", i < p.own); f.classList.toggle("ten", i >= p.own && i < p.own + p.ten); f.classList.toggle("emp", i >= p.own + p.ten && i < total); });
+      st.forEach((s, i) => { s.classList.toggle("on", i === n); s.classList.toggle("done", i < n); });
+      svg.dataset.ph = n; say.innerHTML = p.say;
+    };
+    st.forEach((s, i) => { const go = () => { show(i); hold = 3; }; s.addEventListener("click", go); s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+    show(K.paused() ? 3 : 0);
+    K.onEnter(fr, () => { hold = 0; show(0); });
+    K.loop(fr, () => { if (hold > 0) { hold--; return; } show((cur + 1) % PH.length); }, 3400);
+  } };
+})();
+// ===================================================================== 39 · searchbox: flip the glass, escape velocity, no vacancy
+(() => {
+const A = window.AX;
+const NS = "http://www.w3.org/2000/svg";
+const capLS = (l, s) => `<p class="cap"><span class="cap-l">${l}</span><span class="cap-s">${s}</span></p>`;
+const uid = p => p + Math.random().toString(36).slice(2, 8);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+
+// ---------------------------------------------------------- slide 1: the labs haul users uphill; Google flips the glass
+// Left: the labs' bucket elevator lifts people out of the search habit, past four sign-up steps, into a chatbot; some
+// spill back at every step (illustrative). Right: Google's hourglass already holds the same people; it flips, and they
+// pour through one tap into the agent. Counter: Google's "more than 5 trillion searches a year" = ~158,549 a second.
+const GATES = [[168, "new app"], [148, "new account"], [128, "link your mail"], [108, "new habit"]];
+const TX = 117, TB = 190, TT = 84, BX = 154;                  // tube: up from the jar at x=117, across at y=84 into the bubble
+const LEN_V = TB - TT, LEN = LEN_V + (BX - TX);
+const HC = [336, 134];                                         // hourglass centre
+const GLASS = "M-40 -68 H40 C40 -36 8 -13 3.5 -3.5 V3.5 C8 13 40 36 40 68 H-40 C-40 36 -8 13 -3.5 3.5 V-3.5 C-8 -13 -40 -36 -40 -68 Z";
+const PER_MS = 5e12 / (365 * 864e5);
+A["searchbox-1a"] = { html: () => {
+    const cid = uid("gqg"), jid = uid("gqj"), bid = uid("gqb");
+    const gates = GATES.map(([y, t]) => `<path d="M${TX - 9} ${y} H${TX + 9}" class="gq1-gate"/><text x="${TX - 13}" y="${y + 3}" text-anchor="end" font-size="8.8" class="gq1-gl">${t}</text>`).join("");
+    return `<div class="k-col gq1">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="The labs haul users uphill; Google flips the glass. Left: a bucket elevator lifts people from a jar labeled the search habit, up a tube past four steps, a new app, a new account, linking your mail and a new habit, into a speech bubble labeled a chatbot that searches; some grains spill back at every step. Right: an hourglass already holds the same people in a bulb labeled search; it flips over, and they pour through a neck labeled one tap into a bulb labeled agent. A counter shows how many Google searches have happened since the slide opened, at more than 5 trillion a year.">
+        <defs><clipPath id="${cid}"><path d="${GLASS}"/></clipPath><clipPath id="${jid}"><path d="M22 150 V205 a8 8 0 0 0 8 8 H122 a8 8 0 0 0 8 -8 V150 Z"/></clipPath><clipPath id="${bid}"><path d="M160 66 H206 a6 6 0 0 1 6 6 V106 a6 6 0 0 1 -6 6 H160 a6 6 0 0 1 -6 -6 V72 a6 6 0 0 1 6 -6 Z"/></clipPath>
+          <linearGradient id="${cid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#d98a12"/></linearGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The labs haul users uphill. Google flips the glass.</text>
+        <text x="14" y="33" font-size="10.5">Same people, same search habit. The only question is which way gravity runs.</text>
+        <text x="14" y="52" font-size="9.5" class="gq1-k lab">THE LABS · CHATBOT ← SEARCH</text>
+        <text x="258" y="52" font-size="9.5" class="gq1-k g">GOOGLE · SEARCH → AGENT</text>
+        <path d="M236 46 V214" class="gq1-div"/>
+        <!-- the labs: jar, tube, bucket, bubble -->
+        <g clip-path="url(#${jid})"><path d="M18 180 Q76 168 134 180 V216 H18 Z" fill="url(#${cid}s)" class="gq1-sand"/>${[...Array(22)].map((_, i) => `<circle cx="${28 + (i * 37) % 98}" cy="${186 + (i * 13) % 24}" r="1.3" class="gq1-grit"/>`).join("")}</g>
+        <path d="M22 146 V205 a8 8 0 0 0 8 8 H122 a8 8 0 0 0 8 -8 V146" class="gq1-glass"/>
+        <text x="72" y="228" text-anchor="middle" font-size="8.8" class="gq1-sl">THE SEARCH HABIT</text>
+        <path d="M${TX} ${TB} V${TT} H${BX}" class="gq1-tube-o"/><path d="M${TX} ${TB} V${TT} H${BX}" class="gq1-tube-i"/>
+        ${gates}
+        <g clip-path="url(#${bid})"><rect x="150" y="112" width="66" height="0" class="gq1-bin" fill="url(#${cid}s)"/></g>
+        <path d="M160 66 H206 a6 6 0 0 1 6 6 V106 a6 6 0 0 1 -6 6 H186 l-8 8 v-8 H160 a6 6 0 0 1 -6 -6 V72 a6 6 0 0 1 6 -6 Z" class="gq1-bubble"/>
+        <text x="183" y="134" text-anchor="middle" font-size="8.8" class="gq1-sl">A CHATBOT</text><text x="183" y="144" text-anchor="middle" font-size="8.8" class="gq1-sl">THAT SEARCHES</text>
+        <g class="gq1-drops"></g>
+        <g class="gq1-bucket"><path d="M-5 -4 H5 L4 4 H-4 Z" class="gq1-bk"/><g class="gq1-load"></g></g>
+        <text x="14" y="244" font-size="9" class="gq1-n lab">4 new steps, and some fall back at each</text>
+        <!-- Google: the hourglass -->
+        <g transform="translate(${HC[0]} ${HC[1]})"><g class="gq1-rot">
+          <g clip-path="url(#${cid})"><path class="gq1-top" fill="url(#${cid}s)" d=""/><path class="gq1-bot" fill="url(#${cid}s)" d=""/><line class="gq1-stream" x1="0" y1="-3" x2="0" y2="68"/></g>
+          <path d="${GLASS}" class="gq1-hglass"/><path d="M-26 -56 Q-30 -40 -20 -26" class="gq1-shine"/>
+          <rect x="-50" y="-76" width="100" height="8" rx="2.5" class="gq1-cap"/><rect x="-50" y="68" width="100" height="8" rx="2.5" class="gq1-cap"/>
+          <path d="M-46 -68 V68 M46 -68 V68" class="gq1-post"/>
+        </g></g>
+        <g class="gq1-labels"><text x="392" y="${HC[1] - 34}" font-size="9.5" class="gq1-lb top">SEARCH</text><text x="392" y="${HC[1] - 23}" font-size="8.5" class="gq1-ls top">signed in, data in</text>
+        <text x="392" y="${HC[1] + 40}" font-size="9.5" class="gq1-lb bot">SEARCH</text><text x="392" y="${HC[1] + 51}" font-size="8.5" class="gq1-ls bot">5T+ a year</text></g>
+        <text x="282" y="${HC[1] + 3}" text-anchor="end" font-size="9.5" class="gq1-tap">1 tap</text>
+        <text x="258" y="244" font-size="9" class="gq1-n g">same people · same sign-in · 1 tap</text>
+        <text x="446" y="22" text-anchor="end" font-size="8.5" class="gq1-cl">Google searches since this slide opened</text>
+        <text x="446" y="36" text-anchor="end" font-size="13" class="gq1-cnt">0</text>
+      </svg>
+      <p class="cf1-say"><b>Same people, opposite gravity.</b> To use a chatbot that searches, a Google user has to install an app, make an account, link their mail and build a new habit, and some fall back at every step. Google’s users already have all four. Flip the default and they pour into the agent through one tap.</p>
+    </div>${capLS("Searches: Google’s “more than 5 trillion a year” (2025), via Search Engine Land, about 158,000 a second. No separate sign-in for the Gemini agent: Google, via 9to5Google (Dec 2026). The spill at each step is illustrative.", "Google; Search Engine Land; 9to5Google.")}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s);
+    const rot = q(".gq1-rot"), labels = q(".gq1-labels"), top = q(".gq1-top"), bot = q(".gq1-bot"), stream = q(".gq1-stream"), tap = q(".gq1-tap");
+    const lbT = q(".gq1-lb.top"), lsT = q(".gq1-ls.top"), lbB = q(".gq1-lb.bot"), lsB = q(".gq1-ls.bot");
+    const bucket = q(".gq1-bucket"), load = q(".gq1-load"), drops = q(".gq1-drops"), bin = q(".gq1-bin"), cnt = q(".gq1-cnt");
+    const rnd = K.rng(17);
+    // --- hourglass: rest → flip → slump → pour → hold → reset
+    const HB = 30, HT = 44;
+    const botPath = h => h < .5 ? "" : `M-50 68 V${(68 - h + 5).toFixed(1)} Q0 ${(68 - h - 7).toFixed(1)} 50 ${(68 - h + 5).toFixed(1)} V68 Z`;
+    const topPath = (h, off = 0) => { if (h < .5) return ""; const y = -3.5 - h - off; return `M-50 ${y.toFixed(1)} L-9 ${y.toFixed(1)} L0 ${(y + Math.min(7, h * .5)).toFixed(1)} L9 ${y.toFixed(1)} L50 ${y.toFixed(1)} V${(-1 - off).toFixed(1)} H-50 Z`; };
+    const lab = (t1, s1, t2, s2) => { lbT.textContent = t1; lsT.textContent = s1; lbB.textContent = t2; lsB.textContent = s2; };
+    const PH = [["rest", 1700], ["flip", 900], ["slump", 300], ["pour", 3200], ["hold", 1700]];
+    let ph = 0, pt = 0;
+    const draw = () => {
+      const [name, dur] = PH[ph], k = clamp(pt / dur, 0, 1);
+      if (name === "rest") { rot.setAttribute("transform", "rotate(0)"); labels.style.opacity = 1; bot.setAttribute("d", botPath(HB)); top.setAttribute("d", ""); stream.style.opacity = 0; tap.style.opacity = .35; lab("", "", "SEARCH", "5T+ a year"); fr.dataset.gq1 = "rest"; }
+      else if (name === "flip") { const e = ease(k); rot.setAttribute("transform", `rotate(${(180 * e).toFixed(1)}) scale(${(1 - .24 * Math.sin(Math.PI * e)).toFixed(3)})`); labels.style.opacity = Math.abs(1 - 2 * e) ** 2; tap.style.opacity = .35 * Math.abs(1 - 2 * e); fr.dataset.gq1 = "flip"; }
+      else if (name === "slump") { rot.setAttribute("transform", "rotate(0)"); labels.style.opacity = 1; bot.setAttribute("d", ""); top.setAttribute("d", topPath(HT, 22 * (1 - ease(k)))); lab("SEARCH", "signed in, data in", "AGENT", "one tap away"); tap.style.opacity = 1; }
+      else if (name === "pour") { const e = Math.min(1, k * 1.05); top.setAttribute("d", topPath(HT * (1 - e) ** .8)); bot.setAttribute("d", botPath(HB * Math.sqrt(e))); stream.style.opacity = e < .98 ? 1 : 0; fr.dataset.gq1 = "pour"; }
+      else { stream.style.opacity = 0; top.setAttribute("d", ""); bot.setAttribute("d", botPath(HB)); lab("", "", "AGENT ✓", "now it acts"); fr.dataset.gq1 = "hold"; }
+    };
+    // a still frame mid-pour for paused and reduced-motion readers
+    rot.setAttribute("transform", "rotate(0)"); top.setAttribute("d", topPath(HT * .45)); bot.setAttribute("d", botPath(HB * .75)); stream.style.opacity = 1; tap.style.opacity = 1; lab("SEARCH", "signed in, data in", "AGENT", "one tap away"); fr.dataset.gq1 = "pour";
+    // --- the labs' bucket elevator
+    const pos = t => t <= LEN_V ? [TX, TB - t] : [TX + (t - LEN_V), TT];
+    let bt = 0, gate = 0, binH = 6, carried = [];
+    const setLoad = n => { load.innerHTML = [...Array(n)].map((_, i) => `<circle cx="${-3 + (i % 3) * 3}" cy="${-5 - Math.floor(i / 3) * 2.6}" r="1.5" class="gq1-g"/>`).join(""); carried = n; };
+    setLoad(6);
+    const place = () => { const [x, y] = pos(bt); bucket.setAttribute("transform", `translate(${x} ${y})`); };
+    bt = 70; gate = 2; setLoad(4); place(); bin.setAttribute("height", binH); bin.setAttribute("y", 112 - binH);
+    const falling = [];
+    const drop = (x, y) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", "1.7"); c.setAttribute("class", "gq1-g fall"); drops.appendChild(c); falling.push({ c, x, y, vx: -.012 - rnd() * .02, vy: -.02 }); };
+    let count = 0;
+    K.onEnter(fr, () => { count = 0; ph = 0; pt = 0; draw(); bt = 0; gate = 0; setLoad(6); place(); });
+    K.raf(fr, dt => {
+      count += dt * PER_MS; cnt.textContent = Math.round(count).toLocaleString("en-US");
+      pt += dt; if (pt >= PH[ph][1]) { pt = 0; ph = (ph + 1) % PH.length; } draw();
+      bt += dt * .055;
+      while (gate < GATES.length && TB - bt <= GATES[gate][0]) { if (carried > 0 && rnd() < .42) { const [x, y] = pos(bt); drop(x, y - 4); setLoad(carried - 1); } gate++; }
+      if (bt >= LEN) { binH = Math.min(40, binH + carried * .45); bin.setAttribute("height", binH.toFixed(1)); bin.setAttribute("y", (112 - binH).toFixed(1)); bt = 0; gate = 0; setLoad(6); if (binH >= 40) binH = 6; }
+      place();
+      for (let i = falling.length - 1; i >= 0; i--) { const f = falling[i]; f.vy += .0007 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.c.setAttribute("cx", f.x.toFixed(1)); f.c.setAttribute("cy", f.y.toFixed(1)); if (f.y > 182) { f.c.remove(); falling.splice(i, 1); } }
+    });
+  } };
+
+// ---------------------------------------------------------- slide 2: escape velocity
+// A personal agent as a planet: every month, what it learns about you (illustrative) joins its orbit and its pull grows.
+// Every few seconds another app tries to tow you away: early on you escape; later the pull drags you back. Search,
+// top left, holds nothing, so leaving it takes one tap; Google paid $26.3B in 2021 to stay the default (CNBC).
+const MOONS = [[0, 0, 195, "Gmail"], [0, 0, 345, "Calendar"], [1, 0, 100, "home, work"], [2, 1, 228, "aisle seat"], [3, 1, 150, "vegetarian"], [4, 1, 308, "$60 dinners"], [6, 1, 32, "Tue 1:1"],
+  [8, 2, 186, "card, $200 cap"], [10, 2, 266, "Mom’s birthday"], [13, 2, 70, "school pickup"], [17, 2, 352, "passport, May"], [22, 2, 122, "two years of errands"]];
+const PC = [250, 122], RX = [50, 78, 106], RY = .34, TILT = -8;
+const ringPt = (r, deg) => { const a = deg * Math.PI / 180, t = TILT * Math.PI / 180, x = RX[r] * Math.cos(a), y = RX[r] * RY * Math.sin(a); return [PC[0] + x * Math.cos(t) - y * Math.sin(t), PC[1] + x * Math.sin(t) + y * Math.cos(t)]; };
+A["searchbox-2a"] = { html: () => {
+    const gid = uid("gqp");
+    const rings = RX.map((rx, i) => `<ellipse cx="${PC[0]}" cy="${PC[1]}" rx="${rx}" ry="${(rx * RY).toFixed(1)}" transform="rotate(${TILT} ${PC[0]} ${PC[1]})" class="gq2-ring r${i}"/>`).join("");
+    const moons = MOONS.map(([m, r, deg, t], i) => {
+      const [x, y] = ringPt(r, deg), c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
+      const mid = Math.abs(c) < .4, anchor = mid ? "middle" : c > 0 ? "start" : "end", lx = mid ? x : x + (c > 0 ? 6 : -6), ly = mid ? (s < 0 ? y - 7 : y + 12) : y + 3;
+      return `<g class="gq2-moon" data-m="${m}" style="--d:${(i % 3) * .07}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r === 0 ? 3.4 : 3}"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="8.4">${t}</text></g>`; }).join("");
+    const meter = (x, y, w, k, cls, val) => `<text x="${x}" y="${y}" font-size="8.5" class="gq2-mk">${k}</text><text x="${x + w}" y="${y}" text-anchor="end" font-size="8.5" class="gq2-v ${cls}">${val}</text><rect x="${x}" y="${y + 4}" width="${w}" height="6" rx="3" class="gq2-track"/><rect x="${x}" y="${y + 4}" width="${w}" height="6" rx="3" class="gq2-fill ${cls}"/>`;
+    return `<div class="k-col gq2">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="Escape velocity. A personal agent drawn as a planet. As the months pass, what it learns about you joins its orbit: Gmail and Calendar on day one, then home and work, an aisle seat, vegetarian, sixty-dollar dinners, a Tuesday one-on-one, a card with a 200 dollar cap, Mom's birthday, school pickup, a passport renewal, two years of errands, and its pull grows. Every few seconds another app tries to tow you away: early on you escape, later the pull drags you back. Top left, Search holds nothing about you, so leaving it takes one tap, which is why Google paid 26.3 billion dollars in 2021 to be the default.">
+        <defs><radialGradient id="${gid}" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#bafff6"/><stop offset=".45" stop-color="#3fd6c8"/><stop offset="1" stop-color="#0e5a55"/></radialGradient>
+          <radialGradient id="${gid}h"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".35"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Search forgets you. An agent pulls you in.</text>
+        <text x="14" y="33" font-size="10.5">Escape velocity: what it takes to leave, as the agent learns your life</text>
+        <g class="gq2-search"><circle cx="34" cy="78" r="17" class="gq2-sorb"/><path d="M28 73 l4 -3 l5 1 l3 4 l-1 5 l-4 3 l-5 -1 l-3 -4 Z" class="gq2-rock"/><circle class="gq2-syou" cx="51" cy="78" r="2.4"/>
+          <text x="58" y="58" font-size="9" class="gq2-k">SEARCH</text>
+          <text x="58" y="72" font-size="8.2" class="gq2-dim">holds nothing, so leaving</text><text x="58" y="82" font-size="8.2" class="gq2-dim">takes one tap. Google paid</text><text x="58" y="92" font-size="8.2" class="gq2-dim"><tspan class="gq2-hot">$26.3B</tspan> in 2021 to be the default</text></g>
+        <circle class="gq2-halo" cx="${PC[0]}" cy="${PC[1]}" r="60" fill="url(#${gid}h)"/>
+        ${rings}
+        <circle class="gq2-planet" cx="${PC[0]}" cy="${PC[1]}" r="18" fill="url(#${gid})"/>
+        <text x="${PC[0]}" y="${PC[1] + 3}" text-anchor="middle" font-size="7.6" class="gq2-pl">AGENT</text>
+        ${moons}
+        <path class="gq2-beam" d=""/>
+        <g class="gq2-ship"><path d="M0 -6 L12 0 L0 6 L3 0 Z" class="gq2-hull"/><path d="M-2 -3 L-8 0 L-2 3" class="gq2-flame"/></g><text x="420" y="154" text-anchor="middle" font-size="8.2" class="gq2-st">another app</text>
+        <circle class="gq2-you" r="3.4"/><circle cx="410" cy="69" r="3" class="gq2-you"/><text x="446" y="72" text-anchor="end" font-size="8.5" class="gq2-yl">you</text>
+        <text x="446" y="58" text-anchor="end" font-size="9.5" class="gq2-k a">MONTH <tspan class="gq2-mo">0</tspan></text>
+        <text x="446" y="192" text-anchor="end" font-size="8.5" class="gq2-res"></text>
+        ${meter(14, 210, 210, "COST TO LEAVE", "lv", "one tap")}
+        ${meter(246, 210, 200, "COMPUTE IT RUNS FOR YOU", "cp", "a few answers a day")}
+        <text x="14" y="244" font-size="8.5" class="gq2-dim">Search: one tap to leave, one answer per question.</text>
+      </svg>
+      <div class="k-row"><span>Months with the agent</span><input type="range" min="0" max="24" step="1" value="0" aria-label="Months using the agent"><b class="gq2-m">0</b></div>
+      <p class="cf1-say gq2-say"><b>Day one:</b> it can already read your mail and calendar, with no new sign-in. Drag the months: every errand adds to its pull.</p>
+    </div>${capLS("Default payments: $26.3 billion in 2021, from the US v. Google trial, via CNBC. Gmail and Calendar with no separate sign-in: Google’s Gemini agent (Dec 2026). The orbit, the pull and the meters are illustrative.", "CNBC; Google; illustrative.")}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s);
+    const moons = [...fr.querySelectorAll(".gq2-moon")], mo = q(".gq2-mo"), mb = q(".gq2-m"), planet = q(".gq2-planet"), halo = q(".gq2-halo"), ring = [...fr.querySelectorAll(".gq2-ring")];
+    const you = q(".gq2-you"), ship = q(".gq2-ship"), beam = q(".gq2-beam"), res = q(".gq2-res"), syou = q(".gq2-syou");
+    const lvF = q(".gq2-fill.lv"), cpF = q(".gq2-fill.cp"), lvV = q(".gq2-v.lv"), cpV = q(".gq2-v.cp"), say = q(".gq2-say");
+    const SAYS = [[0, "<b>Day one:</b> it can already read your mail and calendar, with no new sign-in. Drag the months: every errand adds to its pull."],
+      [4, "<b>A few months in:</b> it books the seat you like and the dinner you can afford. Another app would start from zero, and you can still leave."],
+      [8, "<b>Most of a year in:</b> it knows your week, your people and the card it may spend. Another app pulls, and you fall back into orbit."],
+      [16, "<b>Two years in:</b> the pull of Gmail and Photos, where people’s history lives, applied to everything they ask for."]];
+    const LV = [[0, "one tap"], [3, "a few settings"], [8, "months of habits"], [14, "re-teach it your life"]];
+    const CPU = [[0, "a few answers a day"], [4, "errands, checked before they run"], [10, "errands in the background"], [18, "a model working all day"]];
+    const pick = (L, v) => L.reduce((a, [m, t]) => (v >= m ? t : a), L[0][1]);
+    let months = 0;
+    const set = v => {
+      months = v;
+      moons.forEach(c => c.classList.toggle("on", v >= +c.dataset.m));
+      mo.textContent = v; mb.textContent = v;
+      const r = 14 + 12 * (v / 24); planet.setAttribute("r", r.toFixed(1)); halo.setAttribute("r", (34 + 46 * v / 24).toFixed(1));
+      ring.forEach((g, i) => g.classList.toggle("lit", v >= [0, 2, 8][i]));
+      lvF.style.setProperty("--k", (.04 + .96 * moons.filter(c => v >= +c.dataset.m).length / moons.length).toFixed(3));
+      cpF.style.setProperty("--k", (.06 + .94 * Math.pow(v / 24, .8)).toFixed(3));
+      lvV.textContent = pick(LV, v); cpV.textContent = pick(CPU, v); say.innerHTML = pick(SAYS, v);
+    };
+    const r = K.slider(fr, "input[type=range]", v => set(v));
+    // you orbit the inner ring; every 4.6s another app tries to tow you out
+    let ang = 300, t = 0, mode = "orbit", from = null, ctrl = null, to = null, escaped = false;
+    const SY = 168;
+    const putYou = ([x, y]) => { you.setAttribute("cx", x.toFixed(1)); you.setAttribute("cy", y.toFixed(1)); };
+    const putShip = ([x, y], a = 0) => ship.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a})`);
+    const bez = (p0, p1, p2, k) => [0, 1].map(i => (1 - k) ** 2 * p0[i] + 2 * (1 - k) * k * p1[i] + k * k * p2[i]);
+    putYou(ringPt(0, ang)); putShip([404, SY], 180); res.textContent = "";
+    let sAng = 0;
+    K.raf(fr, dt => {
+      sAng += dt * .05; const sa = sAng * Math.PI / 180; syou.setAttribute("cx", (34 + 17 * Math.cos(sa)).toFixed(1)); syou.setAttribute("cy", (78 + 17 * Math.sin(sa) * .5).toFixed(1));
+      t += dt;
+      if (mode === "orbit") {
+        ang = (ang + dt * .03) % 360; putYou(ringPt(0, ang));
+        const k = clamp(t / 900, 0, 1); putShip([450 - 46 * ease(k), SY], 180); beam.setAttribute("d", "");
+        if (t > 3200) { mode = "tow"; t = 0; from = ringPt(0, ang); escaped = months < 5; to = escaped ? [400, SY] : ringPt(0, ang + 40); ctrl = escaped ? [340, 178] : [372 - months * 2, 188]; res.textContent = ""; }
+      } else if (mode === "tow") {
+        const k = clamp(t / 1500, 0, 1), p = escaped ? bez(from, ctrl, to, ease(k)) : bez(from, ctrl, to, Math.sin(k * Math.PI / 2) * (k < .5 ? 1 : 1));
+        const pp = escaped ? p : bez(from, ctrl, to, k);
+        putYou(pp); beam.setAttribute("d", `M400 ${SY} L${pp[0].toFixed(1)} ${pp[1].toFixed(1)}`);
+        if (k >= 1) { mode = "after"; t = 0; res.textContent = escaped ? "you escaped" : "pulled back into orbit"; res.setAttribute("class", "gq2-res " + (escaped ? "out" : "in")); if (!escaped) ang = (ang + 40) % 360; }
+      } else {
+        const k = clamp(t / 1100, 0, 1); beam.setAttribute("d", "");
+        if (escaped) { putShip([404 + 60 * ease(k), SY + 6 * k], 0); putYou([400 + 60 * ease(k), SY + 6 * k]); you.style.opacity = 1 - k; }
+        else { putShip([404 + 60 * ease(k), SY], 0); ang = (ang + dt * .03) % 360; putYou(ringPt(0, ang)); }
+        if (k >= 1) { mode = "orbit"; t = 0; you.style.opacity = 1; if (escaped) { ang = 300; putYou(ringPt(0, ang)); } }
+      }
+    });
+    K.onEnter(fr, () => {
+      if (!r) return;
+      if (K.paused()) { r.value = 12; set(12); return; }
+      let v = 0; r.value = 0; set(0);
+      const iv = setInterval(() => { if (!fr.isConnected || +r.value !== v) return clearInterval(iv); v++; r.value = v; set(v); if (v >= 12) clearInterval(iv); }, 140);
+    });
+  } };
+
+// ---------------------------------------------------------- slide 3: no vacancy at the landlord's hotel
+// Google's compute as a hotel, schematic. Tenants: Anthropic (up to 1M TPUs, Oct 2025) and Meta (renting since Feb
+// 2026). Brin's call: Ejaaz Ahamadeen's account. SpaceX: ~$920M a month for ~110,000 Nvidia GPUs, Oct 2026 to June
+// 2029 (TechCrunch). Capex: $195-205B in 2026, up significantly in 2027. Model APIs: 7B to ~32B tokens a minute in a year.
+const ACTS = [
+  { k: "Landlord", own: 14, ten: 24, extra: 0, say: "<b>Landlord.</b> Google rents rooms to rival labs, Anthropic and Meta among them, and keeps only part of the hotel for Gemini." },
+  { k: "Brin’s call", own: 24, ten: 20, extra: 0, say: "<b>Brin’s call.</b> Ejaaz Ahamadeen’s account: Google was renting out too much, so Sergey Brin kept more rooms for Gemini and rebuilt how it trains." },
+  { k: "The agent checks in", own: 40, ten: 20, extra: 1, say: "<b>The agent checks in.</b> Once Search runs errands, they take every free room, and the crane adds floors: $195–205 billion of capex this year, more in 2027." },
+  { k: "Overflow", own: 40, ten: 20, extra: 1, annex: 1, say: "<b>Overflow.</b> Still no vacancy, so the shuttle runs to an annex: Google pays SpaceX about $920 million a month for some 110,000 Nvidia GPUs." }];
+const HX = 164, HW = 142, FH = 12, LOBBY = 194, COLS = 6, BASEF = 8, ALLF = 10;
+A["searchbox-3a"] = { html: () => {
+    const rooms = [];
+    for (let f = 0; f < ALLF; f++) for (let c = 0; c < COLS; c++) { const x = HX + 8 + c * 21.6, y = LOBBY - (f + 1) * FH + 2.5; rooms.push(`<g class="gq3-rm${f >= BASEF ? " up" : ""}" data-i="${f * COLS + c}" style="--d:${(((f * 7 + c * 5) % 13) * .045).toFixed(2)}s"><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="15" height="7.5" rx="1"/><circle cx="${(x + 7.5).toFixed(1)}" cy="${(y + 4.6).toFixed(1)}" r="1.6" class="gq3-gst"/></g>`); }
+    const acts = ACTS.map((a, i) => `<g class="gq3-act" data-i="${i}" role="button" tabindex="0" aria-label="Act ${i + 1}: ${a.k}"><rect x="14" y="${56 + i * 24}" width="132" height="19" rx="9.5"/><text x="26" y="${69 + i * 24}" font-size="9.5"><tspan class="gq3-an">${i + 1}</tspan>  ${a.k}</text></g>`).join("");
+    const topY = LOBBY - BASEF * FH, topY2 = LOBBY - ALLF * FH;
+    const guests = [...Array(7)].map((_, i) => `<g class="gq3-guest" style="offset-path:path('M452 ${LOBBY + 9} H${HX + HW / 2 + 4}');animation-delay:${(-i * .5).toFixed(2)}s"><circle r="2.6" cy="-3"/><rect x="2" y="-3" width="3.4" height="4" rx=".8" class="gq3-bag"/></g>`).join("");
+    return `<div class="k-col gq3">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="No vacancy at the landlord's hotel. Google's compute drawn as a hotel, schematically. Act 1, landlord: most rooms are rented to rival labs such as Anthropic and Meta, and the sign reads vacancy. Act 2, Brin's call: Google keeps more rooms for Gemini. Act 3, the agent checks in: a line of errands from Search walks in off the street and fills every room, the sign flips to no vacancy, and a crane adds two floors, for 195 to 205 billion dollars of capex this year. Act 4, overflow: a shuttle runs to an annex rented from SpaceX, about 920 million dollars a month for some 110,000 Nvidia GPUs. Google's model APIs went from 7 billion to nearly 32 billion tokens a minute in a year.">
+        <text x="14" y="18" font-size="13" class="t-strong">No vacancy at the landlord’s hotel</text>
+        <text x="14" y="33" font-size="10.5">Google’s compute as a hotel, schematic: who gets the rooms as the agent checks in</text>
+        ${acts}
+        <g class="gq3-leg"><rect x="14" y="160" width="9" height="9" rx="1.5" class="gq3-sw own"/><text x="28" y="168" font-size="8.8">Google: Gemini, Search, the agent</text><rect x="14" y="174" width="9" height="9" rx="1.5" class="gq3-sw ten"/><text x="28" y="182" font-size="8.8">tenants: Anthropic, Meta</text><rect x="14" y="188" width="9" height="9" rx="1.5" class="gq3-sw emp"/><text x="28" y="196" font-size="8.8">free room</text></g>
+        <g class="gq3-crane"><path d="M${HX + HW - 8} ${topY2} V${topY2 - 34} M${HX + HW - 56} ${topY2 - 30} H${HX + HW + 46} M${HX + HW - 8} ${topY2 - 34} L${HX + HW - 56} ${topY2 - 30} M${HX + HW - 8} ${topY2 - 34} L${HX + HW + 46} ${topY2 - 30}"/><path class="gq3-hook" d="M${HX + HW + 32} ${topY2 - 30} V${topY2 - 16}"/><rect class="gq3-load" x="${HX + HW + 20}" y="${topY2 - 16}" width="24" height="6" rx="1"/></g>
+        <path d="M${HX + 34} ${topY2 - 6} V${topY} M${HX + HW - 34} ${topY2 - 6} V${topY}" class="gq3-pole"/>
+        <rect x="${HX}" y="${topY}" width="${HW}" height="${LOBBY - topY + 16}" rx="2" class="gq3-body"/>
+        <rect x="${HX}" y="${topY2}" width="${HW}" height="${topY - topY2}" rx="2" class="gq3-body up"/>
+        ${rooms.join("")}
+        <g class="gq3-sign"><rect x="${HX + 18}" y="${topY2 - 20}" width="${HW - 36}" height="14" rx="3" class="gq3-signbox"/><text x="${HX + HW / 2}" y="${topY2 - 9.5}" text-anchor="middle" font-size="9.5" class="gq3-neon"><tspan class="gq3-no">NO </tspan><tspan class="gq3-vac">VACANCY</tspan></text></g>
+        <rect x="${HX}" y="${LOBBY}" width="${HW}" height="16" class="gq3-lobby"/>
+        <rect x="${HX + HW / 2 - 7}" y="${LOBBY + 3}" width="14" height="13" rx="1.5" class="gq3-door"/>
+        <rect x="${HX + 12}" y="${LOBBY + 9}" width="24" height="5" rx="1" class="gq3-desk"/><path d="M${HX + 21} ${LOBBY + 9} q3 -5 6 0 Z" class="gq3-bell"/>
+        <text x="${HX + HW / 2}" y="${LOBBY + 26}" text-anchor="middle" font-size="7.5" class="gq3-hn">THE LANDLORD</text>
+        <path d="M150 ${LOBBY + 16} H452" class="gq3-street"/>
+        <g class="gq3-annex"><path d="M${HX + HW} ${LOBBY - 6 * FH} H352" class="gq3-bridge"/><rect x="352" y="${LOBBY - 6 * FH}" width="90" height="${6 * FH + 16}" rx="2" class="gq3-ab"/>${[...Array(6)].map((_, f) => [...Array(4)].map((_, c) => `<rect x="${358 + c * 21}" y="${(LOBBY - (f + 1) * FH + 2.5).toFixed(1)}" width="14" height="7.5" rx="1" class="gq3-ar"/>`).join("")).join("")}<text x="397" y="${LOBBY - 6 * FH - 18}" text-anchor="middle" font-size="9" class="gq3-at">SPACEX ANNEX</text><text x="397" y="${LOBBY - 6 * FH - 7}" text-anchor="middle" font-size="8.2" class="gq3-as">~110K Nvidia GPUs · $920M/mo</text>
+          <g class="gq3-bus"><rect x="0" y="-9" width="22" height="9" rx="2.5"/><rect x="3" y="-7" width="4" height="3" rx=".6" class="gq3-bw"/><rect x="9" y="-7" width="4" height="3" rx=".6" class="gq3-bw"/><rect x="15" y="-7" width="4" height="3" rx=".6" class="gq3-bw"/><circle cx="5" cy="0" r="1.8" class="gq3-wh"/><circle cx="17" cy="0" r="1.8" class="gq3-wh"/></g></g>
+        <g class="gq3-line">${guests}<text x="446" y="${LOBBY + 2}" text-anchor="end" font-size="8.5" class="gq3-qt">errands from Search →</text></g>
+        <text x="14" y="236" font-size="9" class="gq3-tk">Google’s model APIs: <tspan class="gq3-hot">7B → ~32B</tspan> tokens a minute in a year</text>
+        <text x="14" y="248" font-size="9" class="gq3-tk">Capex: <tspan class="gq3-hot">$195–205B</tspan> in 2026, rising again in 2027</text>
+      </svg>
+      <p class="cf1-say gq3-say">${ACTS[0].say}</p>
+    </div>${capLS("Rooms are schematic. Tenants: Anthropic (Oct 2025) and Meta (Feb 2026). SpaceX: TechCrunch (June 2026). Capex: Bloomberg Law; The Next Web. Tokens: Alphabet, via PPC Land. Brin’s call: Ejaaz Ahamadeen, In the Loop AI (Dec 2026).", "Anthropic; TechCrunch; Bloomberg Law; PPC Land.")}`; },
+  init: fr => {
+    const rooms = [...fr.querySelectorAll(".gq3-rm")], acts = [...fr.querySelectorAll(".gq3-act")], svg = fr.querySelector("svg"), say = fr.querySelector(".gq3-say");
+    // a fixed shuffle, so rooms change hands one by one rather than floor by floor
+    const rnd = K.rng(41), rank = rooms.map((_, i) => ({ i, r: rnd() })).sort((a, b) => a.r - b.r).map(o => o.i);
+    const base = rank.filter(i => i < BASEF * COLS), up = rank.filter(i => i >= BASEF * COLS);
+    let cur = -1, hold = 0;
+    const show = n => {
+      cur = n; const a = ACTS[n], order = a.extra ? [...base, ...up] : base;
+      rooms.forEach(r => r.classList.remove("own", "ten", "emp"));
+      order.forEach((i, j) => rooms[i].classList.add(j < a.own ? "own" : j < a.own + a.ten ? "ten" : "emp"));
+      // tenants keep their rooms when the agent arrives: put them on the base floors, Google everywhere else
+      if (a.extra) { const tenantRooms = base.slice(base.length - a.ten); rooms.forEach(r => r.classList.remove("own", "ten", "emp")); rooms.forEach((r, i) => r.classList.add(tenantRooms.includes(i) ? "ten" : "own")); }
+      acts.forEach((s, i) => { s.classList.toggle("on", i === n); s.classList.toggle("done", i < n); });
+      svg.dataset.act = n; say.innerHTML = a.say;
+    };
+    acts.forEach((s, i) => { const go = () => { show(i); hold = 3; }; s.addEventListener("click", go); s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+    show(K.paused() ? 3 : 0);
+    K.onEnter(fr, () => { hold = 0; show(0); });
+    K.loop(fr, () => { if (hold > 0) { hold--; return; } show((cur + 1) % ACTS.length); }, 3600);
+  } };
+})();
+
+// ===================================================================== 39 · searchbox: third set (two lines, the liner, roots, the key, the pumps, the sorter)
+(() => {
+const A = window.AX;
+const NS = "http://www.w3.org/2000/svg";
+const capLS = (l, s) => `<p class="cap"><span class="cap-l">${l}</span><span class="cap-s">${s}</span></p>`;
+const uid = p => p + Math.random().toString(36).slice(2, 8);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent && parent.appendChild(e); return e; };
+const CAP1 = capLS("Searches: Google’s “more than 5 trillion a year” (2025), via Search Engine Land, about 158,000 a second. No separate sign-in for the Gemini agent: Google, via 9to5Google (Dec 2026). The riders lost at each step are illustrative.", "Google; Search Engine Land; 9to5Google.");
+const CAP2 = capLS("Default payments: $26.3 billion in 2021, from the US v. Google trial, via CNBC. Gmail and Calendar with no separate sign-in: Google’s Gemini agent (Dec 2026). What it learns, month by month, is illustrative.", "CNBC; Google; illustrative.");
+const CAP3 = capLS("Tenants: Anthropic (Oct 2025) and Meta (Feb 2026). SpaceX: TechCrunch (June 2026). Capex: Bloomberg Law; The Next Web. Tokens: Alphabet, via PPC Land. Brin’s call: Ejaaz Ahamadeen, In the Loop AI (Dec 2026). Pump and chip counts are schematic.", "Anthropic; TechCrunch; Bloomberg Law; PPC Land.");
+// what an agent learns, by month (illustrative), shared by the two slide-2 options
+const LEARN = [[0, "Gmail"], [0, "Calendar"], [1, "home, work"], [2, "aisle seat"], [3, "vegetarian"], [4, "$60 dinners"], [6, "Tue 1:1"], [8, "card, $200 cap"], [10, "Mom’s birthday"], [13, "school pickup"], [17, "passport, May"], [22, "two years of errands"]];
+const SAY2 = [[0, "<b>Day one:</b> it already reads your mail and calendar, with no new sign-in."],
+  [4, "<b>A few months in:</b> it books the seat you like and the dinner you can afford."],
+  [8, "<b>Most of a year in:</b> it knows your week, your people and the card it may spend."],
+  [16, "<b>Two years in:</b> leaving means teaching a stranger your life again."]];
+const sayAt = m => SAY2.filter(s => m >= s[0]).pop()[1];
+
+// ---------------------------------------------------------- slide 1, option c: two lines to the agent
+// A transit map. The labs' line makes Search riders change trains four times (new app, new account, link your mail,
+// new habit), and some miss every connection (illustrative). Google's line runs express from the same station.
+const LY = 96, GY = 188, X0 = 62, XE = 404, XT = [124, 182, 240, 298];
+const STEPS = ["new app", "new account", "link your mail", "new habit"];
+const LOST = [1, 1, 1, 1], RIDERS = 10;
+A["searchbox-1c"] = { html: () => {
+    const tr = (cls, col) => `<g class="gr1-train ${cls}"><rect x="-19" y="-8" width="38" height="16" rx="8" class="gr1-car" style="fill:${col}"/><g class="gr1-seats"></g></g>`;
+    const xfer = XT.map((x, i) => `<g class="gr1-x" data-i="${i}"><rect x="${x - 9}" y="${LY - 9}" width="18" height="18" rx="9" class="gr1-int"/><circle cx="${x}" cy="${LY}" r="3" class="gr1-intc"/>
+        <text x="${x}" y="${LY - 16}" text-anchor="middle" font-size="8.5" class="gr1-sn">${STEPS[i]}</text><text x="${x}" y="${LY + 24}" text-anchor="middle" font-size="7.5" class="gr1-chg">change</text></g>`).join("");
+    return `<div class="k-col gr1">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="A transit map with two lines leaving the same station, Search. The labs’ line, in coral, stops at four transfer stations, a new app, a new account, linking your mail and a new habit, and at each one some riders miss the connection and stay on the platform, so about six of ten arrive at the labs’ agent. Google’s line, in teal, runs express from Search to Google’s agent with no transfers, and all ten riders arrive.">
+        <text x="14" y="18" font-size="13" class="t-strong">Two lines to an agent. Only one has transfers.</text>
+        <text x="14" y="33" font-size="10.5">Same riders, same station. The labs make them change trains four times.</text>
+        <g class="gr1-key"><path d="M300 48 H320" class="gr1-line lab" style="stroke-width:5"/><text x="326" y="51" font-size="8.5" class="gr1-kl lab">The labs’ line · 4 transfers</text>
+          <path d="M300 62 H320" class="gr1-line g" style="stroke-width:5"/><text x="326" y="65" font-size="8.5" class="gr1-kl g">Google’s line · express</text></g>
+        <path d="M${X0} ${LY} H${XE}" class="gr1-line lab"/>
+        <path d="M${X0} ${GY} H${XE}" class="gr1-line g"/>
+        <text x="${(X0 + XE) / 2 + 10}" y="${GY - 13}" text-anchor="middle" font-size="9" class="gr1-exp">EXPRESS · NO TRANSFERS · SAME SIGN-IN</text>
+        ${xfer}
+        <g class="gr1-plat"></g>
+        <rect x="${X0 - 12}" y="${LY - 12}" width="24" height="${GY - LY + 24}" rx="12" class="gr1-hub"/>
+        <text transform="translate(${X0 - 20} ${(LY + GY) / 2}) rotate(-90)" text-anchor="middle" font-size="10" class="gr1-hubt">SEARCH</text>
+        <text x="${X0}" y="${GY + 28}" text-anchor="middle" font-size="8.5" class="gr1-hubs">5T+ a year</text>
+        <circle cx="${XE}" cy="${LY}" r="8" class="gr1-end lab"/><circle cx="${XE}" cy="${GY}" r="8" class="gr1-end g"/>
+        <text x="${XE + 12}" y="${LY - 14}" text-anchor="end" font-size="9.5" class="gr1-tn lab">THE LABS’ AGENT</text>
+        <text x="${XE + 12}" y="${GY - 14}" text-anchor="end" font-size="9.5" class="gr1-tn g">GOOGLE’S AGENT</text>
+        <text x="${XE + 12}" y="${LY + 28}" text-anchor="end" font-size="10" class="gr1-arr lab">arrived <tspan class="gr1-na">–</tspan> of ${RIDERS}</text>
+        <text x="${XE + 12}" y="${GY + 28}" text-anchor="end" font-size="10" class="gr1-arr g">arrived <tspan class="gr1-ng">–</tspan> of ${RIDERS}</text>
+        ${tr("lab", "#3a1f1a")}${tr("g", "#0e3a36")}
+        <text x="14" y="244" font-size="8.5" class="gr1-foot">Riders left on each platform are illustrative. Each dot is one person who already searches.</text>
+      </svg>
+      <p class="cf1-say"><b>Same riders, different maps.</b> A chatbot that searches has to win each person through four changes of train, and loses some at every one. Google runs the same people express: same station, same sign-in, a new last stop.</p>
+    </div>${CAP1}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s);
+    const tL = q(".gr1-train.lab"), tG = q(".gr1-train.g"), sL = tL.querySelector(".gr1-seats"), sG = tG.querySelector(".gr1-seats");
+    const plat = q(".gr1-plat"), na = q(".gr1-na"), ng = q(".gr1-ng"), xs = [...fr.querySelectorAll(".gr1-x")];
+    const seats = (g, n) => { g.innerHTML = [...Array(n)].map((_, i) => `<circle cx="${-13 + (i % 5) * 6.5}" cy="${-3 + Math.floor(i / 5) * 6}" r="2" class="gr1-p"/>`).join(""); };
+    const XS = X0 + 18, XF = XE - 22, V = (XF - XS) / 2600, DW = 760, T0 = 350;
+    // the labs' schedule: [time it reaches each transfer, time it leaves]
+    const sched = []; let t = T0;
+    XT.forEach((x, i) => { t += (x - (i ? XT[i - 1] : XS)) / V; sched.push([t, t + DW]); t += DW; });
+    const tEndL = t + (XF - XT[3]) / V, CYC = tEndL + 1900;
+    const xL = ms => { if (ms <= T0) return XS; let px = XS; for (let i = 0; i < 4; i++) { const [a, b] = sched[i], prev = i ? sched[i - 1][1] : T0; if (ms < a) return px + (ms - prev) * V; px = XT[i]; if (ms < b) return px; } return Math.min(XF, XT[3] + (ms - sched[3][1]) * V); };
+    const xG = ms => ms <= T0 ? XS : XS + (XF - XS) * ease(clamp((ms - T0) / 2600, 0, 1));
+    let ridersL = RIDERS, ph = 0, done = -1;
+    const fall = [];
+    const drop = (x, n) => { for (let k = 0; k < n; k++) { const c = el("circle", { r: 2, class: "gr1-p left" }, plat); fall.push({ c, x0: x - 6 + k * 5, x1: x - 10 + Math.random() * 20, t: 0 }); } };
+    const reset = () => { ridersL = RIDERS; done = -1; seats(sL, RIDERS); seats(sG, RIDERS); plat.innerHTML = ""; fall.length = 0; na.textContent = "–"; ng.textContent = "–"; xs.forEach(x => x.classList.remove("hit")); };
+    const put = (g, x, y) => g.setAttribute("transform", `translate(${x.toFixed(1)} ${y})`);
+    // still frame for paused readers: both trains in, platforms holding the riders who missed a connection
+    const still = () => { reset(); XT.forEach((x, i) => { drop(x, LOST[i]); xs[i].classList.add("hit"); }); fall.forEach(f => { f.c.setAttribute("cx", f.x1.toFixed(1)); f.c.setAttribute("cy", LY + 14); }); ridersL = RIDERS - LOST.reduce((a, b) => a + b); seats(sL, ridersL); put(tL, XF, LY); put(tG, XF, GY); na.textContent = ridersL; ng.textContent = RIDERS; };
+    still();
+    let ms = 0;
+    K.onEnter(fr, () => { ms = 0; reset(); });
+    K.raf(fr, dt => {
+      ms += dt; if (ms > CYC) { ms = 0; reset(); }
+      put(tL, xL(ms), LY); put(tG, xG(ms), GY);
+      sched.forEach(([a], i) => { if (ms >= a && done < i) { done = i; drop(XT[i], LOST[i]); ridersL -= LOST[i]; seats(sL, ridersL); xs[i].classList.add("hit"); } });
+      if (ms >= T0 + 2600 && ng.textContent === "–") ng.textContent = RIDERS;
+      if (ms >= tEndL && na.textContent === "–") na.textContent = ridersL;
+      fall.forEach(f => { f.t = Math.min(1, f.t + dt / 520); const e = ease(f.t); f.c.setAttribute("cx", (f.x0 + (f.x1 - f.x0) * e).toFixed(1)); f.c.setAttribute("cy", (LY + 14 * e).toFixed(1)); });
+    });
+  } };
+
+// ---------------------------------------------------------- slide 1, option d: the liner turns
+// The labs run ferries from the Search shore to their island, and lose people at each buoy (illustrative). Google
+// doesn't need ferries: the people are already aboard its liner. Turn the wheel and the whole ship heads for the agent.
+const BUOYS = [[118, "new app"], [186, "new account"], [254, "link your mail"], [322, "new habit"]];
+const FY = 92, SHIP = [206, 186];
+A["searchbox-1d"] = { html: () => {
+    const sea = uid("grs"), hull = "M-50 -11 L34 -11 Q52 -11 60 0 Q52 11 34 11 L-50 11 Q-56 11 -56 0 Q-56 -11 -50 -11 Z";
+    const wins = [...Array(3)].map((_, r) => [...Array(14)].map((_, c) => `<rect x="${-46 + c * 6}" y="${-7.5 + r * 5.5}" width="3" height="2.6" rx=".6" class="gr2-win"/>`).join("")).join("");
+    const buoys = BUOYS.map(([x, t]) => `<g><path d="M${x} ${FY - 2} l-4 9 h8 Z" class="gr2-buoy"/><text x="${x}" y="${FY + 20}" text-anchor="middle" font-size="8.5" class="gr2-bl">${t}</text></g>`).join("");
+    const spokes = [...Array(8)].map((_, i) => { const a = i * Math.PI / 4; return `<path d="M${(Math.cos(a) * 5).toFixed(1)} ${(Math.sin(a) * 5).toFixed(1)} L${(Math.cos(a) * 17).toFixed(1)} ${(Math.sin(a) * 17).toFixed(1)}" class="gr2-spk"/><circle cx="${(Math.cos(a) * 19).toFixed(1)}" cy="${(Math.sin(a) * 19).toFixed(1)}" r="2.2" class="gr2-hdl"/>`; }).join("");
+    return `<div class="k-col gr2">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="A sea chart. Across the top, the labs run small ferries from the Search shore to an island labeled the labs’ agent, past four buoys, a new app, a new account, linking your mail and a new habit, and a passenger falls overboard at some buoys. Below, Google’s ocean liner already carries everyone who searches. A ship’s wheel turns the liner from its old heading, toward Search, around to the harbor labeled agent, and the whole ship sails in at once.">
+        <defs><linearGradient id="${sea}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2238"/><stop offset="1" stop-color="#081626"/></linearGradient></defs>
+        <rect x="0" y="44" width="460" height="196" fill="url(#${sea})"/>
+        ${[...Array(7)].map((_, i) => `<path d="M${(i * 71) % 430 + 10} ${58 + i * 27} q6 -3 12 0 t12 0" class="gr2-wave"/>`).join("")}
+        <text x="14" y="18" font-size="13" class="t-strong">The labs run ferries. Google turns the ship.</text>
+        <text x="14" y="33" font-size="10.5">Everyone who searches is already aboard. The only question is the heading.</text>
+        <!-- the labs' crossing -->
+        <path d="M0 52 H34 Q46 74 34 96 Q24 118 34 132 H0 Z" class="gr2-land"/><text x="6" y="66" font-size="8.5" class="gr2-ll">SEARCH</text><text x="6" y="76" font-size="7.5" class="gr2-ls">shore</text>
+        <path d="M384 60 Q410 50 440 58 Q456 70 446 92 Q420 104 394 96 Q376 80 384 60 Z" class="gr2-isle"/>
+        <text x="416" y="76" text-anchor="middle" font-size="8.5" class="gr2-il">THE LABS’</text><text x="416" y="86" text-anchor="middle" font-size="8.5" class="gr2-il">AGENT</text>
+        <path d="M40 ${FY} H384" class="gr2-route"/>${buoys}
+        <g class="gr2-ferries"></g><g class="gr2-splash"></g>
+        <text x="${(40 + 384) / 2}" y="54" text-anchor="middle" font-size="8.5" class="gr2-k lab">THE LABS · ONE FERRY AT A TIME</text>
+        <path d="M14 128 H446" class="gr2-div"/>
+        <!-- Google's liner -->
+        <text x="14" y="146" font-size="8.5" class="gr2-k g">GOOGLE · EVERYONE ALREADY ABOARD</text>
+        <g class="gr2-harbor"><path d="M418 150 V236 H460 V150 Z" class="gr2-land"/><path d="M402 162 H420 M402 214 H420" class="gr2-pier"/>
+          <rect x="426" y="160" width="10" height="26" class="gr2-lt"/><path d="M424 160 L431 150 L438 160 Z" class="gr2-ltc"/><circle cx="431" cy="166" r="2.4" class="gr2-lamp"/><path d="M431 166 L400 152 V180 Z" class="gr2-beam"/>
+          <text x="439" y="204" text-anchor="middle" font-size="9" class="gr2-hl">AGENT</text></g>
+        <path class="gr2-course" d=""/>
+        <g class="gr2-ship" transform="translate(${SHIP[0]} ${SHIP[1]}) rotate(180) scale(.8)"><path d="M-56 0 h-26" class="gr2-wake"/><path d="${hull}" class="gr2-hull"/><rect x="-24" y="-6" width="30" height="12" rx="2" class="gr2-deck"/>${wins}<circle cx="22" cy="0" r="3" class="gr2-fun"/></g>
+        <text x="${SHIP[0]}" y="248" text-anchor="middle" font-size="8" class="gr2-tag">5 trillion searches a year, already aboard</text>
+        <g class="gr2-wheel" transform="translate(46 196)"><g class="gr2-wr"><circle r="13" class="gr2-rim"/><circle r="5" class="gr2-hub"/>${spokes}</g></g>
+        <text x="46" y="230" text-anchor="middle" font-size="8" class="gr2-hd">heading</text>
+        <text x="46" y="240" text-anchor="middle" font-size="9" class="gr2-hv">SEARCH</text>
+      </svg>
+      <div class="k-row"><span>Turn the wheel</span><input type="range" min="0" max="100" step="1" value="0" aria-label="Turn Google’s ship from Search toward the agent"><b class="gr2-pct">0°</b></div>
+      <p class="cf1-say gr2-say"><b>The labs win riders one ferry at a time,</b> and lose some at every buoy. Google doesn’t need ferries. Its users are already aboard, signed in. Turn the wheel.</p>
+    </div>${CAP1}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s);
+    const ship = q(".gr2-ship"), wr = q(".gr2-wr"), course = q(".gr2-course"), hv = q(".gr2-hv"), pct = q(".gr2-pct"), say = q(".gr2-say"), beam = q(".gr2-beam");
+    const ferries = q(".gr2-ferries"), splash = q(".gr2-splash"), rnd = K.rng(41);
+    let k = 0, sail = 0, auto = true;
+    const draw = () => {
+      const ang = 180 + 180 * k, x = SHIP[0] + sail * 128;
+      ship.setAttribute("transform", `translate(${x.toFixed(1)} ${SHIP[1]}) rotate(${ang.toFixed(1)}) scale(.8)`);
+      wr.setAttribute("transform", `rotate(${(k * 540).toFixed(0)})`);
+      const a = ang * Math.PI / 180, bx = x + Math.cos(a) * 52, by = SHIP[1] + Math.sin(a) * 52;
+      course.setAttribute("d", sail > 0 ? "" : `M${bx.toFixed(1)} ${by.toFixed(1)} L${(bx + Math.cos(a) * 40).toFixed(1)} ${(by + Math.sin(a) * 40).toFixed(1)}`);
+      const on = k > .97;
+      hv.textContent = on ? "AGENT" : k < .05 ? "SEARCH" : "turning…"; hv.classList.toggle("g", on);
+      pct.textContent = Math.round(k * 180) + "°"; beam.classList.toggle("on", on);
+      say.innerHTML = sail > .98 ? "<b>Everyone arrives at once.</b> No new app, no new account, no ferry. The same people who searched this morning are now using an agent." : on ? "<b>On course.</b> One change of heading moves every passenger, because they never had to board anything new." : "<b>The labs win riders one ferry at a time,</b> and lose some at every buoy. Google doesn’t need ferries. Its users are already aboard, signed in. Turn the wheel.";
+    };
+    const r = K.slider(fr, "input[type=range]", v => { k = v / 100; if (k < .97) sail = 0; draw(); });
+    fr.querySelector("input[type=range]").addEventListener("pointerdown", () => { auto = false; });
+    // ferries: each carries six; at each buoy one may go overboard (illustrative)
+    const boats = [];
+    const launch = () => { const g = el("g", { class: "gr2-ferry" }, ferries); g.innerHTML = `<path d="M-9 -3 H8 L11 0 L8 3 H-9 Z" class="gr2-fb"/><g class="gr2-fp"></g>`; const b = { g, x: 40, n: 6, gate: 0 }; seat(b); boats.push(b); };
+    const seat = b => { b.g.querySelector(".gr2-fp").innerHTML = [...Array(b.n)].map((_, i) => `<circle cx="${-6 + i * 2.6}" cy="-5" r="1.2" class="gr2-pp"/>`).join(""); };
+    const sp = [];
+    const fallOff = (x, y) => { const c = el("circle", { cx: x, cy: y + 4, r: 1, class: "gr2-ring" }, splash); sp.push({ c, t: 0 }); };
+    let since = 2000;
+    r.value = 0; k = 0; draw();
+    if (K.paused()) { k = 1; sail = 1; r.value = 100; draw(); }
+    K.onEnter(fr, () => { auto = true; k = 0; sail = 0; r.value = 0; draw(); });
+    K.raf(fr, dt => {
+      if (auto && k < 1) { k = Math.min(1, k + dt / 3600); r.value = Math.round(k * 100); draw(); }
+      if (k >= .97 && sail < 1) { sail = Math.min(1, sail + dt / 2600); draw(); }
+      since += dt; if (since > 1500) { since = 0; launch(); }
+      for (let i = boats.length - 1; i >= 0; i--) { const b = boats[i]; b.x += dt * .05;
+        if (b.gate < BUOYS.length && b.x >= BUOYS[b.gate][0]) { if (b.n > 1 && rnd() < .5) { b.n--; seat(b); fallOff(b.x, FY); } b.gate++; }
+        b.g.setAttribute("transform", `translate(${b.x.toFixed(1)} ${FY})`); if (b.x > 386) { b.g.remove(); boats.splice(i, 1); } }
+      for (let i = sp.length - 1; i >= 0; i--) { const s = sp[i]; s.t += dt / 900; s.c.setAttribute("r", (1 + s.t * 9).toFixed(1)); s.c.style.opacity = (1 - s.t).toFixed(2); if (s.t >= 1) { s.c.remove(); sp.splice(i, 1); } }
+    });
+  } };
+
+// ---------------------------------------------------------- slide 2, option c: roots
+// Search is a cut flower in a vase: it lifts out in one tap. An agent grows roots, one per thing it learns about you
+// (illustrative), and pulling it up leaves them all behind.
+const STEM = [318, 112];
+const TIPS = [[268, 138, "end"], [372, 140, "start"], [226, 160, "end"], [404, 160, "start"], [280, 180, "end"], [352, 180, "start"], [210, 200, "end"], [440, 200, "end"], [296, 206, "end"], [240, 226, "end"], [380, 222, "start"], [318, 240, "start"]];
+A["searchbox-2c"] = { html: () => {
+    const soil = uid("grsl");
+    const roots = LEARN.map(([m, t], i) => { const [x, y, anc] = TIPS[i], c1 = `${STEM[0] + (x - STEM[0]) * .15} ${STEM[1] + (y - STEM[1]) * .55}`, c2 = `${x + (STEM[0] - x) * .25} ${y - 14}`;
+      const tx = anc === "end" ? x - 5 : x + 5;
+      return `<g class="gr3-root" data-m="${m}"><path d="M${STEM[0]} ${STEM[1] + 2} C${c1} ${c2} ${x} ${y}" class="gr3-rp" pathLength="1"/><circle cx="${x}" cy="${y}" r="2.4" class="gr3-tip"/>
+        <text x="${tx}" y="${y + 3}" text-anchor="${anc}" font-size="8.5" class="gr3-rl">${t}</text></g>`; }).join("");
+    return `<div class="k-col gr3">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="A cross-section of soil. On the left, Search is a cut flower standing in a glass vase, with no roots, so it lifts out in one tap. On the right, the agent is a plant whose roots grow month by month, one root for each thing it learns, such as Gmail, Calendar, home and work, the aisle seat, being vegetarian, sixty-dollar dinners, a Tuesday one-on-one, a card with a two-hundred-dollar cap, Mom’s birthday, school pickup, a passport renewal in May and two years of errands. Pulling the agent up to switch leaves every root behind.">
+        <defs><linearGradient id="${soil}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#140f0a"/></linearGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Search is a cut flower. An agent grows roots.</text>
+        <text x="14" y="33" font-size="10.5">One root for every thing it learns about you. Drag the months, then try to switch.</text>
+        <rect x="164" y="${STEM[1]}" width="296" height="${252 - STEM[1] - 4}" fill="url(#${soil})" class="gr3-soil"/>
+        ${[...Array(5)].map((_, i) => `<path d="M164 ${132 + i * 24} Q300 ${126 + i * 24} 460 ${134 + i * 24}" class="gr3-strata"/>`).join("")}
+        <path d="M164 ${STEM[1]} H460" class="gr3-ground"/>
+        <path d="M156 44 V246" class="gr3-div"/>
+        <!-- search: a vase -->
+        <text x="20" y="58" font-size="9.5" class="gr3-k s">SEARCH</text><text x="20" y="70" font-size="8.5" class="gr3-ks">no roots</text>
+        <g class="gr3-cut"><path d="M86 196 C84 160 90 128 92 96" class="gr3-stem s"/><path d="M90 140 q-14 -6 -20 -18 q14 2 20 14" class="gr3-leaf s"/>
+          <g transform="translate(92 92)">${[...Array(6)].map((_, i) => `<ellipse cx="0" cy="-8" rx="4.2" ry="8" transform="rotate(${i * 60})" class="gr3-pet"/>`).join("")}<circle r="3.6" class="gr3-ctr"/></g></g>
+        <path d="M64 150 Q60 200 70 226 H106 Q116 200 112 150 Z" class="gr3-vase"/><path d="M68 186 Q88 182 110 186" class="gr3-water"/>
+        <text x="88" y="242" text-anchor="middle" font-size="8.5" class="gr3-ks">lifts out in one tap</text>
+        <!-- the agent -->
+        <text x="174" y="58" font-size="9.5" class="gr3-k a">AGENT</text><text x="174" y="70" font-size="8.5" class="gr3-ks"><tspan class="gr3-n">0</tspan> roots</text>
+        <g class="gr3-roots">${roots}</g><g class="gr3-plant">
+          <path d="M${STEM[0]} ${STEM[1] + 2} V60" class="gr3-stem a"/><path d="M${STEM[0]} 92 q18 -10 30 -4 q-14 12 -30 8" class="gr3-leaf a"/><path d="M${STEM[0]} 78 q-18 -10 -30 -4 q14 12 30 8" class="gr3-leaf a"/>
+          <circle cx="${STEM[0]}" cy="56" r="8" class="gr3-bud"/><circle cx="${STEM[0]}" cy="56" r="3.4" class="gr3-budc"/></g>
+        <g class="gr3-snap"><path d="M${STEM[0] - 8} ${STEM[1] + 3} l5 -4 l4 5 l5 -5 l5 4" class="gr3-crack"/></g>
+        
+      </svg>
+      <div class="k-row"><span>Months with the agent</span><input type="range" min="0" max="24" step="1" value="0" aria-label="Months using the agent"><b class="gr3-m">0</b></div>
+      <div class="k-seg"><button type="button" class="k-b go gr3-pull">Try to switch</button></div>
+      <p class="cf1-say gr3-say">${sayAt(0)}</p>
+    </div>${CAP2}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s);
+    const roots = [...fr.querySelectorAll(".gr3-root")], n = q(".gr3-n"), mb = q(".gr3-m"), say = q(".gr3-say"), plant = q(".gr3-plant"), cut = q(".gr3-cut"), snap = q(".gr3-snap"), btn = q(".gr3-pull");
+    let m = 0, auto = true, busy = false;
+    const draw = () => { let c = 0; roots.forEach(r => { const on = m >= +r.dataset.m; r.classList.toggle("on", on); if (on) c++; }); n.textContent = c; mb.textContent = m; say.innerHTML = sayAt(m); return c; };
+    const r = K.slider(fr, "input[type=range]", v => { m = v; draw(); });
+    r.addEventListener("pointerdown", () => { auto = false; });
+    const pull = () => { if (busy) return; busy = true; auto = false; const c = draw();
+      cut.classList.add("up"); plant.classList.add("up"); fr.classList.add("pulled"); snap.classList.toggle("on", c > 0);
+      say.innerHTML = c ? `<b>Switched at month ${m}:</b> ${c} roots stay in the ground, and the new agent starts from zero. Search lifted out in one tap.` : "<b>Day one:</b> nothing learned yet, so it lifts out as easily as Search.";
+      setTimeout(() => { cut.classList.remove("up"); plant.classList.remove("up"); fr.classList.remove("pulled"); snap.classList.remove("on"); busy = false; }, 3200); };
+    btn.addEventListener("click", pull);
+    if (K.paused()) { m = 12; r.value = 12; draw(); }
+    K.onEnter(fr, () => { auto = true; m = 0; r.value = 0; draw(); });
+    K.loop(fr, () => { if (!auto) return; if (m < 12) { m++; r.value = m; draw(); } else { auto = false; setTimeout(pull, 700); } }, 260);
+  } };
+
+// ---------------------------------------------------------- slide 2, option d: the key
+// Search takes any key: switching engines is one tap. An agent is a key cut to one life, a notch per thing it learns
+// (illustrative). A rival's key is a blank, so it jams until it has learned it all again.
+const NX = i => 128 + i * 20, DEPTH = [8, 12, 6, 10, 13, 7, 11, 9, 13, 6, 10, 12];
+A["searchbox-2d"] = { html: () => {
+    const lab = LEARN.map(([m, t], i) => { const x = NX(i) + 5, row = i % 4, y = 156 + row * 11;
+      return `<g class="gr4-lb" data-m="${m}"><path d="M${x} 136 V${y - 8}" class="gr4-lead"/><text x="${x}" y="${y}" text-anchor="middle" font-size="7.6" class="gr4-lt">${t}</text></g>`; }).join("");
+    const keyHead = `<circle cx="70" cy="122" r="24" class="gr4-bow"/><circle cx="55" cy="122" r="5.5" class="gr4-hole"/>`;
+    return `<div class="k-col gr4">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="A key being cut. Search is a lock that any key opens. The agent’s key gets one notch for each thing it learns about you, month by month, such as Gmail, Calendar, home and work, the aisle seat, being vegetarian and Mom’s birthday. Your key slides into the lock and turns. A rival’s key is an uncut blank, so it jams.">
+        <text x="14" y="18" font-size="13" class="t-strong">Every month cuts another notch.</text>
+        <text x="14" y="33" font-size="10.5">Any key opens a search box. Your agent is a key cut to one life.</text>
+        <g class="gr4-s"><rect x="14" y="50" width="134" height="34" rx="6" class="gr4-sbox"/><text x="24" y="64" font-size="9" class="gr4-k s">SEARCH</text><text x="24" y="76" font-size="8" class="gr4-ks">any engine’s key fits: 1 tap</text></g>
+        <text x="174" y="64" font-size="9" class="gr4-k a">YOUR AGENT’S KEY</text><text x="174" y="76" font-size="8" class="gr4-ks"><tspan class="gr4-n">0</tspan> notches cut</text>
+        <g class="gr4-key mine">${keyHead}<path class="gr4-blade" d=""/><text x="77" y="125" text-anchor="middle" font-size="7.5" class="gr4-eng">YOU</text></g>
+        ${lab}
+        <g class="gr4-key rival">${keyHead.replace(/gr4-bow/, "gr4-bow r")}<path class="gr4-blade r" d=""/><text x="77" y="125" text-anchor="middle" font-size="6.8" class="gr4-eng r">RIVAL</text></g>
+        <text x="96" y="232" font-size="8.5" class="gr4-rl">A RIVAL’S KEY · an uncut blank</text>
+        <g class="gr4-lock"><rect x="390" y="92" width="56" height="60" rx="10" class="gr4-body"/><g class="gr4-plug"><circle cx="418" cy="122" r="17" class="gr4-cyl"/><rect x="408" y="119" width="20" height="6" rx="2" class="gr4-slot"/></g>
+          <text x="418" y="168" text-anchor="middle" font-size="8.5" class="gr4-st"></text><text x="418" y="80" text-anchor="middle" font-size="8.5" class="gr4-ll">YOUR LIFE</text></g>
+      </svg>
+      <div class="k-row"><span>Months with the agent</span><input type="range" min="0" max="24" step="1" value="0" aria-label="Months using the agent"><b class="gr4-m">0</b></div>
+      <div class="k-seg"><button type="button" class="k-b gr4-b" data-v="mine">Try your agent’s key</button><button type="button" class="k-b gr4-b" data-v="rival">Try a rival’s key</button></div>
+      <p class="cf1-say gr4-say">${sayAt(0)}</p>
+    </div>${CAP2}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s);
+    const mine = q(".gr4-key.mine"), rival = q(".gr4-key.rival"), bladeM = q(".gr4-blade:not(.r)"), bladeR = q(".gr4-blade.r"), labs = [...fr.querySelectorAll(".gr4-lb")];
+    const n = q(".gr4-n"), mb = q(".gr4-m"), say = q(".gr4-say"), plug = q(".gr4-plug"), st = q(".gr4-st"), lock = q(".gr4-lock");
+    // blade from x=94 to the tip at 380; notches along the bottom edge
+    const blade = cuts => { let d = "M94 112 H366 L382 122 L366 132"; for (let i = 11; i >= 0; i--) { const x = NX(i); if (cuts > i) d += ` H${x + 10} L${x + 7} ${132 - DEPTH[i]} H${x + 3} L${x} 132`; } return d + " H94 Z"; };
+    let m = 0, auto = true, busy = false;
+    const count = () => LEARN.filter(l => m >= l[0]).length;
+    const draw = () => { const c = count(); bladeM.setAttribute("d", blade(c)); labs.forEach(l => l.classList.toggle("on", m >= +l.dataset.m)); n.textContent = c; mb.textContent = m; say.innerHTML = sayAt(m); };
+    bladeR.setAttribute("d", blade(0));
+    const pos = (g, x, y) => { g.style.transform = `translate(${x}px, ${y}px)`; };
+    pos(mine, 0, 0); pos(rival, 0, 90);
+    const tryKey = v => { if (busy) return; busy = true; auto = false; const c = count(), use = v === "mine" ? mine : rival, other = v === "mine" ? rival : mine;
+      fr.classList.add("trying"); fr.dataset.k = v;
+      pos(use, 0, 0); pos(other, 0, 90); use.classList.add("front"); other.classList.remove("front");
+      setTimeout(() => { pos(use, 30, 0); }, 450);
+      setTimeout(() => {
+        const ok = v === "mine" && c > 0;
+        lock.classList.toggle("open", ok); lock.classList.toggle("jam", !ok);
+        st.textContent = ok ? `turns · ${c} cuts fit` : v === "mine" ? "nothing cut yet" : "jams · starts from zero";
+        say.innerHTML = ok ? `<b>It fits because it was cut to you.</b> ${c} things it learned, ${m} months of errands.` : v === "mine" ? "<b>Day one:</b> no cuts yet, so any key would do. That’s Search." : `<b>A rival’s key is a blank.</b> To open the same door it has to learn ${c ? `all ${c} again` : "you from scratch"}: your week, your people, your card.`;
+      }, 1150);
+      setTimeout(() => { pos(use, 0, 0); lock.classList.remove("open", "jam"); st.textContent = ""; }, 3300);
+      setTimeout(() => { pos(mine, 0, 0); pos(rival, 0, 90); mine.classList.add("front"); rival.classList.remove("front"); fr.classList.remove("trying"); busy = false; }, 3800); };
+    const bs = [...fr.querySelectorAll(".gr4-b")];
+    bs.forEach(b => b.addEventListener("click", () => tryKey(b.dataset.v)));
+    const r = K.slider(fr, "input[type=range]", v => { m = v; draw(); });
+    r.addEventListener("pointerdown", () => { auto = false; });
+    mine.classList.add("front");
+    if (K.paused()) { m = 12; r.value = 12; draw(); }
+    K.onEnter(fr, () => { auto = true; m = 0; r.value = 0; draw(); });
+    let step = 0;
+    K.loop(fr, () => { if (!auto) return; if (m < 12) { m++; r.value = m; draw(); } else if (++step === 3) tryKey("mine"); else if (step === 20) { tryKey("rival"); auto = false; } }, 260);
+  } };
+
+// ---------------------------------------------------------- slide 3, option c: the landlord's pumps
+// Google's TPUs as a filling station. It sold fuel to other drivers (Anthropic, Meta); Brin kept more pumps for Gemini;
+// now its own fleet of agent errands queues around the block, and it buys GPU fuel from SpaceX. Pump counts are schematic.
+const PX = i => 130 + i * 32, NP = 8;
+const ACTS = [
+  { k: "Landlord", own: 2, q: 0, t: false, cap: false, tick: "Google rents its TPUs to rivals: Anthropic (Oct 2025), Meta (Feb 2026).", say: "<b>The landlord.</b> Google built the best pumps in the business, then sold most of the fuel to other drivers." },
+  { k: "Brin’s call", own: 4, q: 2, t: false, cap: false, tick: "Brin: Google was renting out too much compute, so Gemini gets more pumps.", say: "<b>Brin’s call.</b> By Ejaaz Ahamadeen’s account, Sergey Brin decided Google had rented out too much and kept more pumps for Gemini." },
+  { k: "Agents arrive", own: 6, q: 11, t: false, cap: true, tick: "Google’s model APIs: 7B → ~32B tokens a minute in a year. Capex $195–205B in 2026.", say: "<b>The agents arrive.</b> Every search that becomes an errand pulls up to a pump and stays for minutes. The line wraps the block; new pumps go in." },
+  { k: "Overflow", own: 6, q: 11, t: true, cap: true, tick: "Google pays SpaceX ~$920M a month for ~110K GPUs (TechCrunch, June 2026).", say: "<b>Overflow.</b> Even after keeping more for itself, Google still rents TPUs out and still can’t pump fast enough, so it buys fuel from SpaceX." }];
+A["searchbox-3c"] = { html: () => {
+    const pumps = [...Array(NP)].map((_, i) => `<g class="gr5-pump" data-i="${i}"><rect x="${PX(i) - 7}" y="100" width="14" height="26" rx="2" class="gr5-pb"/><rect x="${PX(i) - 5}" y="104" width="10" height="6" rx="1" class="gr5-scr"/><path d="M${PX(i) + 7} 108 q6 2 5 10" class="gr5-hose"/></g>`).join("");
+    const acts = ACTS.map((a, i) => `<button type="button" class="k-b gr5-a" data-i="${i}">${i + 1} · ${a.k}</button>`).join("");
+    return `<div class="k-col gr5">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="A filling station labeled TPUs. In act one, most of its eight pumps serve other drivers’ trucks, Anthropic and Meta, and two serve Google. In act two, Brin keeps more pumps for Gemini. In act three, Google’s own agent errands queue around the block and new pumps go up, with capex of 195 to 205 billion dollars in 2026 and tokens rising from 7 billion to about 32 billion a minute. In act four, a tanker of rented GPUs from SpaceX, about 920 million dollars a month, pulls in.">
+        <text x="14" y="18" font-size="13" class="t-strong">The landlord sold the fuel. Now its own fleet is in line.</text>
+        <text x="14" y="33" font-size="10.5">Google’s TPUs as a filling station. Pick a moment.</text>
+        <rect x="108" y="64" width="${PX(NP - 1) - 108 + 22}" height="10" rx="2" class="gr5-roof"/><text x="${(108 + PX(NP - 1) + 22) / 2}" y="72" text-anchor="middle" font-size="7.5" class="gr5-rt">GOOGLE’S TPUs · FUEL BY THE TOKEN</text>
+        ${[...Array(5)].map((_, i) => `<path d="M${116 + i * 58} 74 V100" class="gr5-col"/>`).join("")}
+        <path d="M0 140 H460" class="gr5-road"/><path d="M0 162 H460" class="gr5-lane"/>
+        ${pumps}
+        <g class="gr5-veh"></g>
+        <g class="gr5-build"><path d="M392 74 V126 M424 74 V126 M392 84 H424 M392 104 H424 M392 84 L424 104 M424 84 L392 104" class="gr5-scaf"/><text x="408" y="62" text-anchor="middle" font-size="7.5" class="gr5-bt">NEW PUMPS</text><text x="408" y="134" text-anchor="middle" font-size="7.5" class="gr5-bt">capex $195–205B</text></g>
+        <g class="gr5-tank"><rect x="0" y="-10" width="58" height="18" rx="8" class="gr5-tk"/><rect x="58" y="-6" width="16" height="14" rx="2" class="gr5-cab"/><circle cx="12" cy="9" r="3.4" class="gr5-wh"/><circle cx="46" cy="9" r="3.4" class="gr5-wh"/><circle cx="66" cy="9" r="3.4" class="gr5-wh"/><text x="29" y="2" text-anchor="middle" font-size="6.8" class="gr5-tkt">SPACEX GPUs</text><text x="29" y="-14" text-anchor="middle" font-size="7.5" class="gr5-tkp">~$920M a month</text></g>
+        <text x="14" y="212" font-size="8.5" class="gr5-qk">ERRANDS FROM SEARCH →</text>
+        <rect x="12" y="224" width="436" height="20" rx="4" class="gr5-tickb"/><text x="22" y="237" font-size="8.8" class="gr5-tick"></text>
+        <g class="gr5-legend"><rect x="290" y="40" width="9" height="9" rx="2" class="gr5-sw own"/><text x="303" y="48" font-size="8.5">Google’s own</text><rect x="368" y="40" width="9" height="9" rx="2" class="gr5-sw ten"/><text x="381" y="48" font-size="8.5">A Anthropic · M Meta</text></g>
+      </svg>
+      <div class="k-seg">${acts}</div>
+      <p class="cf1-say gr5-say"></p>
+    </div>${CAP3}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s);
+    const veh = q(".gr5-veh"), pumps = [...fr.querySelectorAll(".gr5-pump")], tick = q(".gr5-tick"), say = q(".gr5-say"), tank = q(".gr5-tank"), build = q(".gr5-build"), bs = [...fr.querySelectorAll(".gr5-a")];
+    const truck = (x, name) => `<g class="gr5-v ten" transform="translate(${x} 150)"><rect x="-14" y="-9" width="20" height="14" rx="2" class="gr5-trl"/><rect x="6" y="-6" width="8" height="11" rx="2" class="gr5-tcab"/><circle cx="-9" cy="6" r="2.4" class="gr5-wh"/><circle cx="10" cy="6" r="2.4" class="gr5-wh"/><text x="-4" y="1.5" text-anchor="middle" font-size="7" class="gr5-tn">${name}</text></g>`;
+    const car = (x, y, cls = "") => `<g class="gr5-v own ${cls}" transform="translate(${x} ${y})"><rect x="-8" y="-5" width="16" height="9" rx="3.5" class="gr5-car"/><circle cx="-4.5" cy="4.5" r="2" class="gr5-wh"/><circle cx="4.5" cy="4.5" r="2" class="gr5-wh"/></g>`;
+    let cur = -1, hold = 0;
+    const show = i => {
+      cur = i; const a = ACTS[i];
+      bs.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", String(j === i)); });
+      let h = "";
+      pumps.forEach((p, j) => { const own = j < a.own; p.classList.toggle("own", own); p.classList.toggle("ten", !own); h += own ? car(PX(j), 150, "at") : truck(PX(j), (j - a.own) % 2 ? "M" : "A"); });
+      // the queue: errands lined up along the lower lane, wrapping back around the block
+      for (let k = 0; k < a.q; k++) { const x = 100 - k * 21, row = x < 18 ? 1 : 0; h += car(row ? 18 + (18 - x) : x, row ? 196 : 176, `q k${k}`); }
+      veh.innerHTML = h;
+      veh.querySelectorAll(".gr5-v.q").forEach((v, k) => v.style.setProperty("--d", (k * .06).toFixed(2) + "s"));
+      build.classList.toggle("on", a.cap); tank.classList.toggle("on", a.t);
+      tick.textContent = a.tick; say.innerHTML = a.say; fr.dataset.act = i;
+    };
+    bs.forEach((b, i) => b.addEventListener("click", () => { hold = 3; show(i); }));
+    show(K.paused() ? 3 : 0);
+    K.onEnter(fr, () => { hold = 0; show(0); });
+    K.loop(fr, () => { if (hold > 0) { hold--; return; } show((cur + 1) % ACTS.length); }, 3600);
+  } };
+
+// ---------------------------------------------------------- slide 3, option d: the sorter
+// Every TPU off the line now has to choose: rent it to a rival, or keep it for the agent. Slide how much of Search acts
+// (illustrative): the diverter keeps more for the agent, the agent's demand climbs past supply, and rented GPUs from
+// SpaceX make up the gap. Tenants keep a share throughout: Google still rents TPUs to Anthropic and Meta.
+const BELT_Y = 136, PIV = [262, BELT_Y];
+A["searchbox-3d"] = { html: () => {
+    const rollers = [...Array(11)].map((_, i) => `<circle cx="${40 + i * 21}" cy="${BELT_Y + 9}" r="4" class="gr6-rl"/>`).join("");
+    return `<div class="k-col gr6">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="A conveyor carries TPUs off the line to a diverter. Chips flipped up go to two bins for tenants, Anthropic and Meta. Chips flipped down go to a hopper for Google’s own agent. A slider sets how much of Search acts. As it rises, the diverter keeps more chips for the agent, the agent’s demand line climbs past what the line can supply, and a truck of rented GPUs from SpaceX, about 920 million dollars a month, tops up the hopper.">
+        <text x="14" y="18" font-size="13" class="t-strong">Every chip off the line now has to choose.</text>
+        <text x="14" y="33" font-size="10.5">Rent it to a rival, or keep it for the agent. Slide how much of Search acts.</text>
+        <g class="gr6-fab"><path d="M14 104 V152 H44 V116 L34 122 V116 L24 122 V104 Z" class="gr6-fb"/><text x="29" y="166" text-anchor="middle" font-size="7.5" class="gr6-fl">TPUs</text><text x="29" y="175" text-anchor="middle" font-size="7.5" class="gr6-fl">off the line</text></g>
+        <rect x="40" y="${BELT_Y + 3}" width="${PIV[0] - 40}" height="12" rx="6" class="gr6-belt"/>${rollers}
+        <path d="M${PIV[0]} ${BELT_Y} L${PIV[0] + 60} ${BELT_Y - 56}" class="gr6-chute up"/><path d="M${PIV[0]} ${BELT_Y + 6} L${PIV[0] + 60} ${BELT_Y + 60}" class="gr6-chute dn"/>
+        <g class="gr6-flap" transform="translate(${PIV[0]} ${PIV[1]})"><rect x="0" y="-2" width="26" height="4" rx="2" class="gr6-fp"/><circle r="4" class="gr6-pv"/></g>
+        <g class="gr6-bins"><rect x="330" y="46" width="52" height="46" rx="4" class="gr6-bin"/><rect x="390" y="46" width="52" height="46" rx="4" class="gr6-bin"/>
+          <rect x="331" y="91" width="50" height="0" class="gr6-fill ten a"/><rect x="391" y="91" width="50" height="0" class="gr6-fill ten m"/>
+          <text x="356" y="104" text-anchor="middle" font-size="7.8" class="gr6-bl">ANTHROPIC</text><text x="416" y="104" text-anchor="middle" font-size="7.8" class="gr6-bl">META</text>
+          <text x="386" y="40" text-anchor="middle" font-size="8.5" class="gr6-k ten">RENTED OUT</text></g>
+        <g class="gr6-hop"><path d="M330 154 H442 V222 Q442 228 436 228 H336 Q330 228 330 222 Z" class="gr6-hb"/>
+          <rect x="331" y="227" width="110" height="0" class="gr6-fill own"/><rect x="331" y="227" width="110" height="0" class="gr6-fill gpu"/>
+          <path d="M326 200 H446" class="gr6-dem"/><text x="446" y="196" text-anchor="end" font-size="7.5" class="gr6-dl">agent’s demand</text>
+          <text x="386" y="242" text-anchor="middle" font-size="8.5" class="gr6-k own">GOOGLE’S AGENT</text></g>
+        <g class="gr6-truck" transform="translate(270 268)"><rect x="0" y="-9" width="44" height="17" rx="3" class="gr6-tr"/><rect x="45" y="-5" width="12" height="13" rx="2" class="gr6-tc"/><circle cx="8" cy="9" r="3" class="gr6-wh"/><circle cx="51" cy="9" r="3" class="gr6-wh"/><circle cx="36" cy="9" r="3" class="gr6-wh"/>
+          <text x="22" y="2" text-anchor="middle" font-size="6.6" class="gr6-tt">SPACEX GPUs</text><text x="22" y="-13" text-anchor="middle" font-size="7.2" class="gr6-tp">~$920M a month</text></g>
+        <g class="gr6-chips"></g>
+        <text x="14" y="206" font-size="8.5" class="gr6-fact">Model APIs: 7B → ~32B tokens a minute in a year</text>
+        <text x="14" y="219" font-size="8.5" class="gr6-fact">Capex: $195–205B in 2026, more in 2027</text>
+        <text x="14" y="232" font-size="8.5" class="gr6-fact">Still renting TPUs to Anthropic and Meta</text>
+        <text x="${PIV[0]}" y="${BELT_Y + 36}" text-anchor="middle" font-size="8" class="gr6-split"></text>
+      </svg>
+      <div class="k-row"><span>How much of Search acts</span><input type="range" min="0" max="100" step="1" value="0" aria-label="Share of Search that runs as an agent, illustrative"><b class="gr6-v">0%</b></div>
+      <p class="cf1-say gr6-say"></p>
+    </div>${CAP3}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s);
+    const flap = q(".gr6-flap"), chips = q(".gr6-chips"), fA = q(".gr6-fill.ten.a"), fM = q(".gr6-fill.ten.m"), fO = q(".gr6-fill.own"), fG = q(".gr6-fill.gpu"), dem = q(".gr6-dem"), dl = q(".gr6-dl"), truck = q(".gr6-truck"), split = q(".gr6-split"), vb = q(".gr6-v"), say = q(".gr6-say");
+    let s = 0, auto = true, keep = .3, need = .2, gpu = 0, ty = 268;
+    const lv = { a: 40, m: 40, o: 50 };
+    const set = () => {
+      keep = .3 + .4 * s;                       // share of new chips Google keeps (tenants always get some)
+      need = .15 + .95 * s;                      // the agent's demand, as a share of the hopper (illustrative)
+      const dy = 227 - need * 68; dem.setAttribute("d", `M326 ${dy.toFixed(1)} H446`); dl.setAttribute("y", (dy - 4).toFixed(1));
+      vb.textContent = Math.round(s * 100) + "%"; split.textContent = `keeps ${Math.round(keep * 100)}% · rents ${100 - Math.round(keep * 100)}%`;
+      say.innerHTML = s < .25 ? "<b>Today, mostly a landlord.</b> Most new TPUs are rented to rivals, and Google’s own agent barely dents the line." : s < .6 ? "<b>Brin’s call, scaled up.</b> The diverter keeps more chips for Google, but tenants still get theirs, and the agent’s demand keeps climbing." : "<b>The agent outruns the line.</b> Errands run for minutes, so demand passes what the fab can make, and Google rents GPUs from SpaceX to close the gap.";
+    };
+    const r = K.slider(fr, "input[type=range]", v => { s = v / 100; set(); });
+    r.addEventListener("pointerdown", () => { auto = false; });
+    const flying = []; let since = 0, n = 0;
+    const spawn = () => { const own = (n++ * .618) % 1 < keep; const c = el("rect", { width: 9, height: 9, rx: 1.5, class: "gr6-chip " + (own ? "own" : "ten") }, chips); flying.push({ c, x: 46, y: BELT_Y - 2, own, ph: 0, side: n % 2 }); };
+    const fill = (e, h, top) => { e.setAttribute("height", h.toFixed(1)); e.setAttribute("y", (top - h).toFixed(1)); };
+    const level = () => { const o = Math.min(68, lv.o * .68); fill(fA, lv.a * .42, 91); fill(fM, lv.m * .42, 91); fill(fO, o, 227); fill(fG, Math.min(72 - o, gpu * .68), 227 - o); };
+    set(); level();
+    if (K.paused()) { s = .8; r.value = 80; set(); lv.a = 42; lv.m = 38; lv.o = 30 + 80 * keep; gpu = need * 100 - lv.o; level(); truck.setAttribute("transform", "translate(270 214)"); truck.classList.add("on"); }
+    K.onEnter(fr, () => { auto = true; s = 0; r.value = 0; set(); lv.a = lv.m = 40; lv.o = 50; gpu = 0; ty = 268; level(); });
+    K.raf(fr, dt => {
+      if (auto) { s = Math.min(.85, s + dt / 9000); r.value = Math.round(s * 100); set(); }
+      since += dt; if (since > 340) { since = 0; spawn(); }
+      for (let i = flying.length - 1; i >= 0; i--) { const f = flying[i];
+        if (f.ph === 0) { f.x += dt * .09; if (f.x >= PIV[0] - 4) f.ph = 1; }
+        else { f.x += dt * .07; f.y += (f.own ? 1 : -1) * dt * .065; }
+        f.c.setAttribute("x", (f.x - 4.5).toFixed(1)); f.c.setAttribute("y", (f.y - 4.5).toFixed(1));
+        if (f.x > PIV[0] + 66) { f.c.remove(); flying.splice(i, 1); }
+      }
+      flap.setAttribute("transform", `translate(${PIV[0]} ${PIV[1]}) rotate(${(-38 + 76 * keep).toFixed(1)})`);
+      // what the line can give the agent vs what the agent wants; past the crossover the SpaceX truck backs in
+      const sup = 30 + 80 * keep, want = need * 100, short = want > sup + 2, k = Math.min(1, dt / 700);
+      lv.o += (sup - lv.o) * k; lv.a += (20 + 60 * (1 - keep) - lv.a) * k; lv.m += (16 + 60 * (1 - keep) - lv.m) * k;
+      gpu += ((short ? want - sup : 0) - gpu) * k;
+      ty += ((short ? 214 : 268) - ty) * Math.min(1, dt / 500); truck.setAttribute("transform", `translate(270 ${ty.toFixed(1)})`); truck.classList.toggle("on", short);
+      level();
+    });
+  } };
+})();
+
+// ===================================================================== 39 · searchbox: slide 2 and 3 in slide 1's glass-and-sand style
+(() => {
+const A = window.AX;
+const NS = "http://www.w3.org/2000/svg";
+const capLS = (l, s) => `<p class="cap"><span class="cap-l">${l}</span><span class="cap-s">${s}</span></p>`;
+const uid = p => p + Math.random().toString(36).slice(2, 8);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+const sandDefs = id => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#d98a12"/></linearGradient>`;
+const jar = (x, y, w, h) => `M${x} ${y} V${y + h - 8} a8 8 0 0 0 8 8 H${x + w - 8} a8 8 0 0 0 8 -8 V${y}`;
+const hash = (i, s) => { const v = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); };
+const grit = (x, y, w, h, n, seed = 3) => [...Array(n)].map((_, i) => `<circle cx="${(x + 4 + hash(i, seed) * (w - 8)).toFixed(1)}" cy="${(y + 3 + hash(i, seed + 9) * (h - 6)).toFixed(1)}" r="1.2" class="gq1-grit"/>`).join("");
+const CAP3 = capLS("Tenants: Anthropic (Oct 2025) and Meta (Feb 2026). SpaceX: about $920 million a month for some 110,000 Nvidia GPUs, TechCrunch (June 2026). Capex: Bloomberg Law; The Next Web. Tokens: Alphabet, via PPC Land. Brin’s call: Ejaaz Ahamadeen, In the Loop AI (Dec 2026). Sand levels are schematic.", "Anthropic; TechCrunch; Bloomberg Law; PPC Land.");
+const ACTS = [
+  { k: "Landlord", own: .36, need: .3, capex: 0, sx: 0, say: "<b>Landlord.</b> Google rents most of its TPUs to rival labs, Anthropic and Meta among them, and keeps part for Gemini." },
+  { k: "Brin’s call", own: .56, need: .45, capex: 0, sx: 0, say: "<b>Brin’s call.</b> Ejaaz Ahamadeen’s account: Google was renting out too much, so Sergey Brin kept more for Gemini." },
+  { k: "The agent arrives", own: .7, need: 1.12, capex: 1, sx: 0, say: "<b>The agent arrives.</b> Errands run for minutes, not milliseconds. Tokens go from 7 billion to about 32 billion a minute, and $195–205 billion of capex pours in this year." },
+  { k: "Overflow", own: .7, need: 1.12, capex: 1, sx: 1, say: "<b>Overflow.</b> Still not enough sand, so Google buys more: about $920 million a month to SpaceX for some 110,000 Nvidia GPUs." }];
+const pills = (y0 = 56) => ACTS.map((a, i) => `<g class="gq3-act" data-i="${i}" role="button" tabindex="0" aria-label="Act ${i + 1}: ${a.k}"><rect x="14" y="${y0 + i * 24}" width="132" height="19" rx="9.5"/><text x="26" y="${y0 + 13 + i * 24}" font-size="9.5"><tspan class="gq3-an">${i + 1}</tspan>  ${a.k}</text></g>`).join("");
+// act runner shared by the slide-3 options: autoplay, click or keyboard to pick, a pause after a pick
+const runActs = (fr, show) => {
+  const acts = [...fr.querySelectorAll(".gq3-act")]; let cur = -1, hold = 0;
+  const go = i => { cur = i; acts.forEach((a, j) => { a.classList.toggle("on", j === i); a.classList.toggle("done", j < i); a.setAttribute("aria-pressed", String(j === i)); }); show(i, ACTS[i]); };
+  acts.forEach((a, i) => { const f = () => { hold = 3; go(i); }; a.addEventListener("click", f); a.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }); });
+  go(K.paused() ? 3 : 0);
+  K.onEnter(fr, () => { hold = 0; go(0); });
+  K.loop(fr, () => { if (hold > 0) { hold--; return; } go((cur + 1) % ACTS.length); }, 3800);
+};
+
+// ---------------------------------------------------------- slide 2, option e: escape velocity, in glass and sand
+// The same orbit as option a, drawn like slide 1: the agent is a glass globe that fills with sand as it learns you;
+// what it learns (illustrative) are sand-filled beads in orbit; another app (coral) tries to tow you, a grain of sand.
+// Search, left, is an empty globe: it holds nothing, so leaving takes one tap. Google paid $26.3B in 2021 (CNBC).
+const MOONS = [[0, 0, 195, "Gmail"], [0, 0, 345, "Calendar"], [1, 0, 100, "home, work"], [2, 1, 228, "aisle seat"], [3, 1, 150, "vegetarian"], [4, 1, 308, "$60 dinners"], [6, 1, 32, "Tue 1:1"],
+  [8, 2, 186, "card, $200 cap"], [10, 2, 266, "Mom’s birthday"], [13, 2, 70, "school pickup"], [17, 2, 352, "passport, May"], [22, 2, 122, "two years of errands"]];
+const PC = [300, 124], RX = [46, 74, 102], RY = .34, TILT = -8, GR = 21, SC = [62, 106];
+const ringPt = (r, deg) => { const a = deg * Math.PI / 180, t = TILT * Math.PI / 180, x = RX[r] * Math.cos(a), y = RX[r] * RY * Math.sin(a); return [PC[0] + x * Math.cos(t) - y * Math.sin(t), PC[1] + x * Math.sin(t) + y * Math.cos(t)]; };
+A["searchbox-2e"] = { html: () => {
+    const sid = uid("gss"), cid = uid("gsc"), hid = uid("gsh");
+    const rings = RX.map((rx, i) => `<ellipse cx="${PC[0]}" cy="${PC[1]}" rx="${rx}" ry="${(rx * RY).toFixed(1)}" transform="rotate(${TILT} ${PC[0]} ${PC[1]})" class="gs2-ring r${i}"/>`).join("");
+    const moons = MOONS.map(([m, r, deg, t], i) => {
+      const [x, y] = ringPt(r, deg), c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
+      const mid = Math.abs(c) < .4, anchor = mid ? "middle" : c > 0 ? "start" : "end", lx = mid ? x : x + (c > 0 ? 7 : -7), ly = mid ? (s < 0 ? y - 8 : y + 13) : y + 3;
+      return `<g class="gs2-moon" data-m="${m}" style="--d:${(i % 3) * .07}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r === 0 ? 4 : 3.5}" fill="url(#${sid})" class="gs2-bead"/><circle cx="${(x - 1.2).toFixed(1)}" cy="${(y - 1.3).toFixed(1)}" r="1" class="gs2-glint"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="8.4">${t}</text></g>`; }).join("");
+    const tube = (x, y, w, k, cls, val) => `<text x="${x}" y="${y}" font-size="8.5" class="gq1-sl">${k}</text><text x="${x + w}" y="${y}" text-anchor="end" font-size="8.5" class="gs2-v ${cls}">${val}</text>
+      <rect x="${x}" y="${y + 4}" width="${w}" height="9" rx="4.5" class="gs2-to"/><rect x="${x + 1.5}" y="${y + 5.5}" width="${w - 3}" height="6" rx="3" class="gs2-ti"/><rect x="${x + 1.5}" y="${y + 5.5}" width="${w - 3}" height="6" rx="3" fill="url(#${sid}h)" class="gs2-fill ${cls}"/>`;
+    return `<div class="k-col gs2">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="Escape velocity, drawn in glass and sand. Left: Search is an empty glass globe on a brass stand; it holds nothing, so leaving takes one tap, which is why Google paid 26.3 billion dollars in 2021 to be the default. Right: the agent is a glass globe that fills with sand as the months pass, and what it learns about you, Gmail and Calendar on day one, then home and work, an aisle seat, vegetarian, sixty-dollar dinners, a Tuesday one-on-one, a card with a 200 dollar cap, Mom’s birthday, school pickup, a passport renewal and two years of errands, orbits it as sand-filled beads. Every few seconds another app tries to tow you away: early on you escape, later the pull drags you back.">
+        <defs>${sandDefs(sid)}<linearGradient id="${sid}h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d98a12"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
+          <clipPath id="${cid}"><circle cx="${PC[0]}" cy="${PC[1]}" r="${GR - 1.5}"/></clipPath>
+          <radialGradient id="${hid}"><stop offset="0" stop-color="#ffc566" stop-opacity=".32"/><stop offset="1" stop-color="#ffc566" stop-opacity="0"/></radialGradient></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Search forgets you. An agent pulls you in.</text>
+        <text x="14" y="33" font-size="10.5">Escape velocity: what it takes to leave, as the agent learns your life.</text>
+        <text x="446" y="22" text-anchor="end" font-size="8.5" class="gq1-cl">months with the agent</text>
+        <text x="446" y="36" text-anchor="end" font-size="13" class="gq1-cnt gs2-mo">0</text>
+        <text x="14" y="54" font-size="9.5" class="gq1-k gs2-ks">SEARCH · HOLDS NOTHING</text>
+        <text x="150" y="54" font-size="9.5" class="gq1-k g">GOOGLE’S AGENT · REMEMBERS</text>
+        <path d="M138 46 V196" class="gq1-div"/>
+        <!-- search: an empty globe -->
+        <circle cx="${SC[0]}" cy="${SC[1]}" r="20" class="gq1-hglass"/><path d="M${SC[0] - 12} ${SC[1] - 10} Q${SC[0] - 15} ${SC[1] - 2} ${SC[0] - 9} ${SC[1] + 6}" class="gq1-shine"/>
+        <rect x="${SC[0] - 16}" y="${SC[1] + 19}" width="32" height="7" rx="2.5" class="gq1-cap"/><path d="M${SC[0] - 9} ${SC[1] + 26} L${SC[0] - 13} ${SC[1] + 34} H${SC[0] + 13} L${SC[0] + 9} ${SC[1] + 26}" class="gq1-post gs2-stand"/>
+        <circle class="gs2-syou" cx="${SC[0] + 26}" cy="${SC[1]}" r="2.6"/>
+        <text x="14" y="160" font-size="8.4" class="gq1-ls">holds nothing, so</text><text x="14" y="170" font-size="8.4" class="gq1-ls">leaving takes one tap.</text>
+        <text x="14" y="182" font-size="8.4" class="gq1-ls">Google paid <tspan class="gs2-hot">$26.3B</tspan> in</text><text x="14" y="192" font-size="8.4" class="gq1-ls">2021 to be the default.</text>
+        <!-- the agent: a globe that fills with sand -->
+        <circle class="gs2-halo" cx="${PC[0]}" cy="${PC[1]}" r="44" fill="url(#${hid})"/>
+        ${rings}
+        <g clip-path="url(#${cid})"><rect class="gs2-sand" x="${PC[0] - GR}" y="${PC[1] + GR}" width="${GR * 2}" height="0" fill="url(#${sid})"/><g class="gs2-gr">${grit(PC[0] - GR, PC[1] - 4, GR * 2, GR + 4, 16, 5)}</g></g>
+        <circle cx="${PC[0]}" cy="${PC[1]}" r="${GR}" class="gq1-hglass gs2-globe"/><path d="M${PC[0] - 13} ${PC[1] - 11} Q${PC[0] - 16} ${PC[1] - 2} ${PC[0] - 10} ${PC[1] + 6}" class="gq1-shine"/>
+        <text x="${PC[0]}" y="${PC[1] - 6}" text-anchor="middle" font-size="7.4" class="gs2-pl">AGENT</text>
+        ${moons}
+        <path class="gs2-beam" d=""/>
+        <g class="gs2-ship"><path d="M0 -6 L12 0 L0 6 L3 0 Z" class="gs2-hull"/><path d="M-2 -3 L-8 0 L-2 3" class="gs2-flame"/></g><text x="424" y="190" text-anchor="middle" font-size="8.4" class="gs2-st">another app</text>
+        <circle class="gs2-you" r="3"/><text x="446" y="56" text-anchor="end" font-size="8.4" class="gs2-yl">● you</text>
+        <text x="446" y="152" text-anchor="end" font-size="8.6" class="gs2-res"></text>
+        ${tube(14, 212, 206, "COST TO LEAVE", "lv", "one tap")}
+        ${tube(240, 212, 206, "COMPUTE IT RUNS FOR YOU", "cp", "a few answers a day")}
+        <text x="14" y="246" font-size="9" class="gq1-n gs2-fl">Search: one tap to leave</text><text x="240" y="246" font-size="9" class="gq1-n g">Agent: <tspan class="gs2-kn">2</tspan> things it knows about you</text>
+      </svg>
+      <div class="k-row"><span>Months with the agent</span><input type="range" min="0" max="24" step="1" value="0" aria-label="Months using the agent"><b class="gs2-m">0</b></div>
+      <p class="cf1-say gs2-say"><b>Day one:</b> it can already read your mail and calendar, with no new sign-in. Drag the months: every errand adds sand to the globe.</p>
+    </div>${capLS("Default payments: $26.3 billion in 2021, from the US v. Google trial, via CNBC. Gmail and Calendar with no separate sign-in: Google’s Gemini agent (Dec 2026). The orbit, the pull and the meters are illustrative.", "CNBC; Google; illustrative.")}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s);
+    const moons = [...fr.querySelectorAll(".gs2-moon")], mo = q(".gs2-mo"), mb = q(".gs2-m"), sand = q(".gs2-sand"), gr = q(".gs2-gr"), halo = q(".gs2-halo"), ring = [...fr.querySelectorAll(".gs2-ring")], kn = q(".gs2-kn");
+    const you = q(".gs2-you"), ship = q(".gs2-ship"), beam = q(".gs2-beam"), res = q(".gs2-res"), syou = q(".gs2-syou");
+    const lvF = q(".gs2-fill.lv"), cpF = q(".gs2-fill.cp"), lvV = q(".gs2-v.lv"), cpV = q(".gs2-v.cp"), say = q(".gs2-say");
+    const SAYS = [[0, "<b>Day one:</b> it can already read your mail and calendar, with no new sign-in. Drag the months: every errand adds sand to the globe."],
+      [4, "<b>A few months in:</b> it books the seat you like and the dinner you can afford. Another app would start from zero, and you can still leave."],
+      [8, "<b>Most of a year in:</b> it knows your week, your people and the card it may spend. Another app pulls, and you fall back into orbit."],
+      [16, "<b>Two years in:</b> the pull of Gmail and Photos, where people’s history lives, applied to everything they ask for."]];
+    const LV = [[0, "one tap"], [3, "a few settings"], [8, "months of habits"], [14, "re-teach it your life"]];
+    const CPU = [[0, "a few answers a day"], [4, "errands, checked before they run"], [10, "errands in the background"], [18, "a model working all day"]];
+    const pick = (L, v) => L.reduce((a, [m, t]) => (v >= m ? t : a), L[0][1]);
+    let months = 0;
+    const set = v => {
+      months = v;
+      const n = moons.filter(c => v >= +c.dataset.m).length;
+      moons.forEach(c => c.classList.toggle("on", v >= +c.dataset.m));
+      mo.textContent = v; mb.textContent = v; kn.textContent = n;
+      const lvl = .12 + .68 * (v / 24), h = 2 * GR * lvl; sand.setAttribute("height", h.toFixed(1)); sand.setAttribute("y", (PC[1] + GR - h).toFixed(1));
+      gr.setAttribute("transform", `translate(0 ${(GR * 2 * (1 - lvl) - GR).toFixed(1)})`);
+      halo.setAttribute("r", (30 + 34 * v / 24).toFixed(1));
+      ring.forEach((g, i) => g.classList.toggle("lit", v >= [0, 2, 8][i]));
+      lvF.style.setProperty("--k", (.04 + .96 * n / moons.length).toFixed(3));
+      cpF.style.setProperty("--k", (.06 + .94 * Math.pow(v / 24, .8)).toFixed(3));
+      lvV.textContent = pick(LV, v); cpV.textContent = pick(CPU, v); say.innerHTML = pick(SAYS, v);
+    };
+    const r = K.slider(fr, "input[type=range]", v => set(v));
+    // you orbit the inner ring; every few seconds another app tries to tow you out
+    let ang = 300, t = 0, mode = "orbit", from = null, ctrl = null, to = null, escaped = false;
+    const SY = 172;
+    const putYou = ([x, y]) => { you.setAttribute("cx", x.toFixed(1)); you.setAttribute("cy", y.toFixed(1)); };
+    const putShip = ([x, y], a = 0) => ship.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a})`);
+    const bez = (p0, p1, p2, k) => [0, 1].map(i => (1 - k) ** 2 * p0[i] + 2 * (1 - k) * k * p1[i] + k * k * p2[i]);
+    putYou(ringPt(0, ang)); putShip([410, SY], 180);
+    let sAng = 0;
+    K.raf(fr, dt => {
+      sAng += dt * .05; const sa = sAng * Math.PI / 180; syou.setAttribute("cx", (SC[0] + 27 * Math.cos(sa)).toFixed(1)); syou.setAttribute("cy", (SC[1] + 27 * Math.sin(sa) * .45).toFixed(1));
+      t += dt;
+      if (mode === "orbit") {
+        ang = (ang + dt * .03) % 360; putYou(ringPt(0, ang));
+        const k = clamp(t / 900, 0, 1); putShip([452 - 42 * ease(k), SY], 180); beam.setAttribute("d", "");
+        if (t > 3200) { mode = "tow"; t = 0; from = ringPt(0, ang); escaped = months < 5; to = escaped ? [406, SY] : ringPt(0, ang + 40); ctrl = escaped ? [352, 184] : [384 - months * 2, 192]; res.textContent = ""; }
+      } else if (mode === "tow") {
+        const k = clamp(t / 1500, 0, 1), pp = escaped ? bez(from, ctrl, to, ease(k)) : bez(from, ctrl, to, k);
+        putYou(pp); beam.setAttribute("d", `M406 ${SY} L${pp[0].toFixed(1)} ${pp[1].toFixed(1)}`);
+        if (k >= 1) { mode = "after"; t = 0; res.textContent = escaped ? "you escaped" : "pulled back into orbit"; res.setAttribute("class", "gs2-res " + (escaped ? "out" : "in")); if (!escaped) ang = (ang + 40) % 360; }
+      } else {
+        const k = clamp(t / 1100, 0, 1); beam.setAttribute("d", "");
+        if (escaped) { putShip([410 + 50 * ease(k), SY + 6 * k], 0); putYou([406 + 50 * ease(k), SY + 6 * k]); you.style.opacity = 1 - k; }
+        else { putShip([410 + 50 * ease(k), SY], 0); ang = (ang + dt * .03) % 360; putYou(ringPt(0, ang)); }
+        if (k >= 1) { mode = "orbit"; t = 0; you.style.opacity = 1; if (escaped) { ang = 300; putYou(ringPt(0, ang)); } }
+      }
+    });
+    K.onEnter(fr, () => {
+      if (!r) return;
+      if (K.paused()) { r.value = 12; set(12); return; }
+      let v = 0; r.value = 0; set(0);
+      const iv = setInterval(() => { if (!fr.isConnected || +r.value !== v) return clearInterval(iv); v++; r.value = v; set(v); if (v >= 12) clearInterval(iv); }, 140);
+    });
+  } };
+
+// ---------------------------------------------------------- slide 3, option e: the reservoir and its taps
+// Google's TPUs as a brass-capped reservoir of sand with three taps: two to tenants' jars (Anthropic, Meta) and one to
+// Google's own agent. Act by act the taps turn toward Google; once the agent arrives its jar wants more than it gets,
+// capex pours into the reservoir, and a SpaceX sack tops the jar up. Shares and levels are schematic.
+const RV = { x: 230, y: 58, w: 150, h: 54 }, JY = 168, JH = 50;
+const JARS = [{ k: "ANTHROPIC", x: 196, w: 50, c: "lab" }, { k: "META", x: 262, w: 50, c: "lab" }, { k: "GOOGLE’S AGENT", x: 330, w: 84, c: "g" }];
+A["searchbox-3e"] = { html: () => {
+    const sid = uid("gse"), rc = uid("gser"), jc = JARS.map(() => uid("gsej"));
+    const taps = JARS.map((j, i) => { const tx = RV.x + 22 + i * 53, cx = j.x + j.w / 2, y0 = RV.y + RV.h + 7;
+      return `<path d="M${tx} ${y0} V${y0 + 8}" class="gs3-pipe"/><rect x="${tx - 5}" y="${y0 + 6}" width="10" height="6" rx="1.5" class="gq1-cap"/>
+        <path class="gq1-stream gs3-st" data-i="${i}" d="M${tx} ${y0 + 12} C${tx} ${y0 + 30} ${cx} ${y0 + 24} ${cx} ${JY + 10} V${JY + JH - 4}"/>`; }).join("");
+    const jars = JARS.map((j, i) => `<g clip-path="url(#${jc[i]})"><rect class="gs3-lv" data-i="${i}" x="${j.x}" y="${JY + JH}" width="${j.w}" height="0" fill="url(#${sid})"/></g>
+        <path d="${jar(j.x, JY, j.w, JH)}" class="gq1-glass"/><text x="${j.x + j.w / 2}" y="${JY + JH + 14}" text-anchor="middle" font-size="8.4" class="gq1-k ${j.c}">${j.k}</text>`).join("");
+    return `<div class="k-col gs3">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="Google’s TPUs drawn as a brass-capped glass reservoir of sand with three taps. Two taps pour into tenants’ jars, Anthropic and Meta; one pours into Google’s own agent. In act one most of the sand goes to tenants. In act two, Brin’s call, more goes to Google. In act three the agent arrives and its jar wants more than it gets, while 195 to 205 billion dollars of capex pours into the reservoir and tokens rise from 7 billion to about 32 billion a minute. In act four a sack of rented GPUs from SpaceX, about 920 million dollars a month, tops up the agent’s jar.">
+        <defs>${sandDefs(sid)}<clipPath id="${rc}"><rect x="${RV.x + 2}" y="${RV.y}" width="${RV.w - 4}" height="${RV.h}" rx="6"/></clipPath>${JARS.map((j, i) => `<clipPath id="${jc[i]}"><path d="${jar(j.x, JY, j.w, JH)} Z"/></clipPath>`).join("")}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The landlord’s sand now runs to its own jar.</text>
+        <text x="14" y="33" font-size="10.5">Google’s TPUs as a reservoir: who gets the sand as the agent arrives.</text>
+        <text x="446" y="22" text-anchor="end" font-size="8.5" class="gq1-cl">Google’s tokens a minute</text>
+        <text x="446" y="36" text-anchor="end" font-size="13" class="gq1-cnt gs3-tok">7B</text>
+        ${pills()}
+        <g transform="translate(14 162)"><rect width="9" height="9" rx="2" class="gs3-sw lab"/><text x="14" y="8" font-size="8.6" class="gq1-ls">tenants: Anthropic, Meta</text>
+          <rect y="14" width="9" height="9" rx="2" class="gs3-sw g"/><text x="14" y="22" font-size="8.6" class="gq1-ls">Google: Gemini, the agent</text></g>
+        <!-- capex funnel -->
+        <g class="gs3-capex"><path d="M${RV.x + RV.w / 2 - 22} 40 H${RV.x + RV.w / 2 + 22} L${RV.x + RV.w / 2 + 4} 52 V56 H${RV.x + RV.w / 2 - 4} V52 Z" class="gs3-funnel"/><path class="gq1-stream" d="M${RV.x + RV.w / 2} 56 V${RV.y + 30}"/>
+          <text x="${RV.x + RV.w / 2 + 28}" y="48" font-size="8.4" class="gs3-cx">capex $195–205B</text></g>
+        <!-- the reservoir -->
+        <g clip-path="url(#${rc})"><rect class="gs3-res" x="${RV.x}" y="${RV.y + RV.h}" width="${RV.w}" height="0" fill="url(#${sid})"/>${grit(RV.x, RV.y + 34, RV.w, RV.h - 34, 22, 2)}</g>
+        <rect x="${RV.x}" y="${RV.y}" width="${RV.w}" height="${RV.h}" rx="7" class="gq1-hglass"/><path d="M${RV.x + 8} ${RV.y + 8} V${RV.y + RV.h - 10}" class="gq1-shine"/>
+        <rect x="${RV.x - 6}" y="${RV.y - 7}" width="${RV.w + 12}" height="8" rx="2.5" class="gq1-cap"/><rect x="${RV.x - 6}" y="${RV.y + RV.h - 1}" width="${RV.w + 12}" height="8" rx="2.5" class="gq1-cap"/>
+        <text x="${RV.x + RV.w / 2}" y="${RV.y + 15}" text-anchor="middle" font-size="8.8" class="gq1-sl gs3-rl">GOOGLE’S TPUs</text>
+        ${taps}
+        ${jars}
+        <path class="gs3-need" d="M${JARS[2].x - 4} ${JY + 20} H${JARS[2].x + JARS[2].w + 4}"/><text class="gs3-nl" x="${JARS[2].x + JARS[2].w + 6}" y="${JY + 23}" font-size="7.8">wants</text>
+        <!-- SpaceX sack -->
+        <g class="gs3-sx"><path d="M418 118 q-6 -14 4 -20 h18 q10 6 4 20 q8 18 -2 26 h-22 q-10 -8 -2 -26 Z" class="gs3-sack"/><path d="M424 98 h16" class="gs3-tie"/>
+          <text x="432" y="131" text-anchor="middle" font-size="6.6" class="gs3-sxt">SPACEX</text><text x="432" y="139" text-anchor="middle" font-size="6.6" class="gs3-sxt">GPUs</text>
+          <path class="gq1-stream gs3-sxs" d="M420 144 Q400 150 392 ${JY + JH - 6}"/><text x="446" y="92" text-anchor="end" font-size="7.8" class="gs3-sxp">~$920M a month</text></g>
+        <text x="14" y="246" font-size="9" class="gq1-n lab gs3-fl">rented out: <tspan class="gs3-ten">64</tspan>%</text><text x="${JARS[2].x}" y="246" font-size="9" class="gq1-n g">kept for Google: <tspan class="gs3-own">36</tspan>%</text>
+      </svg>
+      <p class="cf1-say gs3-say"></p>
+    </div>${CAP3}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s), svg = fr.querySelector("svg");
+    const res = q(".gs3-res"), lv = [...fr.querySelectorAll(".gs3-lv")], st = [...fr.querySelectorAll(".gs3-st")], need = q(".gs3-need"), nl = q(".gs3-nl"), tok = q(".gs3-tok"), say = q(".gs3-say"), ten = q(".gs3-ten"), own = q(".gs3-own");
+    const setH = (e, h, bottom) => { e.setAttribute("height", h.toFixed(1)); e.setAttribute("y", (bottom - h).toFixed(1)); };
+    runActs(fr, (i, a) => {
+      svg.dataset.act = i; say.innerHTML = a.say;
+      const t = (1 - a.own) / 2;
+      setH(lv[0], JH * (.18 + .8 * t), JY + JH); setH(lv[1], JH * (.14 + .8 * t), JY + JH);
+      const got = .2 + .6 * a.own + (a.sx ? .2 : 0); setH(lv[2], JH * Math.min(.98, got), JY + JH);
+      const ny = JY + JH - JH * Math.min(1.12, a.need); need.setAttribute("d", `M${JARS[2].x - 4} ${ny.toFixed(1)} H${JARS[2].x + JARS[2].w + 4}`); nl.setAttribute("y", (ny + 3).toFixed(1));
+      need.classList.toggle("over", a.need > 1); nl.textContent = a.need > 1 ? "wants more" : "wants";
+      setH(res, RV.h * (a.capex ? .34 : .58), RV.y + RV.h);
+      st.forEach((s, k) => s.style.strokeWidth = (k < 2 ? 1 + 3 * t : 1 + 3.4 * a.own).toFixed(2));
+      ten.textContent = Math.round(100 - a.own * 100); own.textContent = Math.round(a.own * 100);
+      tok.textContent = i >= 2 ? "~32B" : "7B";
+    });
+  } };
+
+// ---------------------------------------------------------- slide 3, option f: the brass scale
+// The same allocation on a brass balance: rented out on one pan, kept for Google on the other, sand dropping from the
+// fab's hopper. Brin's call tips it; the agent tips it hard; SpaceX's GPUs go on as a weight. Tilt and piles schematic.
+const PIV = [300, 74], BL = 104;
+A["searchbox-3f"] = { html: () => {
+    const sid = uid("gsf");
+    const pan = cls => `<g class="gs4-pan ${cls}"><path d="M0 0 L-26 26 M0 0 L26 26" class="gs4-chain"/><path d="M-34 26 Q0 50 34 26 Z" class="gq1-hglass gs4-bowl"/><path class="gs4-pile" fill="url(#${sid})" d=""/><g class="gs4-wt"></g></g>`;
+    return `<div class="k-col gs4">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="A brass balance. Sand from the fab’s hopper falls onto two glass pans: on the left, TPUs rented out to Anthropic and Meta; on the right, TPUs Google keeps for Gemini and the agent. In act one the left pan is heavier. In act two, Brin’s call, it levels. In act three the agent arrives and the right pan drops hard, with 195 to 205 billion dollars of capex widening the hopper. In act four Google adds a weight of rented GPUs from SpaceX, about 920 million dollars a month, to its own pan.">
+        <defs>${sandDefs(sid)}</defs>
+        <text x="14" y="18" font-size="13" class="t-strong">The landlord’s scale tips toward its own agent.</text>
+        <text x="14" y="33" font-size="10.5">Google’s TPUs, weighed: rented out on one pan, kept on the other.</text>
+        <text x="446" y="22" text-anchor="end" font-size="8.5" class="gq1-cl">Google’s tokens a minute</text>
+        <text x="446" y="36" text-anchor="end" font-size="13" class="gq1-cnt gs4-tok">7B</text>
+        ${pills()}
+        <!-- hopper -->
+        <g><path d="M${PIV[0] - 24} 44 H${PIV[0] + 24} L${PIV[0] + 6} 58 V62 H${PIV[0] - 6} V58 Z" class="gs3-funnel gs4-hop"/><text x="${PIV[0] + 30}" y="50" font-size="8.4" class="gq1-sl">THE FAB</text><text x="${PIV[0] + 30}" y="60" font-size="8" class="gs4-cx">capex $195–205B</text>
+          <path class="gq1-stream gs4-drop" d=""/></g>
+        <!-- stand -->
+        <path d="M${PIV[0]} ${PIV[1]} V212" class="gs4-post"/><rect x="${PIV[0] - 34}" y="210" width="68" height="9" rx="3" class="gq1-cap"/><circle cx="${PIV[0]}" cy="${PIV[1]}" r="5" class="gs4-pv"/>
+        <g class="gs4-beam"><path d="M${PIV[0] - BL} ${PIV[1]} H${PIV[0] + BL}" class="gs4-bm"/><circle cx="${PIV[0] - BL}" cy="${PIV[1]}" r="3" class="gs4-pv"/><circle cx="${PIV[0] + BL}" cy="${PIV[1]}" r="3" class="gs4-pv"/></g>
+        <path d="M${PIV[0]} ${PIV[1] - 4} V${PIV[1] - 16}" class="gs4-needle"/>
+        ${pan("l")}${pan("r")}
+        <text class="gs4-pl l" font-size="8.6" text-anchor="middle">RENTED OUT</text><text class="gs4-ps l" font-size="8" text-anchor="middle">Anthropic, Meta</text>
+        <text class="gs4-pl r" font-size="8.6" text-anchor="middle">KEPT FOR GOOGLE</text><text class="gs4-ps r" font-size="8" text-anchor="middle">Gemini, the agent</text><text class="gs4-px r" font-size="8" text-anchor="middle">+ SpaceX’s GPUs, ~$920M a month</text>
+        <text x="14" y="246" font-size="9" class="gq1-n lab">rented out: <tspan class="gs4-ten">64</tspan>%</text><text x="300" y="246" text-anchor="middle" font-size="9" class="gq1-n g gs4-state">kept for Google: 36%</text>
+      </svg>
+      <p class="cf1-say gs4-say"></p>
+    </div>${CAP3}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s), svg = fr.querySelector("svg");
+    const beam = q(".gs4-beam"), pl = q(".gs4-pan.l"), pr = q(".gs4-pan.r"), drop = q(".gs4-drop"), tok = q(".gs4-tok"), say = q(".gs4-say"), ten = q(".gs4-ten"), state = q(".gs4-state");
+    const labs = [...fr.querySelectorAll(".gs4-pl, .gs4-ps, .gs4-px")], px = q(".gs4-px");
+    let ang = 0, goal = 0, wL = .64, wR = .36, sx = 0, gL = .64, gR = .36, gsx = 0;
+    const pile = (g, w) => { const h = 4 + 16 * w, s = 10 + 18 * w; g.querySelector(".gs4-pile").setAttribute("d", `M${-s} 32 Q0 ${(32 - h * 1.6).toFixed(1)} ${s} 32 Q0 40 ${-s} 32 Z`); };
+    const draw = () => {
+      beam.setAttribute("transform", `rotate(${ang.toFixed(2)} ${PIV[0]} ${PIV[1]})`);
+      const a = ang * Math.PI / 180, L = [PIV[0] - BL * Math.cos(a), PIV[1] - BL * Math.sin(a)], R = [PIV[0] + BL * Math.cos(a), PIV[1] + BL * Math.sin(a)];
+      pl.setAttribute("transform", `translate(${L[0].toFixed(1)} ${L[1].toFixed(1)})`); pr.setAttribute("transform", `translate(${R[0].toFixed(1)} ${R[1].toFixed(1)})`);
+      labs.forEach(t => { const P = t.classList.contains("l") ? L : R, dy = t.classList.contains("gs4-pl") ? 62 : t.classList.contains("gs4-px") ? 84 : 73; t.setAttribute("x", P[0].toFixed(1)); t.setAttribute("y", (P[1] + dy).toFixed(1)); });
+      pile(pl, wL); pile(pr, wR);
+      pr.querySelector(".gs4-wt").innerHTML = sx > .05 ? `<g style="opacity:${sx.toFixed(2)}"><rect x="-12" y="${(4 - 8 * sx).toFixed(1)}" width="24" height="18" rx="3" class="gs4-weight"/><text x="0" y="${(13 - 8 * sx).toFixed(1)}" text-anchor="middle" font-size="5.6" class="gs4-wtt">SPACEX</text><text x="0" y="${(19 - 8 * sx).toFixed(1)}" text-anchor="middle" font-size="5.6" class="gs4-wtt">GPUs</text></g>` : "";
+      px.style.opacity = sx.toFixed(2);
+      const side = wR > wL ? 1 : -1, P = side > 0 ? R : L;
+      drop.setAttribute("d", `M${PIV[0]} 62 Q${PIV[0] + side * 30} 70 ${P[0].toFixed(1)} ${(P[1] + 22).toFixed(1)}`);
+    };
+    runActs(fr, (i, a) => {
+      svg.dataset.act = i; say.innerHTML = a.say;
+      gR = a.own * (i >= 2 ? 1.25 : 1); gL = 1 - a.own; gsx = a.sx;
+      goal = clamp((gR + gsx * .35 - gL) * 14, -9, 14);
+      ten.textContent = Math.round(100 - a.own * 100); state.textContent = i >= 2 ? (a.sx ? "kept for Google, plus SpaceX’s GPUs" : "kept for Google: still not enough") : `kept for Google: ${Math.round(a.own * 100)}%`;
+      tok.textContent = i >= 2 ? "~32B" : "7B";
+      if (K.paused()) { ang = goal; wL = gL; wR = gR; sx = gsx; draw(); }
+    });
+    draw();
+    K.raf(fr, dt => { const k = Math.min(1, dt / 420); ang += (goal - ang) * k; wL += (gL - wL) * k; wR += (gR - wR) * k; sx += (gsx - sx) * k; draw(); });
+  } };
+
+// ---------------------------------------------------------- slide 3, option g: the glass drains faster than the fab fills it
+// Slide 1's hourglass again, now as Google's compute: the top bulb is TPU supply, refilled through a funnel by capex;
+// a side tap still runs to tenants; the neck is tokens a minute, 7B a year ago and about 32B now. Push it and the top
+// drains faster than the funnel refills, until a SpaceX sack joins the funnel. Endpoints are Alphabet's; the rest schematic.
+const HG = [300, 146], GLASS = "M-40 -68 H40 C40 -36 8 -13 3.5 -3.5 V3.5 C8 13 40 36 40 68 H-40 C-40 36 -8 13 -3.5 3.5 V-3.5 C-8 -13 -40 -36 -40 -68 Z";
+A["searchbox-3g"] = { html: () => {
+    const sid = uid("gsg"), cid = uid("gsgc"), tid = uid("gsgt");
+    return `<div class="k-col gs5">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="Slide one’s hourglass again, now as Google’s compute. The top bulb is TPU supply, refilled through a funnel by 195 to 205 billion dollars of capex, with a side tap still running to tenants, Anthropic and Meta. The neck is tokens a minute: 7 billion a year ago and about 32 billion now. As the stream thickens the top bulb drains faster than the funnel refills, until a sack of rented GPUs from SpaceX, about 920 million dollars a month, joins the funnel.">
+        <defs>${sandDefs(sid)}<clipPath id="${cid}"><path d="${GLASS}"/></clipPath><clipPath id="${tid}"><path d="${jar(124, 150, 62, 54)} Z"/></clipPath></defs>
+        <text x="14" y="18" font-size="13" class="t-strong">Same glass. Now the sand runs four times faster.</text>
+        <text x="14" y="33" font-size="10.5">Google’s compute as slide 1’s hourglass, with the agent running through it.</text>
+        <text x="446" y="22" text-anchor="end" font-size="8.5" class="gq1-cl">Google’s tokens a minute</text>
+        <text x="446" y="36" text-anchor="end" font-size="13" class="gq1-cnt gs5-tok">7B</text>
+        <!-- refill funnel and the SpaceX sack -->
+        <path d="M${HG[0] - 26} 46 H${HG[0] + 26} L${HG[0] + 5} 62 V68 H${HG[0] - 5} V62 Z" class="gs3-funnel"/><path class="gq1-stream" d="M${HG[0]} 68 V${HG[1] - 52}"/>
+        <text x="${HG[0] - 32}" y="52" text-anchor="end" font-size="8.4" class="gs5-cx">new TPUs · capex $195–205B</text>
+        <g class="gs5-sx"><path d="M${HG[0] + 54} 60 q-6 -12 4 -17 h16 q10 5 4 17 q8 15 -2 22 h-20 q-10 -7 -2 -22 Z" class="gs3-sack"/><text x="${HG[0] + 64}" y="72" text-anchor="middle" font-size="6.4" class="gs3-sxt">SPACEX</text><text x="${HG[0] + 64}" y="79" text-anchor="middle" font-size="6.4" class="gs3-sxt">GPUs</text>
+          <path class="gq1-stream" d="M${HG[0] + 54} 58 Q${HG[0] + 34} 46 ${HG[0] + 18} 50"/><text x="${HG[0] + 84}" y="66" font-size="7.8" class="gs3-sxp">~$920M a month</text></g>
+        <!-- the hourglass -->
+        <g transform="translate(${HG[0]} ${HG[1]})">
+          <g clip-path="url(#${cid})"><path class="gs5-top" fill="url(#${sid})" d=""/><path class="gs5-bot" fill="url(#${sid})" d=""/><line class="gq1-stream gs5-neck" x1="0" y1="-3" x2="0" y2="68"/></g>
+          <path d="${GLASS}" class="gq1-hglass"/><path d="M-26 -56 Q-30 -40 -20 -26" class="gq1-shine"/>
+          <rect x="-50" y="-76" width="100" height="8" rx="2.5" class="gq1-cap"/><rect x="-50" y="68" width="100" height="8" rx="2.5" class="gq1-cap"/>
+          <path d="M-46 -68 V68 M46 -68 V68" class="gq1-post"/></g>
+        <text x="${HG[0] + 58}" y="${HG[1] - 34}" font-size="9.5" class="gq1-lb">SUPPLY</text><text x="${HG[0] + 58}" y="${HG[1] - 23}" font-size="8.5" class="gq1-ls gs5-sup">TPUs, holding</text>
+        <text x="${HG[0] + 58}" y="${HG[1] + 40}" font-size="9.5" class="gq1-lb">DEMAND</text><text x="${HG[0] + 58}" y="${HG[1] + 51}" font-size="8.5" class="gq1-ls">answers and errands</text>
+        <text x="${HG[0] - 14}" y="${HG[1] + 3}" text-anchor="end" font-size="9.5" class="gq1-tap gs5-nl">7B/min</text>
+        <!-- side tap to tenants -->
+        <path d="M${HG[0] - 40} ${HG[1] - 56} H172 Q155 ${HG[1] - 56} 155 ${HG[1] - 40}" class="gs3-pipe"/><rect x="${HG[0] - 56}" y="${HG[1] - 60}" width="9" height="8" rx="1.5" class="gq1-cap"/>
+        <path class="gq1-stream gs5-ts" d="M155 ${HG[1] - 40} V198"/>
+        <g clip-path="url(#${tid})"><rect class="gs5-ten" x="124" y="204" width="62" height="0" fill="url(#${sid})"/></g><path d="${jar(124, 150, 62, 54)}" class="gq1-glass"/>
+        <text x="155" y="218" text-anchor="middle" font-size="8.4" class="gq1-k lab">RENTED OUT</text><text x="155" y="229" text-anchor="middle" font-size="8" class="gq1-ls">Anthropic, Meta</text>
+        <text x="14" y="246" font-size="9" class="gq1-n lab gs5-l"></text><text x="446" y="246" text-anchor="end" font-size="9" class="gq1-n g gs5-r"></text>
+      </svg>
+      <div class="k-row"><span>Tokens a minute</span><input type="range" min="7" max="32" step="1" value="7" aria-label="Google’s tokens a minute, in billions"><b class="gs5-v">7B</b></div>
+      <p class="cf1-say gs5-say"></p>
+    </div>${CAP3}`; },
+  init: fr => {
+    const q = s => fr.querySelector(s), svg = fr.querySelector("svg");
+    const top = q(".gs5-top"), bot = q(".gs5-bot"), neck = q(".gs5-neck"), nl = q(".gs5-nl"), tok = q(".gs5-tok"), vb = q(".gs5-v"), ten = q(".gs5-ten"), ts = q(".gs5-ts"), sup = q(".gs5-sup"), say = q(".gs5-say"), L = q(".gs5-l"), R = q(".gs5-r");
+    const botPath = h => h < .5 ? "" : `M-50 68 V${(68 - h + 5).toFixed(1)} Q0 ${(68 - h - 7).toFixed(1)} 50 ${(68 - h + 5).toFixed(1)} V68 Z`;
+    const topPath = h => { if (h < .5) return ""; const y = -3.5 - h; return `M-50 ${y.toFixed(1)} L-9 ${y.toFixed(1)} L0 ${(y + Math.min(7, h * .5)).toFixed(1)} L9 ${y.toFixed(1)} L50 ${y.toFixed(1)} V-1 H-50 Z`; };
+    let v = 7, fv = 7, auto = true, lvl = 50, goal = 50, bl = 26;
+    const set = x => {
+      v = x; const k = (v - 7) / 25, sx = k > .72;
+      tok.textContent = vb.textContent = (v >= 32 ? "~32" : v) + "B"; nl.textContent = (v >= 32 ? "~32B" : v + "B") + "/min";
+      neck.style.strokeWidth = (2.2 + 4.2 * k).toFixed(2);
+      goal = sx ? 26 : 52 - 40 * k;                       // what's left in the top bulb (schematic)
+      ten.setAttribute("height", (30 - 10 * k).toFixed(1)); ten.setAttribute("y", (204 - 30 + 10 * k).toFixed(1)); ts.style.strokeWidth = (1.6 - .6 * k).toFixed(2);
+      svg.dataset.sx = sx ? 1 : 0; sup.textContent = sx ? "topped up by SpaceX" : k > .4 ? "draining faster than it fills" : "TPUs, holding";
+      L.textContent = k < .15 ? "a year ago: 7B tokens a minute" : "tenants still get their tap";
+      R.textContent = v >= 32 ? "now: ~32B a minute, and rising" : sx ? "the fab can’t keep up alone" : "the agent widens the neck";
+      say.innerHTML = k < .15 ? "<b>A year ago:</b> 7 billion tokens a minute through Google’s models. The funnel keeps the glass full, with sand to spare for tenants."
+        : sx ? "<b>Now:</b> about 32 billion a minute. Capex alone can’t refill the glass, so Google adds rented GPUs from SpaceX, about $920 million a month."
+        : "<b>The agent widens the neck.</b> Errands run for minutes, so the glass drains faster than $195–205 billion of new TPUs can refill it.";
+    };
+    const r = K.slider(fr, "input[type=range]", x => set(x));
+    r.addEventListener("pointerdown", () => { auto = false; });
+    if (K.paused()) { r.value = 32; set(32); lvl = goal; }
+    K.onEnter(fr, () => { auto = true; fv = 7; r.value = 7; set(7); lvl = 50; });
+    K.raf(fr, dt => {
+      if (auto && fv < 32) { fv = Math.min(32, fv + dt / 260); const iv = Math.round(fv); if (iv !== v) { r.value = iv; set(iv); } }
+      lvl += (goal - lvl) * Math.min(1, dt / 900); top.setAttribute("d", topPath(lvl)); bot.setAttribute("d", botPath(bl));
+    });
+    top.setAttribute("d", topPath(lvl)); bot.setAttribute("d", botPath(bl));
+  } };
+})();
+
+
+// ===================================================================== fasttok · slide 3, option Z: the tower books every call
+// Calls arrive on a radar scope: agent steps that need an answer in about half a second, chat replies that can take a
+// couple of seconds, and evals that can wait until morning (mix illustrative). The tower (a router) books each into the
+// cheapest class that still lands on time: fast on SRAM chips, standard on GPUs, batch overnight on paid-off GPUs.
+// Fares are GPT-5's published output prices as the thesis reports them ($20 fast, $10 standard, batch about half).
+// Switch the tower off and everything flies standard: agent steps land late and evals pay full fare.
+(() => {
+const A = window.AX, NS = "http://www.w3.org/2000/svg";
+const el = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); p && p.appendChild(e); return e; };
+const RC = [110, 160], RR = 84, RX0 = 226, RX1 = 446, RY = [104, 160, 216];
+const CLS = [
+  { k: "FAST", chip: "SRAM · Cerebras, d-Matrix", fare: "$20 / M", col: "f" },
+  { k: "STANDARD", chip: "GPUs · Fireworks, Baseten", fare: "$10 / M", col: "s" },
+  { k: "BATCH", chip: "paid-off GPUs · overnight", fare: "~$5 / M", col: "b" }];
+const NEED = ["agent step", "chat reply", "eval run"];     // needs: ~0.5 s, ~2 s, by morning; the class each deserves = index
+const SHAPE = (t, x, y, r) => t === 0 ? `M${x} ${y - r} L${x + r} ${y + r * .8} L${x - r} ${y + r * .8} Z` : t === 1 ? `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0` : `M${x - r * .85} ${y - r * .85} h${r * 1.7} v${r * 1.7} h${-r * 1.7} Z`;
+const PLANE = "M-9 0 L-3 -1.6 L2 -1.6 L6 -6 L8.5 -6 L6.5 -1.6 L10 -1.4 Q12 0 10 1.4 L6.5 1.6 L8.5 6 L6 6 L2 1.6 L-3 1.6 Z";
+A["fasttok-3z"] = { html: () => {
+    const rid = "fz" + Math.random().toString(36).slice(2, 7);
+    const runways = CLS.map((c, i) => `<g class="fz-rw ${c.col}" transform="translate(0 ${RY[i]})">
+        <rect x="${RX0}" y="-9" width="${RX1 - RX0}" height="18" rx="4" class="fz-strip"/><path d="M${RX0 + 26} 0 H${RX1 - 10}" class="fz-cl"/>
+        <text x="${RX0}" y="-16" font-size="9" class="fz-rk">${c.k}</text><text x="${RX0 + (c.k.length * 6.1) + 6}" y="-16" font-size="8" class="fz-rc">${c.chip}</text>
+        <text x="${RX1}" y="-16" text-anchor="end" font-size="9" class="fz-rf">${c.fare}</text>
+        ${[...Array(13)].map((_, k) => `<circle cx="${RX0 + 8 + k * 17}" cy="-11.5" r="1.1" class="fz-light"/><circle cx="${RX0 + 8 + k * 17}" cy="11.5" r="1.1" class="fz-light"/>`).join("")}<g class="fz-rest" transform="translate(${RX0 + 86} 0) scale(${[1.25, 1.6, 2][i]})"><path d="${PLANE}"/></g>${i === 2 ? `<g transform="translate(${RX0 + 168} -18)"><path d="M0 -5 a5 5 0 1 0 5 5 a4 4 0 1 1 -5 -5 Z" class="fz-moon"/></g>` : ""}<g class="fz-wait"></g><text x="${RX1 - 4}" y="22" text-anchor="end" font-size="7.6" class="fz-rs"></text><g class="fz-planes"></g></g>`).join("");
+    return `<div class="k-col fz">
+      <svg viewBox="0 0 460 300" class="k-svg" aria-label="An air-traffic radar for AI calls. Agent steps that need an answer in about half a second, chat replies that can take two seconds, and eval runs that can wait until morning appear as blips. A router, drawn as a control tower, books each into the cheapest class that still lands on time: fast on SRAM chips at twenty dollars per million tokens, standard on GPUs at ten, or batch overnight on paid-off GPUs at about five. Switch the tower off and every call flies standard: agent steps land late and eval runs pay full fare.">
+        <defs><radialGradient id="${rid}g"><stop offset="0" stop-color="#0f2a2a"/><stop offset="1" stop-color="#07131c"/></radialGradient>
+          <linearGradient id="${rid}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fd6c8" stop-opacity="0"/><stop offset="1" stop-color="#3fd6c8" stop-opacity=".38"/></linearGradient></defs>
+        <text x="14" y="20" font-size="13" class="t-strong">The router books every call.</text>
+        <text x="14" y="35" font-size="10">Each one flies the cheapest class that still lands on time. That choice is the margin.</text>
+        <text x="${RC[0]}" y="66" text-anchor="middle" font-size="7.8" class="fz-k">INCOMING CALLS</text>
+        <circle cx="${RC[0]}" cy="${RC[1]}" r="${RR}" fill="url(#${rid}g)" class="fz-scope"/>
+        ${[28, 56].map(r => `<circle cx="${RC[0]}" cy="${RC[1]}" r="${r}" class="fz-ring"/>`).join("")}
+        <path d="M${RC[0] - RR} ${RC[1]} H${RC[0] + RR} M${RC[0]} ${RC[1] - RR} V${RC[1] + RR}" class="fz-ring"/>
+        <g class="fz-sweep"><path d="M${RC[0]} ${RC[1]} L${RC[0] + RR} ${RC[1]} A${RR} ${RR} 0 0 0 ${(RC[0] + RR * Math.cos(-.7)).toFixed(1)} ${(RC[1] + RR * Math.sin(-.7)).toFixed(1)} Z" fill="url(#${rid}w)"/><path d="M${RC[0]} ${RC[1]} H${RC[0] + RR}" class="fz-beam"/></g>
+        <g class="fz-blips"></g>
+        <g class="fz-tower" transform="translate(${RC[0]} ${RC[1]})"><path d="M-3 9 L-2 -3 H2 L3 9 Z" class="fz-tw"/><path d="M-6 -3 H6 L4.5 -9 H-4.5 Z" class="fz-cab"/><circle cy="-11" r="1.6" class="fz-lamp"/></g>
+        <text x="${RC[0]}" y="${RC[1] + 22}" text-anchor="middle" font-size="7.6" class="fz-tl">ROUTER</text><text x="${RC[0]}" y="${RC[1] + 31}" text-anchor="middle" font-size="6.6" class="fz-tl2">:nitro · :floor</text>
+        ${runways}
+        <g class="fz-fly"></g>
+        <g transform="translate(14 262)" class="fz-legend">
+          <path d="${SHAPE(0, 4, 0, 3.6)}" class="fz-lg"/><text x="12" y="3" font-size="7.8">agent step · needs ~0.5 s</text>
+          <path d="${SHAPE(1, 128, 0, 3.4)}" class="fz-lg"/><text x="136" y="3" font-size="7.8">chat reply · ~2 s</text>
+          <path d="${SHAPE(2, 222, 0, 3.4)}" class="fz-lg"/><text x="230" y="3" font-size="7.8">eval run · by morning</text>
+          <text x="432" y="3" text-anchor="end" font-size="7.8" class="fz-mix">mix illustrative</text></g>
+        <rect x="12" y="274" width="436" height="20" rx="5" class="fz-statb"/><text x="22" y="287.5" font-size="9" class="fz-stat"></text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="on">Router on</button><button type="button" class="k-b" data-v="off">Router off: everyone flies standard</button></div>
+      <p class="cf1-say fz-say"></p>
+    </div><p class="cap">Classes after OpenRouter’s “:nitro” and “:floor” and Fireworks’ speed tiers; fares use GPT-5’s output prices as an example ($20 Fast mode, $10 standard, batch at about half). Hosts named are examples; deadlines, the call mix and the boarding counts are illustrative.</p>`; },
+  init: fr => {
+    const q = s => fr.querySelector(s), rnd = K.rng(29);
+    const blips = q(".fz-blips"), fly = q(".fz-fly"), sweep = q(".fz-sweep"), stat = q(".fz-stat"), say = q(".fz-say"), tower = q(".fz-tower");
+    const rw = [...fr.querySelectorAll(".fz-rw")].map(g => ({ g, wait: g.querySelector(".fz-wait"), planes: g.querySelector(".fz-planes"), rest: g.querySelector(".fz-rest"), rs: g.querySelector(".fz-rs"), pax: [] }));
+    let on = true, ang = 0, since = 0, sinceStd = 0, booked = [0, 0, 0], late = 0, over = 0;
+    const B = [], F = [], P = [];
+    const status = () => {
+      stat.textContent = on ? `Router on · booked: ${booked[0]} fast, ${booked[1]} standard, ${booked[2]} batch · 0 late · 0 overpaid`
+        : `Router off · ${booked[1]} flew standard · ${late} agent steps landed late · ${over} evals paid full fare`;
+      say.innerHTML = on ? "<b>The router is the business.</b> Agent steps get the fast cabin and pay for it; evals wait for the overnight flight at half fare. Every call lands on time, and nobody overpays."
+        : "<b>Without a router, one class fits nobody.</b> Agent steps miss their window, and work that could have waited until morning pays the full fare.";
+      rw[2].rs.textContent = on ? `boarding ${rw[2].pax.length}/6 · departs when full` : "";
+    };
+    const spawn = () => { const t = rnd() < .36 ? 0 : rnd() < .55 ? 1 : 2, a = rnd() * Math.PI * 2, r = RR - 6;
+      const p = el("path", { class: "fz-b raw" }, blips); B.push({ p, t, a, r, tagged: false, born: performance.now() }); };
+    const place = b => { const x = RC[0] + Math.cos(b.a) * b.r, y = RC[1] + Math.sin(b.a) * b.r; b.p.setAttribute("d", SHAPE(b.t, x, y, b.t === 0 ? 4.6 : 4)); return [x, y]; };
+    const book = b => { const cls = on ? b.t : 1, [x, y] = place(b); b.p.remove();
+      const p = el("path", { class: "fz-b " + CLS[cls].col + (cls !== b.t ? " miss" : "") }, fly);
+      F.push({ p, t: b.t, cls, x0: x, y0: y, x1: RX0 + 6, y1: RY[cls], k: 0 }); };
+    const board = f => { const r = rw[f.cls]; r.pax.push(f.t); booked[f.cls]++; if (f.cls === 1 && !on) { if (f.t === 0) late++; if (f.t === 2) over++; } drawWait(f.cls);
+      if (f.cls === 0) depart(0); if (f.cls === 2 && r.pax.length >= 6) depart(2); status(); };
+    const drawWait = i => { const r = rw[i]; r.wait.innerHTML = r.pax.slice(-12).map((t, k) => `<path d="${SHAPE(t, RX0 + 10 + (k % 6) * 8, -3.5 + Math.floor(k / 6) * 7, 2.8)}" class="fz-b ${CLS[i].col}${i === 1 && !on && t !== 1 ? " miss" : ""}"/>`).join(""); };
+    const depart = i => { const r = rw[i]; if (!r.pax.length) return; r.pax = []; drawWait(i);
+      const g = el("g", { class: "fz-pl " + CLS[i].col }, r.planes); el("path", { d: PLANE }, g); r.rest.style.opacity = 0;
+      P.push({ g, i, k: 0, dur: i === 0 ? 900 : i === 1 ? 1500 : 2600, sc: [1.25, 1.6, 2][i] }); };
+    const reset = () => { B.splice(0).forEach(b => b.p.remove()); F.splice(0).forEach(f => f.p.remove()); P.splice(0).forEach(p => p.g.remove()); rw.forEach((r, i) => { r.pax = []; drawWait(i); }); booked = [0, 0, 0]; late = 0; over = 0; status(); };
+    K.tabs(fr, ".k-seg .k-b", v => { on = v === "on"; tower.classList.toggle("off", !on); sweep.style.opacity = on ? 1 : .15; reset(); }, "on");
+    // a still frame for paused readers: a few calls booked and waiting
+    const still = () => { reset(); [[0, 0], [1, 1], [2, 2], [2, 2], [1, 1], [2, 2], [0, 0]].forEach(([t, c]) => { rw[c].pax.push(t); booked[c]++; }); rw.forEach((r, i) => drawWait(i)); status();
+      for (let k = 0; k < 9; k++) { const b = { p: el("path", { class: "fz-b raw" }, blips), t: k % 3, a: k * 0.7, r: 30 + (k * 17) % 50 }; place(b); } };
+    if (K.paused()) still(); else status();
+    K.onEnter(fr, () => { reset(); });
+    K.raf(fr, dt => {
+      ang = (ang + dt * .0026) % (Math.PI * 2); sweep.setAttribute("transform", `rotate(${(ang * 180 / Math.PI).toFixed(1)} ${RC[0]} ${RC[1]})`);
+      since += dt; if (since > 380) { since = 0; spawn(); }
+      for (let i = B.length - 1; i >= 0; i--) { const b = B[i]; b.r -= dt * .014; place(b);
+        let d = (ang - ((b.a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        if ((on && d < .09 && b.r < RR - 14) || b.r < 16) { book(b); B.splice(i, 1); } }
+      for (let i = F.length - 1; i >= 0; i--) { const f = F[i]; f.k = Math.min(1, f.k + dt / 900); const e = f.k < .5 ? 2 * f.k * f.k : 1 - (-2 * f.k + 2) ** 2 / 2;
+        const x = f.x0 + (f.x1 - f.x0) * e, y = f.y0 + (f.y1 - f.y0) * e - Math.sin(Math.PI * e) * 10; f.p.setAttribute("d", SHAPE(f.t, x, y, 3.2));
+        if (f.k >= 1) { f.p.remove(); F.splice(i, 1); board(f); } }
+      sinceStd += dt; if (sinceStd > 1700) { sinceStd = 0; depart(1); }
+      for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.k = Math.min(1, p.k + dt / p.dur); const e = p.k * p.k;
+        const x = RX0 + 86 + (RX1 - RX0 - 70) * e, y = -Math.max(0, (e - .45)) * 30, s = p.sc * (1 - Math.max(0, e - .6) * .9);
+        p.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-Math.max(0, e - .45) * 22).toFixed(1)}) scale(${s.toFixed(2)})`); p.g.style.opacity = (1 - Math.max(0, e - .75) * 4).toFixed(2);
+        if (p.k >= 1) { p.g.remove(); P.splice(i, 1); if (!P.some(o => o.i === p.i)) rw[p.i].rest.style.opacity = ""; } }
+    });
+  } };
+})();
+
+
+// ===================================================================== fasttok · slides 1 and 2, option Z: the two frameworks
+// Slide 1, "One request, one result": App → API → Queue → GPU, with the answer coming back on a dashed line. Each hop is
+// labelled with the business that runs it and how it gets paid: the router (OpenRouter, a fee of about 5% of spend, per
+// Sacra), the inference cloud (Fireworks, Baseten, Parasail; per token or per GPU-minute), the chips. Tabs switch what the
+// model returns: text, an image or a video. The dollar bar is illustrative, using Fireworks' 60% gross-margin target.
+(() => {
+const A = window.AX, NS = "http://www.w3.org/2000/svg";
+const el = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); p && p.appendChild(e); return e; };
+const ease = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// ---------------------------------------------------------------- slide 1
+const NX = [14, 126, 238, 350], NW = 96, NY = 50, NH = 72, CX = NX.map(x => x + NW / 2), CY = 87;
+const LY = [74, 88, 102], L0 = 244, L1 = 328;
+const NODE = [["APP", "new request", "a"], ["API", "software call", "r"], ["QUEUE", "route the work", "q"], ["GPU", "run the model", "g"]];
+const MODE = {
+  t: { hosts: ["Fireworks", "Baseten", "Parasail"], who: ["Fireworks, Baseten,", "Parasail"], paid: ["per token, or per", "GPU-minute"], run: 700, back: "text streams back token by token",
+    say: "<b>Text is sold by the token.</b> The router keeps a slice of what the app spends. The cloud charges per million tokens, or by the GPU-minute for a model on its own dedicated GPUs." },
+  i: { hosts: ["fal", "Modal", "Baseten"], who: ["fal, Modal,", "Baseten"], paid: ["per image, or per", "GPU-second"], run: 1100, back: "one finished image comes back",
+    say: "<b>Images are sold by the picture.</b> The hops are the same, but the hosts change: fal built its business on image and video models, and Modal and Baseten run them too." },
+  v: { hosts: ["fal", "Modal", "Baseten"], who: ["fal, Modal,", "Baseten"], paid: ["per second of", "video made"], run: 2000, back: "the clip comes back frame by frame",
+    say: "<b>Video keeps a GPU busy longest.</b> A clip holds a GPU far longer than a text reply, so it’s often priced by the second of video, and capacity matters more than the router’s fee." } };
+const WHO = [["YOUR PRODUCT", ["Cursor, Notion,", "your agent"], ["pays for every", "call it makes"], "a"],
+  ["THE ROUTER", ["OpenRouter"], ["keeps about 5%", "of the spend"], "r"],
+  ["THE INFERENCE CLOUD", null, null, "q"],
+  ["THE CHIPS", ["Nvidia GPUs; SRAM", "chips for speed"], ["rented by the hour,", "or owned"], "g"]];
+const RET = [[CX[3], NY + NH], [CX[3], 134], [CX[0], 134], [CX[0], NY + NH + 2]];
+const RLEN = RET.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - RET[i][0], p[1] - RET[i][1]), 0);
+const retAt = s => { for (let i = 1; i < RET.length; i++) { const [x0, y0] = RET[i - 1], [x1, y1] = RET[i], d = Math.hypot(x1 - x0, y1 - y0);
+  if (s <= d) return [lerp(x0, x1, s / d), lerp(y0, y1, s / d)]; s -= d; } return RET[RET.length - 1]; };
+const ICON = [
+  c => `<rect x="${c - 16}" y="66" width="32" height="44" rx="5" class="rq-ph"/><rect x="${c - 13}" y="70" width="26" height="29" rx="2" class="rq-scr"/><g class="rq-res"></g><rect x="${c - 13}" y="102" width="26" height="5" rx="2.5" class="rq-pr"/>`,
+  c => `<text x="${c}" y="96" text-anchor="middle" font-size="24" class="rq-brace">{ }</text>`,
+  () => LY.map((y, i) => `<g class="rq-lane" data-i="${i}"><rect x="${L0}" y="${y - 5.5}" width="${L1 - L0}" height="11" rx="3" class="rq-lr"/><text x="${L0 + 4}" y="${y + 2.4}" font-size="6.6" class="rq-ln"></text></g>`).join(""),
+  c => `<g class="rq-chip">${[0, 1, 2, 3].map(k => `<path d="M${c - 9 + k * 6} 68 v-3 M${c - 9 + k * 6} 100 v3 M${c - 16} ${75 + k * 6} h-3 M${c + 16} ${75 + k * 6} h3" class="rq-pin"/>`).join("")}
+      <rect x="${c - 16}" y="70" width="32" height="30" rx="3" class="rq-pkg"/>${[0, 1, 2].map(r => [0, 1, 2].map(q => `<rect x="${c - 11 + q * 8}" y="${74 + r * 8}" width="6" height="6" rx="1" class="rq-die"/>`).join("")).join("")}</g>`];
+A["fasttok-1z"] = { html: () => {
+    const nodes = NODE.map(([k, d, c], i) => `<g class="rq-node ${c}"><rect x="${NX[i]}" y="${NY}" width="${NW}" height="${NH}" rx="6" class="rq-box"/>
+        <text x="${NX[i] + 8}" y="${NY + 12}" font-size="8.4" class="rq-k">${k}</text><text x="${NX[i] + NW - 8}" y="${NY + 12}" text-anchor="end" font-size="7.4" class="rq-num">${i + 1}</text>
+        ${ICON[i](CX[i])}<text x="${CX[i]}" y="${NY + NH - 5}" text-anchor="middle" font-size="7.4" class="rq-d">${d}</text></g>`).join("");
+    const arrows = [0, 2].map(i => `<path d="M${NX[i] + NW + 2} ${CY} H${NX[i + 1] - 4}" class="rq-ar"/><path d="M${NX[i + 1] - 6} ${CY - 3} L${NX[i + 1] - 2} ${CY} L${NX[i + 1] - 6} ${CY + 3}" class="rq-ah"/>`).join("");
+    const rays = LY.map((y, i) => `<path d="M${CX[1] + 22} ${CY} C${NX[2] - 8} ${CY} ${NX[2] - 8} ${y} ${L0} ${y}" class="rq-ray" data-i="${i}"/>`).join("");
+    const who = WHO.map(([w, n, p, c], i) => `<g class="rq-who ${c}" data-i="${i}"><text x="${CX[i]}" y="172" text-anchor="middle" font-size="7.2" class="rq-w">${w}</text>
+        <text x="${CX[i]}" y="185" text-anchor="middle" font-size="8.4" class="rq-wn"><tspan x="${CX[i]}">${n ? n[0] : ""}</tspan><tspan x="${CX[i]}" dy="10">${n && n[1] ? n[1] : ""}</tspan></text>
+        <text x="${CX[i]}" y="208" text-anchor="middle" font-size="7.4" class="rq-wp"><tspan x="${CX[i]}">${p ? p[0] : ""}</tspan><tspan x="${CX[i]}" dy="9">${p && p[1] ? p[1] : ""}</tspan></text></g>`).join("");
+    const BX = 14, BW = 432, seg = [[.05, "r", "router fee ~5¢"], [.57, "q", "cloud’s gross margin ~57¢"], [.38, "g", "GPUs and power ~38¢"]];
+    let bx = BX; const bar = seg.map(([f, c, l], i) => { const w = BW * f, x = bx; bx += w;
+      return `<rect x="${x.toFixed(1)}" y="240" width="${(w - (i < 2 ? 1.5 : 0)).toFixed(1)}" height="11" rx="2" class="rq-seg ${c}"/><text x="${i === 0 ? x : (x + w / 2).toFixed(1)}" y="263" ${i === 0 ? "" : 'text-anchor="middle"'} font-size="7.6" class="rq-sl ${c}">${l}</text>`; }).join("");
+    return `<div class="k-col rq">
+      <svg viewBox="0 0 460 300" class="k-svg" aria-label="One request, one result. An app sends a new request; an API, the router, OpenRouter, takes the software call and keeps about five percent of the spend; a queue at an inference cloud such as Fireworks, Baseten or Parasail routes the work, charging per token or per GPU-minute; a GPU runs the model. The answer, or an image or video, comes back to the app on a dashed line. A bar splits one dollar of spend, illustratively: about five cents to the router, about fifty-seven cents of gross margin to the cloud at Fireworks’ sixty percent target, and about thirty-eight cents for GPUs and power.">
+        <text x="14" y="20" font-size="13" class="t-strong">One request, one result.</text>
+        <text x="14" y="35" font-size="10">Four hops. Three of them are somebody’s business.</text>
+        ${rays}${arrows}${nodes}
+        <path d="M${RET.map(p => p.join(" ")).join(" L")}" class="rq-ret"/><path d="M${CX[0] - 3} ${NY + NH + 6} L${CX[0]} ${NY + NH + 2} L${CX[0] + 3} ${NY + NH + 6}" class="rq-reth"/>
+        <text x="${(CX[0] + CX[3]) / 2}" y="146" text-anchor="middle" font-size="7.4" class="rq-rl">the answer or media goes back to the app</text>
+        <g class="rq-fly"></g>
+        <path d="M14 156 H446" class="rq-rule"/>
+        ${who}
+        <text x="14" y="233" font-size="7.4" class="rq-bk">WHERE $1 OF THE APP’S SPEND GOES</text><text x="446" y="233" text-anchor="end" font-size="7.2" class="rq-ill">illustrative</text>
+        ${bar}
+        <rect x="12" y="274" width="436" height="20" rx="5" class="rq-statb"/><text x="22" y="287.5" font-size="9" class="rq-stat"></text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="t">Returns text</button><button type="button" class="k-b" data-v="i">Returns an image</button><button type="button" class="k-b" data-v="v">Returns a video</button></div>
+      <p class="cf1-say rq-say"></p>
+    </div><p class="cap">Request flow after the framework in “Inference Providers in 2026” (YouTube). OpenRouter’s fee is Sacra’s estimate of about 5%; the cloud’s share uses Fireworks’ 60% gross-margin target. Hosts named are examples; timings and the dollar split are illustrative.</p>`; },
+  init: fr => {
+    const q = s => fr.querySelector(s), qa = s => [...fr.querySelectorAll(s)];
+    const fly = q(".rq-fly"), res = q(".rq-res"), stat = q(".rq-stat"), say = q(".rq-say"), dies = qa(".rq-die"), rays = qa(".rq-ray"), lanes = qa(".rq-lane");
+    const nodes = qa(".rq-node"), cloud = q('.rq-who[data-i="2"]');
+    let m = "t", t = 0, n = 1, lane = 1, pk = null, back = [];
+    const SC = [CX[0] - 13, 70];
+    const T = () => { const r = MODE[m].run; return { a: 600, b: 1000, c: 1450, d: 1900, e: 2250, f: 2250 + r, g: 2250 + r + 1100, h: 2250 + r + 1100 + 1500 }; };
+    const status = () => { stat.textContent = `Request ${n} · OpenRouter sent it to ${MODE[m].hosts[lane]} · ${MODE[m].back}`; };
+    const drawResult = k => { // k: 0..1 how much of the result has arrived on the app's screen
+      const [x, y] = SC; let h = "";
+      if (m === "t") h = [22, 17, 22, 12, 19].map((w, i) => { const f = Math.max(0, Math.min(1, k * 5 - i)); return f > 0 ? `<rect x="${x + 2}" y="${y + 3 + i * 5}" width="${(w * f).toFixed(1)}" height="2.4" rx="1.2" class="rq-tx"/>` : ""; }).join("");
+      else if (m === "i") h = k > 0 ? `<g style="opacity:${Math.min(1, k * 2).toFixed(2)}"><rect x="${x + 1}" y="${y + 1}" width="24" height="27" rx="1.5" class="rq-im"/><circle cx="${x + 17}" cy="${y + 8}" r="3" class="rq-sun"/><path d="M${x + 1} ${y + 28} L${x + 9} ${y + 15} L${x + 14} ${y + 21} L${x + 18} ${y + 17} L${x + 25} ${y + 28} Z" class="rq-mt"/></g>` : "";
+      else if (k > 0) { const f = Math.floor(k * 12) % 4; h = `<rect x="${x + 1}" y="${y + 3}" width="24" height="18" rx="1.5" class="rq-vd"/>${[0, 1, 2, 3].map(i => `<rect x="${x + 3 + i * 5.5}" y="${y + 6 + (i === f ? 0 : 3)}" width="4" height="${i === f ? 12 : 9}" class="rq-fr${i === f ? " on" : ""}"/>`).join("")}<path d="M${x + 1} ${y + 25} H${(x + 1 + 24 * Math.min(1, k)).toFixed(1)}" class="rq-vp"/>`; }
+      res.innerHTML = h; };
+    const clear = () => { pk && pk.remove(); pk = null; back.forEach(b => b.remove()); back = []; fly.innerHTML = ""; drawResult(0); dies.forEach(d => d.classList.remove("on")); rays.forEach(r => r.classList.remove("on")); lanes.forEach(l => l.classList.remove("on")); nodes.forEach(nd => nd.classList.remove("on")); };
+    const setMode = v => { m = v; t = 0; clear();
+      lanes.forEach((l, i) => l.querySelector(".rq-ln").textContent = MODE[m].hosts[i]);
+      const ts = cloud.querySelectorAll("tspan"); ts[0].textContent = MODE[m].who[0]; ts[1].textContent = MODE[m].who[1]; ts[2].textContent = MODE[m].paid[0]; ts[3].textContent = MODE[m].paid[1];
+      say.innerHTML = MODE[m].say; status(); };
+    const mkBack = () => { back = []; const cls = "rq-bp " + m;
+      const k = m === "t" ? 9 : m === "i" ? 1 : 5; for (let i = 0; i < k; i++) back.push(m === "i" ? el("rect", { width: 7, height: 7, rx: 1, class: cls }, fly) : m === "v" ? el("rect", { width: 5, height: 4, rx: .8, class: cls }, fly) : el("circle", { r: 1.7, class: cls }, fly)); };
+    const frame = () => {
+      const P = T(); if (t >= P.h) { t = 0; n++; lane = (lane + 1 + (n % 3 === 0 ? 1 : 0)) % 3; clear(); status(); }
+      if (!pk) pk = el("circle", { r: 3.4, class: "rq-pk " + m }, fly);
+      let x, y, show = 1; const L = LY[lane];
+      nodes.forEach((nd, i) => nd.classList.toggle("on", (i === 0 && t < P.a) || (i === 1 && t >= P.a && t < P.c) || (i === 2 && t >= P.b && t < P.e) || (i === 3 && t >= P.d && t < P.f) || (i === 0 && t >= P.g)));
+      if (t < P.a) { const k = ease(t / P.a); x = lerp(CX[0], CX[1] - 14, k); y = lerp(104, CY, Math.min(1, k * 1.6)); }
+      else if (t < P.b) { x = CX[1]; y = CY; const k = (t - P.a) / (P.b - P.a); rays.forEach((r, i) => r.classList.toggle("on", k > .55 ? i === lane : Math.floor(k * 9) % 3 === i)); }
+      else if (t < P.c) { const k = ease((t - P.b) / (P.c - P.b)); x = lerp(CX[1] + 22, L0 + 44, k); y = lerp(CY, L, k); lanes.forEach((l, i) => l.classList.toggle("on", i === lane)); }
+      else if (t < P.d) { const k = (t - P.c) / (P.d - P.c); x = lerp(L0 + 44, L1 - 8, ease(k)); y = L; }
+      else if (t < P.e) { const k = ease((t - P.d) / (P.e - P.d)); x = lerp(L1 - 8, CX[3], k); y = lerp(L, CY, k); }
+      else { show = 0; x = CX[3]; y = CY; }
+      pk.setAttribute("cx", x.toFixed(1)); pk.setAttribute("cy", y.toFixed(1)); pk.style.opacity = show;
+      if (t >= P.e && t < P.f) { const k = (t - P.e) / (P.f - P.e); dies.forEach((d, i) => d.classList.toggle("on", ((i * 4 + Math.floor(k * 18)) % 9) < 5)); }
+      else dies.forEach(d => d.classList.remove("on"));
+      if (t >= P.f && t < P.g) { if (!back.length) mkBack(); const k = (t - P.f) / (P.g - P.f), gap = m === "t" ? .055 : .1;
+        back.forEach((b, i) => { const s = Math.max(0, Math.min(1, k * (1 + gap * back.length) - i * gap)), [bx, by] = retAt(s * RLEN);
+          if (b.tagName === "circle") { b.setAttribute("cx", bx.toFixed(1)); b.setAttribute("cy", by.toFixed(1)); } else { b.setAttribute("x", (bx - +b.getAttribute("width") / 2).toFixed(1)); b.setAttribute("y", (by - +b.getAttribute("height") / 2).toFixed(1)); }
+          b.style.opacity = s > 0 && s < 1 ? 1 : 0; }); }
+      if (t >= P.g) { back.forEach(b => b.remove()); back = []; drawResult(Math.min(1, (t - P.g) / 900 + .001)); }
+    };
+    K.tabs(fr, ".k-seg .k-b", setMode, "t");
+    if (K.paused()) { t = 1700; frame(); drawResult(1); lanes.forEach((l, i) => l.classList.toggle("on", i === lane)); rays.forEach((r, i) => r.classList.toggle("on", i === lane)); }
+    K.onEnter(fr, () => { t = 0; clear(); });
+    K.raf(fr, dt => { t += dt; frame(); });
+  } };
+
+})();
+
+
+// ===================================================================== fasttok · slide 2: the four-factor framework as a radar
+// Y "Three shapes": the four factors as a radar, one shape per fare class (fast, standard, batch). Scores illustrative.
+(() => {
+const A = window.AX, NS = "http://www.w3.org/2000/svg";
+const ease = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+const lerp = (a, b, k) => a + (b - a) * k;
+const CAP_SRC = "Framework after “Inference Providers in 2026” (YouTube): latency, capacity, reliability, cost.";
+
+// ---------------------------------------------------------------- Y: three shapes
+const RC = [126, 162], RR = 84;
+const AX4 = [["LATENCY", "shorter wait", 0, -1], ["CAPACITY", "more hosts", 1, 0], ["RELIABILITY", "more fallbacks", 0, 1], ["COST", "cheaper", -1, 0]];
+const SH = {
+  f: { n: "FAST", v: [.95, .22, .32, .3], vals: ["~0.5 s a step", "a few SRAM hosts", "2 other hosts to try", "$20 / M"], buy: "the wait" },
+  s: { n: "STANDARD", v: [.45, .9, .92, .66], vals: ["~2 s a step", "a dozen GPU hosts", "11 other hosts to try", "$10 / M"], buy: "price" },
+  b: { n: "BATCH", v: [.08, 1, .8, .95], vals: ["by morning", "any idle GPU", "retried until done", "~$5 / M"], buy: "the bill" } };
+const pt = (i, v) => [RC[0] + AX4[i][2] * RR * v, RC[1] + AX4[i][3] * RR * v];
+A["fasttok-2y"] = { html: () => {
+    const rings = [.25, .5, .75, 1].map(r => `<path d="M${[0, 1, 2, 3].map(i => pt(i, r).map(n => n.toFixed(1)).join(" ")).join(" L")} Z" class="ry-ring${r === 1 ? " o" : ""}"/>`).join("");
+    const axes = AX4.map((a, i) => { const [x, y] = pt(i, 1); return `<path d="M${RC[0]} ${RC[1]} L${x} ${y}" class="ry-axis"/>`; }).join("");
+    const lab = [[RC[0], RC[1] - RR - 18, "middle"], [RC[0] + RR + 10, RC[1] - 4, "start"], [RC[0], RC[1] + RR + 16, "middle"], [RC[0] - RR - 10, RC[1] - 4, "end"]]
+      .map(([x, y, an], i) => `<text x="${x}" y="${y}" text-anchor="${an}" font-size="9" class="ry-al">${AX4[i][0]}</text><text x="${x}" y="${y + 10}" text-anchor="${an}" font-size="7.6" class="ry-as">${AX4[i][1]}</text>`).join("");
+    const shapes = ["b", "s", "f"].map(k => `<g class="ry-sh ${k}" data-k="${k}"><path class="ry-poly"/>${[0, 1, 2, 3].map(() => `<circle r="2.8" class="ry-v"/>`).join("")}<circle r="2.4" class="ry-run"/></g>`).join("");
+    return `<div class="k-col ry">
+      <svg viewBox="0 0 460 290" class="k-svg" aria-label="The four things that matter at scale, latency, capacity, reliability and cost, drawn as four axes with better outward. A fast token reaches far on latency but stays near the middle on capacity, reliability and cost. A standard token is the opposite: slower, but with plenty of hosts, plenty of fallbacks and a lower price. Batch is cheapest and most plentiful but slowest. The three shapes barely overlap: three different products.">
+        <text x="14" y="20" font-size="13" class="t-strong">Same model, three shapes.</text>
+        <text x="14" y="35" font-size="10">Score each fare class on the four things that matter at scale. Outward is better.</text>
+        ${rings}${axes}${lab}${shapes}
+        <g class="ry-panel"></g>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="all">All three</button><button type="button" class="k-b" data-v="f">Fast</button><button type="button" class="k-b" data-v="s">Standard</button><button type="button" class="k-b" data-v="b">Batch</button></div>
+      <p class="cf1-say ry-say"></p>
+    </div><p class="cap">${CAP_SRC} Prices follow GPT-5’s published output prices as the thesis reports them ($20 Fast mode, $10 standard, batch at about half); the shape scores and host counts are illustrative.</p>`; },
+  init: fr => {
+    const q = s => fr.querySelector(s), panel = q(".ry-panel"), say = q(".ry-say");
+    const G = {}; fr.querySelectorAll(".ry-sh").forEach(g => G[g.dataset.k] = { g, poly: g.querySelector(".ry-poly"), vs: [...g.querySelectorAll(".ry-v")], run: g.querySelector(".ry-run"), cur: [0, 0, 0, 0] });
+    let mode = "all", grow = 0, lap = 0;
+    const SAY = { all: "<b>Three shapes, three products.</b> Each class wins a different corner, so no one fleet serves every call well. Matching each call to its shape is the router’s whole business.",
+      f: "<b>Fast wins one corner and gives up three.</b> It’s the only class that shortens the wait, so buyers pay for it, but only a few hosts have the chips to make it.",
+      s: "<b>Standard is the wide middle.</b> Plenty of hosts and fallbacks at a commodity price, so it’s shopped on price, call by call, with “:floor”.",
+      b: "<b>Batch trades the wait for the bill.</b> Any idle GPU can run it overnight, at about half the standard price." };
+    const PX = 272, PW = 176;
+    const drawPanel = () => {
+      if (mode === "all") {
+        const win = [["f", "the wait"], ["s", "hosts"], ["s", "fallbacks"], ["b", "the bill"]];
+        panel.innerHTML = `<rect x="${PX}" y="52" width="${PW}" height="214" rx="8" class="ry-pb"/><text x="${PX + 12}" y="70" font-size="7.6" class="ry-pk">WHO WINS EACH CORNER</text>`
+          + AX4.map((a, i) => { const y = 96 + i * 42, [k, w] = win[i]; return `<text x="${PX + 12}" y="${y}" font-size="8.6" class="ry-pl">${a[0]}</text><text x="${PX + 12}" y="${y + 13}" font-size="7.6" class="ry-ps">${a[1]}</text>
+            <rect x="${PX + PW - 82}" y="${y - 9}" width="70" height="17" rx="8.5" class="ry-chip ${k}"/><text x="${PX + PW - 47}" y="${y + 3}" text-anchor="middle" font-size="8.4" class="ry-ct ${k}">${SH[k].n}</text>`; }).join("");
+      } else { const S = SH[mode];
+        panel.innerHTML = `<rect x="${PX}" y="52" width="${PW}" height="214" rx="8" class="ry-pb"/><text x="${PX + 12}" y="78" font-size="15" class="ry-pn ${mode}">${S.n}</text><text x="${PX + PW - 12}" y="78" text-anchor="end" font-size="15" class="ry-pp">${S.vals[3]}</text>`
+          + AX4.map((a, i) => { const y = 104 + i * 36; return `<text x="${PX + 12}" y="${y}" font-size="7.6" class="ry-pl">${a[0]}</text><text x="${PX + PW - 12}" y="${y}" text-anchor="end" font-size="8.4" class="ry-pv">${S.vals[i]}</text>
+            <rect x="${PX + 12}" y="${y + 6}" width="${PW - 24}" height="5" rx="2.5" class="ry-tr"/><rect x="${PX + 12}" y="${y + 6}" width="${((PW - 24) * S.v[i]).toFixed(1)}" height="5" rx="2.5" class="ry-fl ${mode}"/>`; }).join("")
+          + `<text x="${PX + 12}" y="${104 + 4 * 36 + 4}" font-size="8.6" class="ry-pl">Buyers shop it on</text><text x="${PX + PW - 12}" y="${104 + 4 * 36 + 4}" text-anchor="end" font-size="9.4" class="ry-pn ${mode}">${S.buy}</text>`; }
+      say.innerHTML = SAY[mode];
+      Object.entries(G).forEach(([k, o]) => o.g.classList.toggle("dim", mode !== "all" && k !== mode)); };
+    const draw = () => { Object.entries(G).forEach(([k, o]) => { const ps = o.cur.map((v, i) => pt(i, v));
+        o.poly.setAttribute("d", "M" + ps.map(p => p.map(n => n.toFixed(1)).join(" ")).join(" L") + " Z");
+        o.vs.forEach((c, i) => { c.setAttribute("cx", ps[i][0].toFixed(1)); c.setAttribute("cy", ps[i][1].toFixed(1)); });
+        const u = (lap + (k === "f" ? 0 : k === "s" ? .33 : .66)) % 1 * 4, i0 = Math.floor(u), f = u - i0, a = ps[i0], b = ps[(i0 + 1) % 4];
+        o.run.setAttribute("cx", lerp(a[0], b[0], f).toFixed(1)); o.run.setAttribute("cy", lerp(a[1], b[1], f).toFixed(1)); }); };
+    K.tabs(fr, ".k-seg .k-b", v => { mode = v; drawPanel(); }, "all");
+    if (K.paused()) { Object.entries(G).forEach(([k, o]) => o.cur = SH[k].v.slice()); draw(); }
+    K.onEnter(fr, () => { grow = 0; });
+    K.raf(fr, dt => { grow = Math.min(1, grow + dt / 1300); lap = (lap + dt / 9000) % 1;
+      Object.entries(G).forEach(([k, o], j) => { const g = ease(Math.max(0, Math.min(1, grow * 1.5 - j * .25)));
+        o.cur = o.cur.map((v, i) => v + (SH[k].v[i] * g - v) * Math.min(1, dt / 140)); });
+      draw(); });
+  } };
+
+})();
+
+
+// ===================================================================== barbell · the skyline and the bridge (slides 1 and 3)
+// 1 "Skyline": Q1 2026 venture as a night skyline. Rounds view: OpenAI $122B, Anthropic $30B, xAI $20B, Waymo $16B
+//   (Crunchbase) as towers; every other startup as a carpet of houses that can be stacked into one tower (~$112B, my
+//   arithmetic from Crunchbase's ~$300B quarter). Funds view: $47.8B across 172 US funds, five firms 73.1%
+//   (PitchBook-NVCA via GamesBeat). House counts and the split among the five are illustrative.
+// 3 "The bridge": two cliffs (the platform, the specialist) and a rope bridge (the generalist middle) that loses planks
+//   while the IPO window is shut and is rebuilt by money LPs get back when it opens. Illustrative.
+(() => {
+const A = window.AX, NS = "http://www.w3.org/2000/svg";
+const el = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); p && p.appendChild(e); return e; };
+const ease = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+const lerp = (a, b, k) => a + (b - a) * k;
+const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+// ---------------------------------------------------------------- 1: the skyline
+const GY = 236;
+const VIEW = {
+  r: { towers: [["OpenAI", 122], ["Anthropic", 30], ["xAI", 20], ["Waymo", 16]], restV: 112, restN: 96, ppb: 158 / 122,
+    restLab: "every other startup on Earth", stackLab: "everyone else, stacked", unit: "B",
+    stat: ["4 rounds: $188B, nearly 65% of a ~$300B quarter", "OpenAI alone: $122B · everyone else: ~$112B"] },
+  f: { towers: [["", 12.2], ["", 8.4], ["", 6.3], ["", 4.6], ["", 3.4]], restV: 12.9, restN: 84, ppb: 158 / 34.9,
+    restLab: "the other 167 US funds", stackLab: "the other 167, stacked", unit: "B",
+    stat: ["172 US funds raised $47.8B in Q1", "five firms took 73.1% (~$34.9B) · the other 167: ~$12.9B"] } };
+const TX0 = 26, TW = 32, TG = 7;
+A["barbell-1z"] = { html: () => {
+    const r = rng(11), stars = [...Array(46)].map(() => `<circle cx="${(r() * 460).toFixed(1)}" cy="${(46 + r() * 120).toFixed(1)}" r="${(.4 + r() * .8).toFixed(2)}" class="vk1-star" style="animation-delay:${(r() * 4).toFixed(2)}s"/>`).join("");
+    return `<div class="k-col vk1">
+      <svg viewBox="0 0 460 290" class="k-svg" aria-label="The first quarter of 2026 in venture, drawn as a night skyline. OpenAI’s $122 billion round is the tallest tower, beside Anthropic’s $30 billion, xAI’s $20 billion and Waymo’s $16 billion; together nearly 65% of the roughly $300 billion invested worldwide. Every other startup is a carpet of small houses. Stacked into one tower, they come to about $112 billion, shorter than OpenAI’s round alone. A second view shows funds: 172 US funds raised $47.8 billion, and five firms took 73.1% of it.">
+        <defs><linearGradient id="vk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b14"/><stop offset="1" stop-color="#0d2236"/></linearGradient>
+          <linearGradient id="vk1beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".32"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></linearGradient>
+          <linearGradient id="vk1tw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a3550"/><stop offset=".55" stop-color="#14293f"/><stop offset="1" stop-color="#0c1b2b"/></linearGradient>
+          <clipPath id="vk1clip"><rect x="0" y="40" width="460" height="${GY - 40}"/></clipPath></defs>
+        <rect x="0" y="40" width="460" height="${GY - 40}" fill="url(#vk1sky)" rx="6"/>
+        ${stars}<path d="M410 66 a10 10 0 1 0 8 15 a8 8 0 1 1 -8 -15 Z" class="vk1-moon"/>
+        <g clip-path="url(#vk1clip)"><g class="vk1-beams"></g></g>
+        <text x="14" y="20" font-size="13" class="t-strong vk1-title">One round outweighed everyone else.</text>
+        <text x="14" y="35" font-size="10" class="vk1-sub"></text>
+        <g class="vk1-towers"></g><g class="vk1-carpet"></g><g class="vk1-stack"></g><g class="vk1-labels"></g>
+        <rect x="0" y="${GY}" width="460" height="3" class="vk1-street"/><path d="M0 ${GY + 9} H460" class="vk1-road"/>
+        <rect x="12" y="250" width="436" height="34" rx="6" class="vk1-statb"/><text x="22" y="263.5" font-size="9" class="vk1-st1"></text><text x="22" y="277" font-size="8.4" class="vk1-st2"></text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="r">Startups’ rounds · Q1, global</button><button type="button" class="k-b" data-v="f">Funds raised · Q1, US</button><button type="button" class="k-b vk1-stk">Stack everyone else</button></div>
+      <p class="cf1-say vk1-say"></p>
+    </div><p class="cap">Rounds: Crunchbase (Q1 2026), OpenAI $122B, Anthropic $30B, xAI $20B, Waymo $16B, nearly 65% of global venture; ~$112B for everyone else is my arithmetic from Crunchbase’s ~$300B quarter. Funds: PitchBook-NVCA via GamesBeat, $47.8B across 172 US funds, five firms 73.1%. House counts and the split among the five are illustrative.</p>`; },
+  init: fr => {
+    const q = s => fr.querySelector(s), towersG = q(".vk1-towers"), carpet = q(".vk1-carpet"), labels = q(".vk1-labels"), beams = q(".vk1-beams");
+    const sub = q(".vk1-sub"), st1 = q(".vk1-st1"), st2 = q(".vk1-st2"), say = q(".vk1-say"), stk = q(".vk1-stk");
+    let v = "r", stacked = false, tRise = 0, tStack = -1e9, merge = 0, T = [], H = [], SX = 0, SW = 44, beam = null, ref = null, restLab = null, fiveLab = null;
+    const SAY = { r: ["<b>Four towers and a carpet.</b> OpenAI, Anthropic, xAI and Waymo raised $188 billion in the first quarter, nearly 65% of all venture money worldwide. Now stack every other startup into one tower.",
+        "<b>One round outweighed everyone else.</b> Every other startup on Earth, stacked together, came to about $112 billion. OpenAI’s round alone was $122 billion."],
+      f: ["<b>The same shape on the LP side.</b> 172 US funds raised $47.8 billion in the first quarter, and five firms took 73.1% of it. Now stack the rest.",
+        "<b>Five firms, then everyone else.</b> The other 167 funds shared about $12.9 billion, roughly a third of what the five raised between them."] };
+    const windows = (x, y, w, h, seed) => { const r = rng(seed); let s = ""; for (let yy = y + 5; yy < GY - 4; yy += 6) for (let xx = x + 4; xx < x + w - 4; xx += 6) { const lit = r() < .42;
+        s += `<rect x="${xx}" y="${yy.toFixed(1)}" width="2.6" height="3" class="vk1-win${lit ? " on" : ""}${lit && r() < .2 ? " tw" : ""}" style="animation-delay:${(r() * 5).toFixed(2)}s"/>`; } return s; };
+    const fmt = n => n >= 10 ? `$${Math.round(n)}B` : `$${n.toFixed(1)}B`;
+    const txt2 = (g, x, y, a, b, cls) => { y = +y; g.innerHTML = `<text x="${x}" y="${y.toFixed(1)}" text-anchor="middle" font-size="8" class="vk1-ln ${cls || ""}">${a}</text><text x="${x}" y="${(y + 9).toFixed(1)}" text-anchor="middle" font-size="7.6" class="vk1-lv">${b}</text>`; };
+    const build = () => { const V = VIEW[v], r = rng(v === "r" ? 5 : 9);
+      towersG.innerHTML = ""; carpet.innerHTML = ""; labels.innerHTML = ""; beams.innerHTML = ""; T = []; H = [];
+      const xm = TX0 + 2 * (TW + TG); let cum = 0;
+      V.towers.forEach(([n, val], i) => { const h = val * V.ppb, x = TX0 + i * (TW + TG), y = GY - h;
+        const g = el("g", { class: "vk1-tower" }, towersG);
+        g.innerHTML = `<rect x="${x}" y="${y.toFixed(1)}" width="${TW}" height="${h.toFixed(1)}" fill="url(#vk1tw)" class="vk1-tb"/>${h > 12 ? windows(x, y, TW, h, 30 + i + (v === "f" ? 9 : 0)) : ""}${i === 0 && v === "r" ? `<path d="M${x + TW / 2} ${y} v-12" class="vk1-ant"/><circle cx="${x + TW / 2}" cy="${y - 13}" r="1.8" class="vk1-blink"/>` : ""}`;
+        T.push({ g, x, h, dx: xm - x, dy: -cum }); cum += h;
+        if (v === "r") txt2(el("g", { class: "vk1-lab" }, labels), x + TW / 2, (y - (i === 0 ? 30 : 15)).toFixed(1), n, fmt(val)); });
+      if (v === "f") { fiveLab = el("g", { class: "vk1-lab" }, labels); txt2(fiveLab, xm + TW / 2, (GY - V.towers[0][1] * V.ppb - 15).toFixed(1), "five firms", "$34.9B · 73.1%"); }
+      beam = el("path", { d: "M0 0 l-26 -180 l18 0 Z", fill: "url(#vk1beam)", class: "vk1-beam" }, beams);
+      const CX0 = v === "r" ? 196 : 222, CX1 = 446, span = CX1 - CX0 - 9;
+      for (let i = 0; i < V.restN; i++) { const w = 4 + Math.floor(r() * 4), h = 4 + r() * r() * 16, row = i % 2, x0 = CX0 + ((i * 37.7 + row * 13.3) % span), y0 = GY - h;
+        const g = el("g", { class: "vk1-house" + (row ? " back" : "") }, carpet); g.innerHTML = `<rect x="0" y="0" width="${w}" height="${h.toFixed(1)}" class="vk1-hb"/>${h > 7 && r() < .6 ? `<rect x="${(w / 2 - 1).toFixed(1)}" y="2" width="2" height="2" class="vk1-win on vk1-hw"/>` : ""}`;
+        H.push({ g, rect: g.querySelector(".vk1-hb"), x0, y0, w0: w, h0: h }); }
+      H.sort((a, b) => a.x0 - b.x0); H.forEach((o, i) => { o.slot = i; o.g.setAttribute("transform", `translate(${o.x0.toFixed(1)} ${o.y0.toFixed(1)})`); });
+      SX = v === "r" ? 318 : 344; SW = v === "r" ? 46 : 42;
+      const total = V.restV * V.ppb;
+      restLab = { g: el("g", { class: "vk1-lab vk1-restlab" }, labels), a: [(CX0 + CX1) / 2, GY - 32], b: [SX - 7, GY - total + 14], V };
+      txt2(restLab.g, restLab.a[0], restLab.a[1], V.restLab, `${fmt(V.restV)} · ${v === "r" ? "thousands of rounds" : "167 funds"}`, "rest");
+      ref = el("g", { class: "vk1-ref" }, labels); if (v === "r") { const ty = GY - 122 * V.ppb; ref.innerHTML = `<path d="M${TX0 + TW + 2} ${ty.toFixed(1)} H${SX + SW + 4}" class="vk1-refl"/><text x="${((TX0 + TW + SX) / 2).toFixed(1)}" y="${(ty - 4).toFixed(1)}" text-anchor="middle" font-size="7.2" class="vk1-reft">OpenAI’s round alone reaches higher</text>`; }
+      q(".vk1-title").textContent = v === "r" ? "One round outweighed everyone else." : "Five firms outraised everyone else, three to one.";
+      sub.textContent = v === "r" ? "Q1 2026 venture as a skyline: one tower per giant round, one house per everyone else." : "Q1 2026 US fundraising as a skyline: five firms are towers, every other fund is a house.";
+      st1.textContent = V.stat[0]; st2.textContent = V.stat[1]; say.innerHTML = SAY[v][0]; tRise = performance.now(); stacked = false; tStack = -1e9; merge = 0;
+      stk.classList.remove("on"); stk.setAttribute("aria-pressed", "false"); stk.textContent = v === "r" ? "Stack everyone else" : "Stack both sides"; };
+    const doStack = on => { stacked = on; tStack = performance.now(); stk.classList.toggle("on", on); stk.setAttribute("aria-pressed", String(on)); say.innerHTML = SAY[v][on ? 1 : 0];
+      const [x, y] = on ? restLab.b : restLab.a; restLab.g.querySelectorAll("text").forEach((t, k) => { t.setAttribute("x", x); t.setAttribute("y", (+y + k * 9).toFixed(1)); t.setAttribute("text-anchor", on ? "end" : "middle"); });
+      restLab.g.querySelector(".vk1-ln").textContent = on ? restLab.V.stackLab : restLab.V.restLab; fr.classList.toggle("vk1-stacked", on); };
+    stk.addEventListener("click", () => doStack(!stacked));
+    K.tabs(fr, ".k-seg .k-b[data-v]", val => { v = val; fr.classList.remove("vk1-stacked"); build(); }, "r");
+    const frame = now => { const V = VIEW[v], total = V.restV * V.ppb, per = total / H.length;
+      merge += ((stacked && v === "f" ? 1 : 0) - merge) * .08; const m = ease(Math.min(1, Math.max(0, merge)));
+      T.forEach((o, i) => { const k = ease(Math.max(0, Math.min(1, (now - tRise) / 900 * 1.4 - i * .12))), cx = o.x + TW / 2;
+        o.g.setAttribute("transform", `translate(${(o.dx * m).toFixed(1)} ${(o.dy * m).toFixed(1)}) translate(${cx} ${GY}) scale(1 ${k.toFixed(3)}) translate(${-cx} ${-GY})`); });
+      if (fiveLab) { const top = GY - (m > .01 ? lerp(V.towers[0][1] * V.ppb, 34.9 * V.ppb, m) : V.towers[0][1] * V.ppb) - 15; fiveLab.querySelectorAll("text").forEach((t, k) => t.setAttribute("y", (top + k * 9).toFixed(1))); }
+      const b0 = T[0], bx = b0.x + TW / 2 + b0.dx * m, by = GY - (v === "r" ? b0.h + 13 : lerp(b0.h, 34.9 * V.ppb, m)) * Math.min(1, (now - tRise) / 900);
+      beam.setAttribute("transform", `translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${(Math.sin(now / 1900) * 24).toFixed(1)})`);
+      H.forEach((o, i) => { const pk = stacked ? Math.max(0, Math.min(1, (now - tStack - i * 20) / 650)) : 1 - Math.max(0, Math.min(1, (now - tStack - (H.length - i) * 6) / 500));
+        if (pk === o.last) return; o.last = pk; const e = ease(pk), y1 = GY - (o.slot + 1) * per;
+        const x = lerp(o.x0, SX, e), y = lerp(o.y0, y1, e) - Math.sin(Math.PI * e) * 16, w = lerp(o.w0, SW, e), h = lerp(o.h0, per + .4, e);
+        o.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); o.rect.setAttribute("width", w.toFixed(1)); o.rect.setAttribute("height", h.toFixed(1)); o.g.classList.toggle("in", pk >= 1); }); };
+    if (K.paused()) { tRise = -1e9; frame(performance.now()); }
+    K.onEnter(fr, () => { if (stacked) doStack(false); tStack = -1e9; tRise = performance.now(); });
+    K.raf(fr, (dt, now) => frame(now));
+  } };
+
+// ---------------------------------------------------------------- 3: the bridge
+const NP = 13, B0 = [148, 150], B1 = [312, 150], SAG = 24;
+const bAt = u => [lerp(B0[0], B1[0], u), lerp(B0[1], B1[1], u) + 4 * SAG * u * (1 - u)];
+const bAng = u => Math.atan2(4 * SAG * (1 - 2 * u), B1[0] - B0[0]) * 180 / Math.PI;
+const ORDER = [6, 5, 7, 4, 8, 3, 9, 2, 10];   // planks fall from the middle outward; 0, 1, 11, 12 cling to the cliffs
+A["barbell-3z"] = { html: () => {
+    const r = rng(23), stars = [...Array(30)].map(() => `<circle cx="${(r() * 460).toFixed(1)}" cy="${(42 + r() * 70).toFixed(1)}" r="${(.4 + r() * .7).toFixed(2)}" class="vk1-star" style="animation-delay:${(r() * 4).toFixed(2)}s"/>`).join("");
+    const city = [[16, 36], [30, 52], [46, 30], [60, 64], [76, 44], [92, 58], [108, 34], [122, 46]].map(([x, h], i) => `<rect x="${x}" y="${150 - h}" width="12" height="${h}" class="vk3-bld"/>${[...Array(Math.floor(h / 7))].map((_, j) => `<rect x="${x + 3}" y="${150 - h + 4 + j * 7}" width="2.4" height="2.4" class="vk3-w${(i + j) % 3 ? "" : " on"}"/><rect x="${x + 7}" y="${150 - h + 4 + j * 7}" width="2.4" height="2.4" class="vk3-w${(i * 2 + j) % 4 ? " on" : ""}"/>`).join("")}`).join("");
+    const planks = [...Array(NP)].map((_, i) => { const u = (i + .5) / NP, [x, y] = bAt(u); return `<g class="vk3-pl" data-i="${i}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${bAng(u).toFixed(1)})"><rect x="-5.8" y="-2.4" width="11.6" height="5.6" rx=".9" class="vk3-pk"/></g>`; }).join("");
+    const rope = off => `M${B0[0]} ${B0[1] + off} Q${(B0[0] + B1[0]) / 2} ${B0[1] + 2 * SAG + off} ${B1[0]} ${B1[1] + off}`;
+    return `<div class="k-col vk3">
+      <svg viewBox="0 0 460 290" class="k-svg" aria-label="Two cliffs and a rope bridge. On the left cliff, the platform, a lit city: where you learn how AI-scale capital moves. On the right cliff, the specialist, a small workshop with a lantern: where you learn judgment and buy before the megaround. The bridge between them is the generalist middle. While the IPO window is shut, it loses planks from the middle outward. When the window opens, exits send cash up to the limited partners, and some of it rains back down to rebuild the bridge.">
+        <defs><linearGradient id="vk3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b14"/><stop offset="1" stop-color="#0c1f31"/></linearGradient>
+          <linearGradient id="vk3rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142a40"/><stop offset=".25" stop-color="#0d1c2c"/><stop offset="1" stop-color="#060d16"/></linearGradient>
+          <radialGradient id="vk3lamp"><stop offset="0" stop-color="#ffc566" stop-opacity=".6"/><stop offset="1" stop-color="#ffc566" stop-opacity="0"/></radialGradient></defs>
+        <rect x="0" y="40" width="460" height="250" fill="url(#vk3sky)"/>${stars}
+        <text x="14" y="20" font-size="13" class="t-strong">Pick a cliff. The bridge only holds while exits pay.</text>
+        <text x="14" y="35" font-size="10">The generalist middle is a rope bridge, rebuilt only with cash LPs get back.</text>
+        <g class="vk3-cloud"><path d="M196 78 a14 14 0 0 1 20 -14 a18 18 0 0 1 32 2 a13 13 0 0 1 18 12 Z" class="vk3-cl"/><text x="232" y="74" text-anchor="middle" font-size="8" class="vk3-clt">LPs</text></g>
+        <g class="vk3-rain"></g><g class="vk3-up"></g>
+        <path d="M148 150 L156 170 L150 196 L160 224 L154 262 L170 290 H0 V150 Z" fill="url(#vk3rock)" class="vk3-cliff"/>
+        <path d="M312 150 L304 174 L310 198 L298 230 L306 262 L292 290 H460 V150 Z" fill="url(#vk3rock)" class="vk3-cliff"/>
+        <path d="M0 150 H148 M312 150 H460" class="vk3-edge"/><path d="M14 196 l40 -4 l30 6 l34 -3 M20 236 l44 5 l38 -6 l40 4 M324 204 l38 -5 l34 6 l40 -4 M330 244 l42 4 l36 -6 l36 5" class="vk3-strata"/>
+        ${city}<circle cx="70" cy="112" r="44" fill="url(#vk3lamp)" opacity=".18"/>
+        <g class="vk3-shop"><circle cx="372" cy="132" r="30" fill="url(#vk3lamp)" class="vk3-glow"/><rect x="352" y="126" width="40" height="24" rx="2" class="vk3-hut"/><path d="M346 128 L372 110 L398 128 Z" class="vk3-hroof"/><rect x="368" y="136" width="8" height="14" rx="1" class="vk3-hdoor"/><circle cx="388" cy="135" r="2.4" class="vk3-lantern"/></g>
+        <path d="M150 263 Q230 255 310 263 L306 290 H156 Z" class="vk3-river"/><path d="M162 270 Q190 266 214 270 T266 270 T300 270" class="vk3-flow"/><path d="M166 279 Q196 275 222 279 T276 279" class="vk3-flow b"/>
+        <g class="vk3-gate"><rect x="225" y="244" width="10" height="22" rx="1.5" class="vk3-gb"/><path d="M222 244 h16" class="vk3-gt"/></g>
+        <text x="230" y="230" text-anchor="middle" font-size="7.4" class="vk3-gl">IPO WINDOW</text>
+        <path d="${rope(-12)}" class="vk3-rope"/><path d="${rope(0)}" class="vk3-rope deck"/>${[...Array(NP + 1)].map((_, i) => { const u = i / NP, [x, y] = bAt(u); return `<path d="M${x.toFixed(1)} ${(y - 12).toFixed(1)} V${y.toFixed(1)}" class="vk3-hang"/>`; }).join("")}
+        <g class="vk3-planks">${planks}</g><g class="vk3-fall"></g>
+        <text x="230" y="198" text-anchor="middle" font-size="7.6" class="vk3-mid">the generalist middle</text>
+        <text x="16" y="168" font-size="9" class="vk3-k a">THE PLATFORM</text><text x="16" y="179" font-size="7.6" class="vk3-d">learn how AI-scale</text><text x="16" y="188" font-size="7.6" class="vk3-d">capital moves</text>
+        <text x="444" y="168" text-anchor="end" font-size="9" class="vk3-k b">THE SPECIALIST</text><text x="444" y="179" text-anchor="end" font-size="7.6" class="vk3-d">learn judgment; buy</text><text x="444" y="188" text-anchor="end" font-size="7.6" class="vk3-d">before the megaround</text>
+        <rect x="12" y="214" width="124" height="20" rx="5" class="vk3-statb"/><text x="22" y="227.5" font-size="8.4" class="vk3-stat"></text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="shut">IPO window shut</button><button type="button" class="k-b" data-v="open">IPO window open</button></div>
+      <p class="cf1-say vk3-say"></p>
+    </div><p class="cap">My read of the bet, after Andreessen’s barbell (Uncapped, June 2025) and a16z’s David George (Dec 2026). The planks, the rain and the river are illustrative; nothing here is measured.</p>`; },
+  init: fr => {
+    const q = s => fr.querySelector(s), say = q(".vk3-say"), stat = q(".vk3-stat"), rain = q(".vk3-rain"), up = q(".vk3-up"), fall = q(".vk3-fall"), gate = q(".vk3-gate");
+    const P = [...fr.querySelectorAll(".vk3-pl")].map(g => ({ g, x: +g.dataset.x, y: +g.dataset.y, on: true }));
+    let mode = "shut", acc = 0, accR = 0, accU = 0; const D = [], R = [], U = [];
+    const SAY = { shut: "<b>With the IPO window shut, the middle loses a plank at a time.</b> No cash comes back to limited partners, so they re-up only with the platforms and the specialists they already trust. Pick an end.",
+      open: "<b>Open it and the money cycles.</b> Exits pay limited partners back, and some of that cash rains back onto the middle. Until then, the platforms teach how AI-scale capital moves, and the specialists teach judgment." };
+    const count = () => { const n = P.filter(p => p.on).length; stat.textContent = `planks left: ${n} of ${NP}`; };
+    const drop = () => { const i = ORDER.find(j => P[j].on); if (i == null) return; const p = P[i]; p.on = false; p.g.style.opacity = 0;
+      const g = el("g", { class: "vk3-fp" }, fall); el("rect", { x: -5.8, y: -2.4, width: 11.6, height: 5.6, rx: .9, class: "vk3-pk" }, g); D.push({ g, x: p.x, y: p.y, vy: 0, rot: 0, vr: (Math.random() - .5) * .5 }); count(); };
+    const restoreNext = () => { const order = ORDER.slice().reverse(); return order.find(j => !P[j].on && !P[j].pending); };
+    const set = v => { mode = v; say.innerHTML = SAY[v]; fr.classList.toggle("open", v === "open"); gate.setAttribute("transform", v === "open" ? "translate(0 -10)" : ""); acc = 0; };
+    K.tabs(fr, ".k-seg .k-b", set, "shut"); count();
+    if (K.paused()) { ORDER.slice(0, 6).forEach(j => { P[j].on = false; P[j].g.style.opacity = 0; }); count(); }
+    K.onEnter(fr, () => { P.forEach(p => { p.on = true; p.pending = false; p.g.style.opacity = 1; }); D.splice(0).forEach(d => d.g.remove()); R.splice(0).forEach(d => d.c.remove()); U.splice(0).forEach(d => d.c.remove()); count(); acc = -600; });
+    K.raf(fr, dt => {
+      acc += dt;
+      if (mode === "shut" && acc > 1100) { acc = 0; drop(); }
+      if (mode === "open") { accU += dt; if (accU > 140) { accU = 0; const c = el("circle", { r: 1.6, class: "vk3-coin" }, up); U.push({ c, x: 196 + Math.random() * 68, y: 262, vy: -.07 - Math.random() * .04 }); }
+        accR += dt; if (accR > 650) { accR = 0; const j = restoreNext(); if (j != null) { P[j].pending = true; const c = el("circle", { r: 2, class: "vk3-drop" }, rain); R.push({ c, x: P[j].x + (Math.random() - .5) * 6, y: 84, ty: P[j].y, j }); } } }
+      for (let i = D.length - 1; i >= 0; i--) { const d = D[i]; d.vy += dt * .0009; d.y += d.vy * dt; d.rot += d.vr * dt; d.g.setAttribute("transform", `translate(${d.x.toFixed(1)} ${d.y.toFixed(1)}) rotate(${d.rot.toFixed(1)})`); d.g.style.opacity = Math.max(0, 1 - (d.y - 160) / 110).toFixed(2); if (d.y > 270) { d.g.remove(); D.splice(i, 1); } }
+      for (let i = R.length - 1; i >= 0; i--) { const d = R[i]; d.y += dt * .16; d.c.setAttribute("cx", d.x.toFixed(1)); d.c.setAttribute("cy", d.y.toFixed(1)); if (d.y >= d.ty) { d.c.remove(); R.splice(i, 1); const p = P[d.j]; p.on = true; p.pending = false; p.g.style.opacity = 1; p.g.classList.add("new"); setTimeout(() => p.g.classList.remove("new"), 500); count(); } }
+      for (let i = U.length - 1; i >= 0; i--) { const d = U[i]; d.y += d.vy * dt; d.c.setAttribute("cx", (d.x + Math.sin(d.y / 9) * 2).toFixed(1)); d.c.setAttribute("cy", d.y.toFixed(1)); d.c.style.opacity = Math.min(1, (d.y - 84) / 40).toFixed(2); if (d.y < 86) { d.c.remove(); U.splice(i, 1); } }
+    });
+  } };
+})();
+
+
+// ===================================================================== barbell · slide 2: founders pick an end
+// X "Founders pick an end": a night street. Seed founders walk to the specialist, growth founders to the platform; the
+//   generalist fund between them gets no one. After a16z's David George (Dec 2026); figures illustrative.
+(() => {
+const A = window.AX, NS = "http://www.w3.org/2000/svg";
+const el = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); p && p.appendChild(e); return e; };
+const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+// ---------------------------------------------------------------- X: founders pick an end
+const SY = 214;
+A["barbell-2x"] = { html: () => {
+    const r = rng(19), stars = [...Array(30)].map(() => `<circle cx="${(r() * 460).toFixed(1)}" cy="${(44 + r() * 50).toFixed(1)}" r="${(.4 + r() * .7).toFixed(2)}" class="vk1-star" style="animation-delay:${(r() * 4).toFixed(2)}s"/>`).join("");
+    const pwin = [...Array(8)].map((_, row) => [...Array(7)].map((_, c) => `<rect x="${26 + c * 16}" y="${76 + row * 12}" width="9" height="6" class="vk1-win${(row * 7 + c) % 5 ? " on" : ""}"/>`).join("")).join("");
+    return `<div class="k-col vk5">
+      <svg viewBox="0 0 460 296" class="k-svg" aria-label="A street at night with three storefronts. On the left, a tall, brightly lit building, the platform: big checks and platform teams. On the right, a small shop with an awning and warm light, the specialist: judgment and the first call. In between, a mid-sized building, the generalist fund, with dark windows and a flickering open sign. Founders walk along the sidewalk. Seed founders go to the specialist, growth founders go to the platform, and nobody goes into the generalist fund.">
+        <defs><linearGradient id="vk5sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b14"/><stop offset="1" stop-color="#0d2236"/></linearGradient>
+          <radialGradient id="vk5t"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".35"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient>
+          <radialGradient id="vk5a"><stop offset="0" stop-color="#ffc566" stop-opacity=".4"/><stop offset="1" stop-color="#ffc566" stop-opacity="0"/></radialGradient></defs>
+        <rect x="0" y="40" width="460" height="${SY - 40}" fill="url(#vk5sky)"/>${stars}<path d="M420 62 a9 9 0 1 0 7 13 a7 7 0 1 1 -7 -13 Z" class="vk1-moon"/>
+        <text x="14" y="20" font-size="13" class="t-strong">Founders pick an end. The middle stays empty.</text>
+        <text x="14" y="35" font-size="10">The giant platform or the trusted specialist. Nobody is shopping for the store in between.</text>
+        <g class="vk5-plat"><rect x="18" y="60" width="128" height="${SY - 60}" class="vk5-bp"/>${pwin}
+          <rect x="34" y="62" width="96" height="10" rx="2" class="vk5-signb t"/><text x="82" y="70" text-anchor="middle" font-size="7.4" class="vk5-sign t">THE PLATFORM</text>
+          <ellipse cx="82" cy="${SY - 4}" rx="44" ry="18" fill="url(#vk5t)"/><rect x="64" y="${SY - 30}" width="36" height="30" rx="2" class="vk5-door t"/><path d="M82 ${SY - 30} V${SY}" class="vk5-dsplit"/>
+          <text x="82" y="${SY + 32}" text-anchor="middle" font-size="7.4" class="vk5-tag">big checks · platform teams</text><text x="82" y="${SY + 43}" text-anchor="middle" font-size="7.8" class="vk5-cnt t"></text></g>
+        <g class="vk5-mid"><rect x="168" y="108" width="122" height="${SY - 108}" class="vk5-bm"/>${[0, 1, 2].map(row => [0, 1, 2, 3].map(c => `<rect x="${180 + c * 26}" y="${120 + row * 18}" width="16" height="10" class="vk5-dw"/>`).join("")).join("")}
+          <rect x="186" y="110" width="86" height="10" rx="2" class="vk5-signb c"/><text x="229" y="118" text-anchor="middle" font-size="7" class="vk5-sign c">THE GENERALIST FUND</text>
+          <rect x="210" y="${SY - 28}" width="38" height="28" rx="1" class="vk5-door c"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M210 ${SY - 28 + 3 + i * 3} h38" class="vk5-shut"/>`).join("")}
+          <g class="vk5-neon"><rect x="254" y="${SY - 44}" width="26" height="11" rx="3" class="vk5-nb"/><text x="267" y="${SY - 36}" text-anchor="middle" font-size="7" class="vk5-nt">OPEN</text></g>
+          <rect x="176" y="${SY - 20}" width="26" height="9" rx="1" class="vk5-plaque"/><text x="189" y="${SY - 13.5}" text-anchor="middle" font-size="6" class="vk5-pt">$500M</text>
+          <text x="229" y="${SY + 32}" text-anchor="middle" font-size="7.4" class="vk5-tag">neither the biggest check nor the first call</text><text x="229" y="${SY + 43}" text-anchor="middle" font-size="7.8" class="vk5-cnt c"></text></g>
+        <g class="vk5-spec"><rect x="312" y="136" width="128" height="${SY - 136}" class="vk5-bs"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${308 + i * 17} 144 h17 v12 a8.5 5 0 0 1 -17 0 Z" class="vk5-awn${i % 2 ? " b" : ""}"/>`).join("")}
+          <rect x="326" y="128" width="100" height="10" rx="2" class="vk5-signb a"/><text x="376" y="136" text-anchor="middle" font-size="7.4" class="vk5-sign a">THE SPECIALIST</text>
+          <ellipse cx="376" cy="${SY - 10}" rx="56" ry="22" fill="url(#vk5a)"/><rect x="322" y="166" width="38" height="28" rx="2" class="vk5-shopw"/><rect x="392" y="166" width="38" height="28" rx="2" class="vk5-shopw"/>
+          <rect x="364" y="${SY - 32}" width="24" height="32" rx="2" class="vk5-door a"/><circle cx="384" cy="${SY - 15}" r="1.2" class="vk5-knob"/>
+          <text x="376" y="${SY + 32}" text-anchor="middle" font-size="7.4" class="vk5-tag">judgment · the first call</text><text x="376" y="${SY + 43}" text-anchor="middle" font-size="7.8" class="vk5-cnt a"></text></g>
+        <rect x="0" y="${SY}" width="460" height="12" class="vk5-walk"/><path d="M0 ${SY + 12} H460" class="vk5-curb"/>
+        ${[156, 300, 450].map(x => `<path d="M${x} ${SY} V${SY - 44}" class="vk5-pole"/><circle cx="${x}" cy="${SY - 46}" r="3" class="vk5-lampb"/>`).join("")}
+        <g class="vk5-people"></g>
+        <rect x="12" y="270" width="436" height="20" rx="5" class="vk5-statb"/><text x="22" y="283.5" font-size="8.6" class="vk5-stat">LPs vote the same way: experienced managers took 90.9% of capital raised in Q1 2026.</text>
+      </svg>
+      <div class="k-seg"><button type="button" class="k-b" data-v="both">All founders</button><button type="button" class="k-b" data-v="seed">Seed founders</button><button type="button" class="k-b" data-v="growth">Growth founders</button></div>
+      <p class="cf1-say vk5-say"></p>
+    </div><p class="cap">After a16z’s David George, “The Venture Barbell is a Founder Preference” (Dec 2026), and Andreessen’s barbell (Uncapped, June 2025). The 90.9% is Mayfield’s figure for Q1 2026. The founders, their mix and the counts are illustrative.</p>`; },
+  init: fr => {
+    const q = s => fr.querySelector(s), people = q(".vk5-people"), say = q(".vk5-say"), neon = q(".vk5-neon"), rnd = K.rng(13);
+    const cnt = { t: q(".vk5-cnt.t"), c: q(".vk5-cnt.c"), a: q(".vk5-cnt.a") };
+    let mode = "both", since = 0, n = { t: 0, a: 0 }; const P = [];
+    const SAY = { both: "<b>Founders pick an end.</b> a16z’s David George argues the barbell is what founders choose: the giant platform or the trusted specialist. The fund in between has neither the biggest check nor the closest relationship.",
+      seed: "<b>Seed founders want a specialist.</b> Before there’s a product, the edge is judgment and getting there first. A $500 million fund can’t give 200 companies that kind of attention.",
+      growth: "<b>Growth founders want the platform.</b> A $10 billion round of chips and data centers needs a lead who can write billions, plus the teams behind the check. A $500 million fund can’t lead it." };
+    const DOOR = { t: 82, a: 376 }, MID = 229;
+    const counts = () => { cnt.t.textContent = `founders in: ${n.t}`; cnt.a.textContent = `founders in: ${n.a}`; cnt.c.textContent = "founders in: 0"; };
+    const spawn = () => { const kind = mode === "both" ? (rnd() < .5 ? "a" : "t") : mode === "seed" ? "a" : "t", fromLeft = rnd() < .5;
+      const g = el("g", { class: "vk5-f " + kind }, people); el("circle", { cx: 0, cy: -11.5, r: 3.2 }, g); el("rect", { x: -3.3, y: -8, width: 6.6, height: 9.4, rx: 2.8 }, g);
+      P.push({ g, kind, x: fromLeft ? -6 : 466, look: rnd() < .55, paused: 0, phase: rnd() * 6, enter: 0 }); };
+    K.tabs(fr, ".k-seg .k-b", v => { mode = v; say.innerHTML = SAY[v]; }, "both"); counts();
+    if (K.paused()) { n = { t: 7, a: 6 }; counts(); }
+    K.onEnter(fr, () => { P.splice(0).forEach(p => p.g.remove()); n = { t: 0, a: 0 }; counts(); });
+    K.raf(fr, (dt, now) => { since += dt; if (since > 900) { since = 0; spawn(); }
+      neon.style.opacity = (Math.sin(now / 90) > .6 || Math.sin(now / 1300) > .3) ? .15 : 1;
+      for (let i = P.length - 1; i >= 0; i--) { const p = P[i], tx = DOOR[p.kind];
+        if (p.enter) { p.enter += dt; const k = Math.min(1, p.enter / 500); p.g.setAttribute("transform", `translate(${tx} ${SY + 6 - k * 10}) scale(${1 - k * .4})`); p.g.style.opacity = 1 - k; if (k >= 1) { p.g.remove(); P.splice(i, 1); n[p.kind]++; counts(); } continue; }
+        if (p.look && Math.abs(p.x - MID) < 2 && p.paused < 900) { p.paused += dt; p.g.classList.add("look"); } else { p.g.classList.remove("look"); const dir = Math.sign(tx - p.x); p.x += dir * dt * .045; }
+        p.phase += dt * .012; p.g.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(SY + 6 - Math.abs(Math.sin(p.phase)) * 1.4).toFixed(1)})`);
+        if (Math.abs(p.x - tx) < 1.5) { p.enter = 1; } } });
+  } };
+
 })();

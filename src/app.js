@@ -425,6 +425,40 @@ const SRC = {
   tpMaia: "https://www.itpro.com/infrastructure/microsoft-unveils-maia-200-accelerator-better-performance-google-amazon",
   tpTrn3sr: "https://www.mobileworldlive.com/ai-cloud/aws-launches-chip-combination-for-faster-ai-replies/",
   tpTrn1: "https://techcrunch.com/2020/12/01/aws-launches-trainium-its-new-custom-ml-training-chip",
+  // the search box becomes the agent
+  gqEp: "https://open.spotify.com/episode/74s22hdMZOe100KyLfD0sB",
+  gqEpT: "https://www.iheart.com/podcast/269-in-the-loop-ai-285792434/episode/i-was-wrong-about-google-how-gemini-neon-tpus-and-sergey-brin-put-google-at-number-two-in-ai-351302023/",
+  gqShake: "https://axios.com/2026/08/05/google-deepmind-demis-hassabis-ai",
+  gqBrin: "https://oodaloop.com/briefs/technology/googles-ai-shake-up-boosts-brin-as-deepminds-hassabis-steps-aside/",
+  gqQ3: "https://www.verdict.co.uk/news/alphabet-reports-25-revenue-growth-q3-2026/",
+  gqQ3ceo: "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+  gqTok: "https://ppc.land/gemini-app-gains-350m-users-in-a-year-to-pass-1bn-alphabet-says/",
+  gqAds: "https://techcrunch.com/2026/10/28/google-expands-ai-search-ads-globally-as-core-ad-growth-slows/",
+  gqFcf: "https://www.neoteo.com/en/alphabets-q3-2026-results-search-and-cloud-grow-free-cash-flow-is-negative",
+  gqLineup: "https://labellerr.com/blog/gemini-4-models-argon-carbon-hydrogen-and-neon-compared",
+  gqNeon: "https://9to5google.com/2026/11/18/gemini-4-neon-announcement/",
+  gqAiMode: "https://en.wikipedia.org/wiki/AI_Mode",
+  gqSoai: "https://openrouter.ai/state-of-ai/2026",
+  gqCloud: "https://fourweekmba.com/ai-google-cloud-revenue-doubles-to-30-7b-as-capex-hits-51-4b/",
+  gqOr: "https://techstartups.com/2026/11/30/google-overtakes-anthropic-in-ai-model-spending-for-the-first-time-in-2026-openrouter-finds/",
+  gqOrDay: "https://thenewstack.io/google-overtakes-anthropic-openrouter/",
+  gqRoadmap: "https://www.benzinga.com/markets/tech/26/12/63779793/google-is-planning-its-next-big-move-for-search-in-2027-a-personal-ai-agent-that-knows-you-and-acts-on-your-behalf-report",
+  gqKnow: "https://www.thekeyword.co/news/google-search-personal-ai-agent",
+  gqAgent: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+  gqAgent9: "https://9to5google.com/2026/12/14/gemini-app-agent/",
+  gqPi: "https://blog.google/innovation-and-ai/products/gemini-app/personal-intelligence/",
+  gq5t: "https://searchengineland.com/google-5-trillion-searches-per-year-452928",
+  gqTac: "https://www.cnbc.com/2023/10/27/google-paid-26-billion-in-2021-to-become-a-default-search-engine.html",
+  gqGpt1b: "https://techcrunch.com/2026/07/23/google-closes-in-on-another-billion-user-product-with-gemini/",
+  gqMuse: "https://techcrunch.com/2026/10/21/meta-says-muse-has-over-10m-users-with-shopping-a-top-activity/",
+  gqMeta36: "https://www.mobileworldlive.com/?p=516244",
+  gqSpx: "https://techcrunch.com/2026/06/05/google-will-pay-spacex-920m-per-month-for-compute/",
+  gqCapex: "https://news.bloomberglaw.com/artificial-intelligence/alphabets-205-billion-spending-target-fuels-ai-cost-fears-2",
+  gqCapex27: "https://thenextweb.com/news/google-spacex-920-million-month-compute-deal",
+  gqOai: "https://tech-insider.org/openai-cuts-funding-target-10-billion-1-25-trillion-valuation-2026/",
+  gqGenie: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-genie-4/",
+  gqCrux: "https://fourweekmba.com/ai-google-tpus-head-to-oracle-and-a-5b-blackstone-venture/",
+  gqMs: "https://techblog.comsoc.org/2026/09/08/googles-tpu-business-outpaces-rivals-as-hyperscalers-accelerate-custom-ai-silicon-strategies/",
 };
 
 const BINS = {
@@ -437,7 +471,7 @@ const BINS = {
 /* ---------------------------------------------------------------- theses */
 const ALL_THESES = [
   {
-    id: "automate", die: [6, 5], stance: "agree",
+    id: "automate", die: [8, 5], stance: "agree",
     layer: "M", tldr: ["Automate the researcher, not the economy", "Automate the AI researcher and you get recursive self-improvement (RSI). OpenAI: 3.1 agent-workdays per human workday. Experiment compute is the speed limit; taste is the scarce input."],
     title: "Automate the researcher, not the economy.",
     h2: "Automate the researcher, | not the economy.",
@@ -458,7 +492,7 @@ const ALL_THESES = [
     viz: "automate", echo: { pose: "labcoat", acc: "labcoat", name: "Researcher" }
   },
   {
-    id: "agent", die: [-1, 8], stance: "build",
+    id: "agent", die: [-3, 8], stance: "build",
     layer: "A", tldr: ["An agent is a brain with a body", "Model = the brain. Harness = the body: tools, memory, permissions, the confirm button."],
     title: "An agent is a brain with a body.",
     h2: "An agent is | a brain with a body.",
@@ -478,7 +512,7 @@ const ALL_THESES = [
     viz: "agent", echo: { pose: "trail", acc: "trail", name: "Camper" }
   },
   {
-    id: "weights", die: [-6, -5], stance: "agree",
+    id: "weights", die: [-8, -5], stance: "agree",
     layer: "S", tldr: ["Weights are the new crown jewels", "A billion-dollar training run in one file. SL5 security is 5+ years away."],
     title: "Weights are the new crown jewels.",
     h2: "Weights are | the new crown jewels.",
@@ -499,7 +533,7 @@ const ALL_THESES = [
     viz: "weights", echo: { pose: "guard", acc: "guard", name: "Keeper" }
   },
   {
-    id: "ooms", die: [0, 0], stance: "build",
+    id: "ooms", die: [0, 2], stance: "build",
     layer: "I", tldr: ["The computer is now the building", "Every OOM lands somewhere physical. Back the glue: optics + power delivery."],
     title: "The computer is now the building.",
     h2: "The computer is | now the building.",
@@ -519,7 +553,7 @@ const ALL_THESES = [
     viz: "ooms", echo: { pose: "rackup", acc: "rackup", name: "Rack" }
   },
   {
-    id: "molecules", die: [0, -8], stance: "build",
+    id: "molecules", die: [6, -3], stance: "build",
     layer: "E", tldr: ["Molecules are easy. Machines are hard.", "The gas exists: ~1,200 wells ≈ 100 GW. Turbines, transformers and grid hookups take years. The scarce asset is a delivery slot."],
     title: "Molecules are easy. Machines are hard.",
     h2: "Molecules are easy. Machines are hard.",
@@ -540,7 +574,7 @@ const ALL_THESES = [
     viz: "molecules", echo: { pose: "machinist", acc: "machinist", name: "Hard Hat" }
   },
   {
-    id: "bloom", die: [0, -10], stance: "build",
+    id: "bloom", die: [6, -5], stance: "build",
     layer: "E", tldr: ["The power plant that ships like a server", "Fuel cells skip the turbine queue. 800 V DC racks could let them skip the transformer too."],
     title: "The power plant that ships like a server.",
     h2: "The power plant | that ships like a server.",
@@ -562,7 +596,7 @@ const ALL_THESES = [
     viz: "bloom", echo: { pose: "plugin", acc: "plugin", name: "Power Plant" }
   },
   {
-    id: "fleet", die: [-2, 0], stance: "push",
+    id: "fleet", die: [0, -2], stance: "push",
     layer: "I", tldr: ["A fleet, not a cluster", "$ on pace for 1 → 10 → 100 GW, but sites split. Inference eats training."],
     title: "A fleet, not a cluster.",
     h2: "A fleet, | not a cluster.",
@@ -583,7 +617,7 @@ const ALL_THESES = [
     viz: "fleet", echo: { pose: "lookout", acc: "lookout", name: "Captain" }
   },
   {
-    id: "gpulife", die: [2, 0], stance: "push",
+    id: "gpulife", die: [2, -2], stance: "push",
     layer: "I", tldr: ["Old GPUs move down the menu", "Treat a GPU like a jet, not a phone. Power is the real clock."],
     title: "Old GPUs don’t die. They move down the menu.",
     h2: "Old GPUs don’t die. They move | down the menu.",
@@ -605,7 +639,7 @@ const ALL_THESES = [
     viz: "gpulife", echo: { pose: "idle", acc: "waiter", name: "Maître d’" }
   },
   {
-    id: "saas", die: [-1, 6], stance: "push",
+    id: "saas", die: [1, 6], stance: "push",
     layer: "A", tldr: ["AI eats the seat, not the software", "The screen collapses. The record + rulebook don’t. Price moves from seats to work."],
     title: "AI eats the seat, not the software.",
     h2: "AI eats the seat, | not the software.",
@@ -627,7 +661,7 @@ const ALL_THESES = [
     viz: "saas", echo: { pose: "chomp", acc: "chomp", name: "Record Keeper" }
   },
   {
-    id: "neocloud", die: [0, -2], stance: "build",
+    id: "neocloud", die: [-2, 0], stance: "build",
     layer: "I", tldr: ["The clouds rent from the neoclouds", "Microsoft → Nebius $17.4B. Meta up to $27B. Cheapest GPU-hour wins."],
     title: "The clouds are renting from the neoclouds.",
     h2: "The clouds are renting | from the neoclouds.",
@@ -648,7 +682,7 @@ const ALL_THESES = [
     viz: "neocloud", echo: { pose: "forrent", acc: "forrent", name: "Neocloud" }
   },
   {
-    id: "builders", die: [-6, 5], stance: "build",
+    id: "builders", die: [-8, 5], stance: "build",
     layer: "F", tldr: ["Back the builders. Survive the bust.", "Situational Awareness fund: $255M → ~$20B → $1.6B. Bankruptcies don’t break the thesis. Leverage does."],
     title: "Back the builders. Survive the bust.",
     h2: "Back the builders. Survive the bust.",
@@ -671,7 +705,7 @@ const ALL_THESES = [
     viz: "builders", echo: { pose: "bricks", acc: "bricks", name: "Parachute" }
   },
   {
-    id: "moat", die: [6, -5], stance: "build",
+    id: "moat", die: [-4, -7], stance: "build",
     layer: "C", tldr: ["The slowdown is the moat", "Each harder step removes a competitor. “3 nm” gates sit ~45 nm apart."],
     title: "The slowdown is the moat.",
     h2: "The slowdown | is the moat.",
@@ -691,7 +725,7 @@ const ALL_THESES = [
     viz: "moat", echo: { pose: "croc", acc: "croc", name: "Moat Keeper" }
   },
   {
-    id: "memory", die: [4, -5], stance: "original",
+    id: "memory", die: [4, -7], stance: "original",
     layer: "C", tldr: ["The bottleneck moved below the GPU", "HBM is where the margin went. Agents are memory-bound."],
     title: "The bottleneck moved below the GPU.",
     h2: "The bottleneck moved | below the GPU.",
@@ -712,7 +746,7 @@ const ALL_THESES = [
     viz: "memory", echo: { pose: "stacker", acc: "stacker", name: "HBM Stack" }
   },
   {
-    id: "backend", die: [6, -7], stance: "build",
+    id: "backend", die: [-2, -7], stance: "build",
     layer: "C", tldr: ["Packaging: first job offshored, now the bottleneck", "Through 2028, count chips in packaging capacity, not wafers."],
     title: "Packaging was the first job we sent offshore. Now it’s the bottleneck.",
     h2: "Packaging was | the first job | we sent offshore. Now it’s | the bottleneck.",
@@ -732,7 +766,7 @@ const ALL_THESES = [
     viz: "backend", echo: { pose: "pickplace", acc: "pickplace", name: "Packager" }
   },
   {
-    id: "heat", die: [6, -3], stance: "build",
+    id: "heat", die: [0, -7], stance: "build",
     layer: "C", tldr: ["Going 3D saved Moore’s law. Heat is the bill.", "Every layer traps heat. Cooling moves inside the chip."],
     title: "Going 3D saved Moore’s law. Heat is the bill.",
     h2: "Going 3D | saved Moore’s law. Heat is the bill.",
@@ -753,7 +787,7 @@ const ALL_THESES = [
     viz: "heat", echo: { pose: "overheat", acc: "overheat", name: "Thermometer" }
   },
   {
-    id: "screentime", die: [-3, 8], stance: "original",
+    id: "screentime", die: [3, 8], stance: "original",
     layer: "A", tldr: ["Give people their time back", "Time with friends: 60 → 20 min/day (2003 → 2020). Count plans that happen."],
     title: "The best consumer AI will give you your time back.",
     h2: "The best consumer AI | will give you | your time back.",
@@ -774,7 +808,7 @@ const ALL_THESES = [
     viz: "screen", echo: { pose: "giftclock", acc: "giftclock", name: "Timekeeper" }
   },
   {
-    id: "quantum", die: [-8, -5], stance: "build",
+    id: "quantum", die: [-6, -3], stance: "build",
     layer: "S", tldr: ["Quantum’s first job: breaking keys", "Google: < 500K qubits could break Bitcoin-grade keys in minutes. Migrate before Q-day."],
     title: "Quantum’s first big job is breaking keys, not training models.",
     h2: "Quantum’s first big job | is breaking keys, | not training models.",
@@ -795,7 +829,7 @@ const ALL_THESES = [
     viz: "quantum", echo: { pose: "superpose", acc: "qubit", name: "Qubit" }
   },
   {
-    id: "tokens", die: [0, 2], stance: "agree",
+    id: "tokens", die: [-2, -2], stance: "agree",
     layer: "I", tldr: ["Rent GPUs to survive. Sell tokens to win.", "$0.10–0.30 to make 1M tokens; $5–15 to sell. The spread is melting."],
     title: "Rent GPUs to survive. Sell tokens to win.",
     h2: "Rent GPUs to survive. | Sell tokens to win.",
@@ -818,7 +852,7 @@ const ALL_THESES = [
     viz: "tokens", echo: { pose: "sell", acc: "tokens", name: "Token Seller" }
   },
   {
-    id: "factory", die: [-2, -2], stance: "build",
+    id: "factory", die: [0, 0], stance: "build",
     layer: "I", tldr: ["A token factory = a country of experts on a meter", "Google: 3.2 quadrillion tokens a month, up 7× in a year."],
     title: "A token factory is a country of experts on a meter.",
     h2: "A token factory | is a country of experts | on a meter.",
@@ -839,7 +873,7 @@ const ALL_THESES = [
     viz: "factory", echo: { pose: "foreman", acc: "hivis", name: "Foreman" }
   },
   {
-    id: "chipnames", die: [8, -5], stance: "original",
+    id: "chipnames", die: [-4, -9], stance: "original",
     layer: "C", tldr: ["Every GPU name = a scientist + a year", "T4 → A100 → H100 → B200 → Rubin. Then read memory, bandwidth and how many act as one."],
     title: "Every GPU name is a scientist and a year.",
     h2: "Every GPU name | is a scientist and a year.",
@@ -860,7 +894,7 @@ const ALL_THESES = [
     viz: "chipnames", echo: { pose: "conjure", acc: "cubes", name: "Conjurer" }
   },
   {
-    id: "openclaw", die: [1, 8], stance: "build",
+    id: "openclaw", die: [-1, 8], stance: "build",
     layer: "A", tldr: ["OpenClaw needs a badge", "0 → 391.8K GitHub stars in under a year. ~12% of audited skills were malicious."],
     title: "OpenClaw gave the brain a body. Now it needs a badge.",
     h2: "OpenClaw gave | the brain a body. | Now it needs a badge.",
@@ -901,7 +935,7 @@ const ALL_THESES = [
     viz: "race", echo: { pose: "sprint", acc: "baton", name: "Relay" }
   },
   {
-    id: "silicon", die: [-6, -3], stance: "original",
+    id: "silicon", die: [-6, -5], stance: "original",
     layer: "S", tldr: ["Software can be patched. Silicon has to be outlived.", "GPUHammer: 1 flipped bit, 80% → 0.08% accuracy. The trust boundary moves to the building."],
     title: "Software can be patched. Silicon has to be outlived.",
     h2: "Software can be patched. | Silicon has to be outlived.",
@@ -922,7 +956,7 @@ const ALL_THESES = [
     viz: "silicon", echo: { pose: "bitflip", acc: "bitflip", name: "Bit Flip" }
   },
   {
-    id: "paycheck", die: [-8, 5], stance: "build",
+    id: "paycheck", die: [-6, 5], stance: "build",
     layer: "F", tldr: ["Trades went free. The paycheck is the prize.", "One trade: a few hundred dollars → $0. Robinhood Banking: ~$5B in year one. Revolut: 68M customers, $115B."],
     title: "Trades went free. Now the fight is for your paycheck.",
     h2: "Trades went free. | Now the fight is | for your paycheck.",
@@ -966,7 +1000,7 @@ const ALL_THESES = [
     viz: "contracts", echo: { pose: "surf", acc: "surf", name: "Odds Surfer" }
   },
   {
-    id: "light", die: [2, -2], stance: "build",
+    id: "light", die: [2, 0], stance: "build",
     layer: "I", tldr: ["Silicon can’t make light. Follow the laser.", "AI’s nerves are outgrowing its brain: optics sales on track for +120% in 2026. Co-packaged optics swallows the transceiver but leaves the laser outside, and lasers are sold out into 2029."],
     title: "Silicon can’t make light. Follow the laser.",
     h2: "Silicon can’t | make light. | Follow the laser.",
@@ -988,7 +1022,7 @@ const ALL_THESES = [
     viz: "light", echo: { pose: "pounce", acc: "pounce", name: "Laser Chaser" }
   },
   {
-    id: "cuda", die: [4, -3], stance: "push",
+    id: "cuda", die: [2, -9], stance: "push",
     layer: "C", tldr: ["The CUDA moat is deepest where the money isn’t", "Switching costs are fixed costs. Nvidia’s top three customers are 44% of its sales, and buyers that size already build bridges: Gemini 3 trained on TPUs, Meta rents TPUs, OpenAI is turning on AMD."],
     title: "The CUDA moat is deepest where the money isn’t.",
     h2: "The CUDA moat | is deepest | where the money isn’t.",
@@ -1011,7 +1045,7 @@ const ALL_THESES = [
     viz: "cuda", echo: { pose: "keynote", acc: "keynote", name: "Keynote Chef" }
   },
   {
-    id: "circular", die: [-8, 3], stance: "push",
+    id: "circular", die: [-6, 1], stance: "push",
     layer: "F", tldr: ["Every buildout runs in a circle. Look for the exit.", "Rails were paid for partly in railroad bonds; 5G gear still sells on vendor credit. Lucent’s loop failed because nobody paid at the end. This one has a payer: Anthropic alone booked $33B in nine months."],
     title: "Every buildout runs in a circle. Look for the exit.",
     h2: "Every buildout | runs in a circle. | Look for the exit.",
@@ -1058,7 +1092,7 @@ const ALL_THESES = [
     viz: "robots", echo: { pose: "assemble", acc: "assemble", name: "Builder" }
   },
   {
-    id: "physical", die: [8, 5], stance: "build",
+    id: "physical", die: [6, 5], stance: "build",
     updates: [{ on: "Nov 10, 2026", tag: "post-Mercor round", why: "Mercor raised $750 million at a $20 billion valuation. Take 2 now names it: it pays experts to show AI models how their jobs are done, and pays businesses for wearable-camera video of their staff at work, which it licenses to AI and robotics companies.", was: "Originally written without Mercor." }],
     probeHook: "Robots have no internet to learn from. The first real business is filming one.",
     layer: "M", tldr: ["There’s no internet for hands. Physical AI has to film one.", "Robot models scale with physical data, and there’s none to scrape. Generalist: 270K → 500K hours, 64% → 99% success. Figure pays people to film their chores. The scoreboard: Waymo runs about one remote helper per 40 cars; humanoids are still at one per robot."],
@@ -1082,7 +1116,7 @@ const ALL_THESES = [
     viz: "physical", echo: { pose: "mocap", acc: "mocap", name: "Mocap" }
   },
   {
-    id: "ledger", die: [1, 6], stance: "original", probe: true,
+    id: "ledger", die: [3, 6], stance: "original", probe: true,
     probeHook: "The screens fell. The lock took off. The ledger is next.",
     layer: "A", tldr: ["SaaS that survives AI is a ledger or a lock", "The screens fell and stayed down: HubSpot −33%, monday.com −36%. The locks took off: Okta +146%, CrowdStrike +120%, because every agent is a new key to guard. The ledger survived but isn’t paid yet: Salesforce +4%."],
     title: "SaaS that survives AI is a ledger or a lock.",
@@ -1105,7 +1139,7 @@ const ALL_THESES = [
     viz: "ledger", echo: { pose: "book", acc: "book", name: "Bookkeeper" }
   },
   {
-    id: "asic", die: [8, -3], stance: "build",
+    id: "asic", die: [2, -7], stance: "build",
     probeHook: "A GPU can run anything. At gigawatt scale, that’s the expensive part.",
     layer: "C", tldr: ["GPUs discover the model. ASICs mass-produce it.", "Moving data costs more than math, and chips built for one job move less of it. Custom chips grow 44.6% in 2026 vs 16.1% for GPUs, and Omdia sees them outshipping GPUs in 2028. The catch was a ~$725M, multi-year design. OpenAI just taped one out in 9 months."],
     title: "GPUs discover the model. ASICs mass-produce it.",
@@ -1128,7 +1162,7 @@ const ALL_THESES = [
     viz: "asic", echo: { pose: "stamp", acc: "stamp", name: "Stamper" }
   },
   {
-    id: "tpu", die: [8, -7], stance: "push",
+    id: "tpu", die: [4, -9], stance: "push",
     probeHook: "Nvidia’s GPU is faster per chip. Google’s TPU is cheaper per token. Only one of those is the bill.",
     layer: "C", tldr: ["A TPU isn’t a faster GPU. It’s a better one.", "Chip for chip, Nvidia’s Rubin is faster. But a TPU fetches each number once and spends the energy it saves on math, so it wins on tokens per watt and per dollar: SemiAnalysis puts an Ironwood’s cost to Google about 44% below a GB200’s. Specialization compounds, with TPU 8t to train and 8i to serve, and whoever runs on TPUs inherits the cost edge."],
     title: "A TPU isn’t a faster GPU. It’s a better one.",
@@ -1220,7 +1254,7 @@ const ALL_THESES = [
     viz: "aging", echo: { pose: "clockmaker", acc: "clockmaker", name: "Clockmaker" }
   },
   {
-    id: "terafab", die: [4, -7], stance: "original",
+    id: "terafab", die: [-2, -9], stance: "original",
     probeHook: "SpaceX just won approval for a million AI satellites. The world doesn’t make enough chips to fill them. That’s why it’s building Terafab.",
     layer: "C", tldr: ["SpaceX can launch the compute. Terafab has to make it.", "On the ground AI is short of power, so SpaceX is going to orbit: Starmind, a million FCC-approved satellites on sunlight. In orbit the limit becomes chips: a terawatt a year is ~30× the world’s 2027 output. Terafab, the fab SpaceX is building with Tesla, is the bet on that. Test chip mid-2027, volume aimed at Q3 2028."],
     title: "SpaceX can launch the compute. Terafab has to make it.",
@@ -1243,7 +1277,7 @@ const ALL_THESES = [
     viz: "terafab", echo: { pose: "launch", acc: "launch", name: "Fab Tech" }
   },
   {
-    id: "droids", die: [3, 8], stance: "original",
+    id: "droids", die: [-1, 6], stance: "original",
     layer: "A", tldr: ["Cognition sells an engineer. Factory sells the factory. Back the factory.", "Same $20 and $200 plans. Cognition: $48B, a $1B run rate, its own models and a reported $800M burn in 2026. Factory: $5B, and a router that sends each task to the cheapest model that can do it."],
     title: "Cognition sells an engineer. Factory sells the factory.",
     h2: "Cognition sells | an engineer. | Factory sells the factory.",
@@ -1261,6 +1295,74 @@ const ALL_THESES = [
     wrong: "By the end of 2027, Factory’s revenue is still under a tenth of Cognition’s, or most big companies have standardized on one lab’s own agent, like Claude Code or Codex, instead of a neutral layer.",
     receipts: [["SiliconANGLE, Cognition raises $2B at $48B (Sept 2026)", SRC.fyCogE], ["Unite.AI, Cognition passes a $1B run rate (Sept 2026)", SRC.fyCog1b], ["Reuters via The Star, Factory triples its valuation to $5B (Sept 2026)", SRC.fyFac5], ["Factory’s $5B announcement: Router, air-gapped deployments (Sept 2026)", SRC.fyFacPr], ["Factory, From coding agents to software factories", SRC.fyF2], ["Cognition, the agent-lab pitch (May 2026)", SRC.fyCogD], ["Sacra on Cognition: Devin Desktop, SWE models, pricing (2026)", SRC.fySacra], ["Crypto Briefing on Cognition’s run rate and cash burn (2026)", SRC.fyBurn], ["Orb Pricing Atlas, Factory’s plans (Nov 2026)", SRC.fyPrice], ["Factory Partner Network, $100M (Aug 2026)", SRC.fyFpn], ["Factory on Anthropic’s Claude Marketplace (Sept 2026)", SRC.fyMkt], ["Factory, Droid #1 on Terminal-Bench (Sept 2025)", SRC.fyTb1], ["Snorkel, Terminal-Bench 2.1 leaderboard", SRC.fyTb21]],
     viz: "droids", echo: { pose: "slotin", acc: "slotin", name: "Router" }
+  },
+  {
+    id: "searchbox", die: [1, 8], stance: "build",
+    probeHook: "The labs need you to switch apps. Google only needs you to keep typing.",
+    layer: "A", tldr: ["The labs are teaching chatbots to search. Google can teach search to act.", "OpenAI and Anthropic have to pull people into a new app. Google can flip a default in a box that sees 5 trillion searches a year, already signed in. Convert those searchers into agent users and Google wins twice: a top-two model provider by usage, and one of the biggest AI compute landlords, because the same TPUs serve its agent and its tenants."],
+    title: "The labs are teaching chatbots to search. Google can teach search to act.",
+    h2: "The labs are teaching | chatbots to search. | Google can teach | search to act.",
+    short: "Teach search to act",
+    hook: "The labs turn chatbot users into searchers. Google can turn billions of searchers into agent users, and that one conversion makes it a top-two model maker and a top compute landlord at once.",
+    ref: { k: "Reference design", label: "Ejaaz Ahamadeen, In the Loop AI (Yahoo Finance), “I Was Wrong About Google” (Dec 2026): Google is back at number two, and a Search that acts for you would make it the number one agent company", href: SRC.gqEp },
+    signal: `<p class="claim">5 trillion searches a year. | Each one could | become an errand.</p>
+      <p>In August, Google looked stuck: Demis Hassabis gave up running Google DeepMind, chief scientist Jeff Dean left, and Sergey Brin took a firmer hand on Gemini. In October, Search revenue grew 12% while queries grew at their fastest pace in five years, partly because AI Mode’s answers earn less than ads beside links. Then four Gemini 4 models, named for elements, reached general release in five weeks: Argon, Carbon, Hydrogen and Neon. On OpenRouter, Google’s share of spend across the four closed-model labs rose from 19% in the week of November 9 to 34% two weeks later, while OpenAI’s fell from 36% to 22%, and on November 29 Google’s models outsold Anthropic’s for the first time this year. One marketplace, but Ejaaz Ahamadeen, who had doubted Google could catch up, now ranks it second only to Anthropic, for its models, chips and reach, and science bets like Isomorphic Labs and Genie 4’s worlds for training robots.</p>
+      <p>Then came the product. On December 1, Business Insider reported an internal roadmap from Search chief Liz Reid that turns Search into a personal agent from 2027, one that learns your interests, subscriptions and apps and acts on them; Reid told staff Google wants Search to go “from primarily finding to also doing.” On December 14, Google launched a free Gemini agent in four countries: one running conversation that reads your Gmail and Calendar once you link them, with no separate sign-in, sends a morning briefing and, in the US, checks out with Google Pay once you approve.</p>`,
+    takes: [
+      ["The labs turn chatbot users into searchers. Google can run the funnel backwards.", "ChatGPT and Claude added search to win the questions people used to type into Google, so every user has to be talked into a new app and a new habit; ChatGPT took until June 2026 to reach a billion monthly users. Google’s funnel runs the other way. Its box sees more than 5 trillion searches a year, AI Mode has answered with Gemini 4 Hydrogen since November 12, and most of the people it would convert already have the app, the sign-in, and their mail, calendar and cards with Google. Ejaaz Ahamadeen argues a Search that acts would make Google the biggest agent company almost overnight. Meta’s Muse shows the playbook: launched inside apps people already use, it passed 10 million users in about six weeks. And every searcher converted is also a model user: the funnel is how Google climbs to the top two model providers by usage without winning a single new customer. The labs feel the gap: OpenAI cut its latest raise from about $30 billion to $20 billion."],
+      ["Search forgets you. An agent can’t. That’s the moat.", "Search was always easy to leave: one tap to another engine, which is why Google paid $26.3 billion in 2021 to be the default. An agent works the other way. Google’s own roadmap admits the most personal agent has to know you intimately, and every errand teaches it more: the seat you book, the dinner budget, the standing meeting, the card it may spend. Leaving means teaching a stranger your life again. It’s why people stay in Gmail and Photos, applied to everything they ask for, and Ejaaz expects ordinary users to find it addictive. The open question is money: AI Mode’s answers earn less than ads beside links, and Ejaaz notes no lab has cracked AI advertising yet. He bets the company with the most to lose is best placed to, and Google is already scaling ads inside AI Mode."],
+      ["An agent eats compute. Google becomes the landlord and its own best tenant.", "A search is one quick answer. An agent’s errand runs for minutes, calling the model again and again in isolated virtual machines on Google’s cloud. Put that in front of Search’s users and the agent becomes Google’s biggest compute customer, which justifies an ever-bigger TPU fleet. Ejaaz credits Sergey Brin with seeing it: Google had been renting too much compute to rivals, so Brin kept more for Gemini and had the training stack rebuilt. The landlord business is booming anyway: Google Cloud revenue doubled to $30.7 billion in the third quarter, its backlog reached $561 billion, Anthropic and Meta rent its TPUs, Oracle now offers them on its own cloud, and a Blackstone joint venture, Crux AI, sells them as a service. Morgan Stanley estimates $84 billion of TPU sales outside Google’s cloud rentals in 2027. It still can’t build fast enough: it pays SpaceX about $920 million a month for some 110,000 Nvidia GPUs, plans $195–205 billion of capex this year and more in 2027, and its model APIs went from 7 billion to nearly 32 billion tokens a minute in a year. A free agent for a billion people only works at the lowest cost per token: SemiAnalysis puts an Ironwood TPU’s cost to Google about 44% below a comparable Nvidia server, and Ejaaz puts its price at a little over half."]
+    ],
+    bet: `Converting searchers into agent users makes Google a top-two model provider by usage and one of the top AI compute providers, the only company positioned to win both races at once. The agent brings volume no lab can buy; that volume pays for the biggest TPU fleet; and the cheapest tokens on that fleet win both Google’s own users and the labs that rent it. Within a year of the agent shipping inside Search, it’s the most-used personal agent in the world and Google’s stickiest product since Gmail. Back what the conversion consumes: TPU serving capacity and the chips and memory behind it (<a href="#tpu">A TPU isn’t a faster GPU</a>), and the merchants, apps and payment rails that give an agent something to do (<a href="#agent">An agent is a brain with a body</a>). Be wary of consumer agents that have to win users from a blank text box, against a free one that’s already signed in.`,
+    wrong: "By the end of 2027, Google is still third or lower in model usage behind OpenAI and Anthropic, or its cloud growth comes from reselling Nvidia rather than its own TPUs. Or the agent is inside Search and a rival’s still has more weekly users, most likely Meta’s Muse, riding apps 3.6 billion people use every day. Or the ads don’t follow and Google holds the agent back to protect Search, the cannibalization Ejaaz Ahamadeen flags. Or the compute runs short, and Google is still renting rivals’ GPUs in 2028 and rationing its free agent.",
+    note: "Not investment advice. OpenRouter shares are approximate, read from its chart; Ejaaz Ahamadeen’s TPU and Nvidia costs are his estimates; the 2027 roadmap is Business Insider’s reporting. OpenRouter covers one marketplace, not the whole market. The slides’ spill rates, orbits and sand levels are illustrative.",
+    receipts: [["Ejaaz Ahamadeen, In the Loop AI, “I Was Wrong About Google” (Yahoo Finance, Dec 2, 2026)", SRC.gqEp], ["The episode’s transcript (iHeart)", SRC.gqEpT], ["Axios: Hassabis steps aside, Jeff Dean leaves (Aug 2026)", SRC.gqShake], ["OODA Loop: the shake-up cements Sergey Brin’s influence (Aug 2026)", SRC.gqBrin], ["Verdict: Alphabet’s Q3 2026, Search +12%, Cloud +103%", SRC.gqQ3], ["Neoteo: AI Mode’s lower monetization, $51.4B of capex, negative free cash flow (Q3 2026)", SRC.gqFcf], ["Google: Q3 2026 CEO remarks, a billion Gemini app users", SRC.gqQ3ceo], ["PPC Land: 7 billion to nearly 32 billion tokens a minute in a year", SRC.gqTok], ["TechCrunch: Google scales ads in AI Overviews and AI Mode (Oct 2026)", SRC.gqAds], ["Labellerr: the Gemini 4 timeline, Argon to Neon", SRC.gqLineup], ["9to5Google: Gemini 4 Neon (Nov 2026)", SRC.gqNeon], ["Wikipedia: Hydrogen becomes AI Mode’s default (Nov 12, 2026)", SRC.gqAiMode], ["OpenRouter, State of AI 2026: Google 19% → 34% of frontier-lab spend in two weeks", SRC.gqSoai], ["FourWeekMBA: Google Cloud $30.7B, +103%; backlog $561B; TPU ramp in 2027 (Q3 2026)", SRC.gqCloud], ["FourWeekMBA: Google’s TPUs head to Oracle and a $5B Blackstone venture (Oct 2026)", SRC.gqCrux], ["IEEE ComSoc Technology Blog: Morgan Stanley’s $84 billion TPU estimate for 2027 (Sept 2026)", SRC.gqMs], ["TechStartups: Google passes Anthropic in OpenRouter spend (Nov 30, 2026)", SRC.gqOr], ["The New Stack: for just one day", SRC.gqOrDay], ["Benzinga, on Business Insider: Search as a personal agent from 2027 (Dec 2026)", SRC.gqRoadmap], ["The Keyword: why the agent has to know you (Dec 2026)", SRC.gqKnow], ["Google: meet the new Gemini agent (Dec 14, 2026)", SRC.gqAgent], ["9to5Google: no separate sign-in, Google Pay checkout (Dec 2026)", SRC.gqAgent9], ["Google: Personal Intelligence connects Gmail and Photos (Jan 2026)", SRC.gqPi], ["Search Engine Land: more than 5 trillion searches a year (2025)", SRC.gq5t], ["CNBC: $26.3 billion to be the default (2021)", SRC.gqTac], ["TechCrunch: ChatGPT’s billion monthly users (July 2026)", SRC.gqGpt1b], ["TechCrunch: Meta’s Muse passes 10 million users (Oct 2026)", SRC.gqMuse], ["Mobile World Live: Meta’s apps reach 3.64 billion people a day (Q3 2026)", SRC.gqMeta36], ["TechCrunch: Google pays SpaceX $920M a month for compute (June 2026)", SRC.gqSpx], ["Bloomberg Law: $195–205 billion of capex in 2026", SRC.gqCapex], ["The Next Web: capex to rise significantly again in 2027", SRC.gqCapex27], ["The Decoder: TPUs about 44% cheaper to own, per SemiAnalysis", SRC.tpDecoder], ["Anthropic: up to one million TPUs (Oct 2025)", SRC.tpAnth1m], ["SiliconANGLE: Meta to rent Google’s TPUs (Feb 2026)", SRC.tpMeta], ["Tech Insider, on the FT: OpenAI cuts its raise to $20 billion (Oct 2026)", SRC.gqOai], ["MobiHealthNews: Isomorphic Labs raises $5 billion (Nov 2026)", SRC.rxIsoC], ["Google DeepMind: Genie 4 (Oct 2026)", SRC.gqGenie]],
+    viz: "searchbox", echo: { pose: "concierge", acc: "concierge", name: "Concierge" }
+  }
+,
+  {
+    id: "barbell", die: [-8, 3], stance: "build",
+    layer: "F", tldr: ["Venture became two businesses.", "Funds over $1B raised ~72% of 2026’s venture capital; rounds of $100M+ took 87.5% of US venture dollars. One end is AI infrastructure finance; the other is seed craft. The middle is a trap."],
+    title: "Venture became two businesses.",
+    h2: "Venture became | two businesses.",
+    short: "Venture split in two",
+    hook: "Andreessen called it in 2025: in venture you’re Gucci or Walmart, and the middle is dead. In 2026 the numbers caught up.",
+    ref: { label: "Marc Andreessen on Uncapped with Jack Altman, episode 12 (June 2025): the venture barbell, and the death of the middle", href: "https://podbay.fm/p/uncapped-with-jack-altman/e/1749632400" },
+    signal: `<p class="claim">Gucci or Walmart. | The middle is dead.</p>
+      <p>Andreessen’s barbell: firms win by scale or by specialization, and the mid-sized firm in between struggles. In 2026 the money split exactly that way. Funds over $1 billion took almost 72% of all venture capital raised in the first half, PitchBook found; first-time managers got under 10%. In the first quarter, five firms raised 73.1% of all new commitments.</p>
+      <p>On the spending side, rounds of $100 million or more took 87.5% of US venture dollars in the first half. Four rounds, OpenAI’s $122 billion, Anthropic’s $30 billion, xAI’s $20 billion and Waymo’s $16 billion, were nearly 65% of all the venture money invested worldwide in the first quarter.</p>`,
+    takes: [
+      ["One end is infrastructure finance.", "A $30 billion round buys chips, power and data centers. It’s priced against public comps and repaid in years, not a power-law moonshot. SVB’s investors say even the most celebrated rounds “don’t feel like venture.” The firms that play here look more like asset managers: big funds, platform teams and access to the five or six companies that move the whole market."],
+      ["The other end is still a craft.", "At seed, 75% of tech dollars already go to AI, but the price hasn’t been set by a megaround yet. A small fund that picks well before the big money arrives can return the fund on one company, the old power-law math. Its edge is judgment and access to founders early, not balance sheet."],
+      ["The middle is a trap.", "A $500 million fund is too big to live on seed checks and too small to lead a $10 billion round. Limited partners know it: experienced managers took 90.9% of capital raised in the first quarter of 2026, a record. In December, a16z’s David George argued the barbell isn’t an accident of too much capital; it’s what founders choose, the giant platform or the trusted specialist."]
+    ],
+    bet: `Pick an end. For investors, the alpha is at the seed end, where valuations haven’t yet priced the megaround that may follow. For anyone building a career in venture, the platforms teach how AI-scale capital actually moves, and the specialist funds teach judgment; the generalist middle teaches neither. And watch exits: until IPOs return money to limited partners, the middle keeps shrinking. The flip side of the same concentration is in <a href="#builders">Back the builders</a>.`,
+    wrong: "Funds between $300 million and $1 billion raise more in 2027 than in 2025, and their returns beat both ends of the barbell.",
+    note: "Not investment advice. Figures are PitchBook’s, NVCA’s, Crunchbase’s and CB Insights’, as reported.",
+    receipts: [["Uncapped #12: Marc Andreessen from a16z (June 2025)", "https://podbay.fm/p/uncapped-with-jack-altman/e/1749632400"], ["Podwise summary: the barbell, scale vs. specialization", "https://podwise.ai/episodes/5393724"], ["Fortune: funds over $1B took ~72% of 2026 fundraising", "https://fortune.com/2026/06/24/the-spacex-ipo-marks-a-lopsided-win-for-venture/"], ["GamesBeat on PitchBook-NVCA: five firms took 73.1% (Q1 2026)", "https://gamesbeat.com/q1-2026-hit-big-vc-records-but-top-5-ai-deals-were-most-of-the-funding-pitchbook-nvca/"], ["TNW: megadeals took 87.5% of US venture dollars (H1 2026)", "https://thenextweb.com/news/pitchbook-q2-2026-megadeals-87-percent-us-venture-vintage-discount"], ["Crunchbase: four rounds, ~65% of global venture (Q1 2026)", "https://news.crunchbase.com/venture/capital-concentrated-ai-global-q1-2026/"], ["Mayfield: the AI power law, 90.9% to experienced managers", "https://www.mayfield.com/the-ai-power-law/"], ["SVB: State of the Markets, the barbell effect", "https://www.svb.com/business-growth/access-to-capital/investor-reflections-on-svb-state-of-the-markets/?site=pb"], ["a16z, David George: The Venture Barbell is a Founder Preference (Dec 2026)", "https://a16z.com/the-venture-barbell-is-a-founder-preference/"]],
+    viz: "barbell", echo: { pose: "lifter", acc: "lifter", name: "Lifter" }
+  },
+  {
+    id: "fasttok", die: [0, -9], stance: "original",
+    layer: "C", tldr: ["Routers book the seat. Fast tokens fly first class.","OpenRouter owns no GPUs: it books each call onto a host and keeps a fee. Fireworks, Baseten and Parasail fly the calls on their own fleets. The same model now sells in fare classes, from :floor to Ultra-fast, and fast tokens need chips most hosts lack, so they keep a premium. Agents make booking each call the product, which is why Stripe paid a reported $7.5 billion for OpenRouter."],
+    title: "Routers book the seat. Fast tokens fly first class.",
+    h2: "Routers book | the seat. Fast | tokens fly | first class.",
+    short: "Routers & fast tokens",
+    hook: "OpenRouter, Fireworks, Baseten and Parasail can all serve the same open model. What separates them is how each books and prices a call, and speed has become a product of its own.",
+    ref: { label: "Stripe agrees to buy OpenRouter (Aug 2026), reported at $7.5 billion: Patrick Collison’s bet that tokens are becoming the currency AI companies budget in", href: "https://stripe.com/newsroom/news/stripe-agrees-to-acquire-openrouter" },
+    signal: `<p class="claim">Same model. | Four ways to buy it. | Speed is its own price.</p>
+      <p>In August, Stripe agreed to buy OpenRouter for a reported $7.5 billion, about three months after it raised at $1.3 billion. OpenRouter owns no GPUs. It is one API in front of more than 400 models and the many hosts that serve them, and it keeps a fee on the spend that flows through. In the last full week of November, 250 trillion tokens went through it, and agents’ API keys sent 79% of them, up from 19% a year earlier. The hosts are booming too. Fireworks passed $1 billion of annualized revenue in July at 40 trillion tokens a day and is reportedly raising at close to $32 billion; Baseten raised $3 billion at $30 billion on December 3 after tripling its run rate since June; Parasail pools GPUs from 40 data centers in 15 countries and sells their output by the token.</p>
+      <p>Each now sells speed as its own line. Add “:nitro” to a model on OpenRouter and it books the highest-throughput host, priority tiers included; add “:floor” and it books the cheapest, flex tiers included. Fireworks sells one model in speed grades, from Flex at half price through Standard, Priority and Fast, above 100 tokens a second, to Ultra-fast, at three to six times Standard’s speed and roughly 2.5 to 4 times its price. The labs do the same: OpenAI and Anthropic charge about twice standard for fast mode and half for batch, and in August OpenAI previewed Ultrafast on Cerebras chips, 750 tokens a second, 14 times standard. In July, Parasail added d-Matrix accelerators beside its Nvidia GPUs to write answers up to 10 times faster; d-Matrix’s CEO says fast tokens already sell for as much as 10 times standard ones.</p>`,
+    takes: [
+      ["One API, two businesses: the booking site and the airlines.","OpenRouter is the booking site. It holds the customer’s credits, picks a host for every call by price, throughput, latency and uptime, retries a failed call somewhere else, and keeps a fee for the trouble. It never buys a GPU, so its revenue scales with traffic: Sacra estimates about $50 million a year at the end of 2025 and $160 million by August. Fireworks, Baseten and Parasail are the airlines, and each sells a seat its own way. Fireworks sells serverless tokens by the million and GPUs by the second. Baseten mostly rents dedicated deployments by the GPU-minute, an H100 for about $6.50 an hour, to customers like Cognition and Canva, and its existing customers more than quadrupled their spend over the past year. Parasail rents capacity it doesn’t own and resells it per token, with no contracts. Together sells tokens and rents out whole GPU servers; Modal rents GPUs to developers who bring their own code; fal does both for image and video models. The router’s margin is a fee on someone else’s GPUs; the airline’s is whatever is left after the GPU bill, and Fireworks has told investors it targets 60% gross margins."],
+      ["A fast token isn’t a quicker standard token. It’s a different product.","A standard token is a commodity: a dozen hosts serve the same open model, and “:floor” moves the call to whichever is cheapest this minute. A fast token can’t be swapped that easily, because it needs hardware most hosts don’t have. A GPU earns its keep by batching many users at once, cheap per token but slow per user. SRAM chips keep the whole model next to the math, so one stream flies: Cerebras ran Kimi K2.6, a trillion-parameter model, at 981 tokens a second in Artificial Analysis’s tests, 6.7 times the next-fastest GPU cloud. So the fast lane gets built as a split: at Parasail, GPUs read the prompt and d-Matrix chips write the answer, and Nvidia paid about $20 billion for Groq’s technology to do the same in one rack. Scarce supply, a speed guarantee and a buyer who’s waiting: that’s why the fast cabin holds a price the standard one can’t."],
+      ["Agents turn the router into the purchasing department.","A person picks a model once. An agent makes dozens of calls in a row, each with its own deadline: the step a user is watching has to land in half a second, while the overnight eval can wait until morning. Fifty steps at two seconds each is almost two minutes; at half a second it’s 25 seconds, the difference between a tool you wait for and one you work with. So booking each call becomes the product: the watched step goes “:nitro”, the background step goes “:floor”. Agents already send 79% of OpenRouter’s tokens, and inference went from about a third of AI compute in 2023 to an estimated two-thirds this year. Whoever books those calls sees demand for every class first and decides which host gets it. That’s what Stripe bought: Patrick Collison’s pitch is that tokens are becoming the main currency of companies built on AI."]
+    ],
+    bet: `Inference is splitting into fare classes, and the money sits at the two ends: the router that books every call, and the fast cabin. Back routers that sell by deadline as well as by model, OpenRouter inside Stripe first among them; clouds that run mixed fleets and sell speed as its own line, like Parasail’s GPU-and-d-Matrix split and Fireworks’ Ultra-fast tier; and the SRAM chips that keep fast tokens scarce: Cerebras, d-Matrix and Groq’s design inside Nvidia. Be wary of a cloud that only sells standard tokens: on a router it’s one price on a leaderboard, one “:floor” away from losing the call. Watch for Fireworks or Baseten to break out fast-tier revenue, and for what happens to OpenRouter’s fee inside Stripe. It’s the speed axis of <a href="#tokens">Sell tokens to win</a>.`,
+    wrong: "By 2028 the routers are squeezed from both sides: the labs keep their best models direct-only, and the clouds run their own gateways (Baseten already sells one to model labs), so the routing fee falls toward zero. Or GPUs close the speed gap, fast tiers stay a rounding error and the premium shrinks to nothing. Then speed was a feature, not a product, and routing a free button on every cloud.",
+    note: "Not investment advice. OpenRouter’s revenue and fee are Sacra’s estimates; the request-flow and four-factor frameworks follow the “Inference Providers in 2026” video; the Stripe price and Fireworks’ new round are as reported; chip figures are Cerebras’s and d-Matrix’s, the 981-token test is Artificial Analysis’s, and prices are the companies’ published rates.",
+    receipts: [["Stripe: Stripe agrees to acquire OpenRouter (Aug 2026)","https://stripe.com/newsroom/news/stripe-agrees-to-acquire-openrouter"],["Dealroom: the deal at $7.5 billion, months after a $113M raise","https://dealroom.co/news/145922-stripe-agrees-to-acquire-openrouter/"],["TechCrunch: OpenRouter more than doubles its valuation to $1.3B (May 2026)","https://techcrunch.com/2026/05/26/openrouter-more-than-doubles-valuation-to-1-3b-in-a-year"],["Sacra: OpenRouter’s revenue and its fee of about 5%","https://sacra.com/c/openrouter/"],["OpenRouter docs: provider routing, “:nitro” and “:floor”","https://openrouter.ai/docs/features/provider-routing"],["OpenRouter: State of AI 2026, 250 trillion tokens a week, 79% from agents","https://openrouter.ai/state-of-ai/2026"],["YouTube: Inference Providers in 2026: fal vs Baseten vs Together vs Fireworks vs Modal","https://www.youtube.com/watch?v=VjQA3WrLZ8A"],["Fireworks: Series D and $1B ARR (July 2026)","https://fireworks.ai/blog/fireworks-series-d-funding"],["Fireworks: pricing, from Flex to Ultra-fast","https://fireworks.ai/pricing"],["Sacra: Fireworks targets 60% gross margins","https://sacra.com/c/fireworks-ai/"],["FourWeekMBA, on The Information: Fireworks nears a $32B valuation (Dec 2026)","https://fourweekmba.com/ai-fireworks-ai-nears-32b-valuation-1-8x-its-july-mark/"],["Unite.AI: Baseten raises $3B at $30B; net dollar retention above 400% (Dec 2026)","https://unite.ai/baseten-raises-3b-series-g-at-30b-valuation-to-build-durable-ai"],["Baseten: pricing, dedicated GPUs by the minute","https://www.baseten.co/pricing/"],["StockAnalysis: Baseten’s Frontier Gateway for model labs (June 2026)","https://stockanalysis.com/private/baseten/"],["SiliconANGLE: Parasail raises $32M for its pay-per-token inference cloud (Apr 2026)","https://siliconangle.com/2026/04/15/parasail-raises-32m-pay-per-token-inference-cloud/"],["Let’s Data Science: Parasail’s 40 data centers in 15 countries","https://letsdatascience.com/news/parasail-raises-32m-to-build-ai-supercloud-890f0582"],["Sacra: Together AI earns from per-token APIs and GPU server rentals","https://sacra.com/c/together-ai/"],["SiliconANGLE: Modal raises $750M at $15.75B (Oct 2026)","https://siliconangle.com/2026/10/14/ai-cloud-startup-modal-raises-750m-at-15-75b-valuation/"],["Magic Hour: fal for image and video inference (2026)","https://magichour.ai/blog/best-ai-inference-providers-2026"],["SiliconANGLE: Parasail and d-Matrix, and fast tokens at up to 10× (July 2026)","https://siliconangle.com/2026/07/09/fast-token-generation-accelerates-enterprise-ai-inference-raisesummit/"],["TechCrunch: Nvidia licenses Groq’s tech and hires its CEO (Dec 2025)","https://techcrunch.com/2025/12/24/nvidia-acquires-ai-chip-challenger-groq-for-20b-report-says/"],["OpenAI: Fast mode for API customers","https://openai.com/api-fast-mode/"],["OpenAI: previewing Ultrafast, powered by Cerebras (Aug 2026)","https://openai.com/index/previewing-ultrafast/"],["Anthropic: fast mode and batch pricing","https://platform.claude.com/docs/en/about-claude/pricing"],["VentureBeat: 981 tokens a second on Kimi K2.6, verified by Artificial Analysis (May 2026)","https://venturebeat.com/ai/cerebras-says-its-chips-run-a-trillion-parameter-ai-model-nearly-7-times-faster-than-gpu-clouds"],["Digital Applied: 50% batch lanes at Google, OpenAI and Anthropic (Aug 2026)","https://www.digitalapplied.com/blog/llm-batch-api-pricing-landscape-2026"],["Contrary Research: inference’s share of AI compute","https://research.contrary.com/company/fal-ai"]],
+    viz: "fasttok", echo: { pose: "pitcrew", acc: "pitcrew", name: "Pit Crew" }
   }
 ];
 
@@ -1268,7 +1370,7 @@ const ALL_THESES = [
 const THESES = ALL_THESES.filter(t => !t.probe);
 
 const PROBES = [
-  { die: [-2, -8], layer: "E", title: "Nuclear is the 2030s answer to a 2020s problem.", hook: "Restarts land this decade. Most new reactors land in the next one." },
+  { die: [8, -5], layer: "E", title: "Nuclear is the 2030s answer to a 2020s problem.", hook: "Restarts land this decade. Most new reactors land in the next one." },
   // held-back theses show a one-line teaser while in probe, not their full hook or notes
   ...ALL_THESES.filter(t => t.probe).map(t => ({ ...t, hook: t.probeHook || t.hook, note: "" }))
 ];
@@ -1283,6 +1385,9 @@ const RECEIPTS = [
 
 // Marker doodles for the TL;DR whiteboard, one per thesis, each drawn in a 120 x 100 box.
 const DOODLES = {
+  barbell: "<path d=\"M20 56 H100\" stroke=\"#26303a\" stroke-width=\"2.4\" /><path d=\"M10 34 h10 v44 h-10 Z M100 34 h10 v44 h-10 Z\" stroke=\"#1f5fbf\" stroke-width=\"3.4\" /><path d=\"M2 42 h8 v28 h-8 Z M110 42 h8 v28 h-8 Z\" stroke=\"#1f5fbf\" stroke-width=\"2.6\" /><path d=\"M52 50 h16 v12 h-16 Z\" stroke=\"#d23c3c\" stroke-width=\"2\" /><text x=\"60\" y=\"82\" fill=\"#d23c3c\" font-size=\"13\" text-anchor=\"middle\">mid?</text><text x=\"15\" y=\"96\" fill=\"#1d8a5c\" font-size=\"12\" text-anchor=\"middle\">seed</text><text x=\"105\" y=\"96\" fill=\"#1d8a5c\" font-size=\"12\" text-anchor=\"middle\">mega</text>",
+  fasttok: "<path d=\"M14 72 A46 46 0 0 1 106 72\" stroke=\"#26303a\" stroke-width=\"3\" /><path d=\"M60 72 L92 40\" stroke=\"#d23c3c\" stroke-width=\"3.6\" /><path d=\"M30 50 l5 4 M60 30 v6 M90 50 l-5 4\" stroke=\"#26303a\" stroke-width=\"2\" /><text x=\"30\" y=\"92\" fill=\"#1f5fbf\" font-size=\"13\" text-anchor=\"middle\">slow</text><text x=\"92\" y=\"92\" fill=\"#d23c3c\" font-size=\"13\" text-anchor=\"middle\">fast</text><text x=\"60\" y=\"96\" fill=\"#1d8a5c\" font-size=\"13\" text-anchor=\"middle\">$$</text>",
+  searchbox: "<path d=\"M10 30 h100 a12 12 0 0 1 0 24 h-100 a12 12 0 0 1 0 -24 Z\" stroke=\"#26303a\" stroke-width=\"3\" /><path d=\"M14 42 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M18.5 46.5 L23 51\" stroke=\"#1f5fbf\" stroke-width=\"2.6\" /><path d=\"M32 42 H72\" stroke=\"#9aa6b2\" stroke-width=\"2.2\" /><path d=\"M92 42 l6 6 l12 -13\" stroke=\"#1d8a5c\" stroke-width=\"3.4\" /><path d=\"M60 62 v14 M52 70 l8 8 l8 -8\" stroke=\"#26303a\" stroke-width=\"2.6\" /><text x=\"60\" y=\"96\" fill=\"#1d8a5c\" font-size=\"15\" text-anchor=\"middle\">done</text>",
   droids: "<path d=\"M8 78 V44 L26 54 V44 L44 54 V44 L62 54 V78 Z\" stroke=\"#1f5fbf\" stroke-width=\"3\" /><path d=\"M22 44 L18 30 M35 44 V28 M48 44 L52 30\" stroke=\"#26303a\" stroke-width=\"2.2\" /><path d=\"M15 28 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M32 26 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M49 28 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0\" stroke=\"#d23c3c\" stroke-width=\"2\" /><path d=\"M56 80 H114\" stroke=\"#26303a\" stroke-width=\"2.6\" /><path d=\"M60 86 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M104 86 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0\" stroke=\"#26303a\" stroke-width=\"1.8\" /><path d=\"M72 66 h12 v14 h-12 Z M94 66 h12 v14 h-12 Z\" stroke=\"#1f5fbf\" stroke-width=\"2.4\" /><path d=\"M94 56 l4 4 l9 -10\" stroke=\"#d23c3c\" stroke-width=\"2.6\" />",
   agent: "<path d=\"M18 40 C8 30 16 13 31 16 C35 5 52 5 56 13 C68 9 79 21 73 32 C81 41 72 55 59 51 H28 C17 53 12 46 18 40 Z\" stroke=\"#d23c3c\" stroke-width=\"3.2\" /><path d=\"M45 12 V50 M30 28 Q37 25 36 34 M58 24 Q52 28 58 34\" stroke=\"#d23c3c\" stroke-width=\"2\" /><path d=\"M60 51 L80 70 L98 60\" stroke=\"#1f5fbf\" stroke-width=\"4.4\" /><path d=\"M98 60 L106 52 M98 60 L108 64\" stroke=\"#1f5fbf\" stroke-width=\"3\" /><path d=\"M100 70 h16 l-2 18 h-12 Z\" stroke=\"#26303a\" stroke-width=\"2.6\" /><path d=\"M103 70 q5 -8 10 0\" stroke=\"#26303a\" stroke-width=\"2.2\" /><text x=\"36\" y=\"76\" fill=\"#d23c3c\" font-size=\"17\" text-anchor=\"middle\">brain</text><text x=\"78\" y=\"96\" fill=\"#1f5fbf\" font-size=\"17\" text-anchor=\"middle\">body</text>",
   openclaw: "<path d=\"M20 70 C10 55 14 32 30 26 C40 22 46 32 40 40 C50 34 58 40 54 50 C48 62 36 74 20 70 Z\" stroke=\"#d23c3c\" stroke-width=\"3.2\" /><path d=\"M40 40 L30 50\" stroke=\"#d23c3c\" stroke-width=\"2.4\" /><path d=\"M72 22 L84 8 L96 22\" stroke=\"#1f5fbf\" stroke-width=\"2.4\" /><path d=\"M66 22 h38 v50 h-38 Z\" stroke=\"#1f5fbf\" stroke-width=\"3\" /><path d=\"M76 34 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0\" stroke=\"#26303a\" stroke-width=\"2.2\" /><path d=\"M74 54 H96 M74 62 H90\" stroke=\"#26303a\" stroke-width=\"2.2\" /><text x=\"85\" y=\"92\" fill=\"#1f5fbf\" font-size=\"18\" text-anchor=\"middle\">ID</text>",
@@ -1333,6 +1438,9 @@ const LIST_ORDER = ["tokens", "terafab", "chipnames", "cuda", "asic", "tpu", "li
 const LISTED = [...THESES.filter(t => !LIST_ORDER.includes(t.id)), ...LIST_ORDER.map(id => byId[id]).filter(Boolean)];
 // Wiring: each thesis's closest neighbours, strongest first. The end of a thesis offers the first three.
 const WIRES = {
+  barbell: ["builders", "circular", "tokens"],
+  fasttok: ["tokens", "asic", "tpu", "chipnames"],
+  searchbox: ["agent", "tpu", "neocloud", "memory", "screentime"],
   terafab: ["memory", "backend", "moat", "asic"],
   droids: ["tokens", "saas", "agent", "openclaw"],
   automate: ["fleet", "factory", "agent", "physical"],
@@ -1798,11 +1906,36 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
       `<g class="echo-hand-r"><g class="xnm-held"><rect x="83" y="66" width="7.9" height="13" rx="1" fill="#2c3e55" stroke="#9fb3c4" stroke-width=".6"/><rect x="83" y="66" width="7.9" height="3.6" rx="1" fill="#f4977a"/></g>${mitt(95.5, 81)}</g>`;
     accExtra = `<g class="xnm-fall"><rect x="-4" y="-6.5" width="7.9" height="13" rx="1" fill="#2c3e55" stroke="#9fb3c4" stroke-width=".6"/><rect x="-4" y="-6.5" width="7.9" height="3.6" rx="1" fill="#f4977a"/><path d="M-10 -14 L0 -8 L10 -14" stroke="#9fb3c4" stroke-width=".6" fill="none"/><path d="M-12 -14 Q0 -26 12 -14 Z" fill="#eef4f8" stroke="#9fb3c4" stroke-width=".6"/></g>` +
       `<text class="xnm-plus" x="104" y="44" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="11" font-weight="900" fill="#f4977a">+1</text>`;
+  } else if (acc === "concierge") {
+    // Concierge: a pillbox cap and a front desk; a question comes in on the desk's search bar, Echo rings the bell,
+    // the bar's magnifier turns into a check and a "done" slip pops up: from finding to doing
+    accIn = `<g transform="translate(50 1) rotate(-9)"><path d="M-14.5 0 L-12.5 -12.5 H12.5 L14.5 0 Z" fill="#1b6f68"/><ellipse cy="-12.5" rx="12.5" ry="3.2" fill="#2a9a90"/><rect x="-14.6" y="-4.6" width="29.2" height="3" fill="#ffc566"/><ellipse cy="0" rx="14.5" ry="2.4" fill="#144f4a"/><circle cx="0" cy="-8.4" r="1.6" fill="#ffc566"/></g>` +
+      `<rect x="10" y="86" width="86" height="3.4" rx="1.6" fill="#2c3e55"/><rect x="13" y="89.4" width="80" height="19" rx="2" fill="#13263b" stroke="#4fd2ff" stroke-opacity=".45" stroke-width=".8"/>` +
+      `<rect x="20" y="94.2" width="54" height="9" rx="4.5" fill="#0a1626" stroke="#62798d" stroke-width=".8"/>` +
+      `<g class="xcg-find"><circle cx="26" cy="98.4" r="2.3" fill="none" stroke="#6aa8ff" stroke-width="1.2"/><path d="M27.7 100.1 L29.6 102" stroke="#6aa8ff" stroke-width="1.2" stroke-linecap="round"/><path d="M33 98.7 H58" stroke="#62798d" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 2"/></g>` +
+      `<g class="xcg-done"><path d="M24 98.6 L26.2 100.8 L30 96.4" stroke="#3fd6c8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="101.2" font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="6.6" font-weight="800" fill="#3fd6c8">BOOKED · 7 PM</text></g>` +
+      `<ellipse cx="80" cy="86.2" rx="9.5" ry="1.8" fill="#8a6a3c"/><path d="M72 86 Q72 78 80 77.6 Q88 78 88 86 Z" fill="#ffc566" stroke="#d98a12" stroke-width=".8"/><path d="M75 82 Q76.5 79.6 79 79" stroke="#fff" stroke-opacity=".7" stroke-width="1" fill="none" stroke-linecap="round"/>` +
+      `<g class="xcg-knob"><rect x="79.1" y="74.6" width="1.8" height="3.4" fill="#d98a12"/><ellipse cx="80" cy="74.4" rx="2.2" ry="1.2" fill="#ffd98a" stroke="#d98a12" stroke-width=".5"/></g>` +
+      `<g class="echo-hand-r">${mitt(95.5, 81)}</g>`;
+    accExtra = `<g class="xcg-ring"><path d="M70 70 Q66 74 67 79 M90 70 Q94 74 93 79" stroke="#ffc566" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>` +
+      `<text class="xcg-ding" x="98" y="64" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="11" font-weight="900" fill="#ffc566">ding</text>` +
+      `<g class="xcg-slip"><rect x="94" y="72" width="22" height="13" rx="2" fill="#eef4f8" stroke="#3fd6c8" stroke-width=".8"/><path d="M98 78.6 L100.4 81 L104.4 76.4" stroke="#1d8a5c" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M106.5 77.4 H113 M106.5 80.6 H111" stroke="#9aa6b2" stroke-width="1" stroke-linecap="round"/></g>`;
   } else if (acc === "clockmaker") {
     // Clockmaker: a jeweler's loupe over one eye; a pocket watch whose hand runs backward in one fin, an hourglass that keeps flipping in the other
     accIn = `<g transform="translate(70 30)"><circle r="9" fill="#a6e9ff" fill-opacity=".25" stroke="#c79a5b" stroke-width="2.6"/><circle r="5.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/><path d="M8 -6 L18 -14" stroke="#c79a5b" stroke-width="2.2" stroke-linecap="round"/></g><path d="M14 4 Q50 -6 86 4" stroke="#2b2142" stroke-width="2" fill="none"/>` +
       `<g class="echo-hand-l"><path d="M2 56 Q-10 50 -8 40" stroke="#c79a5b" stroke-width="1.2" fill="none" stroke-dasharray="1.6 1.2"/><circle cx="2" cy="68" r="10" fill="#f3ead2" stroke="#c79a5b" stroke-width="2"/><rect x="0" y="55" width="4" height="3.4" rx="1" fill="#c79a5b"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `<path d="M2 ${60.6} V${i % 3 ? 61.6 : 62.6}" transform="rotate(${i * 30} 2 68)" stroke="#9c7440" stroke-width=".8"/>`).join("")}<g class="xck-hand"><path d="M2 68 V61.2" stroke="#2b2142" stroke-width="1.3" stroke-linecap="round"/></g><path d="M2 68 L6 70" stroke="#2b2142" stroke-width="1.1" stroke-linecap="round"/><circle cx="2" cy="68" r="1" fill="#2b2142"/>${mitt(3, 80, 20)}</g>` +
       `<g class="echo-hand-r"><g class="xck-glass"><rect x="91" y="52" width="16" height="2.6" rx="1" fill="#c79a5b"/><rect x="91" y="76" width="16" height="2.6" rx="1" fill="#c79a5b"/><path d="M93 54.6 Q99 64 93 76 M105 54.6 Q99 64 105 76" stroke="#d4e3f0" stroke-width="1.2" fill="#a6e9ff" fill-opacity=".18"/><path d="M95 58 Q99 63 103 58 Z" fill="#ffc566"/><path d="M96 75.5 Q99 70 102 75.5 Z" fill="#ffc566"/></g>${mitt(95.5, 76)}</g>`;
+  } else if (acc === "lifter") {
+    // Lifter: a sweatband and a barbell with one heavy end and one light one, pressed up and down
+    accIn = `<path d="M24 4 Q50 -4 76 4" stroke="#ff6b80" stroke-width="4" fill="none" stroke-linecap="round"/>` +
+      `<g class="xlf2-bar"><path d="M-12 70 H112" stroke="#8a93a8" stroke-width="3" stroke-linecap="round"/>` +
+      `<rect x="-14" y="54" width="7" height="32" rx="1.6" fill="#4fd2ff"/><rect x="-6" y="58" width="5" height="24" rx="1.4" fill="#4fd2ff" opacity=".8"/><rect x="107" y="54" width="7" height="32" rx="1.6" fill="#4fd2ff"/><rect x="101" y="58" width="5" height="24" rx="1.4" fill="#4fd2ff" opacity=".8"/>` +
+      `<rect x="44" y="66.5" width="12" height="7" rx="1.4" fill="#ff6b80" opacity=".9"/>${mitt(10, 70, 0)}${mitt(90, 70, 0)}</g>`;
+  } else if (acc === "pitcrew") {
+    // Pit Crew: a racing helmet and a checkered flag; tokens streak past
+    accIn = `<path d="M8 22 C8 -6 30 -16 50 -16 C70 -16 92 -6 92 22 L88 22 C86 4 70 -10 50 -10 C30 -10 14 4 12 22 Z" fill="#ff6b80"/><path d="M44 -15.6 H56 V-10 H44 Z" fill="#fbfaff"/>` +
+      `<g class="echo-hand-r"><g class="xpc-flag"><path d="M100 80 V34" stroke="#cfc6f5" stroke-width="1.8"/><g transform="translate(100 34)">${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<rect x="${c * 4.5}" y="${r * 4.5}" width="4.5" height="4.5" fill="${(r + c) % 2 ? "#211a32" : "#fbfaff"}"/>`).join("")).join("")}</g></g>${mitt(95.5, 81)}</g>`;
+    accExtra = [0, 1, 2].map(i => `<rect class="xpc-tk" style="animation-delay:${i * .25}s" x="-16" y="${52 + i * 9}" width="5" height="5" rx="1.2" fill="#4fd2ff"/>`).join("");
   }
   // scenes that slide props in from past the edge keep them inside the drawing
   if (acc === "payday" || acc === "stamp" || acc === "hurdle" || acc === "assemble" || acc === "book") {
@@ -3133,7 +3266,10 @@ const VIZ = {
   bias() { return `<div class="viz" data-step="1"><div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div></div>`; },
   health() { return `<div class="viz" data-step="1"><div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div></div>`; },
   aging() { return `<div class="viz" data-step="1"><div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div></div>`; },
-  terafab() { return `<div class="viz" data-step="1"><div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div></div>`; }
+  terafab() { return `<div class="viz" data-step="1"><div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div></div>`; },
+  searchbox() { return `<div class="viz" data-step="1"><div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div></div>`; },
+  barbell() { return `<div class="viz" data-step="1"><div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div></div>`; },
+  fasttok() { return `<div class="viz" data-step="1"><div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div></div>`; }
 };
 
 /* interactive bits inside a memo's visual */
@@ -5053,7 +5189,7 @@ const plainShell = (cls, inner, title) => { const { N } = boardMeta(); return `<
 
 // The periodic table of my theses: each thesis an element, numbered in the order I published it.
 // Like Mendeleev's first table it leaves gaps on purpose, for the theses not discovered yet.
-const SYM = { tpu: "Tp", automate: "Au", agent: "Ag", weights: "Wt", ooms: "Om", molecules: "Mo", bloom: "Bl", fleet: "Fl", gpulife: "Gl", saas: "Sa", neocloud: "Nc", builders: "Bu", moat: "Mt", memory: "Me", backend: "Bk", heat: "He", screentime: "St", quantum: "Qu", tokens: "Tk", factory: "Fa", chipnames: "Cn", openclaw: "Oc", race: "Ra", silicon: "Si", paycheck: "Pc", contracts: "Ct", light: "Ph", cuda: "Cd", circular: "Lp", robots: "Rb", physical: "Pa", ledger: "Lk", asic: "As", bias: "Bi", health: "Rx", aging: "Ge", terafab: "Tf" };
+const SYM = { tpu: "Tp", automate: "Au", agent: "Ag", weights: "Wt", ooms: "Om", molecules: "Mo", bloom: "Bl", fleet: "Fl", gpulife: "Gl", saas: "Sa", neocloud: "Nc", builders: "Bu", moat: "Mt", memory: "Me", backend: "Bk", heat: "He", screentime: "St", quantum: "Qu", tokens: "Tk", factory: "Fa", chipnames: "Cn", openclaw: "Oc", race: "Ra", silicon: "Si", paycheck: "Pc", contracts: "Ct", light: "Ph", cuda: "Cd", circular: "Lp", robots: "Rb", physical: "Pa", ledger: "Lk", asic: "As", bias: "Bi", health: "Rx", aging: "Ge", terafab: "Tf", searchbox: "Sx" };
 function symbols() {
   const used = new Set(Object.values(SYM)), out = {};
   THESES.forEach(t => { if (SYM[t.id]) { out[t.id] = SYM[t.id]; return; }
@@ -6689,6 +6825,9 @@ const ABOUT = {
   aging: "aging, longevity, healthcare, health, medicine, biology, biotech, cells, rejuvenation, lifespan, disease, cancer, Sam Altman, OpenAI, Retro Biosciences, drug discovery",
   terafab: "Terafab, SpaceX, Tesla, Elon Musk, xAI, chip fabs, chip manufacturing, semiconductors, chips, Intel, TSMC, ASML, EUV, space, orbit, satellites, Starlink, Starship, Texas, memory, data centers in space",
   droids: "AI coding, coding agents, software engineering, developer tools, Cognition, Devin, Windsurf, Factory, Claude Code, Codex, Cursor, Anthropic, OpenAI, enterprise software, startups, venture capital, valuations, tokens",
+  searchbox: "Google, Alphabet, Google Search, search, search engines, AI search, AI Mode, AI Overviews, Gemini, Gemini 4, Gemini Neon, Hydrogen, Carbon, Argon, Gemini agent, personal agent, AI agents, consumer AI, assistants, distribution, defaults, switching costs, stickiness, memory, personalization, Personal Intelligence, Gmail, Calendar, Android, Google Pay, advertising, ads, monetization, cannibalization, OpenAI, ChatGPT, Anthropic, Claude, Meta, Muse, OpenRouter, Sergey Brin, Demis Hassabis, Jeff Dean, Liz Reid, TPUs, compute, capex, SpaceX, Isomorphic Labs, Genie, world models, podcasts, Ejaaz Ahamadeen, Yahoo Finance",
+  barbell: "venture capital, VC, Andreessen Horowitz, a16z, Marc Andreessen, Uncapped, Jack Altman, megafunds, seed, emerging managers, fundraising, PitchBook, megarounds, OpenAI, Anthropic, xAI, Waymo, limited partners, careers in venture",
+  fasttok: "inference, inference clouds, routers, model routing, OpenRouter, Stripe, Fireworks, Baseten, Parasail, Together AI, Modal, fal, tokens, fast tokens, speed, latency, capacity, reliability, cost, pricing, fast mode, batch, priority, :nitro, :floor, Cerebras, d-Matrix, Groq, Nvidia, SRAM, GPUs, agents, chips, open models",
 };
 // the one probe that is only a title so far
 const ABOUT_PROBE = { "Nuclear is": "nuclear power, nuclear, energy, power, electricity, reactors, uranium, data center power, grid" };

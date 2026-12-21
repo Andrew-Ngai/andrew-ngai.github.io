@@ -1826,6 +1826,23 @@ html.paused .gng-list li{animation:none!important}
 @keyframes xnm-plus{0.000%{opacity:0;transform:translate(0,4px)}46.667%{opacity:0;transform:translate(0,4px)}50.000%{opacity:1;transform:translate(0,0)}65.000%{opacity:1;transform:translate(0,-3px)}71.667%{opacity:0;transform:translate(0,-6px)}100.000%{opacity:0;transform:translate(0,-6px)}}
 .xnm-plus{opacity:0;animation:xnm-plus 6s ease-out infinite}
 .echo-slotin .echo-all{animation:echo-bob 3s ease-in-out infinite}
+/* Concierge: a question lands on the desk's search bar, Echo rings the bell twice, the magnifier turns into a check and a "done" slip pops up */
+@keyframes xcg-tap{0%,30%{transform:rotate(0)}36%{transform:rotate(23deg)}40%{transform:rotate(17deg)}44%{transform:rotate(23deg)}52%,100%{transform:rotate(0)}}
+.echo-concierge .echo-fin-r,.echo-concierge .echo-hand-r{animation:xcg-tap 4s ease-in-out infinite}
+.echo-concierge .echo-fin-l{animation:echo-sway-l 4s ease-in-out infinite}
+@keyframes xcg-knob{0%,35%{transform:none}36.5%{transform:translateY(1.6px)}39%{transform:none}44.5%{transform:translateY(1.6px)}47%,100%{transform:none}}
+.xcg-knob{animation:xcg-knob 4s linear infinite}
+@keyframes xcg-ring{0%,35%{opacity:0;transform:scale(.7)}38%{opacity:1;transform:scale(1)}50%{opacity:0;transform:scale(1.35)}100%{opacity:0}}
+.xcg-ring{transform-box:fill-box;transform-origin:center;opacity:0;animation:xcg-ring 4s ease-out infinite}
+@keyframes xcg-ding{0%,35%{opacity:0;transform:translate(0,4px)}39%{opacity:1;transform:none}58%{opacity:1;transform:translate(0,-2px)}66%,100%{opacity:0;transform:translate(0,-5px)}}
+.xcg-ding{opacity:0;animation:xcg-ding 4s ease-out infinite}
+@keyframes xcg-find{0%,46%{opacity:1}50%,94%{opacity:0}98%,100%{opacity:1}}
+@keyframes xcg-done{0%,46%{opacity:0}50%,94%{opacity:1}98%,100%{opacity:0}}
+.xcg-find{animation:xcg-find 4s step-end infinite}.xcg-done{opacity:0;animation:xcg-done 4s step-end infinite}
+@keyframes xcg-slip{0%,48%{opacity:0;transform:translate(-6px,8px) scale(.6)}56%{opacity:1;transform:none}86%{opacity:1;transform:translate(0,-4px)}94%,100%{opacity:0;transform:translate(0,-8px)}}
+.xcg-slip{transform-box:fill-box;transform-origin:left bottom;opacity:0;animation:xcg-slip 4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.echo-concierge .echo-fin-r,.echo-concierge .echo-hand-r,.xcg-knob,.xcg-ring,.xcg-ding,.xcg-find{animation:none}.xcg-done,.xcg-slip{animation:none;opacity:1}.xcg-find{opacity:0}}
+html.paused .xcg-done,html.paused .xcg-slip{opacity:1}html.paused .xcg-find{opacity:0}
 
 /* with Reduce motion on, the flips, pounces and leaps hold still; the props keep their gentle loops */
 @media (prefers-reduced-motion:reduce){
@@ -3703,3 +3720,20 @@ html.paused .wafermap.netlist .wires .net,html.paused .sb-knob{animation:none}
 }
 @supports (-moz-appearance:none){html{scrollbar-color:var(--amber) var(--ink);scrollbar-width:thin}}
 .vx-col{display:block}
+/* Lifter: the bar goes up and down, both fins with it */
+.echo-lifter .echo-all{animation:echo-bob 1.6s ease-in-out infinite}
+.xlf2-bar{animation:xlf2 1.6s ease-in-out infinite}
+@keyframes xlf2{0%,to{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.echo-lifter .echo-fin-l{transform-origin:11px 36px;animation:xlf2-fl 1.6s ease-in-out infinite}
+.echo-lifter .echo-fin-r{transform-origin:89px 36px;animation:xlf2-fr 1.6s ease-in-out infinite}
+@keyframes xlf2-fl{0%,to{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@keyframes xlf2-fr{0%,to{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+/* Pit Crew: the flag waves, tokens streak past */
+.echo-pitcrew .echo-all{animation:echo-bob 2.8s ease-in-out infinite}
+.echo-pitcrew .echo-fin-l{animation:echo-sway-l 2.8s ease-in-out infinite}
+.echo-pitcrew .echo-fin-r,.echo-pitcrew .echo-hand-r{animation:xd-raise 1.2s ease-in-out infinite}
+@keyframes xd-raise{0%,to{transform:rotate(0)}40%,60%{transform:rotate(-16deg)}}
+.xpc-tk{animation:xpc-tk .75s linear infinite}
+@keyframes xpc-tk{0%{transform:translate(0);opacity:1}to{transform:translate(-20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.xlf2-bar,.xpc-tk,.echo-lifter .echo-fin-l,.echo-lifter .echo-fin-r,.echo-pitcrew .echo-fin-r,.echo-pitcrew .echo-hand-r{animation:none}}
+html.paused .xlf2-bar,html.paused .xpc-tk{animation:none}

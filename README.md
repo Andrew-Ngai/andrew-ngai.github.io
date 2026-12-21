@@ -32,72 +32,75 @@ Each link opens that thesis's own page, with a preview card for LinkedIn, iMessa
 
 | Die | Thesis | Take |
 |---|---|---|
-| (0, −8) | [Molecules are easy. Machines are hard.](https://andrew-ngai.github.io/t/molecules/) | Build on |
-| (0, −10) | [The power plant that ships like a server.](https://andrew-ngai.github.io/t/bloom/) | Build on |
+| (6, −3) | [Molecules are easy. Machines are hard.](https://andrew-ngai.github.io/t/molecules/) | Build on |
+| (6, −5) | [The power plant that ships like a server.](https://andrew-ngai.github.io/t/bloom/) | Build on |
 
 **Chips**
 
 | Die | Thesis | Take |
 |---|---|---|
-| (6, −5) | [The slowdown is the moat.](https://andrew-ngai.github.io/t/moat/) | Build on |
-| (4, −5) | [The bottleneck moved below the GPU.](https://andrew-ngai.github.io/t/memory/) | My read |
-| (6, −7) | [Packaging was the first job we sent offshore. Now it’s the bottleneck.](https://andrew-ngai.github.io/t/backend/) | Build on |
-| (6, −3) | [Going 3D saved Moore’s law. Heat is the bill.](https://andrew-ngai.github.io/t/heat/) | Build on |
-| (8, −5) | [Every GPU name is a scientist and a year.](https://andrew-ngai.github.io/t/chipnames/) | My read |
-| (4, −3) | [The CUDA moat is deepest where the money isn’t.](https://andrew-ngai.github.io/t/cuda/) | Push back |
-| (8, −3) | [GPUs discover the model. ASICs mass-produce it.](https://andrew-ngai.github.io/t/asic/) | Build on |
-| (8, −7) | [A TPU isn’t a faster GPU. It’s a better one.](https://andrew-ngai.github.io/t/tpu/) | Push back |
-| (4, −7) | [SpaceX can launch the compute. Terafab has to make it.](https://andrew-ngai.github.io/t/terafab/) | My read |
+| (−4, −7) | [The slowdown is the moat.](https://andrew-ngai.github.io/t/moat/) | Build on |
+| (4, −7) | [The bottleneck moved below the GPU.](https://andrew-ngai.github.io/t/memory/) | My read |
+| (−2, −7) | [Packaging was the first job we sent offshore. Now it’s the bottleneck.](https://andrew-ngai.github.io/t/backend/) | Build on |
+| (0, −7) | [Going 3D saved Moore’s law. Heat is the bill.](https://andrew-ngai.github.io/t/heat/) | Build on |
+| (−4, −9) | [Every GPU name is a scientist and a year.](https://andrew-ngai.github.io/t/chipnames/) | My read |
+| (2, −9) | [The CUDA moat is deepest where the money isn’t.](https://andrew-ngai.github.io/t/cuda/) | Push back |
+| (2, −7) | [GPUs discover the model. ASICs mass-produce it.](https://andrew-ngai.github.io/t/asic/) | Build on |
+| (4, −9) | [A TPU isn’t a faster GPU. It’s a better one.](https://andrew-ngai.github.io/t/tpu/) | Push back |
+| (−2, −9) | [SpaceX can launch the compute. Terafab has to make it.](https://andrew-ngai.github.io/t/terafab/) | My read |
+| (0, −9) | [Routers book the seat. Fast tokens fly first class.](https://andrew-ngai.github.io/t/fasttok/) | My read |
 
 **Infra**
 
 | Die | Thesis | Take |
 |---|---|---|
-| (0, 0) | [The computer is now the building.](https://andrew-ngai.github.io/t/ooms/) | Build on |
-| (−2, 0) | [A fleet, not a cluster.](https://andrew-ngai.github.io/t/fleet/) | Push back |
-| (2, 0) | [Old GPUs don’t die. They move down the menu.](https://andrew-ngai.github.io/t/gpulife/) | Push back |
-| (0, −2) | [The clouds are renting from the neoclouds.](https://andrew-ngai.github.io/t/neocloud/) | Build on |
-| (0, 2) | [Rent GPUs to survive. Sell tokens to win.](https://andrew-ngai.github.io/t/tokens/) | Agree |
-| (−2, −2) | [A token factory is a country of experts on a meter.](https://andrew-ngai.github.io/t/factory/) | Build on |
-| (2, −2) | [Silicon can’t make light. Follow the laser.](https://andrew-ngai.github.io/t/light/) | Build on |
+| (0, 2) | [The computer is now the building.](https://andrew-ngai.github.io/t/ooms/) | Build on |
+| (0, −2) | [A fleet, not a cluster.](https://andrew-ngai.github.io/t/fleet/) | Push back |
+| (2, −2) | [Old GPUs don’t die. They move down the menu.](https://andrew-ngai.github.io/t/gpulife/) | Push back |
+| (−2, 0) | [The clouds are renting from the neoclouds.](https://andrew-ngai.github.io/t/neocloud/) | Build on |
+| (−2, −2) | [Rent GPUs to survive. Sell tokens to win.](https://andrew-ngai.github.io/t/tokens/) | Agree |
+| (0, 0) | [A token factory is a country of experts on a meter.](https://andrew-ngai.github.io/t/factory/) | Build on |
+| (2, 0) | [Silicon can’t make light. Follow the laser.](https://andrew-ngai.github.io/t/light/) | Build on |
 
 **Models**
 
 | Die | Thesis | Take |
 |---|---|---|
-| (6, 5) | [Automate the researcher, not the economy.](https://andrew-ngai.github.io/t/automate/) | Agree |
+| (8, 5) | [Automate the researcher, not the economy.](https://andrew-ngai.github.io/t/automate/) | Agree |
 | (6, 3) | [America can’t afford second place in AI.](https://andrew-ngai.github.io/t/race/) | Agree |
 | (8, 3) | [A humanoid is an EV with legs. Building it is the easy part.](https://andrew-ngai.github.io/t/robots/) | My read |
-| (8, 5) | [There’s no internet for hands. Physical AI has to film one.](https://andrew-ngai.github.io/t/physical/) | Build on |
+| (6, 5) | [There’s no internet for hands. Physical AI has to film one.](https://andrew-ngai.github.io/t/physical/) | Build on |
 | (6, 1) | [AI bias isn’t only learned. Your first prompt steers it.](https://andrew-ngai.github.io/t/bias/) | My read |
 
 **Apps**
 
 | Die | Thesis | Take |
 |---|---|---|
-| (−1, 8) | [An agent is a brain with a body.](https://andrew-ngai.github.io/t/agent/) | Build on |
-| (−1, 6) | [AI eats the seat, not the software.](https://andrew-ngai.github.io/t/saas/) | Push back |
-| (−3, 8) | [The best consumer AI will give you your time back.](https://andrew-ngai.github.io/t/screentime/) | My read |
-| (1, 8) | [OpenClaw gave the brain a body. Now it needs a badge.](https://andrew-ngai.github.io/t/openclaw/) | Build on |
+| (−3, 8) | [An agent is a brain with a body.](https://andrew-ngai.github.io/t/agent/) | Build on |
+| (1, 6) | [AI eats the seat, not the software.](https://andrew-ngai.github.io/t/saas/) | Push back |
+| (3, 8) | [The best consumer AI will give you your time back.](https://andrew-ngai.github.io/t/screentime/) | My read |
+| (−1, 8) | [OpenClaw gave the brain a body. Now it needs a badge.](https://andrew-ngai.github.io/t/openclaw/) | Build on |
 | (−3, 6) | [AI sped up medicine’s cheap half. The money is in the expensive half.](https://andrew-ngai.github.io/t/health/) | My read |
-| (3, 8) | [Cognition sells an engineer. Factory sells the factory.](https://andrew-ngai.github.io/t/droids/) | My read |
+| (−1, 6) | [Cognition sells an engineer. Factory sells the factory.](https://andrew-ngai.github.io/t/droids/) | My read |
+| (1, 8) | [The labs are teaching chatbots to search. Google can teach search to act.](https://andrew-ngai.github.io/t/searchbox/) | Build on |
 
 **Security**
 
 | Die | Thesis | Take |
 |---|---|---|
-| (−6, −5) | [Weights are the new crown jewels.](https://andrew-ngai.github.io/t/weights/) | Agree |
-| (−8, −5) | [Quantum’s first big job is breaking keys, not training models.](https://andrew-ngai.github.io/t/quantum/) | Build on |
-| (−6, −3) | [Software can be patched. Silicon has to be outlived.](https://andrew-ngai.github.io/t/silicon/) | My read |
+| (−8, −5) | [Weights are the new crown jewels.](https://andrew-ngai.github.io/t/weights/) | Agree |
+| (−6, −3) | [Quantum’s first big job is breaking keys, not training models.](https://andrew-ngai.github.io/t/quantum/) | Build on |
+| (−6, −5) | [Software can be patched. Silicon has to be outlived.](https://andrew-ngai.github.io/t/silicon/) | My read |
 
 **Money**
 
 | Die | Thesis | Take |
 |---|---|---|
-| (−6, 5) | [Back the builders. Survive the bust.](https://andrew-ngai.github.io/t/builders/) | Build on |
-| (−8, 5) | [Trades went free. Now the fight is for your paycheck.](https://andrew-ngai.github.io/t/paycheck/) | Build on |
+| (−8, 5) | [Back the builders. Survive the bust.](https://andrew-ngai.github.io/t/builders/) | Build on |
+| (−6, 5) | [Trades went free. Now the fight is for your paycheck.](https://andrew-ngai.github.io/t/paycheck/) | Build on |
 | (−6, 3) | [Every opinion is becoming a contract.](https://andrew-ngai.github.io/t/contracts/) | Agree |
-| (−8, 3) | [Every buildout runs in a circle. Look for the exit.](https://andrew-ngai.github.io/t/circular/) | Push back |
+| (−6, 1) | [Every buildout runs in a circle. Look for the exit.](https://andrew-ngai.github.io/t/circular/) | Push back |
+| (−8, 3) | [Venture became two businesses.](https://andrew-ngai.github.io/t/barbell/) | Build on |
 <!-- theses:end -->
 
 ## Building it
