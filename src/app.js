@@ -5488,20 +5488,20 @@ function closeBoard(updateUrl) {
 // so the theater doubles as a map from a thesis to where it shows up on screen.
 const FILMS = [
   {
-    id: "field-trip", title: "Echo’s Field Trip", short: "Field Trip", kind: "The feature", len: "4:04",
+    id: "field-trip", title: "Echo’s Field Trip", short: "Field Trip", kind: "The feature", len: "4:25",
     src: "media/echo-field-trip.mp4", poster: "media/echo-field-trip.webp", preview: "media/echo-field-trip-preview.mp4",
     tag: "What is one second of AI made of? Echo rides one answer all the way down.",
     log: "You ask a chatbot something, and a second later there’s an answer. Echo dives into that second and rides it down, floor by floor, from the group chat to the gas well.",
     stops: [
       [0, "The question", "Up top"],
       [9.6, "molecules", "Ground floor · power"], [16, "bloom"],
-      [21.8, "terafab", "Chips"], [28.2, "moat"], [34.4, "heat"], [40.2, "chipnames"], [46, "memory"], [51.8, "backend"], [58, "asic"], [64.2, "cuda"], [70.4, "tpu"],
-      [77, "ooms", "Infra"], [83.2, "light"], [89.4, "fleet"], [95.4, "neocloud"], [101.2, "gpulife"], [106.8, "tokens"], [112.8, "factory"],
-      [119, "automate", "The lab"], [125.2, "race"], [131.2, "bias"], [137.4, "physical"], [143.6, "robots"],
-      [150, "weights", "The vault"], [156, "silicon"], [161.8, "quantum"],
-      [167.4, "agent", "Apps"], [173.8, "openclaw"], [179.8, "droids"], [186, "saas"], [192, "health"],
-      [198, "paycheck", "Top floor · money"], [204.2, "contracts"], [210.4, "circular"],
-      [216.6, "builders", "Step back"], [223.8, "screentime", "The campsite"]
+      [21.8, "terafab", "Chips"], [28.2, "moat"], [34.4, "heat"], [40.2, "chipnames"], [46, "memory"], [51.8, "backend"], [58, "asic"], [64.2, "fasttok"], [71.2, "cuda"], [77.4, "tpu"],
+      [84, "ooms", "Infra"], [90.2, "light"], [96.4, "fleet"], [102.4, "neocloud"], [108.2, "gpulife"], [113.8, "tokens"], [119.8, "factory"],
+      [126, "automate", "The lab"], [132.2, "race"], [138.2, "bias"], [144.4, "physical"], [150.6, "robots"],
+      [157, "weights", "The vault"], [163, "silicon"], [168.8, "quantum"],
+      [174.4, "agent", "Apps"], [180.8, "openclaw"], [186.8, "droids"], [193, "searchbox"], [200, "saas"], [206, "health"],
+      [212, "paycheck", "Top floor · money"], [218.2, "contracts"], [224.4, "barbell"], [231.4, "circular"],
+      [237.6, "builders", "Step back"], [244.8, "screentime", "The campsite"]
     ]
   },
   {
