@@ -28,6 +28,11 @@ window.__cards = {
     $(".shc-wafer", stage).appendChild(wafer);
     document.body.replaceChildren(stage);
     document.body.className = "shc-body";
+    // a headline line long enough to run into the wafer gets smaller type, never a new line break
+    const hd = $(".shc-h", stage), rg = document.createRange();
+    const inkRight = () => { let m = 0, n; const tw = document.createTreeWalker(hd, NodeFilter.SHOW_TEXT);
+      while ((n = tw.nextNode())) { rg.selectNodeContents(n); for (const q of rg.getClientRects()) m = Math.max(m, q.right); } return m; };
+    for (let fs = 76; fs >= 56 && inkRight() > 690; fs -= 2) hd.style.fontSize = `${fs - 2}px`;
     // Echo stands on its die, as it does on the site
     const r = $(`.wm-hit[data-id="${id}"] rect`, wafer).getBoundingClientRect(), e = $(".shc-echo", stage), w = e.offsetWidth;
     e.style.left = `${r.left + r.width / 2 - w / 2}px`;
