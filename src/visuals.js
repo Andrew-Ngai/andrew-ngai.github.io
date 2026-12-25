@@ -210,9 +210,9 @@ A["agent-1a"] = { html: () => {
 
 // ---------------------------------------------------------- slide 2
 A["agent-2a"] = { html: () => `<div class="k-col aa">
-      <div class="aa-steps">${[["Ask", "works today"], ["Anticipate", "arriving"], ["Act", "being built"]].map(([n, s], i) => `<button type="button" class="aa-s" data-i="${i}"><b>${i + 1}</b><span>${n}<small>${s}</small></span></button>`).join("")}</div>
+      <div class="aa-steps">${[["Ask", "works today"], ["Anticipate", "arriving"], ["Act", "starting"]].map(([n, s], i) => `<button type="button" class="aa-s" data-i="${i}"><b>${i + 1}</b><span>${n}<small>${s}</small></span></button>`).join("")}</div>
       <div class="aa-phone"><div class="aa-bar"><span>Agent</span><i></i></div><div class="aa-th" id="aaTh"></div></div>
-    </div>${cap("My camping-trip example. Ask works today, ChatGPT Pulse shows anticipate arriving, and act is still being built.")}`,
+    </div>${cap("My camping-trip example. Ask works today, ChatGPT Pulse shows anticipate arriving, and act has started: since December 2026, Google’s Gemini agent can buy with Google Pay in the US once you approve.")}`,
   init: fr => {
     const th = fr.querySelector("#aaTh"), steps = [...fr.querySelectorAll(".aa-s")];
     let tm = [];
@@ -2816,7 +2816,7 @@ A["ledger-2a"] = { html: () => {
     const cell = (i) => { const x = 118 + (i % 18) * 18, y = 54 + Math.floor(i / 18) * 18; return `<g transform="translate(${x} ${y})"><g class="lk2-k" data-i="${i}" style="--d:${(i * .008).toFixed(3)}s"><rect width="14" height="14" rx="2.5"/><circle cx="7" cy="5.6" r="2.1" class="lk2-h"/><rect x="6" y="6.8" width="2" height="4.4" class="lk2-h"/></g></g>`; };
     return `<div class="k-col lk2" data-s="y26">
       <div class="k-seg">${Object.entries(LK2).map(([k, v]) => `<button type="button" class="k-b" data-v="${k}">${v[2]}</button>`).join("")}</div>
-      <svg viewBox="0 0 460 236" class="k-svg" aria-label="One person and the keys that come with them. A grid of key cells counts machine identities per human: 82 in 2025, 109 in 2026, and about 124 next year if machine identities grow 77% and people 56%. A screen bills for one seat; a lock guards every identity.">
+      <svg viewBox="0 0 460 236" class="k-svg" aria-label="One person and the keys that come with them. A grid of key cells counts machine identities per human: 82 in 2025, 109 in 2026, and about 124 in 2027 if machine identities grow 77% and people 56%. A screen bills for one seat; a lock guards every identity.">
         <text x="14" y="18" font-size="13" class="t-strong">One person, 109 keys</text>
         <text x="14" y="33" font-size="10.5">Machine identities, including AI agents, for every human in the average company</text>
         <g class="lk2-who"><circle cx="58" cy="86" r="13"/><path d="M38 132 V114 Q38 102 58 102 Q78 102 78 114 V132 Z"/><rect x="51" y="110" width="14" height="10" rx="2" class="lk2-badge"/></g>
@@ -10103,7 +10103,7 @@ A["searchbox-2b"] = { html: () => {
 const PH = [
   { k: "Landlord", own: 3, ten: 5, top: 0, next: 0, say: "<b>Landlord.</b> Google rents TPUs to rival labs, Anthropic and Meta among them, and keeps only part of the building for Gemini." },
   { k: "Brin’s call", own: 5, ten: 4, top: 0, next: 0, say: "<b>Brin’s call.</b> Ejaaz Ahamadeen’s account: Google was renting out too much, so Sergey Brin kept more compute for Gemini and rebuilt how it trains." },
-  { k: "The agent moves in", own: 8, ten: 4, top: 2, next: 0, say: "<b>The agent moves in.</b> Once Search runs errands, they fill Google’s own floors, and the crane adds more: $195–205 billion of capex this year, more in 2027." },
+  { k: "The agent moves in", own: 8, ten: 4, top: 2, next: 0, say: "<b>The agent moves in.</b> Once Search runs errands, they fill Google’s own floors, and the crane adds more: $195–205 billion of capex in 2026, more in 2027." },
   { k: "Rent next door", own: 8, ten: 4, top: 2, next: 1, say: "<b>Rent next door.</b> It still can’t build fast enough, so it pays SpaceX about $920 million a month for some 110,000 Nvidia GPUs." }];
 A["searchbox-3b"] = { html: () => {
     const FL = 12, H = 10.4, X = 172, W = 104, BASE = 206;
@@ -10111,7 +10111,7 @@ A["searchbox-3b"] = { html: () => {
     const win = [...Array(FL)].map((_, i) => [...Array(7)].map((_, j) => `<rect class="gqa3-w" x="${X + 8 + j * 13}" y="${(BASE - (i + 1) * H + 3).toFixed(1)}" width="6.5" height="2.8" rx=".8" style="animation-delay:${(-((i * 7 + j * 3) % 11) / 4).toFixed(2)}s"/>`).join("")).join("");
     const steps = PH.map((p, i) => `<g class="gqa3-st" data-i="${i}" role="button" tabindex="0" aria-label="Step ${i + 1}: ${p.k}"><rect x="14" y="${58 + i * 24}" width="128" height="19" rx="9.5"/><text x="26" y="${71 + i * 24}" font-size="9.5"><tspan class="gqa3-sn">${i + 1}</tspan>  ${p.k}</text></g>`).join("");
     return `<div class="k-col gq3">
-      <svg viewBox="0 0 460 252" class="k-svg" aria-label="The landlord moves into its own building. A tower stands for Google's compute, drawn schematically. Step 1, landlord: most floors are rented to rival labs such as Anthropic and Meta. Step 2, Brin's call: Google keeps more floors for Gemini. Step 3, the agent moves in: errands from Search users flow in from the street and fill Google's own floors while a crane adds two more, for 195 to 205 billion dollars of capex this year. Step 4, rent next door: a skybridge connects to a building rented from SpaceX, about 920 million dollars a month for some 110,000 Nvidia GPUs. Google's model APIs went from 7 billion to nearly 32 billion tokens a minute in a year.">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="The landlord moves into its own building. A tower stands for Google's compute, drawn schematically. Step 1, landlord: most floors are rented to rival labs such as Anthropic and Meta. Step 2, Brin's call: Google keeps more floors for Gemini. Step 3, the agent moves in: errands from Search users flow in from the street and fill Google's own floors while a crane adds two more, for 195 to 205 billion dollars of capex in 2026. Step 4, rent next door: a skybridge connects to a building rented from SpaceX, about 920 million dollars a month for some 110,000 Nvidia GPUs. Google's model APIs went from 7 billion to nearly 32 billion tokens a minute in a year.">
         <text x="14" y="18" font-size="13" class="t-strong">The landlord moves into its own building</text>
         <text x="14" y="33" font-size="10.5">Google’s compute, drawn as a tower: who each floor serves as the agent arrives</text>
         ${steps}
@@ -10354,7 +10354,7 @@ A["searchbox-2a"] = { html: () => {
 const ACTS = [
   { k: "Landlord", own: 14, ten: 24, extra: 0, say: "<b>Landlord.</b> Google rents rooms to rival labs, Anthropic and Meta among them, and keeps only part of the hotel for Gemini." },
   { k: "Brin’s call", own: 24, ten: 20, extra: 0, say: "<b>Brin’s call.</b> Ejaaz Ahamadeen’s account: Google was renting out too much, so Sergey Brin kept more rooms for Gemini and rebuilt how it trains." },
-  { k: "The agent checks in", own: 40, ten: 20, extra: 1, say: "<b>The agent checks in.</b> Once Search runs errands, they take every free room, and the crane adds floors: $195–205 billion of capex this year, more in 2027." },
+  { k: "The agent checks in", own: 40, ten: 20, extra: 1, say: "<b>The agent checks in.</b> Once Search runs errands, they take every free room, and the crane adds floors: $195–205 billion of capex in 2026, more in 2027." },
   { k: "Overflow", own: 40, ten: 20, extra: 1, annex: 1, say: "<b>Overflow.</b> Still no vacancy, so the shuttle runs to an annex: Google pays SpaceX about $920 million a month for some 110,000 Nvidia GPUs." }];
 const HX = 164, HW = 142, FH = 12, LOBBY = 194, COLS = 6, BASEF = 8, ALLF = 10;
 A["searchbox-3a"] = { html: () => {
@@ -10364,7 +10364,7 @@ A["searchbox-3a"] = { html: () => {
     const topY = LOBBY - BASEF * FH, topY2 = LOBBY - ALLF * FH;
     const guests = [...Array(7)].map((_, i) => `<g class="gq3-guest" style="offset-path:path('M452 ${LOBBY + 9} H${HX + HW / 2 + 4}');animation-delay:${(-i * .5).toFixed(2)}s"><circle r="2.6" cy="-3"/><rect x="2" y="-3" width="3.4" height="4" rx=".8" class="gq3-bag"/></g>`).join("");
     return `<div class="k-col gq3">
-      <svg viewBox="0 0 460 252" class="k-svg" aria-label="No vacancy at the landlord's hotel. Google's compute drawn as a hotel, schematically. Act 1, landlord: most rooms are rented to rival labs such as Anthropic and Meta, and the sign reads vacancy. Act 2, Brin's call: Google keeps more rooms for Gemini. Act 3, the agent checks in: a line of errands from Search walks in off the street and fills every room, the sign flips to no vacancy, and a crane adds two floors, for 195 to 205 billion dollars of capex this year. Act 4, overflow: a shuttle runs to an annex rented from SpaceX, about 920 million dollars a month for some 110,000 Nvidia GPUs. Google's model APIs went from 7 billion to nearly 32 billion tokens a minute in a year.">
+      <svg viewBox="0 0 460 252" class="k-svg" aria-label="No vacancy at the landlord's hotel. Google's compute drawn as a hotel, schematically. Act 1, landlord: most rooms are rented to rival labs such as Anthropic and Meta, and the sign reads vacancy. Act 2, Brin's call: Google keeps more rooms for Gemini. Act 3, the agent checks in: a line of errands from Search walks in off the street and fills every room, the sign flips to no vacancy, and a crane adds two floors, for 195 to 205 billion dollars of capex in 2026. Act 4, overflow: a shuttle runs to an annex rented from SpaceX, about 920 million dollars a month for some 110,000 Nvidia GPUs. Google's model APIs went from 7 billion to nearly 32 billion tokens a minute in a year.">
         <text x="14" y="18" font-size="13" class="t-strong">No vacancy at the landlord’s hotel</text>
         <text x="14" y="33" font-size="10.5">Google’s compute as a hotel, schematic: who gets the rooms as the agent checks in</text>
         ${acts}
@@ -10835,7 +10835,7 @@ const CAP3 = capLS("Tenants: Anthropic (Oct 2025) and Meta (Feb 2026). SpaceX: a
 const ACTS = [
   { k: "Landlord", own: .36, need: .3, capex: 0, sx: 0, say: "<b>Landlord.</b> Google rents most of its TPUs to rival labs, Anthropic and Meta among them, and keeps part for Gemini." },
   { k: "Brin’s call", own: .56, need: .45, capex: 0, sx: 0, say: "<b>Brin’s call.</b> Ejaaz Ahamadeen’s account: Google was renting out too much, so Sergey Brin kept more for Gemini." },
-  { k: "The agent arrives", own: .7, need: 1.12, capex: 1, sx: 0, say: "<b>The agent arrives.</b> Errands run for minutes, not milliseconds. Tokens go from 7 billion to about 32 billion a minute, and $195–205 billion of capex pours in this year." },
+  { k: "The agent arrives", own: .7, need: 1.12, capex: 1, sx: 0, say: "<b>The agent arrives.</b> Errands run for minutes, not milliseconds. Tokens go from 7 billion to about 32 billion a minute, and $195–205 billion of capex pours in for 2026." },
   { k: "Overflow", own: .7, need: 1.12, capex: 1, sx: 1, say: "<b>Overflow.</b> Still not enough sand, so Google buys more: about $920 million a month to SpaceX for some 110,000 Nvidia GPUs." }];
 const pills = (y0 = 56) => ACTS.map((a, i) => `<g class="gq3-act" data-i="${i}" role="button" tabindex="0" aria-label="Act ${i + 1}: ${a.k}"><rect x="14" y="${y0 + i * 24}" width="132" height="19" rx="9.5"/><text x="26" y="${y0 + 13 + i * 24}" font-size="9.5"><tspan class="gq3-an">${i + 1}</tspan>  ${a.k}</text></g>`).join("");
 // act runner shared by the slide-3 options: autoplay, click or keyboard to pick, a pause after a pick
