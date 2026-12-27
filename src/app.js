@@ -1372,10 +1372,12 @@ const ALL_THESES = [
 // A thesis marked probe: true is written in full but shows only as a probe die. Remove the flag and it publishes with everything above.
 const THESES = ALL_THESES.filter(t => !t.probe);
 
+const PROBE_ORDER = ["fasttok", "ledger", "aging"];
+const probeRank = id => { const i = PROBE_ORDER.indexOf(id); return i < 0 ? PROBE_ORDER.length : i; };
 const PROBES = [
   { die: [8, -5], layer: "E", title: "Nuclear is the 2030s answer to a 2020s problem.", hook: "Restarts land this decade. Most new reactors land in the next one." },
-  // held-back theses show a one-line teaser while in probe, not their full hook or notes
-  ...ALL_THESES.filter(t => t.probe).map(t => ({ ...t, hook: t.probeHook || t.hook, note: "" }))
+  // held-back theses show a one-line teaser while in probe, not their full hook or notes; PROBE_ORDER sets their order, any others follow
+  ...ALL_THESES.filter(t => t.probe).sort((a, b) => probeRank(a.id) - probeRank(b.id)).map(t => ({ ...t, hook: t.probeHook || t.hook, note: "" }))
 ];
 
 // featured theses in the hero: one number each, drawn as chips fresh off the line (h and tight: break the title earlier where the card's mascot needs room)
