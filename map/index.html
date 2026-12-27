@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scorecard · Andrew Ngai</title>
-<meta name="description" content="35 bets across the AI stack, from power plants to apps, each scored from −3 to +3 for now, 2028–30 and the 2030s.">
+<meta name="description" content="34 bets across the AI stack, from power plants to apps, each scored from −3 to +3 for now, 2028–30 and the 2030s.">
 <meta name="theme-color" content="#07101d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The AI stack, scored hot to cold">
-<meta property="og:description" content="35 bets across the AI stack, from power to apps: what I’d back, what I’d avoid, and how that changes into the 2030s.">
+<meta property="og:description" content="34 bets across the AI stack, from power to apps: what I’d back, what I’d avoid, and how that changes into the 2030s.">
 <meta property="og:url" content="https://andrew-ngai.github.io/map/">
 <meta property="og:image" content="https://andrew-ngai.github.io/map/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -435,7 +435,7 @@ table.blot{width:100%;border-collapse:collapse;font-family:var(--label);font-siz
   <div>
    <p class="kicker">The scorecard <span class="draft" id="draftTag">Draft scores</span></p>
    <h1>The AI stack, scored <span class="hot">hot to cold.</span></h1>
-   <p class="lede">35 bets across the AI stack, from power plants to apps. Each one is scored from −3 to +3 for three stretches of time: now, 2028–30 and the 2030s. Teal means I’d back it, coral means I’d stay away.</p>
+   <p class="lede">34 bets across the AI stack, from power plants to apps. Each one is scored from −3 to +3 for three stretches of time: now, 2028–30 and the 2030s. Teal means I’d back it, coral means I’d stay away.</p>
   </div>
   <div class="space" id="space" aria-hidden="true"></div>
  </section>
@@ -567,10 +567,11 @@ const SEG = [
     th: { a: "cuda", t: "The CUDA moat is deepest where the money isn’t.", d: "(2, −9)", b: "push" },
     why: "The few buyers who pay the most are already building bridges off CUDA.",
     trip: "OpenAI’s AMD gigawatt slips and the next frontier model trains only on Nvidia.", moved: "post-AMD Q3" },
+  /* In probe since Dec 27, 2026, with its thesis. Restore by removing this comment.
   { id: "c-fst", L: "C", name: "Fast tokens: SRAM chips & routers", short: "Fast tokens", s: [2, 2, 1],
     th: { a: "fasttok", t: "Routers book the seat. Fast tokens fly first class.", d: "(0, −9)", b: "original" },
     why: "A fast token needs chips most hosts don’t have, so speed holds a premium a standard token can’t.",
-    trip: "By 2028, GPUs close the speed gap and fast tiers sell at little or no premium." },
+    trip: "By 2028, GPUs close the speed gap and fast tiers sell at little or no premium." }, */
   // INFRA · fabric
   { id: "i-tok", L: "I", name: "Token sellers", short: "Token sellers", s: [3, 3, 2],
     th: { a: "tokens", t: "Rent GPUs to survive. Sell tokens to win.", d: "(−2, −2)", b: "agree" },
@@ -676,11 +677,12 @@ const SEG = [
 ];
 
 /* Rev A is dated to the Q3 2026 results it was scored on. These five rest on Q4 2026 events
-   (a November index reading, raise or IPO), and the last three were added in December 2026, so they carry Q4. */
-const REV_Q4 = ["i-old", "i-rnt", "m-rbd", "a-med", "f-lev", "c-fst", "a-srh", "f-mid"];
+   (a November index reading, raise or IPO), and the last two were added in December 2026, so they carry Q4. */
+const REV_Q4 = ["i-old", "i-rnt", "m-rbd", "a-med", "f-lev", "a-srh", "f-mid"];
 
 /* The log: every score move, dated, with what moved it. moves are [horizon index, from, to]. */
 const LOG = [
+  { when: "Dec 27, 2026", note: "Fast tokens comes off the board while its thesis is back in probe." },
   { when: "Dec 24, 2026", note: "Three parts added for the newest theses: Search that acts, Fast tokens and Mid-sized VC funds." },
   { when: "Dec 1, 2026", id: "s-pqc", moves: [[0, 1, 2], [1, 2, 3], [2, 1, 2]], why: "data stolen today raises the urgency" },
   { when: "Dec 1, 2026", id: "a-med", moves: [[1, 3, 2]], why: "makes room for post-quantum under the heat budget" },

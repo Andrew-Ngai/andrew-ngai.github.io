@@ -3291,6 +3291,9 @@ html.paused .btn-tour::before,html.paused .bt-p::after{animation:none}
 .th-read:hover,.th-read:focus-visible{background:rgba(63,214,200,.12)}
 .th-row.on .th-jump{background:rgba(63,214,200,.1);color:var(--paper);box-shadow:inset 3px 0 0 var(--amber)}
 .th-row.on .th-time{color:var(--amber)}
+/* a stop whose thesis is back in probe: still in the film, greyed out, no Read link */
+.th-row.th-off .th-jump{color:var(--faint)}
+.th-row.th-off .th-n::after{content:" · in probe";font-family:var(--label);font-weight:700;font-size:13px}
 @media (prefers-reduced-motion:reduce){.theater{animation:memo-fade .3s ease}}
 html.paused .theater{animation:none}
 @media (max-width:860px){

@@ -1345,7 +1345,8 @@ const ALL_THESES = [
     viz: "barbell", echo: { pose: "pickend", acc: "pickend", name: "Gucci or Walmart" }
   },
   {
-    id: "fasttok", die: [0, -9], stance: "original",
+    id: "fasttok", die: [0, -9], stance: "original", probe: true,
+    probeHook: "A dozen hosts sell the same open model. Only a few can sell it fast.",
     layer: "C", tldr: ["Routers book the seat. Fast tokens fly first class.","OpenRouter owns no GPUs: it books each call onto a host and keeps a fee. Fireworks, Baseten and Parasail fly the calls on their own fleets. The same model now sells in fare classes, from :floor to Ultra-fast, and fast tokens need chips most hosts lack, so they keep a premium. Agents make booking each call the product, which is why Stripe paid a reported $7.5 billion for OpenRouter."],
     title: "Routers book the seat. Fast tokens fly first class.",
     h2: "Routers book | the seat. Fast | tokens fly | first class.",
@@ -5539,7 +5540,8 @@ const FILMS = [
 ];
 const filmBy = id => FILMS.find(f => f.id === id) || FILMS[0];
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const stopName = k => byId[k] ? (byId[k].tldr || [byId[k].title])[0] : k;
+// a stop can name a thesis that is back in probe: it keeps its name but loses its Read link and goes grey
+const stopName = k => { const t = byId[k] || ALL_THESES.find(x => x.id === k); return t ? (t.tldr || [t.title])[0] : k; };
 // a thesis's first stop on the field trip, for the "see it on the field trip" link in its memo
 const tripAt = id => { const s = FILMS[0].stops.find(x => x[1] === id); return s ? s[0] : null; };
 // theses whose numbers the 3D model runs, and the scenario each one opens with
@@ -5551,8 +5553,8 @@ const theater = $("#theater");
 let thFocus = null, thKeys = null, routeHash = "";
 function theaterHTML(f) {
   const rows = f.stops.map(([t, k, g]) => {
-    const th = byId[k], n = stopName(k);
-    return `<li class="th-row" data-t="${t}">${g ? `<span class="th-gk">${g}</span>` : ""}<div class="th-line">
+    const th = byId[k], n = stopName(k), off = !th && ALL_THESES.some(x => x.id === k);
+    return `<li class="th-row${off ? " th-off" : ""}" data-t="${t}">${g ? `<span class="th-gk">${g}</span>` : ""}<div class="th-line">
         <button type="button" class="th-jump" data-t="${t}"><span class="th-time">${mmss(t)}</span><span class="th-n">${n}</span></button>
         ${th ? `<a class="th-read" href="#${k}">Read<span class="sr"> the thesis: ${n}</span></a>` : ""}</div></li>`;
   }).join("");

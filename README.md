@@ -48,7 +48,6 @@ Each link opens that thesis's own page, with a preview card for LinkedIn, iMessa
 | (2, −7) | [GPUs discover the model. ASICs mass-produce it.](https://andrew-ngai.github.io/t/asic/) | Build on |
 | (4, −9) | [A TPU isn’t a faster GPU. It’s a better one.](https://andrew-ngai.github.io/t/tpu/) | Push back |
 | (−2, −9) | [SpaceX can launch the compute. Terafab has to make it.](https://andrew-ngai.github.io/t/terafab/) | My read |
-| (0, −9) | [Routers book the seat. Fast tokens fly first class.](https://andrew-ngai.github.io/t/fasttok/) | My read |
 
 **Infra**
 
