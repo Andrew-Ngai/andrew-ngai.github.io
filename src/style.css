@@ -638,6 +638,10 @@ blockquote.pull .qc{color:var(--bin)}
 /* a long bet steps down a size so the bet, how I'd be wrong and Echo still fit one slide */
 .bet.long{font-size:clamp(19px,1.65vw,22px);line-height:1.4;max-width:36rem}
 .wrong{max-width:36rem;padding:6px 0 6px 18px;border-left:3px solid var(--coral);color:var(--dim);font-size:18px}
+.wrong-trip{margin:10px 0 0;font-size:.85em;color:var(--dim)}
+.wrong .wrong-trip b{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:3px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink,#0b1520)}
+.wrong .wrong-trip.met b{background:var(--coral)}
+.wrong .wrong-trip.watch b{background:var(--faint)}
 .wrong b{display:block;font-family:var(--label);font-weight:800;font-size:18px;color:var(--coral);letter-spacing:.03em}
 .bet-row{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
 .bet-row .echo{width:120px;flex:0 0 auto}
@@ -3282,6 +3286,8 @@ html.paused .btn-tour::before,html.paused .bt-p::after{animation:none}
 .th-screen video{display:block;width:100%;height:100%;background:#000}
 .th-body.tall .th-screen{width:auto;height:min(calc(100svh - 250px),900px);max-width:100%;aspect-ratio:9/16;border-radius:30px;border:10px solid #0b1019;box-shadow:0 0 0 2px #2a3446,0 30px 80px rgba(0,0,0,.6),0 0 140px rgba(63,214,200,.14)}
 .th-log{max-width:52rem;font-size:17px;line-height:1.45;color:var(--dim);text-align:center}
+.th-fix{max-width:52rem;margin-top:-4px;font-size:14px;line-height:1.45;color:var(--dim);text-align:center}
+.th-fix b{margin-right:6px;font-family:var(--label);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--coral)}
 .th-stops{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;border-left:1px solid var(--rule);background:rgba(12,26,43,.55)}
 .th-sk{display:grid;gap:4px;padding:16px 18px 10px;font-family:var(--label);font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
 .th-sk small{font-weight:600;font-size:14px;letter-spacing:0;text-transform:none;color:var(--faint)}
