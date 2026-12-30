@@ -4728,7 +4728,15 @@ function keyableViz(root) {
     marked.push(el);
     el.setAttribute("tabindex", "0");
     el.setAttribute("role", "button");
-    if (!el.getAttribute("aria-label")) { const txt = (el.textContent || "").replace(/\s+/g, " ").trim(); if (txt) el.setAttribute("aria-label", txt.slice(0, 80)); }
+    if (!el.getAttribute("aria-label")) {
+      // name it from its own text, else the group it sits in or a <title>, else its place in the row
+      const clean = t => (t || "").replace(/\s+/g, " ").trim();
+      const grp = el.closest("g[data-i],g[data-k],g[data-f],g[data-id]");
+      const ttl = el.querySelector("title") || (el.parentNode && el.parentNode.querySelector(":scope > title"));
+      const n = [...el.parentNode.children].filter(c => c.getAttribute("class") === el.getAttribute("class")).indexOf(el);
+      const txt = clean(el.textContent) || clean(grp && grp !== el && grp.textContent) || clean(ttl && ttl.textContent) || `Chart item ${n + 1}`;
+      el.setAttribute("aria-label", txt.slice(0, 80));
+    }
     el.addEventListener("keydown", e => {
       if (e.key !== "Enter" && e.key !== " ") return;
       e.preventDefault(); e.stopPropagation();

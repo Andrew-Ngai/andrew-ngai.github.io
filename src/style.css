@@ -664,6 +664,8 @@ blockquote.pull .qc{color:var(--bin)}
 .memo-src{position:relative;flex:0 0 auto}
 .memo-src-btn{font-size:17px;padding:8px 14px 9px}
 .memo-motion{font-size:13px;padding:8px 11px 9px;min-width:40px;letter-spacing:-.08em}
+/* phones: the header is already tight, so the title keeps the room */
+@media (max-width:640px){.memo-motion{display:none}}
 .memo-src-btn[aria-expanded="true"]{border-color:var(--paper)}
 .memo-src-n{font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
 .memo-src-panel{position:absolute;top:calc(100% + 12px);right:0;width:min(440px,calc(100vw - 2 * var(--gutter)));max-height:min(62vh,560px);overflow:auto;overscroll-behavior:contain;padding:16px 20px 12px;background:var(--ink-2);border:1px solid var(--rule);border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
