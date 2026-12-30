@@ -28,12 +28,12 @@ export const MORE = {
   l40sSTH: ["ServeTheHome on L40S: AD102, 608 mm², 384-bit GDDR6", "https://www.servethehome.com/?p=71483"],
   l40TPU: ["TechPowerUp, L40: the same AD102 die", "https://techpowerup.com/gpu-specs/l40.c3959"],
   nvBlackwell: ["NVIDIA, Blackwell architecture", "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/"],
-  b200AT: ["AnandTech on Blackwell going to two dies (Mar 2024)", "https://www.anandtech.com/show/21310"],
+  b200AT: ["AnandTech on Blackwell going to two dies (Mar 2024)", "https://web.archive.org/web/2024/https://www.anandtech.com/show/21310"],
   b200TI: ["TechInsights, B200 floorplan analysis", "https://www.techinsights.com/blog/nvidia-blackwell-b200-processor-floorplan-analysis"],
   b200IEEE: ["IEEE Spectrum on B200’s 1,600 mm² of silicon", "https://spectrum.ieee.org/nvidia-blackwell"],
   nvH200: ["NVIDIA, H200 specs", "https://nvidia.com/h200"],
   h200STH: ["ServeTheHome on H200: six stacks, likely 24 GB each", "https://www.servethehome.com/nvidia-h200-launched-with-141gb-of-hbm3e-at-sc23/"],
-  h200AT: ["AnandTech on H200: a 6,144-bit bus, all six stacks on", "https://www.anandtech.com/show/21136/nvidia-at-sc23-h200-accelerator-with-hbm3e-and-jupiter-supercomputer-for-2024"],
+  h200AT: ["AnandTech on H200: a 6,144-bit bus, all six stacks on", "https://web.archive.org/web/2024/https://www.anandtech.com/show/21136/nvidia-at-sc23-h200-accelerator-with-hbm3e-and-jupiter-supercomputer-for-2024"],
   b300Blog: ["NVIDIA, inside Blackwell Ultra: eight 12-high stacks", "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era"],
   b300Reg: ["The Register on Blackwell Ultra’s 12-high stacks", "https://www.theregister.com/2025/03/18/nvidia_blackwell_ultra/"],
   b300TomsHC: ["Tom’s Hardware on Blackwell Ultra’s CoWoS-L package", "https://www.tomshardware.com/pc-components/gpus/nvidia-shares-blackwell-ultras-secrets-nvfp4-boost-detailed-and-pcie-6-0-support"],
@@ -67,7 +67,7 @@ export const MORE = {
   a910STH: ["ServeTheHome on Ascend 910 at Hot Chips 2019", "https://www.servethehome.com/huawei-ascend-910-provides-a-nvidia-ai-training-alternative/"],
   a910HC: ["Huawei at Hot Chips 31 on Da Vinci and Ascend 910", "https://www.old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf"],
   a910Toms: ["Tom’s Hardware on Ascend 910 and 910B die shots", "https://www.tomshardware.com/tech-industry/artificial-intelligence/huaweis-homegrown-ai-chip-examined-chinese-fab-smic-produced-ascend-910b-is-massively-different-from-the-tsmc-produced-ascend-910"],
-  a910AT: ["AnandTech live blog, Hot Chips 31: Ascend 910 at 350 W", "https://www.anandtech.com/show/14756"]
+  a910AT: ["AnandTech live blog, Hot Chips 31: Ascend 910 at 350 W", "https://web.archive.org/web/2024/https://www.anandtech.com/show/14756"]
 };
 
 export const CITE = {

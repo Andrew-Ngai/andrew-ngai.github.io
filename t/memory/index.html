@@ -22,7 +22,9 @@
 <script>
 // Readers go straight to the thesis. Link previewers (LinkedInBot, Slackbot, iMessage, which sends
 // facebookexternalhit, WhatsApp) name themselves in the user agent, and stay to read the card.
-if (!/bot|crawl|spider|preview|facebookexternalhit|embedly|whatsapp|vkshare|google/i.test(navigator.userAgent)) location.replace("/#memory");
+// "Cubot" is a phone brand, not a bot. The query string (utm tags, ?ref) rides along so the visit keeps its source.
+var ua = navigator.userAgent.replace(/cubot/ig, "");
+if (!/bot|crawl|spider|uripreview|web preview|bingpreview|facebookexternalhit|embedly|whatsapp|vkshare|google-?inspectiontool|googleother/i.test(ua)) location.replace("/" + location.search + "#memory");
 </script>
 <style>
 :root{color-scheme:dark}
@@ -43,8 +45,8 @@ li{margin:.35em 0}
 <p>HBM is where the margin went. Agents are memory-bound.</p>
 <p><b>The bet:</b> Back bandwidth per watt between memory and compute: the HBM supply chain (hybrid bonding and TSV tools), CXL memory pooling, co-packaged optics, and inference chips that need less HBM per token.</p>
 <p><b>I’m wrong if:</b> HBM prices fall sharply in 2027 while AI capex is still rising.</p>
-<p>Builds on <a href="https://news.skhynix.com/en/q2-2026-business-results/">My own read of 2026 supplier results: SK hynix’s Q3 2026 report and TrendForce’s CoWoS tracking</a></p>
-<h2>Sources</h2><ul><li><a href="https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil">Korea Times on SK hynix’s Q3 2026 results (Oct 2026)</a></li><li><a href="https://news.skhynix.com/en/q2-2026-business-results/">SK hynix Q2 2026 results</a></li><li><a href="https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands/">TrendForce on CoWoS (June 2026)</a></li></ul>
+<p>Builds on <a href="https://news.skhynix.com/en/q3-2026-business-results/">My own read of 2026 supplier results: SK hynix’s Q3 2026 report and TrendForce’s CoWoS tracking</a></p>
+<h2>Sources</h2><ul><li><a href="https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil">Korea Times on SK hynix’s Q3 2026 results (Oct 2026)</a></li><li><a href="https://news.skhynix.com/en/q3-2026-business-results/">SK hynix Q3 2026 results</a></li><li><a href="https://news.skhynix.com/en/q2-2026-business-results/">SK hynix Q2 2026 results</a></li><li><a href="https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands/">TrendForce on CoWoS (June 2026)</a></li></ul>
 <p><a href="/#memory">Read the thesis</a></p>
 </main>
 </body>

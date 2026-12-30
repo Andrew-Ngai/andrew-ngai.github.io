@@ -9,6 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="How many turbines does a token need?">
 <meta property="og:description" content="Turn a day of AI tokens into chips, racks, megawatts and power plants, then push my numbers.">
+<link rel="canonical" href="https://andrew-ngai.github.io/model/">
 <meta property="og:url" content="https://andrew-ngai.github.io/model/">
 <meta property="og:image" content="https://andrew-ngai.github.io/model/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
@@ -57,7 +58,7 @@
 @property --u{syntax:"<length>";inherits:true;initial-value:1px}
 :root{
   --u-max:1.25px;--u:clamp(1px,100vw / 960,var(--u-max));
-  --ink:#07101d;--ink-2:#0c1a2b;--ink-3:#14283f;--rule:#22405c;--paper:#eef4f8;--dim:#9fb3c4;--faint:#62798d;
+  --ink:#07101d;--ink-2:#0c1a2b;--ink-3:#14283f;--rule:#22405c;--paper:#eef4f8;--dim:#9fb3c4;--faint:#7d94a8;
   --teal:#3fd6c8;--teal-hi:#8de8df;--amber:#3fd6c8;--beat:#6aa8ff;--coral:#f4977a;--violet:#d4e3f0;
   --glass:rgba(7,16,29,.72);--glass-2:rgba(7,16,29,.82);--edge:rgba(52,92,128,.55);
   --display:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;--label:"Big Shoulders Text","Arial Narrow",sans-serif;--serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -186,6 +187,9 @@ button{font:inherit;color:inherit}
 /* ---------------------------------------------------------------- the console: every dial, and the math */
 .console{position:absolute;z-index:7;top:calc(var(--navh) + 10px);right:14px;bottom:14px;width:var(--cw);display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:5px;background:rgba(7,16,29,.8);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transform:translateX(calc(100% + 28px));transition:transform .45s var(--ease);font-family:var(--label)}
 .open .console{transform:none}
+/* a closed console is out of the tab order and hidden from screen readers; visibility flips after the slide-out */
+.console{visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.open .console{visibility:visible;transition-delay:0s}
 .open .dock{right:calc(var(--cw) + 14px + var(--gutter))}
 .open .coach{right:calc(var(--cw) + 14px + var(--gutter))}
 .console-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px 20px;border-bottom:1px solid var(--edge)}
@@ -420,7 +424,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
         <li><a href="https://www.datacenterdynamics.com/en/news/googles-electricity-use-grew-37-percent-in-2025-largest-annual-rise-to-date/">Google fleet PUE of 1.09 in 2025</a><span>Google Environmental Report 2026 (DCD)</span></li>
         <li><a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference">0.24 Wh for the median Gemini text prompt</a><span>Google Cloud, Aug 2025</span></li>
         <li><a href="https://www.gevernova.com/gas-power/products/gas-turbines/7ha">7HA.03: 430 MW</a><span>GE Vernova, simple cycle</span></li>
-        <li><a href="https://www.gevernova.com/power/gas/gas-turbines/lm6000">LM6000PF+ Sprint: 56.9 MW</a><span>GE Vernova</span></li>
+        <li><a href="https://www.gevernova.com/gas-power/products/gas-turbines/lm6000">LM6000PF+ Sprint: 56.9 MW</a><span>GE Vernova</span></li>
         <li><a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-server-datasheet-feb-2026.pdf">Bloom Energy Server 6.5: 325 kW</a><span>Bloom Energy datasheet, Feb 2026</span></li>
         <li><a href="https://www.world-nuclear.org/reactor/default.aspx/VOGTLE-3">AP1000 at Vogtle 3: 1,117 MW net</a><span>World Nuclear Association</span></li>
         <li><a href="https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand">Stargate Abilene planned at 1.2 GW</a><span>Epoch AI, Apr 2026</span></li>

@@ -527,7 +527,8 @@ A["molecules-1a"] = { html: () => `<div class="k-col mf"><svg viewBox="0 0 520 2
     K.onEnter(fr, reset);
     K.raf(fr, dt => {
       if (t >= 1) return; t = Math.min(1, t + dt / 6000);
-      const want = Math.round(1200 * (1 - Math.pow(1 - t, 1.6)));
+      // a steady drilling rate: wells and months share one clock
+      const want = Math.round(1200 * t);
       while (n < want) D[ord[n++]].classList.add("on");
       fr.querySelector("#mfW").textContent = n.toLocaleString("en-US");
       fr.querySelector("#mfG").textContent = Math.round(n / 12);
@@ -1034,13 +1035,13 @@ A["builders-1a"] = { html: () => {
 // 12 · The bottleneck moved below the GPU.
 (() => {
 const A = window.AX, cap = t => `<p class="cap">${t}</p>`;
-// a CSS-3D accelerator package: substrate, interposer, logic die and four 8-high HBM stacks
+// a CSS-3D accelerator package: substrate, interposer, logic die and four 12-high HBM stacks
 const HBM = [[48, 44], [48, 112], [190, 44], [190, 112]];
 const pkg = (id, hl = "") => `<div class="p3" id="${id}" data-hl="${hl}"><div class="p3-rot">
     <div class="p3-l sub" data-k="sub"></div><div class="p3-l int" data-k="int"></div><div class="p3-l die" data-k="die"><i></i></div>
     ${HBM.map(([x, y]) => `<div class="p3-h" data-k="hbm" style="left:${x}px;top:${y}px">${Array.from({ length: 8 }, (_, i) => `<b style="--i:${i}"></b>`).join("")}</div>`).join("")}
   </div></div>`;
-const LEG = [["hbm", "HBM stacks", "var(--amber)", "Eight memory dies stacked and wired through with TSVs. SK hynix ran an 80% operating margin on this in Q3 2026."], ["die", "Logic die", "var(--beat)", "The GPU itself. Everyone tracks it; it’s the brand."], ["int", "Interposer (CoWoS)", "var(--paper)", "The silicon slab that wires memory to the GPU. TSMC’s CoWoS capacity is the packaging bottleneck."], ["sub", "Substrate", "#2a4d70", "The organic base that connects the package to the board."]];
+const LEG = [["hbm", "HBM stacks", "var(--amber)", "Twelve memory dies stacked and wired through with TSVs (the 12-high HBM of B300 and Rubin). SK hynix ran an 80% operating margin on this in Q3 2026."], ["die", "Logic die", "var(--beat)", "The GPU itself. Everyone tracks it; it’s the brand."], ["int", "Interposer (CoWoS)", "var(--paper)", "The silicon slab that wires memory to the GPU. TSMC’s CoWoS capacity is the packaging bottleneck."], ["sub", "Substrate", "#2a4d70", "The organic base that connects the package to the board."]];
 const wire3d = (fr, sel) => {
   const P = fr.querySelector(sel); if (!P) return;
   let rz = -38, rx = 58, trz = -38, trx = 58, drag = false;
@@ -1068,7 +1069,7 @@ A["memory-1a"] = { html: () => `<div class="k-col p3w">${pkg("p3a")}${legend()}<
 A["memory-2a"] = { html: () => `<div class="k-col mg"><div class="mg-w">${pkg("p3b", "hbm")}
       <div class="mg-r"><svg viewBox="0 0 160 100" class="mg-dial" aria-label="A dial at 80 percent."><path d="M15 90 A65 65 0 0 1 145 90" fill="none" stroke="var(--ink-2)" stroke-width="14" stroke-linecap="round"/><path d="M15 90 A65 65 0 0 1 145 90" fill="none" stroke="var(--amber)" stroke-width="14" stroke-linecap="round" pathLength="100" class="mg-arc"/><text x="80" y="82" text-anchor="middle" class="mg-v"><tspan data-to="80" data-dur="1600">0</tspan>%</text></svg>
         <p class="mg-k">SK hynix operating margin, Q3 2026</p>
-        <div class="mg-lta" aria-label="2027–28 production capacity: more than half under long-term agreements">${Array.from({ length: 10 }, (_, i) => `<i style="--i:${i}"${i < 5 ? ' class="on"' : ""}></i>`).join("")}</div><p class="mg-k">More than half of 2027–28 capacity under long-term agreements</p></div></div>
+        <div class="mg-lta" aria-label="2027–28 production capacity: more than half under long-term agreements">${Array.from({ length: 10 }, (_, i) => `<i style="--i:${i}"${i < 6 ? ' class="on"' : ""}></i>`).join("")}</div><p class="mg-k">More than half of 2027–28 capacity under long-term agreements</p></div></div>
     </div>${cap("Memory: SK hynix ran an 80% operating margin in Q3 2026, and more than half of its 2027–28 capacity is under long-term agreements.")}`,
   init: fr => { wire3d(fr, "#p3b"); fr.querySelector("#p3b").style.setProperty("--e", .75); } };
 
@@ -1078,13 +1079,14 @@ A["memory-2a"] = { html: () => `<div class="k-col mg"><div class="mg-w">${pkg("p
 
 // ---------------------------------------------------------- slide 3
 A["memory-3a"] = { html: () => `<div class="k-col lo"><div class="mg-w">${pkg("p3c", "int")}
-      <div class="lo-r"><p class="k-k">CoWoS shortfall</p><p class="lo-n"><b id="loV">20</b>%</p><div class="lo-bar"><i id="loB"></i></div><p class="lo-m" id="loM">Jan 2026</p><p class="mg-k">TrendForce: about 20% short, narrowing to about 10% by the end of 2026</p></div></div>
+      <div class="lo-r"><p class="k-k">CoWoS shortfall</p><p class="lo-n"><b id="loV">20</b>%</p><div class="lo-bar"><i id="loB"></i></div><p class="lo-m" id="loM">mid-2026</p><p class="mg-k">TrendForce: about 20% short, narrowing to about 10% by the end of 2026</p></div></div>
     </div>${cap("Packaging: TrendForce sees the CoWoS shortfall narrowing from ~20% to ~10% by end-2026.")}`,
   init: fr => {
     wire3d(fr, "#p3c"); fr.querySelector("#p3c").style.setProperty("--e", .5);
-    const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; let m = 0;
+    // only the two readings TrendForce gave: no made-up months in between
+    const P = [[20, "mid-2026"], [10, "end-2026 forecast"]]; let m = 0;
     K.onEnter(fr, () => { m = 0; });
-    K.loop(fr, () => { const v = 20 - 10 * m / 11; fr.querySelector("#loV").textContent = Math.round(v); fr.querySelector("#loB").style.width = (v * 4) + "%"; fr.querySelector("#loM").textContent = M[m] + " 2026"; m = m >= 11 ? 0 : m + 1; }, 550);
+    K.loop(fr, () => { const [v, when] = P[m]; fr.querySelector("#loV").textContent = v; fr.querySelector("#loB").style.width = (v * 4) + "%"; fr.querySelector("#loM").textContent = when; m = 1 - m; }, 550);
   } };
 
 
@@ -1178,7 +1180,7 @@ A["moat-3a"] = { html: () => {
       <g class="sk3-chip l"><path d="${dia(178, 30, 12, 62)}" fill="var(--beat)" stroke="#9cc0ff"/></g><g class="sk3-chip r"><path d="${dia(178, 30, 12, 338)}" fill="var(--beat)" stroke="#9cc0ff"/></g>
       <g class="sk3-scan"><path d="${dia(100, 118, 48)}" fill="#b48cff" fill-opacity=".18" stroke="#b48cff" stroke-width="2"/></g>
       <g class="sk3-flaw" transform="translate(236 178)"><circle r="9" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#fff" stroke-width="2.4"/></g>
-      ${[["Hybrid bonding", "fuses stacked layers", 92, 0], ["Advanced packaging", "joins chips in one package", 158, 1], ["Inspection", "finds buried flaws", 226, 2]].map(([n, s, y, i]) => `<g class="sk3-k" data-i="${i}"><path d="M${[300, 304, 286][i]} ${[100, 162, 222][i]} L370 ${y}" stroke="var(--faint)" stroke-width="1"/><text x="374" y="${y - 2}" font-size="13" class="t-strong">${n}</text><text x="374" y="${y + 13}" font-size="10.5">${s}</text></g>`).join("")}
+      ${[["Hybrid bonding", "fuses stacked layers", 92, 0], ["Advanced packaging", "joins chips in|one package", 158, 1], ["Inspection", "finds buried flaws", 226, 2]].map(([n, s, y, i]) => `<g class="sk3-k" data-i="${i}"><path d="M${[300, 304, 286][i]} ${[100, 162, 222][i]} L338 ${y}" stroke="var(--faint)" stroke-width="1"/><text x="342" y="${y - 2}" font-size="13" class="t-strong">${n}</text>${s.split("|").map((w, k) => `<text x="342" y="${y + 13 + k * 12}" font-size="10.5">${w}</text>`).join("")}</g>`).join("")}
     </svg></div>${cap("My read of where one-or-two-company steps could form as chips go 3D.")}`; },
   init: fr => {
     const S = fr.querySelector("#sk3"); let tm = [];
@@ -1703,7 +1705,7 @@ A["race-2b"] = { html: () => `<div class="k-col rcm"><svg viewBox="0 0 460 230" 
     const cell = (b, i) => `<rect x="${bx[b] - 57.2 + (i % 10) * 11.6}" y="${194.4 - Math.floor(i / 10) * 12.4}" width="10" height="10.8" rx="1.5" fill="${["var(--beat)", "var(--coral)", "var(--violet)"][b]}"/>`;
     let picked = false, wait = 0;
     const tabs = K.tabs(fr, ".rcm .k-b", v => { mode = v; drops = []; placed = [0, 0, 0]; tgt = v === "stock" ? [72, 10, 18] : [78, 0, 22]; $("#rcmT").textContent = v === "stock" ? "OF EVERY 100 UNITS OF AI COMPUTE" : "OF EVERY 100 NEW UNITS, H1 2026";
-      $("#rcmU").textContent = v === "stock" ? "72.2%" : "78%"; $("#rcmC").textContent = v === "stock" ? "9.6%" : "—"; $("#rcmO").textContent = v === "stock" ? "18.2%" : "22%"; fr.querySelector(".rcm").dataset.m = v; }, "stock");
+      $("#rcmU").textContent = v === "stock" ? "72.2%" : "78%"; $("#rcmC").textContent = v === "stock" ? "9.6%" : "in the 22%"; $("#rcmO").textContent = v === "stock" ? "18.2%" : "22%"; fr.querySelector(".rcm").dataset.m = v; }, "stock");
     const bs = [...fr.querySelectorAll(".rcm .k-b")];
     bs.forEach(b => b.addEventListener("click", () => { picked = true; }));
     K.onEnter(fr, () => { drops = []; placed = [0, 0, 0]; wait = 0; if (!picked && mode !== "stock") tabs(bs[0]); });
@@ -2193,7 +2195,8 @@ A["cuda-2a"] = { html: () => `<div class="k-col cu2">
 
 // ---------------------------------------------------------- slide 1: a sonar sweep of the moat
 // Above the waterline, Nvidia's sales (die cells, counted to scale); below it, the moat's depth for each size of buyer.
-const SON = [[62, 120, "50 yrs"], [146, 92, "5 yrs"], [230, 64, "½ yr"], [314, 36, "5%"], [398, 15, "1%"]];
+// x is log-spaced by spend: 84 units a decade from $10M, so $50B sits at 62 + 84·log10(5,000) ≈ 373
+const SON = [[62, 120, "50 yrs"], [146, 92, "5 yrs"], [230, 64, "½ yr"], [314, 36, "5%"], [373, 15, "1%"]];
 const SY = 108;
 const smooth = p => p.slice(1).map((q, i) => { const a = p[i - 1] || p[i], b = p[i], c = q, d = p[i + 2] || q; return `C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (d[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (d[1] - b[1]) / 6).toFixed(1)} ${c[0]} ${c[1]}`; }).join(" ");
 A["cuda-1c"] = { html: () => {
@@ -2556,7 +2559,7 @@ const PB1 = [
   [2018.4, "<b>2018:</b> Waymo orders up to 82,000 cars. Building them was never the hard part."],
   [2020.8, "<b>Oct 2020:</b> driverless rides open to the public in Phoenix, with just over 300 vans. Five years after the first ride."],
   [2024.4, "<b>May 2024:</b> 50,000 paid rides a week. Almost nine years in, the curve finally lifts."],
-  [2026.25, "<b>Spring 2026:</b> 500,000 paid rides a week, from a fleet of about 3,000."],
+  [2026.25, "<b>Spring 2026:</b> 500,000 paid rides a week, from a fleet of about 3,000. By December: over 7,000 cars and 925,000 rides a week."],
   [2026.25, "<b>Optimus, 2026:</b> Tesla has built the line, a Fremont factory aiming for 20,000 a week. Sales are planned for the end of 2027. On this road, Optimus is still at the start."]
 ];
 A["robots-3a"] = { html: () => {
@@ -2592,7 +2595,7 @@ A["robots-3a"] = { html: () => {
       const to = lenAt(X1(PB1[i][0])), from = cur, t0 = performance.now(), id = ++anim;
       col.dataset.s = i; r.value = i; fr.querySelector("#pb1V").textContent = i === 5 ? "Optimus" : Math.floor(PB1[i][0]); say.innerHTML = PB1[i][1];
       fr.querySelectorAll(".pb1-ms").forEach((m, k) => m.classList.toggle("on", k <= i));
-      fr.querySelector("#pb1Lot").textContent = i >= 4 ? "on the road in 2026: about 3,000" : i >= 2 ? "on the road in 2020: just over 300" : "each square is 1,000 cars";
+      fr.querySelector("#pb1Lot").textContent = i >= 4 ? "on the road in spring 2026: about 3,000" : i >= 2 ? "on the road in 2020: just over 300" : "each square is 1,000 cars";
       if (inst || K.paused()) { cur = to; put(to); return; }
       const step = now => { if (id !== anim) return; const k = Math.min(1, (now - t0) / 900), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; cur = from + (to - from) * e; put(cur); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
@@ -2707,7 +2710,7 @@ A["physical-2a"] = { html: () => `<div class="k-col hd2" data-t="tele">
 // ---------------------------------------------------------- slide 3: how many robots one person looks after
 const PB3 = {
   early: ["Robotaxi, early", "1 : 1", "<b>Waymo’s early years:</b> a safety driver in every car. One person per vehicle, the same ratio as an ordinary taxi."],
-  now: ["Robotaxi, 2026", "1 : 40", "<b>Waymo, 2026:</b> about 70 remote helpers on duty for a fleet of about 3,000, roughly one for every 40 cars. They advise cars that get stuck. They don’t drive them."],
+  now: ["Robotaxi, 2026", "1 : 40", "<b>Waymo, early 2026:</b> about 70 remote helpers on duty for a fleet of about 3,000, roughly one for every 40 cars. They advise cars that get stuck. They don’t drive them."],
   bot: ["Humanoid, 2026", "1 : 1", "<b>Humanoids, 2026:</b> back to one person per robot. NEO’s Expert Mode puts a 1X operator in VR behind it. The business works when this ratio falls the way Waymo’s did."]
 };
 A["physical-3a"] = { html: () => {
@@ -5169,7 +5172,7 @@ A["robots-1e"] = { html: () => {
     </div>${capLS("Schematic; motors drawn one per joint, about half of them. Humanoid shipments: Smart Analytics Global via TechRepublic. Optimus: Tesla’s statements. Waymo: its 2018 order and today’s fleet.", "Smart Analytics Global; Tesla; Waymo.")}`; },
   init: fr => {
     const col = $(fr, ".rb1e"), say = $(fr, "#rb1eSay"), ig = $(fr, "#rb1eItems"), door = $(fr, "#rb1eDoor");
-    const TX = { build: ["HUMANOIDS SHIPPED, H1 2026", "97%", "from Chinese makers", "China builds most of the world’s EVs, and most of its humanoids"], work: ["WAYMO, THE CURVE TO WATCH", "~4,000", "running, of 82,000 ordered", "Building is fast. Finding each one a useful job is slow."] };
+    const TX = { build: ["HUMANOIDS SHIPPED, H1 2026", "97%", "from Chinese makers", "China builds most of the world’s EVs, and most of its humanoids"], work: ["WAYMO, THE CURVE TO WATCH", "7,000+", "running, of 82,000 ordered", "Building is fast. Finding each one a useful job is slow."] };
     const SAY = {
       build: "<b>Build it:</b> strip off the skin and the parts list is an EV’s: a battery, electric motors (about 30 in the joints instead of 2 at the axles), cameras and a computer. That’s why Chinese makers shipped more than 97% of humanoids in the first half of 2026, and why Tesla could turn its Fremont Model S and X line into an Optimus line in October 2026.",
       work: "<b>Put it to work:</b> the slow part. In January 2026 Musk admitted no Optimus was doing useful work at Tesla, and sales are planned for the end of 2027. Waymo shows the curve: it ordered up to 82,000 cars in 2018 and runs about 4,000 today."
@@ -5308,7 +5311,7 @@ A["ooms-1b"] = { html: () => {
     return `<div class="k-col oo1b" data-m="y23">
       <svg viewBox="0 0 460 262" class="k-svg oo1b-svg" aria-label="A tower where every floor is ten times more effective compute than the one below, counted in orders of magnitude, or OOMs, above GPT-2. GPT-2 in 2019, a preschooler, sits at the ground floor. GPT-4 in 2023, a smart high schooler, sits 4.5 to 6 floors up. Aschenbrenner expects another jump that size by 2027, drawn as floors still under construction, and treats AGI there as the starting line.">
         <defs><linearGradient id="oo1bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101d"/><stop offset="1" stop-color="#0c2035"/></linearGradient>
-          <radialGradient id="oo1bOrb" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#8de8df"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
+          <radialGradient id="oo1bOrbG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#8de8df"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></radialGradient></defs>
         <rect x="0" y="38" width="460" height="${G - 38}" fill="url(#oo1bSky)"/>${sky}${city}
         <path d="M0 ${G} H460" class="oo1b-gr"/>
         <text x="14" y="18" font-size="13" class="t-strong">The computer is now the building. Every floor is ×10.</text>
@@ -5318,7 +5321,7 @@ A["ooms-1b"] = { html: () => {
         <path d="M${X0} ${G - 12 * H} l${DX} ${DY} h${W} l${-DX} ${-DY} Z" class="oo1b-roof"/>
         <g class="oo1b-crane"><path d="M${X0 + 70} ${G - 12 * H} V${G - 12 * H - 40} M${X0 + 20} ${G - 12 * H - 36} H${X0 + 130} M${X0 + 70} ${G - 12 * H - 40} L${X0 + 20} ${G - 12 * H - 36} M${X0 + 70} ${G - 12 * H - 40} L${X0 + 130} ${G - 12 * H - 36} M${X0 + 112} ${G - 12 * H - 36} V${G - 12 * H - 18}"/><rect x="${X0 + 107}" y="${G - 12 * H - 18}" width="10" height="6" class="blk"/></g>
         <line x1="${X0 + W / 2}" y1="${G}" x2="${X0 + W / 2}" y2="${G - 12 * H}" class="oo1b-shaft"/>
-        <circle r="13" fill="url(#oo1bOrb)" cx="${X0 + W / 2}" cy="${G - 7}" id="oo1bOrb"/>
+        <circle r="13" fill="url(#oo1bOrbG)" cx="${X0 + W / 2}" cy="${G - 7}" id="oo1bOrb"/>
         <path d="M${X0 + W + DX + 2} ${G} H240" class="oo1b-lead" id="oo1bLead"/>
         ${band(0, .35, "b0", "2019 · GPT-2", "a preschooler", "")}
         ${band(4.5, 6, "b1", "2023 · GPT-4", "a smart high schooler", "4.5–6 OOMs up")}
@@ -5525,11 +5528,11 @@ A["screentime-1a"] = { html: () => {
     for (let m = 0; m < 60; m++) { const a = (m / 60 * 360 - 90) * Math.PI / 180, r1 = m % 5 ? 101 : 97; ticks += `<line x1="${f1(cx + r1 * Math.cos(a))}" y1="${f1(cy + r1 * Math.sin(a))}" x2="${f1(cx + 105 * Math.cos(a))}" y2="${f1(cy + 105 * Math.sin(a))}" class="sc1a-tk"/>`; }
     return `<div class="k-col sc1a" data-m="y20">
       <svg viewBox="0 0 460 262" class="k-svg sc1a-svg" aria-label="A round table seen from above, with a clock around it. Each seat stands for ten minutes a day with friends in person. In 2003, six seats were full: about an hour a day. In 2020, only two were left: about 20 minutes, and the empty seats glow with phone screens. For 15 to 24 year olds the drop was about 70%.">
-        <defs><radialGradient id="sc1aLamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7d6" stop-opacity=".22"/><stop offset="1" stop-color="#ffe7d6" stop-opacity="0"/></radialGradient>
+        <defs><radialGradient id="sc1aLampG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7d6" stop-opacity=".22"/><stop offset="1" stop-color="#ffe7d6" stop-opacity="0"/></radialGradient>
           <pattern id="sc1aH" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#0c1a2b"/><line x1="0" y1="0" x2="0" y2="5" stroke="#f4977a" stroke-opacity=".45" stroke-width="1.4"/></pattern></defs>
         <text x="14" y="18" font-size="13" class="t-strong">An hour with friends, down to twenty minutes</text>
         <text x="14" y="33" font-size="10.5">Each seat is ten minutes a day with friends in person, in the US.</text>
-        <circle cx="${cx}" cy="${cy}" r="118" fill="url(#sc1aLamp)" id="sc1aLamp"/>
+        <circle cx="${cx}" cy="${cy}" r="118" fill="url(#sc1aLampG)" id="sc1aLamp"/>
         <circle cx="${cx}" cy="${cy}" r="104" class="sc1a-ring"/>
         <circle cx="${cx}" cy="${cy}" r="104" class="sc1a-lost" stroke="url(#sc1aH)"/>
         <circle cx="${cx}" cy="${cy}" r="104" class="sc1a-arc" id="sc1aArc" transform="rotate(-90 ${cx} ${cy})"/>
@@ -6894,7 +6897,7 @@ A["saas-1n"] = { html: () => {
     const idx = t => { if (t <= P[0][0]) return 100; for (let i = 1; i < P.length; i++) if (t <= P[i][0]) { const [a, va] = P[i - 1], [b, vb] = P[i], k = (t - a) / (b - a); return va + (vb - va) * (.5 - .5 * Math.cos(k * Math.PI)); } return P[P.length - 1][1]; };
     const EV = [[.8, "LATE JANUARY", "Plug-ins let Claude Cowork do legal, sales, data", "<b>Late January 2026:</b> Anthropic released plug-ins that let its Claude Cowork agent do legal, sales and data work, and a sell-off in software stocks deepened."],
       [1.07, "FEBRUARY 3", "Thomson Reuters −18%, RELX worst since 1988", "<b>February 3:</b> Thomson Reuters fell as much as 18% in its worst day on record, and RELX had its biggest drop since 1988."],
-      [2.4, "APRIL", "Down more than 26%: the SaaSpocalypse", "<b>By April,</b> the S&P 500 software and services index was down more than 26% from late January. Wall Street called it the SaaSpocalypse."],
+      [3.1, "APRIL", "Down more than 26%: the SaaSpocalypse", "<b>By April,</b> the S&P 500 software and services index was down more than 26% from late January. Wall Street called it the SaaSpocalypse."],
       [4.2, "SUMMER", "The skyline climbs back", "<b>Then the buildings climbed back.</b> The seats were in danger. The software, it turned out, mostly wasn’t."],
       [9.1, "OCTOBER 6", "Highest level since November 2025", "<b>October 6, 2026:</b> the same index hit its highest level since November 2025."]];
     const bs = $$(fr, ".sa1n-b"), fx = $(fr, "#sa1nFx"), ph = $(fr, "#sa1nPh"), say = $(fr, "#sa1nSay"), iEl = $(fr, "#sa1nI");
@@ -6907,7 +6910,8 @@ A["saas-1n"] = { html: () => {
       const v = idx(t), dv = v - 100;
       BODY.forEach((b, i) => { let k = (v - 52) / 48; if ((i === 3 || i === 8) && t > 1.0 && t < 1.6) k -= .18 * Math.sin((t - 1) / .6 * Math.PI); const h = b.h * Math.max(.1, 1 + (k - 1) * b.j); b.g.setAttribute("transform", `translate(0 ${f1(150 - h)})`);
         if (wt > 300) b.w.forEach((w, j) => { const on = Math.sin(now / 900 + j * 1.7 + i) > (v < 90 ? .55 : .1); w.classList.toggle("on", on); }); }); if (wt > 300) wt = 0;
-      iEl.textContent = (dv >= 0 ? "+" : "−") + Math.abs(dv).toFixed(0) + "%"; iEl.classList.toggle("co", dv < 0);
+      // the line between Reuters' readings is drawn, not measured: show the readout as approximate
+      iEl.textContent = "≈" + (dv >= 0 ? "+" : "−") + Math.abs(dv).toFixed(0) + "%"; iEl.classList.toggle("co", dv < 0);
       ph.setAttribute("cx", f1(30 + Math.min(t, 9.15) * 42));
       let ne = 0; EV.forEach((e, i) => { if (t >= e[0]) ne = i; });
       if (ne !== ev) { ev = ne; $(fr, "#sa1nEk").textContent = EV[ev][1]; $(fr, "#sa1nEt").textContent = EV[ev][2]; say.innerHTML = EV[ev][3]; ping($(fr, "#sa1nEv"), "nx-hit");
@@ -7889,7 +7893,7 @@ A["physical-2n"] = { html: () => {
 
 // 3: one person, how many robots?
 A["physical-3n"] = { html: () => `<div class="k-col ph3n" data-m="b">
-      <svg viewBox="0 0 460 262" class="k-svg ph3n-svg" aria-label="A city map with robotaxis driving. Early robotaxis carried a safety driver in every car: one person per robot. By 2026, Waymo ran about 70 remote helpers for a fleet of about 3,000, roughly one helper for every 40 cars; when a car gets stuck, a helper advises it, without driving it. Humanoids in 2026 are back to one person per robot when it matters: 1X's Expert Mode has an operator in VR take over chores the robot doesn't know. The number to watch is minutes of human help per robot per day.">
+      <svg viewBox="0 0 460 262" class="k-svg ph3n-svg" aria-label="A city map with robotaxis driving. Early robotaxis carried a safety driver in every car: one person per robot. By early 2026, Waymo ran about 70 remote helpers for a fleet of about 3,000, roughly one helper for every 40 cars; when a car gets stuck, a helper advises it, without driving it. Humanoids in 2026 are back to one person per robot when it matters: 1X's Expert Mode has an operator in VR take over chores the robot doesn't know. The number to watch is minutes of human help per robot per day.">
         <text x="14" y="18" font-size="13" class="t-strong">One person, how many robots?</text>
         <text x="14" y="33" font-size="10.5">Watch minutes of human help per robot per day. When it falls, the data engine works.</text>
         <rect x="14" y="42" width="300" height="168" rx="6" class="ph3n-map"/>
@@ -7925,14 +7929,14 @@ A["physical-3n"] = { html: () => `<div class="k-col ph3n" data-m="b">
 A["race-2n"] = { html: () => {
     const T = [["United States", 72.2, 60, "us"], ["China", 9.6, 196, "cn"], ["Everyone else", 18.2, 300, "ot"]];
     return `<div class="k-col ra2n">
-      <svg viewBox="0 0 460 262" class="k-svg ra2n-svg" aria-label="Three tanks of AI compute. The United States holds 72.2% of the world's AI compute, China 9.6% and everyone else 18.2%, by Epoch AI's count in the second quarter of 2026. A stream of new compute pours in from above: in the first half of 2026, 78% of it went to the US, above its 72% share, so the US share is still growing; the other 22% is shown unsplit. Below, where China leads: it installed 295,000 industrial robots in 2025 to America's 34,200, and filed 69.7% of AI patents.">
+      <svg viewBox="0 0 460 262" class="k-svg ra2n-svg" aria-label="Three tanks of AI compute. The United States holds 72.2% of the world's AI compute, China 9.6% and everyone else 18.2%, by Epoch AI's count in the second quarter of 2026. A stream of new compute pours in from above: in the first half of 2026, 78% of it went to the US, above its 72% share, so the US share is still growing; the other 22% is shown unsplit. Below, where China leads: it installed 295,000 industrial robots in 2024 to America's 34,200, and filed 69.7% of AI patents.">
         <text x="14" y="18" font-size="13" class="t-strong">Where the world’s new AI compute pours</text>
         <text x="14" y="33" font-size="10.5">Shares of all AI compute today, and where the first half of 2026’s new compute went.</text>
         <g class="ra2n-pipe"><path d="M214 40 H246 L236 56 H224 Z" class="p"/><text x="252" y="50" font-size="7" class="nx-k">NEW COMPUTE, H1 2026</text></g>
         <g id="ra2nDrops"></g>
         ${T.map(([n, v, x, c], i) => { const w = i === 0 ? 116 : 84; return `<g class="ra2n-tk ${c}" transform="translate(${x} 86)"><rect width="${w}" height="110" rx="5" class="g"/><rect y="110" width="${w}" height="0" rx="5" class="lq" id="ra2nL${i}"/><path d="M0 ${f1(110 - 110 * v / 100)} H${w}" class="mk" id="ra2nM${i}" style="opacity:0"/><text x="${w / 2}" y="-6" text-anchor="middle" font-size="8.5" class="t-strong">${n}</text><text x="${w / 2}" y="126" text-anchor="middle" font-size="16" class="nx-big ${c === "us" ? "bl" : c === "cn" ? "co" : "p"}" id="ra2nV${i}">0%</text></g>`; }).join("")}
         <text x="${60 + 58}" y="232" text-anchor="middle" font-size="7.5" class="ra2n-in" id="ra2nIn">78% of the new flow</text><text x="${250 + 42}" y="232" text-anchor="middle" font-size="7.5" class="ra2n-in2" id="ra2nIn2">22% to everyone else, not split</text>
-        <g transform="translate(14 242)"><text font-size="8"><tspan class="t-strong">Where China leads:</tspan> 295,000 industrial robots installed in 2025, to America’s 34,200 · 69.7% of AI patents</text></g>
+        <g transform="translate(14 242)"><text font-size="8"><tspan class="t-strong">Where China leads:</tspan> 295,000 industrial robots installed in 2024, to America’s 34,200 · 69.7% of AI patents</text></g>
       </svg>
       <p class="cf1-say">Commercially, the leader sets the defaults. Whoever’s models, chips and clouds the world builds on collects the rent and writes the standards, the way the US did with the internet. The US hosts 5,427 data centers, more than ten times any other country, and about 72% of the world’s AI compute. China leads where AI meets the physical world. Once models converge, compute and capital are the moat, and both can be lost.</p>
     </div>${capLS("Epoch AI: US 72.2% and China 9.6% of the world’s AI compute (Q2 2026). The US added 78% of the world’s new AI compute in the first half of 2026; the stream doesn’t split the remaining 22%. Robots: IFR; patents as cited on the slide.", "Epoch AI (Q2 2026); IFR.")}`; },
@@ -9581,20 +9585,25 @@ const a3 = (() => {
   <text x="${X(6.5) + 10}" y="62" class="T s" font-size="8" letter-spacing=".08em">RENT CHANGES</text><text class="D a3-d" x="${X(6.5) + 10}" y="86" font-size="20" font-weight="800">−25%</text><text x="${X(6.5) + 10}" y="98" class="T s" font-size="8">a year</text>
   <text x="${X(6.5) + 10}" y="126" class="T s" font-size="8" letter-spacing=".08em">PAYS BACK</text><text class="D tl a3-pb" x="${X(6.5) + 10}" y="150" font-size="20" font-weight="800">yr 3</text>
   <text x="${X(6.5) + 10}" y="176" class="T s" font-size="8" letter-spacing=".08em">BY YEAR 6</text><text class="D bl a3-x" x="${X(6.5) + 10}" y="200" font-size="20" font-weight="800">1.3×</text>
-  <text x="18" y="240" class="T m" font-size="9.5">Even if rent falls 25% a year, the chip pays back in year three. Rent above running cost is what pays the capex back.</text>
+  <text x="18" y="240" class="T m a3-say" font-size="9.5">Even if rent falls 25% a year, the chip pays back in year three. Rent above running cost is what pays the capex back.</text>
   <text x="18" y="254" class="T s" font-size="8">Rent falls on its own from 0% to −50% a year and back, so you can see where the case breaks.</text>`;
   const run = el => {
-    const g = $(el, ".a3-g"), dd = $(el, ".a3-d"), pb = $(el, ".a3-pb"), x = $(el, ".a3-x"), CYC = 12;
+    const g = $(el, ".a3-g"), dd = $(el, ".a3-d"), pb = $(el, ".a3-pb"), x = $(el, ".a3-x"), say = $(el, ".a3-say"), CYC = 12;
     return loop(s => {
       const t = s % CYC, d = t < 2 ? .25 : t < 5 ? lerp(.25, .5, ease((t - 2) / 3)) : t < 7 ? .5 : t < 10 ? lerp(.5, 0, ease((t - 7) / 3)) : lerp(0, .25, ease((t - 10) / 2));
       let cum = 0, pts = [[X(.5), Y(0)]], back = null, h = "";
-      for (let y = 1; y <= 6; y++) { const n = Math.max(0, yearNet(y, d)); const prev = cum; cum += n; if (back === null && cum >= 35000) back = y - 1 + (35000 - prev) / n; pts.push([X(y), Y(cum)]); h += `<rect x="${X(y) - 13}" y="${Y(n)}" width="26" height="${Y(0) - Y(n)}" rx="2" fill="${back !== null && y >= Math.ceil(back) ? "#3fd6c8" : "#2f5b8a"}" opacity="${y === Math.ceil(back || 99) ? 1 : .7}"/>`; }
+      for (let y = 1; y <= 6; y++) { const n = Math.max(0, yearNet(y, d)); const prev = cum; cum += n; if (back === null && cum >= 35000) back = y - 1 + (35000 - prev) / n; pts.push([X(y), Y(Math.min(cum, 52000))]); h += `<rect x="${X(y) - 13}" y="${Y(n)}" width="26" height="${Y(0) - Y(n)}" rx="2" fill="${back !== null && y >= Math.ceil(back) ? "#3fd6c8" : "#2f5b8a"}" opacity="${y === Math.ceil(back || 99) ? 1 : .7}"/>`; }
       h += `<path d="M${pts.map(p => p.join(" ")).join("L")}" fill="none" stroke="#6aa8ff" stroke-width="2"/>` + pts.slice(1).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#6aa8ff"/>`).join("");
       if (back !== null) { h += `<circle cx="${lerp(X(Math.floor(back)), X(Math.ceil(back)), back % 1 || 1)}" cy="${Y(35000)}" r="5" fill="#3fd6c8"/>`; }
+      // the axis stops at $50K: past it the line is held at the top and its end says where it got to
+      if (cum > 50000) h += `<text x="${X(6)}" y="${Y(52000) - 6}" class="T s" font-size="8.5" text-anchor="middle">↑ $${Math.round(cum / 1000)}K</text>`;
       g.innerHTML = h;
       dd.textContent = d < .005 ? "0%" : "−" + Math.round(d * 100) + "%"; dd.setAttribute("class", "D a3-d " + (d > .4 ? "co" : ""));
       pb.textContent = back === null ? "past yr 6" : "yr " + Math.ceil(back); pb.setAttribute("class", "D a3-pb " + (back === null ? "co" : "tl"));
-      x.textContent = (cum / 35000).toFixed(1) + "×";
+      // round down, so a chip that hasn't paid back never reads "1.0×"
+      x.textContent = (Math.floor(cum / 35000 * 10) / 10).toFixed(1) + "×";
+      const pct = Math.round(d * 100);
+      say.textContent = back === null ? `If rent falls ${pct}% a year, the chip doesn’t pay back within six years.` : `${pct ? `If rent falls ${pct}% a year` : "If rent holds flat"}, the chip pays back in year ${["one", "two", "three", "four", "five", "six"][Math.ceil(back) - 1]}. Rent above running cost is what pays the capex back.`;
     });
   };
   return { k: "A", name: "The payback chart, sweeping", why: "Same model as today, but the rent-decline slider moves itself from 0% to −50% a year and back. Watch the yearly bars shrink, the cumulative line bend, and the payback point slide from year 2 out past year 3, and see that the chip still clears its cost even when rent falls fast.", svg: svg("a3", "A payback chart for one H100: yearly cash bars and a cumulative line against a 35,000 dollar cost, with the rent decline sweeping from zero to minus 50 percent a year and the payback year moving", "", body), run };
@@ -9823,7 +9832,7 @@ const a3 = (() => {
   <g class="a3-t"></g>
   <text class="T m a3-o" x="18" y="214" font-size="9.5"> </text>
   <text x="18" y="232" class="T m" font-size="9.5">PHP2Shell went the defenders’ way: Wiz and Calif found it with AI, and the fix shipped on October 21.</text>
-  <text x="18" y="250" class="T s" font-size="7.5">Illustrative. With random scan orders, a k× faster scanner finds a single flaw first 1 − 1/(2k) of the time: 50%, 67%, 75%.</text>`;
+  <text x="18" y="250" class="T s" font-size="7.5">Illustrative. With random scan orders, a k× faster scanner finds a single flaw first 1 − 1/(2k) of the time: at 1×, 1.5× and 2×, that’s 50%, 67% and 75%.</text>`;
   const run = el => {
     const cs = $$(el, ".a3-g rect"), kk = $(el, ".a3-k"), w = $(el, ".a3-w"), ta = $(el, ".a3-t"), o = $(el, ".a3-o"), R = seeded(17);
     const shuf = () => { const a = [...Array(N).keys()]; for (let i = N - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -11461,7 +11470,7 @@ const GY = 236;
 const VIEW = {
   r: { towers: [["OpenAI", 122], ["Anthropic", 30], ["xAI", 20], ["Waymo", 16]], restV: 112, restN: 96, ppb: 158 / 122,
     restLab: "every other startup on Earth", stackLab: "everyone else, stacked", unit: "B",
-    stat: ["4 rounds: $188B, nearly 65% of a ~$300B quarter", "OpenAI alone: $122B · everyone else: ~$112B"] },
+    stat: ["4 rounds: $188B, ~63% of a ~$300B quarter", "OpenAI alone: $122B · everyone else: ~$112B"] },
   f: { towers: [["", 12.2], ["", 8.4], ["", 6.3], ["", 4.6], ["", 3.4]], restV: 12.9, restN: 84, ppb: 158 / 34.9,
     restLab: "the other 167 US funds", stackLab: "the other 167, stacked", unit: "B",
     stat: ["172 US funds raised $47.8B in Q1", "five firms took 73.1% (~$34.9B) · the other 167: ~$12.9B"] } };
