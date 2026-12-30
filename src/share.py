@@ -88,6 +88,7 @@ def gist(t):
     if t.get("gist"): out.append(f"<p>{e(t['gist'])}</p>")
     if t.get("bet"): out.append(f"<p><b>The bet:</b> {e(t['bet'])}</p>")
     if t.get("wrong"): out.append(f"<p><b>I’m wrong if:</b> {e(t['wrong'])}</p>")
+    if t.get("trip"): out.append(f"<p><b>{'Met' if t['trip']['k'] == 'met' else 'Watching'}:</b> {e(t['trip']['why'])}</p>")
     if t.get("ref"): out.append(f'<p>Builds on <a href="{e(t["ref"]["href"])}">{e(t["ref"]["label"])}</a></p>')
     if t.get("sources"):
         out.append("<h2>Sources</h2><ul>" + "".join(f'<li><a href="{e(x["href"])}">{e(x["label"])}</a></li>' for x in t["sources"] if x.get("href")) + "</ul>")

@@ -1314,7 +1314,7 @@ const sig1 = v => { const p = Math.pow(10, Math.floor(Math.log10(v))); return Ma
 A["quantum-1a"] = { html: () => {
     const sw = Array.from({ length: 16 }, (_, i) => { const a = i / 16 * Math.PI * 2, r = 11 + (i % 2) * 5; return `<circle class="qu-q" style="animation-delay:${(i * .13).toFixed(2)}s" cx="${f1(Math.cos(a) * r)}" cy="${f1(Math.sin(a) * r * .7)}" r="1.7"/>`; }).join("");
     const ticks = [1, 10, 100, 1e3, 1e4, 1e5, 1e6, 1e7].map((n, i) => `<line class="ax" x1="${f1(X(n))}" y1="262" x2="${f1(X(n))}" y2="268"/><text x="${f1(X(n))}" y="282" text-anchor="middle" font-size="12">${["1", "10", "100", "1K", "10K", "100K", "1M", "10M"][i]}</text>`).join("");
-    return `<div class="k-col qr"><svg viewBox="0 0 460 290" class="k-svg" aria-label="Qubits on a log scale. Physical qubits: Google's Willow has 105; Caltech held 6,100 atom qubits; Google's March 2026 estimate to break a 256-bit elliptic-curve key is under 500,000, about 20 times fewer than earlier estimates in the millions. Logical qubits: Helios 48, QuEra 96, IBM's 2029 goal 200, and about 1,200 to break a key.">
+    return `<div class="k-col qr"><svg viewBox="0 0 460 290" class="k-svg" aria-label="Qubits on a log scale. Physical qubits: Google's Willow has 105; Caltech held 6,100 atom qubits; Google's March 2026 estimate to break a 256-bit elliptic-curve key is under 500,000, about 20 times fewer than earlier estimates in the millions. Logical qubits: a record of 48 (Helios; Harvard and QuEra), IBM's 2029 goal 200, and about 1,200 to break a key.">
       <text x="20" y="22" class="t-strong" font-size="16">Qubits needed to break a Bitcoin key</text>
       <text x="20" y="40" font-size="12">Log scale: each step is 10×</text>
       <text x="20" y="66" font-size="13" class="t-strong qu-row">Physical qubits</text>
@@ -1332,12 +1332,11 @@ A["quantum-1a"] = { html: () => {
       <g id="qrNeed"><circle r="12" fill="none" stroke="var(--coral)" stroke-opacity=".4" class="k-pulse"/><circle r="8" class="qu-tgt"/><text y="28" text-anchor="middle" font-size="12" class="t-strong" style="fill:var(--coral)" id="qrNl">Needed: &lt;500K</text><text y="42" text-anchor="middle" font-size="11" id="qrNs">Google, Mar 2026</text></g>
       <text x="20" y="194" font-size="13" class="t-strong qu-row">Error-corrected (logical) qubits</text>
       <line class="ax" x1="${X(1)}" y1="214" x2="${f1(X(1e7))}" y2="214" stroke-dasharray="2 4"/>
-      <rect class="qu-gap k-grow-x" style="--d:1.3s" x="${f1(X(96) + 8)}" y="208" width="${f1(X(1200) - X(96) - 16)}" height="12" rx="3"/>
-      <circle r="3" fill="var(--coral)" class="k-flow" style="offset-path:path('M${f1(X(96) + 8)} 214 H${f1(X(1200) - 8)}');--t:2.4s;--d:1.8s"/>
-      <text x="${f1((X(96) + X(1200)) / 2)}" y="234" text-anchor="middle" font-size="11" font-weight="800" class="qu-gapt k-fade" style="--d:1.4s">~12×</text>
-      <g class="k-pop" style="--d:.4s"><circle cx="${f1(X(48))}" cy="214" r="5" class="qu-now" opacity=".6"/></g>
-      <g class="k-pop" style="--d:.7s"><circle cx="${f1(X(96))}" cy="214" r="6" class="qu-now"/></g>
-      <text x="${f1(X(72))}" y="238" text-anchor="end" font-size="11" class="k-fade" style="--d:.6s"><tspan class="t-strong">48</tspan> Helios · <tspan class="t-strong">96</tspan> QuEra</text>
+      <rect class="qu-gap k-grow-x" style="--d:1.3s" x="${f1(X(48) + 8)}" y="208" width="${f1(X(1200) - X(48) - 16)}" height="12" rx="3"/>
+      <circle r="3" fill="var(--coral)" class="k-flow" style="offset-path:path('M${f1(X(48) + 8)} 214 H${f1(X(1200) - 8)}');--t:2.4s;--d:1.8s"/>
+      <text x="${f1((X(48) + X(1200)) / 2)}" y="234" text-anchor="middle" font-size="11" font-weight="800" class="qu-gapt k-fade" style="--d:1.4s">~25×</text>
+      <g class="k-pop" style="--d:.5s"><circle cx="${f1(X(48))}" cy="214" r="6" class="qu-now"/></g>
+      <text x="${f1(X(72))}" y="238" text-anchor="end" font-size="11" class="k-fade" style="--d:.6s"><tspan class="t-strong">48</tspan> Helios · QuEra</text>
       <g class="k-pop" style="--d:1s"><circle cx="${f1(X(200))}" cy="214" r="5" fill="none" stroke="var(--beat)" stroke-width="1.6" stroke-dasharray="3 2"/></g>
       <text x="${f1(X(72))}" y="252" text-anchor="end" font-size="11" class="k-fade" style="--d:1s"><tspan class="t-strong">200</tspan> IBM, 2029 goal</text>
       <g class="k-pop" style="--d:1.2s"><circle cx="${f1(X(1200))}" cy="214" r="7" class="qu-tgt"/></g>
@@ -2767,7 +2766,7 @@ const FIELD = [["CrowdStrike", 83.4, "use", "lock"], ["Twilio", 73.8, "use", ""]
   ["Atlassian", 20.1, "seat", ""], ["Salesforce", 4.3, "seat", "ledger"], ["HubSpot", -33.3, "seat", ""], ["Figma", -35.1, "seat", ""], ["monday.com", -35.5, "seat", ""]];
 const LK1 = {
   pair: "<b>Same growth:</b> Twilio and monday.com both grew revenue 22% in the June quarter. Twilio bills by use and was up 74% for the year by early September. monday.com bills per seat and was down 36%.",
-  field: "<b>The whole field:</b> every company billed by use or by what it protects was up more than 50%. Three seat-billed apps lost about a third, Atlassian clawed back to +20%, and Salesforce, the biggest ledger, was up 4%."
+  field: "<b>The whole field:</b> every company billed by use or by what it protects was up more than 50%. Three seat-billed apps lost about a third, Atlassian clawed back to +20%, and Salesforce, the biggest ledger, was up 4%. By December 2 it was down 27%, sold like a screen."
 };
 A["ledger-1a"] = { html: () => {
     const Z = 232, U = 2.3;
@@ -7120,7 +7119,7 @@ const big = v => v >= 1e15 ? (v / 1e15).toFixed(2) + " quadrillion" : v >= 1e12 
 A["quantum-1n"] = { html: () => {
     const X = q => 40 + Math.log10(q) / 7 * 380;
     return `<div class="k-col qu1n" data-m="ph">
-      <svg viewBox="0 0 460 262" class="k-svg qu1n-svg" aria-label="A vise closing on a padlock, the 256-bit key behind Bitcoin and Ethereum, on a log scale where each step is 10 times more qubits. The left jaw is the best machine: Google Willow, 105 physical qubits that compute with error correction, and a ghost jaw at Caltech's 6,100 qubits, held but not yet computing. The right jaw is what breaking a key needs: earlier estimates were millions, and in March 2026 Google said fewer than 500,000, about 20 times fewer. The gap left is about 5,000 times. For error-corrected logical qubits, machines have 48 at Quantinuum's Helios and 96 at QuEra, IBM aims for 200 by 2029, and about 1,200 would break a key: about 12 times.">
+      <svg viewBox="0 0 460 262" class="k-svg qu1n-svg" aria-label="A vise closing on a padlock, the 256-bit key behind Bitcoin and Ethereum, on a log scale where each step is 10 times more qubits. The left jaw is the best machine: Google Willow, 105 physical qubits that compute with error correction, and a ghost jaw at Caltech's 6,100 qubits, held but not yet computing. The right jaw is what breaking a key needs: earlier estimates were millions, and in March 2026 Google said fewer than 500,000, about 20 times fewer. The gap left is about 5,000 times. For error-corrected logical qubits, machines have 48, at Quantinuum's Helios and earlier at Harvard and QuEra, IBM aims for 200 by 2029, and about 1,200 would break a key: about 25 times.">
         <text x="14" y="18" font-size="13" class="t-strong">A vise closing on a key, from both ends</text>
         <text x="14" y="33" font-size="10.5" id="qu1nSub">Qubits needed to break a Bitcoin key, against the best machines. Log scale.</text>
         <g class="qu1n-ax">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${f1(X(10 ** i))} 196 v5"/><text x="${f1(X(10 ** i))}" y="212" text-anchor="middle" font-size="7.5">${["1", "10", "100", "1K", "10K", "100K", "1M", "10M"][i]}</text>`).join("")}<path d="M40 196 H420"/></g>
@@ -7141,8 +7140,8 @@ A["quantum-1n"] = { html: () => {
     const X = q => 40 + Math.log10(q) / 7 * 380, col = $(fr, ".qu1n"), L = $(fr, "#qu1nL"), R = $(fr, "#qu1nR"), lock = $(fr, "#qu1nLock"), say = $(fr, "#qu1nSay");
     const M = { ph: { l: 105, ln: "Google Willow", ls: "computes, error-corrected", lv: "105", g: [6100, "Caltech: 6,100, held"], g2: null, r0: 1e7, r: 5e5, rn: "Needed: under 500K", rs: "Google, March 2026", rv: "<500K", gr: "earlier: millions", gap: "~5,000×",
         say: "<b>Physical qubits:</b> on March 31, 2026, Google Quantum AI said fewer than 500,000 physical qubits could break the 256-bit keys that secure Bitcoin and Ethereum, in a few minutes per key. That’s about 20 times fewer than earlier estimates. Google’s best chip, Willow, has 105. Caltech has held 6,100 atoms, but they don’t compute yet. The gap is about 5,000×, and it’s closing from both ends." },
-      lg: { l: 96, ln: "QuEra", ls: "Quantinuum Helios: 48", lv: "96", g: [200, "IBM, 2029 goal: 200"], g2: null, r0: 1200, r: 1200, rn: "Needed: ~1,200", rs: "logical qubits to break a key", rv: "~1,200", gr: "", gap: "~12×",
-        say: "<b>Error-corrected qubits:</b> logical qubits are built from many physical ones, and they’re what a key-breaking run needs: about 1,200. Quantinuum’s Helios runs 48 and QuEra 96; IBM aims for 200 by 2029. By that count the gap is only about 12×." } };
+      lg: { l: 48, ln: "Helios", ls: "Harvard and QuEra: 48 (2023)", lv: "48", g: [200, "IBM, 2029 goal: 200"], g2: null, r0: 1200, r: 1200, rn: "Needed: ~1,200", rs: "logical qubits to break a key", rv: "~1,200", gr: "", gap: "~25×",
+        say: "<b>Error-corrected qubits:</b> logical qubits are built from many physical ones, and they’re what a key-breaking run needs: about 1,200. Quantinuum’s Helios runs 48, as many as Harvard and QuEra showed in 2023; IBM aims for 200 by 2029. By that count the gap is about 25×." } };
     let mode = "ph", t = 0, xl = X(105), xr = X(1e7);
     const tick = autoTabs(fr, v => { mode = v; col.dataset.m = v; const m = M[v]; t = 0; say.innerHTML = m.say; $(fr, "#qu1nLn").textContent = m.ln; $(fr, "#qu1nLs").textContent = m.ls; $(fr, "#qu1nLv").textContent = m.lv; $(fr, "#qu1nRn").textContent = m.rn; $(fr, "#qu1nRs").textContent = m.rs; $(fr, "#qu1nRv").textContent = m.rv; $(fr, "#qu1nGv").textContent = m.gap;
       $(fr, "#qu1nGL").setAttribute("transform", `translate(${f1(X(m.g[0]))} 0)`); $(fr, "#qu1nGLt").textContent = m.g[1];
