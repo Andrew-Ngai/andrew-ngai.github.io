@@ -6,7 +6,7 @@ import {
   BoxGeometry, CylinderGeometry, SphereGeometry, LatheGeometry, PlaneGeometry, CapsuleGeometry, TubeGeometry, BufferGeometry, Float32BufferAttribute,
   MeshStandardMaterial, MeshBasicMaterial, LineBasicMaterial, ShaderMaterial, SpriteMaterial,
   InstancedMesh, Mesh, Points, LineSegments, Sprite, Group, Object3D,
-  Vector2, Vector3, Box3, Sphere, Raycaster, EdgesGeometry, MeshToonMaterial, DataTexture, RedFormat, NearestFilter, CircleGeometry, CatmullRomCurve3, CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping,
+  Vector2, Vector3, Box3, Sphere, Raycaster, EdgesGeometry, TorusGeometry, MeshToonMaterial, DataTexture, RedFormat, NearestFilter, CircleGeometry, CatmullRomCurve3, CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping,
   AdditiveBlending, DoubleSide, BackSide, RepeatWrapping, DynamicDrawUsage
 } from "three";
 import { OrbitControls } from "three-addons/controls/OrbitControls.js";
@@ -114,7 +114,24 @@ function writeState(s) {
 }
 
 /* ---------------------------------------------------------------- the chapters: one per power of ten */
+// Five stops follow one request from the outside world to the token it makes: the prompt arrives, a router picks a rack,
+// one GPU reads the prompt into its working memory, the cache moves to a second GPU, and that one writes the answer.
+// The figures are for a 70B-class open model; sources are in the card copy.
+const INFER = {
+  chatIn: 3500, agentIn: 86200,     // OpenRouter, Oct 2026: average tokens in a request from a person, and from an agent
+  kvTok: 327680,                    // bytes of KV cache a token: 80 layers × 8 KV heads × 128 dims × keys and values × 2 bytes (Llama 3.1 70B)
+  hbm: 186, hbmTB: 8,               // GB of HBM3e and TB/s per GPU in a GB200 NVL72 (13.4 TB and 576 TB/s across 72)
+  link: 400,                        // Gb/s, one RDMA link between racks in the same hall
+  user: 50,                         // tokens a second each reader gets at the default throughput (NVIDIA, InferenceMAX)
+  out: 600, calls: 20, ttft: .5     // my scenario: a 600-token answer, an agent that makes 20 calls, half a second to read
+};
+const INF = new Set(["prompt", "route", "read", "cache", "write"]);
 const CHAPTERS = [
+  { k: "prompt", n: "Prompt", name: "The prompt", tone: "c" },
+  { k: "route", n: "Route", name: "The route", tone: "c" },
+  { k: "read", n: "Read", name: "Reading the prompt", tone: "c" },
+  { k: "cache", n: "Cache", name: "The memory", tone: "c" },
+  { k: "write", n: "Write", name: "Writing the answer", tone: "c" },
   { k: "token", n: "Token", name: "One token", tone: "c" },
   { k: "rack", n: "Rack", name: "One rack", tone: "c" },
   { k: "hall", n: "Hall", name: "The hall", tone: "c" },
@@ -125,6 +142,17 @@ const CHAPTERS = [
 
 function chapterCopy(k, r, s) {
   const c = r.c, p = r.p;
+  if (k === "prompt") return { big: `${int(INFER.chatIn)} tokens`, txt: `The average request a person sent through OpenRouter in October 2026. An agent’s averaged ${int(INFER.agentIn)}, about 24× more, because it resends its instructions, files and history on every call. It arrives over fiber, at about 5 ms for every 1,000 km.` };
+  if (k === "route") return { big: r.racks >= 1 ? `1 of ${count(r.racks)}` : "1 rack", txt: `A router picks the rack. It prefers one that still holds this conversation’s memory, so the prompt isn’t read twice; providers bill that reused input at a fraction of the price. Here half the hall reads prompts and half writes answers.` };
+  if (k === "read") return { big: "1 pass", txt: `Prefill reads the whole prompt at once: every token pushed through the model in parallel, as big matrix math, which is what GPUs are built for. That pass is the pause before the first word, often under a second for a chat prompt.` };
+  if (k === "cache") {
+    const gb = INFER.agentIn * INFER.kvTok / 1e9, sec = gb * 8 / INFER.link;
+    return { big: `${Math.round(INFER.kvTok / 1024)} KB`, txt: `What the model keeps for each token it has read: keys and values in all 80 layers, its working memory. An agent’s ${int(INFER.agentIn)}-token prompt is about ${Math.round(gb)} GB, a sixth of the ${INFER.hbm} GB beside each GPU. Moving it to the writing rack takes about ${sec.toFixed(1)} s over ${INFER.link} Gb/s, so both sit in one hall.` };
+  }
+  if (k === "write") {
+    const ans = INFER.out / INFER.user, task = INFER.calls * (INFER.ttft + ans) / 60;
+    return { big: `${INFER.user} tok/s`, txt: `Decode writes one token at a time, and each one rereads the weights and the memory, so memory speed sets the pace: about ${INFER.user} tokens a second for each reader. Serving ${int(s.thr / INFER.user)} readers at once is how a chip reaches ${int(s.thr)}. A ${INFER.out}-token answer takes ${Math.round(ans)} s; an agent’s ${INFER.calls} calls, about ${Math.round(task)} minutes.` };
+  }
   if (k === "token") return { big: joules(r.jTok), txt: `What one token costs at the wall, counting the chip, its share of the server and the cooling. A 1,000-token answer is ${wh(r.whAnswer)}. Google measured 0.24 Wh for its median prompt.` };
   if (k === "rack") {
     const lit = r.racks < 1 ? ` This load keeps ${sig(r.chips, 2)} of its ${c.rack} GPUs busy, lit here.` : "";
@@ -212,7 +240,7 @@ function showCard(k) {
   // Back and Next walk the scales in order; from the last one, Next opens the dials, then starts over
   $("#prev").disabled = i === 0;
   const nx = CHAPTERS[i + 1];
-  $("#nextTxt").textContent = nx ? `Next: ${nx.name}` : document.body.classList.contains("open") ? "Start again at one token" : "Now tune the numbers";
+  $("#nextTxt").textContent = nx ? `Next: ${nx.name}` : document.body.classList.contains("open") ? "Start again at the prompt" : "Now tune the numbers";
   $$("#chaps button").forEach((b, j) => {
     b.setAttribute("aria-pressed", String(b.dataset.k === k)); b.classList.toggle("past", j < i);
     // on a phone the journey scrolls; keep the current stop in view
@@ -303,7 +331,7 @@ const stepBy = d => { const i = CHAPTERS.findIndex(c => c.k === chapter); return
 $("#prev").addEventListener("click", () => go(stepBy(-1)));
 $("#next").addEventListener("click", () => {
   if (chapter !== "all") return go(stepBy(1));
-  if (!document.body.classList.contains("open")) { openConsole(true); showCard(chapter); } else go("token");
+  if (!document.body.classList.contains("open")) { openConsole(true); showCard(chapter); } else go(CHAPTERS[0].k);
 });
 $("#recenter").addEventListener("click", () => go(chapter));
 // the nav turns solid once you scroll past the model, as it does on the home page
@@ -968,7 +996,9 @@ function makeWorld() {
   const labelBox = $("#labels");
   const LB = {
     token: { r: [.8, 4.6] }, rack: { r: [2.4, 60] }, person: { r: [2.2, 34] }, hall: { r: [22, 600] }, field: { r: [90, 1800] },
-    campus: { r: [160, 12000] }, flow: { r: [70, 12000] }, sub: { r: [60, 900] }, plant: { r: [90, 20000] }, truck: { r: [25, 460] }, gas: { r: [140, 4000] }
+    campus: { r: [160, 12000] }, flow: { r: [70, 12000] }, sub: { r: [60, 900] }, plant: { r: [90, 20000] }, truck: { r: [25, 460] }, gas: { r: [140, 4000] },
+    fiber: { r: [60, 2400], inf: true }, pop: { r: [25, 900], inf: true }, router: { r: [5, 160], inf: true, at: ["route", "read"] }, pre: { r: [6, 160], inf: true, at: ["route", "read"] }, dec: { r: [6, 160], inf: true, at: ["route"] },
+    page: { r: [1.5, 14], inf: true, at: ["read"] }, kv: { r: [1.5, 60], inf: true, at: ["route", "cache", "write"] }, hbm: { r: [.8, 9], inf: true, at: ["cache", "write"] }, sheets: { r: [.8, 9], inf: true, at: ["cache"] }
   };
   Object.entries(LB).forEach(([id, l]) => {
     const el = document.createElement("div"); el.className = `lb lb-${id}`; labelBox.appendChild(el);
@@ -992,6 +1022,16 @@ function makeWorld() {
       : `<b>${answerBig(r)}</b><small>of one ${p.one}, drawn as a ghost</small>`, pl.c.clone().add(new Vector3(0, pl.h + 14 + pl.w * .03, 0)));
     t("truck", `<b>16 m</b><small>a semi-truck</small>`, site.truck);
     t("gas", `<b>Gas in</b><small>the molecules are the easy part</small>`, site.gas);
+    const I = site.inf || {}, kvGB = Math.round(INFER.agentIn * INFER.kvTok / 1e9);
+    t("fiber", `<b>Fiber in</b><small>prompts in, answers out</small>`, I.fiber || null);
+    t("pop", `<b>Network room</b><small>where the internet lands</small>`, I.pop ? I.pop.clone().add(new Vector3(0, 1.5, 0)) : null);
+    t("router", `<b>Router</b><small>picks a rack for each request</small>`, I.hub ? I.hub.clone().add(new Vector3(0, .7, 0)) : null);
+    t("pre", `<b>Readers</b><small>GPUs that read prompts</small>`, I.preCap || null);
+    t("dec", `<b>Writers</b><small>GPUs that write answers</small>`, I.decCap || null);
+    t("page", `<b>${int(INFER.chatIn)} tokens</b><small>read in one pass</small>`, I.page ? I.page.clone().add(new Vector3(0, .85, 0)) : null);
+    t("kv", `<b>${kvGB} GB of memory</b><small>handed reader to writer, ${(kvGB * 8 / INFER.link).toFixed(1)} s</small>`, I.kvMid ? I.kvMid.clone().add(new Vector3(0, .25, 0)) : null);
+    t("hbm", `<b>${INFER.hbm} GB at ${INFER.hbmTB} TB/s</b><small>weights, then each reader’s memory</small>`, I.hbmP || null);
+    t("sheets", `<b>${Math.round(INFER.kvTok / 1024)} KB a token</b><small>keys and values, 80 layers</small>`, I.sheets || null);
   }
   const v3 = new Vector3();
   let textBoxes = [];
@@ -1028,12 +1068,12 @@ function makeWorld() {
   const consoleEl = $(".console");
   if (consoleEl) consoleEl.addEventListener("transitionend", e => { if (e.target === consoleEl && e.propertyName === "transform") measureText(); });
   // when two labels would overlap, the more important one wins and the other waits
-  const LB_ORDER = ["plant", "campus", "hall", "rack", "token", "sub", "flow", "gas", "person", "truck", "field"];
+  const LB_ORDER = ["kv", "hbm", "sheets", "page", "router", "pre", "dec", "pop", "fiber", "plant", "campus", "hall", "rack", "token", "sub", "flow", "gas", "person", "truck", "field"];
   function placeLabels(dt) {
     const placed = [];
     LB_ORDER.map(k => LB[k]).forEach(l => {
       let want = 0, x = 0, y = 0, flip = false, sx = 0;
-      if (l.on) {
+      if (l.on && (!l.inf || (INF.has(chapter) && (!l.at || l.at.includes(chapter))) || l === LB.fiber || l === LB.pop)) {
         const d = camera.position.distanceTo(l.p);
         v3.copy(l.p).project(camera);
         x = (v3.x + 1) / 2 * W; y = (1 - v3.y) / 2 * H;
@@ -1603,6 +1643,192 @@ function makeWorld() {
     return best;
   }
 
+  /* ------------------------------------------------ inference: from a prompt on the fiber to a token out of the rack */
+  // Always there: the fiber from over the horizon and the network room it lands in. Shown only on the five inference
+  // stops: the router, the two pools, the hops between them, the prompt being read, and one GPU drawn ten times life size.
+  const IC = { req: 0xd4e3f0, kv: 0x9d8cff, out: 0x3fd6c8, pre: 0x6aa8ff };
+  const IM = {
+    req: glow(IC.req, 1.6), kv: glow(IC.kv, 1.7), out: glow(IC.out, 1.8),
+    reqTube: glow(IC.req, .9, { transparent: true, opacity: .45, depthWrite: false, blending: AdditiveBlending }),
+    kvTube: glow(IC.kv, 1.1, { transparent: true, opacity: .55, depthWrite: false, blending: AdditiveBlending }),
+    outTube: glow(IC.out, 1.1, { transparent: true, opacity: .5, depthWrite: false, blending: AdditiveBlending }),
+    capPre: glow(IC.pre, .9, { transparent: true, opacity: .5, depthWrite: false, blending: AdditiveBlending }),
+    capDec: glow(IC.out, .7, { transparent: true, opacity: .4, depthWrite: false, blending: AdditiveBlending }),
+    hub: glow(IC.req, 1.2), shell: new MeshStandardMaterial({ color: 0x9fc4e6, transparent: true, opacity: .1, depthWrite: false, roughness: .3, metalness: .2, side: DoubleSide }),
+    fillW: glow(IC.out, 1.15), fillK: glow(IC.kv, 1.35), die: std(0x14263a, { metalness: .8, roughness: .25 }), dieTop: glow(IC.out, .5),
+    sub: std(0x0f2c26, { roughness: .6, metalness: .3 }), interp: std(0x2a3d52, { metalness: .7, roughness: .35 }),
+    sheet: glow(IC.kv, .7, { transparent: true, opacity: .15, depthWrite: false, blending: AdditiveBlending, side: DoubleSide }),
+    pop: std(0x1b2f48)
+  };
+  const IL = {
+    fiber: new LineBasicMaterial({ color: new Color(IC.req).multiplyScalar(1.1), transparent: true, opacity: .55 }),
+    tray: new LineBasicMaterial({ color: new Color(IC.pre).multiplyScalar(1.2), transparent: true, opacity: .5 }),
+    call: new LineBasicMaterial({ color: new Color(IC.out).multiplyScalar(1.3), transparent: true, opacity: .7 })
+  };
+  const PROMPT = particles(small ? 260 : 420, pointsMat(glyphFrag, new Color(IC.req).multiplyScalar(1.6), { blending: AdditiveBlending }));
+  const OUTT = particles(small ? 60 : 96, pointsMat(glyphFrag, new Color(IC.out).multiplyScalar(2.2), { blending: AdditiveBlending }));
+  for (const P of [PROMPT, OUTT]) { for (let i = 0; i < P.n; i++) P.cell[i] = Math.floor(Math.random() * GLYPHS.length); P.g.attributes.aCell.needsUpdate = true; }
+  const inf = { g: null, only: null, lines: [], m: null, beads: [], gpu: null, hbm: [], die: null, page: null };
+  const curve = (a, b, lift) => { const m = a.clone().lerp(b, .5); m.y += lift; return new CatmullRomCurve3([a, m, b]).getPoints(32); };
+
+  function buildInference(r, Lc) {
+    if (inf.g) dispose(inf.g);
+    if (inf.m) { inf.m.forEach(m => { m.parent && m.parent.remove(m); m.dispose(); }); inf.m = null; }
+    const g = new Group(); g.name = "inference"; scene.add(g); inf.g = g;
+    const only = new Group(); g.add(only); inf.only = only; only.visible = INF.has(chapter);
+    inf.lines = [];
+    const C = Lc.campus, hr = site.heroRack, f = site.heroFace || 1, HH = site.heroHall;
+
+    // the network room at the front of the campus, where the fiber comes in; the router sits inside it
+    const popC = Lc.nb ? new Vector3(HH.ix - 4, 0, C.maxZ + 26) : new Vector3(hr.x - 6, 0, hr.z + 9);
+    const pw = Lc.nb ? 18 : 4, pd = Lc.nb ? 10 : 3, ph = Lc.nb ? 5.5 : 2.6;
+    inst(G.box, M.gravel, [[popC.x, 0, popC.z, pw + 8, .05, pd + 8]], g);
+    inst(G.box, IM.pop, [[popC.x, .05, popC.z, pw, ph, pd]], g);
+    inst(G.box, M.blue, [[popC.x, ph * .62, popC.z + pd / 2 + .02, pw * .7, .12, .05]], g);
+    const pe = []; boxEdges(pe, popC.x - pw / 2, .05, popC.z - pd / 2, popC.x + pw / 2, ph + .05, popC.z + pd / 2); lines(pe, L.teal, g);
+    // the fiber: buried along a straight run from the next city, marked by a handhole every 250 m
+    const far = 5200;
+    const fpts = [new Vector3(popC.x + pw / 2, .3, popC.z), new Vector3(popC.x + pw / 2 + 30, .3, popC.z + 18), new Vector3(popC.x + far * .42, .3, popC.z + far * .9)];
+    const fl = []; for (let i = 0; i < fpts.length - 1; i++) fl.push(...fpts[i].toArray(), ...fpts[i + 1].toArray());
+    lines(fl, IL.fiber, g);
+    const hh = []; { const a = fpts[1], b = fpts[2], n = Math.floor(a.distanceTo(b) / 250); for (let i = 1; i <= n; i++) { const p = a.clone().lerp(b, i / n); hh.push([p.x, 0, p.z, 1.4, .5, 1.4]); } }
+    inst(G.box, M.steel, hh, g);
+    inf.lines.push({ pts: [...fpts].reverse(), mat: "req", r: Lc.nb ? 1.3 : .25, n: 30, v: 120 });
+    inf.lines.push({ pts: fpts.map(p => p.clone().add(new Vector3(0, .9, 0))), mat: "out", r: Lc.nb ? 1.1 : .2, n: 30, v: 120 });
+    site.inf = { pop: popC.clone().setY(ph), fiber: fpts[1].clone().lerp(fpts[2], .08).setY(2), popSize: Math.max(pw, pd) };
+    if (!Lc.nb || !HH) { inf.only.visible = false; return; }
+
+    // inside the hall: the router at the head of the spine, the reading pool to the west, the writing pool to the east
+    const { ix, iz, inD, racks } = HH, D2 = inD / 2;
+    const hub = new Vector3(ix, 4.4, iz + D2 - 1.2);
+    const conduit = [new Vector3(popC.x, .3, popC.z - pd / 2), new Vector3(popC.x, .3, iz + D2 + 1.5), new Vector3(ix, .3, iz + D2 + 1.5), new Vector3(ix, 3.9, iz + D2 + 1.5), hub.clone()];
+    const cl = []; for (let i = 0; i < conduit.length - 1; i++) cl.push(...conduit[i].toArray(), ...conduit[i + 1].toArray());
+    lines(cl, IL.fiber, g);
+    inf.lines.push({ pts: conduit, mat: "req", r: .09, n: 8, v: 14 });
+    // network trays over the spine, with a drop to each row
+    const tr = [ix, 3.9, iz + D2 - 1, ix, 3.9, iz - D2 + 1];
+    HH.lines && Lc.hero.lineZ.forEach(z => tr.push(ix - 1.4, 3.9, iz + z, ix + 1.4, 3.9, iz + z));
+    lines(tr, IL.tray, g);
+    const hubG = new Group(); only.add(hubG); inf.hub = hubG;
+    const ring = new Mesh(new TorusGeometry(.55, .07, 8, 40), IM.hub); ring.position.copy(hub); ring.rotation.x = Math.PI / 2; hubG.add(ring);
+    inst(G.ball, IM.hub, [[hub.x, hub.y - .02, hub.z, .12, .12, .12]], hubG);
+    // pools: a glowing cap on every rack, blue where prompts are read, teal where answers are written
+    const pre = [], dec = [];
+    racks.forEach(rk => (rk.x < 0 ? pre : dec).push([ix + rk.x, .2 + RK.h + .03, iz + rk.z, RK.w * .86, .02, RK.d * .86]));
+    inst(G.box, IM.capPre, pre, only); inst(G.box, IM.capDec, dec, only);
+    // the reading rack faces the hero rack across the spine
+    let pi = -1; racks.forEach((rk, i) => { if (rk.line === 0 && rk.x < 0 && (pi < 0 || rk.x > racks[pi].x)) pi = i; });
+    const pr = racks[pi] || racks[0];
+    const preRack = new Vector3(ix + pr.x, .2, iz + pr.z);
+    const top = (v) => v.clone().add(new Vector3(0, RK.h + .25, 0));
+    // the request drops to the reader, the memory hops to the writer, the answer climbs back to the router
+    const gpuPos = hr.clone().add(new Vector3(-.2 * f, 3.15, f * (RK.d / 2 + 1.25))), sheetsW = gpuPos.clone().add(new Vector3(.82 * f, .3, 0));
+    const hopReq = curve(hub.clone(), top(preRack), .6), hopKv = curve(top(preRack), sheetsW, 1.4), hopOut = curve(top(hr), hub.clone().add(new Vector3(.3, 0, 0)), .6);
+    [[hopReq, IM.reqTube, .022], [hopKv, IM.kvTube, .035], [hopOut, IM.outTube, .022]].forEach(([pts, mat, rad]) => only.add(new Mesh(new TubeGeometry(new CatmullRomCurve3(pts), 64, rad, 8, false), mat)));
+    inf.lines.push({ pts: hopReq, mat: "req", r: .035, n: 6, v: 1.6, only: true }, { pts: hopKv, mat: "kv", r: .045, n: 12, v: 2.2, only: true }, { pts: hopOut, mat: "out", r: .03, n: 8, v: 1.6, only: true });
+
+    // the prompt, a page of tokens in front of the reading rack, pushed in all at once
+    const pf = pr.face;
+    inf.page = { c: preRack.clone().add(new Vector3(0, 1.3, pf * (RK.d / 2))), face: pf, cols: 9, rows: 11 };
+
+    // one GPU of the writing rack, pulled out on its tray and drawn ten times life size above the aisle
+    const tray = new Group(); tray.position.copy(hr).add(new Vector3(0, 1.32, f * (RK.d / 2 + .22))); only.add(tray);
+    inst(G.box, M.dark, [[0, 0, 0, RK.w * .9, .045, .46]], tray);
+    const te = []; boxEdges(te, -RK.w * .45, 0, -.23, RK.w * .45, .045, .23); lines(te, L.teal, tray);
+    const gpu = new Group(); gpu.position.copy(gpuPos); gpu.rotation.y = f > 0 ? 0 : Math.PI; only.add(gpu);
+    inst(G.box, IM.sub, [[0, 0, 0, 1.1, .05, .8]], gpu);
+    inst(G.box, IM.interp, [[0, .05, 0, .86, .025, .56]], gpu);
+    inst(G.box, IM.die, [[-.16, .075, 0, .28, .04, .34], [.16, .075, 0, .28, .04, .34]], gpu);
+    inst(G.box, IM.dieTop, [[-.16, .116, 0, .24, .004, .3], [.16, .116, 0, .24, .004, .3]], gpu);
+    const ge = []; boxEdges(ge, -.55, 0, -.4, .55, .05, .4); lines(ge, L.teal, gpu);
+    // eight stacks of fast memory, four a side: each filled with weights (teal) and the readers' working memory (violet)
+    const shells = [], fw = [], fk = []; inf.hbm = [];
+    for (const sx of [-1, 1]) for (let j = 0; j < 4; j++) {
+      const x = sx * .37, z = -.2 + j * .134, h = .2;
+      shells.push([x, .075, z, .1, h, .11]); fw.push([x, .077, z, .084, h * .3, .094]); fk.push([x, .077 + h * .3, z, .084, h * .5, .094]);
+      inf.hbm.push(new Vector3(x, .075 + h * .55, z));
+    }
+    inst(G.box, IM.shell, shells, gpu); inst(G.box, IM.fillW, fw, gpu); inst(G.box, IM.fillK, fk, gpu);
+    const se = []; shells.forEach(([x, y, z, w, h, d]) => boxEdges(se, x - w / 2, y, z - d / 2, x + w / 2, y + h, z + d / 2)); lines(se, IL.tray, gpu);
+    // the working memory itself: a sheet of keys and values for each layer, stacked beside the chip
+    const sheets = []; for (let i = 0; i < 16; i++) sheets.push([.82, .06 + i * .03, 0, .34, .004, .5]);
+    inst(G.box, IM.sheet, sheets, gpu);
+    const sx0 = []; boxEdges(sx0, .65, .06, -.25, .99, .06 + 15 * .03 + .004, .25); lines(sx0, IL.tray, gpu);
+    // a leader from the tray to the drawing, so it reads as the same part
+    const lead = [tray.position.x, tray.position.y + .05, tray.position.z, gpu.position.x, gpu.position.y, gpu.position.z];
+    lines(lead, IL.fiber, only);
+    // the KV hop lands on the sheets
+    gpu.updateMatrixWorld();
+    inf.gpu = gpu; inf.die = new Vector3(0, .12, 0);
+    site.inf.hub = hub; site.inf.pre = preRack; site.inf.gpu = gpu.position.clone(); site.inf.face = f; site.inf.preFace = pf;
+    site.inf.sheets = new Vector3(.82, .32, 0).applyMatrix4(gpu.matrixWorld); site.inf.hbmP = new Vector3(-.37, .32, .2).applyMatrix4(gpu.matrixWorld);
+    site.inf.kvMid = hopKv[16].clone(); site.inf.page = inf.page.c.clone();
+    site.inf.preCap = top(preRack).add(new Vector3(-6, 0, -inD * .3)); site.inf.decCap = top(hr).add(new Vector3(6, 0, -inD * .3));
+
+    // beads on every line, one instanced mesh per color
+    const byMat = { req: [], kv: [], out: [] };
+    inf.beads = [];
+    inf.lines.forEach((ln, li) => {
+      const cum = [0]; for (let i = 1; i < ln.pts.length; i++) cum.push(cum[i - 1] + ln.pts[i].distanceTo(ln.pts[i - 1]));
+      ln.len = cum[cum.length - 1]; ln.cum = cum;
+      for (let j = 0; j < ln.n; j++) { const b = { li, u: j / ln.n + Math.random() * .3 / ln.n, i: byMat[ln.mat].length }; byMat[ln.mat].push(b); inf.beads.push(b); }
+    });
+    inf.m = Object.entries(byMat).map(([k, list]) => { const m = new InstancedMesh(G.ball, IM[k], Math.max(1, list.length)); m.count = list.length; m.frustumCulled = false; m.userData.k = k; scene.add(m); return m; });
+    inf.mk = Object.fromEntries(inf.m.map(m => [m.userData.k, m]));
+    // reads from memory: every token written pulls the weights and the memory from all eight stacks into the chip
+    inf.reads = new InstancedMesh(G.ball, IM.fillW, inf.hbm.length * 3); inf.reads.frustumCulled = false; only.add(inf.reads);
+  }
+
+  const iv = new Vector3();
+  function animateInference(dt, t) {
+    if (!inf.g) return;
+    const on = INF.has(chapter);
+    if (inf.only) inf.only.visible = on;
+    if (inf.hub) inf.hub.visible = chapter === "route" || chapter === "read";
+    // beads ride their lines; the hall's hops only show on the inference stops
+    inf.beads.forEach(b => {
+      const ln = inf.lines[b.li]; if (!ln || !ln.len) return;
+      if (!calm) b.u = (b.u + dt * ln.v / ln.len) % 1;
+      pAt(ln, b.u, iv);
+      tmp.position.copy(iv); tmp.rotation.set(0, 0, 0); tmp.scale.setScalar(ln.only && !on ? 0 : ln.r); tmp.updateMatrix();
+      inf.mk[ln.mat].setMatrixAt(b.i, tmp.matrix);
+    });
+    inf.m.forEach(m => { m.instanceMatrix.needsUpdate = true; });
+    // the page of prompt tokens: every row slides into the rack at once, which is the point of prefill
+    const P = PROMPT, pg = inf.page;
+    if (pg && on) {
+      const u = calm ? 0 : (t / 3600) % 1, e0 = Math.max(0, (u - .55) / .45), push = e0 * e0 * (3 - 2 * e0), n = Math.min(P.n, pg.cols * pg.rows);
+      for (let i = 0; i < P.n; i++) {
+        const c = i % pg.cols, rr = Math.floor(i / pg.cols);
+        const x = (c - (pg.cols - 1) / 2) * .24, y = ((pg.rows - 1) / 2 - rr) * .1;
+        const z = pg.face * (1.6 * (1 - push) + .02);
+        P.pos[i * 3] = pg.c.x + x * (1 - .72 * push); P.pos[i * 3 + 1] = pg.c.y + y * (1 - .4 * push); P.pos[i * 3 + 2] = pg.c.z + z;
+        P.size[i] = .2; P.alpha[i] = i < n ? Math.min(1, (1 - push) * 2.5) * .95 : 0;
+      }
+    } else for (let i = 0; i < P.n; i++) P.alpha[i] = 0;
+    P.g.attributes.position.needsUpdate = true; P.g.attributes.aSize.needsUpdate = true; P.g.attributes.aAlpha.needsUpdate = true;
+    if (inf.reads && on) {
+      inf.hbm.forEach((h, i) => { for (let k = 0; k < 3; k++) {
+        const u = calm ? (k + .5) / 3 : (t / 600 + k / 3 + i * .07) % 1;
+        iv.copy(h).lerp(inf.die, u).applyMatrix4(inf.gpu.matrixWorld);
+        tmp.position.copy(iv); tmp.scale.setScalar(.014); tmp.updateMatrix(); inf.reads.setMatrixAt(i * 3 + k, tmp.matrix);
+      } });
+      inf.reads.instanceMatrix.needsUpdate = true;
+    }
+    // the answer: a few readers' tokens climb out of the chip one at a time, side by side, since one read of memory serves them all
+    const O = OUTT;
+    if (inf.gpu && on) {
+      const lanes = 6, per = Math.floor(O.n / lanes);
+      for (let i = 0; i < O.n; i++) {
+        const ln = i % lanes, k = Math.floor(i / lanes), u = calm ? (k + .5) / per : ((t / 900 + k) / per + ln * .013) % 1;
+        iv.set(-.25 + ln * .1, .16 + u * 1.25, .05 * Math.sin(ln * 2.1)).applyMatrix4(inf.gpu.matrixWorld);
+        O.pos[i * 3] = iv.x; O.pos[i * 3 + 1] = iv.y; O.pos[i * 3 + 2] = iv.z;
+        O.size[i] = .07; O.alpha[i] = Math.sin(Math.PI * u) * .95;
+      }
+    } else for (let i = 0; i < O.n; i++) O.alpha[i] = 0;
+    O.g.attributes.position.needsUpdate = true; O.g.attributes.aSize.needsUpdate = true; O.g.attributes.aAlpha.needsUpdate = true;
+  }
+
   /* ------------------------------------------------ the camera: chapters, flights and the scale bar */
   // everything that's built: the campus, the plant and the football field
   function siteBox() {
@@ -1616,6 +1842,15 @@ function makeWorld() {
     const sz = all.getSize(new Vector3()), ctr = all.getCenter(new Vector3());
     // every view is framed for the whole screen, then pulled back to fit the open part of it (see measureFree)
     const tall = free.k, fit = 1, f = site.heroFace || 1, face = f > 0 ? 0 : Math.PI, hr = site.heroRack;
+    const I = site.inf;
+    if (I && I.hub) {
+      const fc = I.face > 0 ? 0 : Math.PI, pfc = I.preFace > 0 ? 0 : Math.PI;
+      if (k === "prompt") return sv(I.pop.clone().add(new Vector3(24, -2, 56)), 150 * tall, Math.PI + .62, .26);
+      if (k === "route") return sv(I.hub.clone().lerp(I.pre, .5).add(new Vector3(0, -1.5, -site.heroHall.inD * .18)), (site.heroHall.inW * .62 + 8) * tall, .55, .62);
+      if (k === "read") return sv(I.page.clone().add(new Vector3(0, -.1, I.preFace * .8)), 4.6 * tall, pfc - .6, .12);
+      if (k === "cache") return sv(I.gpu.clone().add(new Vector3(0, .1, 0)), (small ? 3.6 : 2.9) * tall, fc - .55, .5);
+      if (k === "write") return small ? sv(I.gpu.clone().add(new Vector3(0, .3, 0)), 3.6 * tall, fc + .2, .5) : sv(I.gpu.clone().add(new Vector3(0, .5, 0)), 3.6 * tall, fc + .5, .16);
+    } else if (INF.has(k) && I) return sv(I.pop.clone(), 30 * tall, Math.PI + .6, .3);
     if (k === "token") return sv(new Vector3(hr.x + .1 * f, 2.86, hr.z + f * (RK.d / 2 + .1)), 2.5 * tall, face - .32, .1);
     if (k === "rack") return sv(new Vector3(hr.x + .45, 2.05, hr.z + f * (RK.d / 2 + .45)), 5.1 * tall, face - .3, .05);
     if (k === "hall") return lay.nb ? sv(site.hall.c.clone().add(new Vector3(0, 1, 0)), (Math.max(site.hall.w, site.hall.d) * 1.12 + 16) * tall, .45, .66) : sv(site.heroRack.clone().add(new Vector3(0, 1, 0)), 14 * tall, .6, .5);
@@ -1725,6 +1960,7 @@ function makeWorld() {
       keys.p = kp; keys.g = kg; changed = true;
     }
     if (changed) placeEchos(r);
+    if (changed) buildInference(r, lay);
     if (changed && growNext) growT = performance.now();
     growNext = false;
     setLabels(r, lay);
@@ -2035,6 +2271,7 @@ function makeWorld() {
     ground.position.set(Math.round(camera.position.x / 1000) * 1000, 0, Math.round(camera.position.z / 1000) * 1000);
     if (bloom) bloom.strength = (small ? .5 : .62) * Math.min(1, .45 + d / 160);
     animate(dt, now);
+    animateInference(dt, now);
     animateEchos(now, dt);
     placeLabels(dt);
     placeBubble();
