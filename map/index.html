@@ -9,6 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="The AI stack, scored hot to cold">
 <meta property="og:description" content="34 bets across the AI stack, from power to apps: what I’d back, what I’d avoid, and how that changes into the 2030s.">
+<link rel="canonical" href="https://andrew-ngai.github.io/map/">
 <meta property="og:url" content="https://andrew-ngai.github.io/map/">
 <meta property="og:image" content="https://andrew-ngai.github.io/map/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -58,7 +59,7 @@
 
 @property --u{syntax:"<length>";inherits:true;initial-value:1px}
 :root{--u-max:1.25px;--u:clamp(1px,100vw / 960,var(--u-max));
-  --ink:#07101d;--ink-2:#0c1a2b;--ink-3:#14283f;--rule:#22405c;--rule-2:#2f4f70;--paper:#eef4f8;--dim:#9fb3c4;--faint:#62798d;
+  --ink:#07101d;--ink-2:#0c1a2b;--ink-3:#14283f;--rule:#22405c;--rule-2:#2f4f70;--paper:#eef4f8;--dim:#9fb3c4;--faint:#7d94a8;
   --teal:#3fd6c8;--beat:#6aa8ff;--coral:#f4977a;--violet:#d4e3f0;--lilac:#b8a6ff;--mint:#7ee0a1;--sun:#ffb86b;
   --display:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;--label:"Big Shoulders Text","Arial Narrow",sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -535,7 +536,7 @@ const SEG = [
     why: "Delivery slots are the scarce asset until the factories catch up.",
     trip: "Turbine lead times fall under two years by 2028 while AI capex keeps rising.", moved: "post-Q3" },
   { id: "e-nuk", L: "E", name: "New nuclear reactors", short: "New nuclear", s: [-1, 1, 3],
-    th: { a: "theses", t: "Nuclear is the 2030s answer to a 2020s problem.", d: "(−2, −8)", b: "probe" },
+    th: { a: "theses", t: "Nuclear is the 2030s answer to a 2020s problem.", d: "(8, −5)", b: "probe" },
     why: "Restarts help this decade. New builds land in the next one.",
     trip: "A newly built reactor is powering a data center before 2030." },
   // CHIPS · compute core
@@ -569,13 +570,13 @@ const SEG = [
     trip: "OpenAI’s AMD gigawatt slips and the next frontier model trains only on Nvidia.", moved: "post-AMD Q3" },
   /* In probe since Dec 27, 2026, with its thesis. Restore by removing this comment.
   { id: "c-fst", L: "C", name: "Fast tokens: SRAM chips & routers", short: "Fast tokens", s: [2, 2, 1],
-    th: { a: "fasttok", t: "Routers book the seat. Fast tokens fly first class.", d: "(0, −9)", b: "original" },
+    th: { a: "fasttok", t: "Routers book the seat. Fast tokens fly first class.", d: "(0, −9)", b: "probe" },
     why: "A fast token needs chips most hosts don’t have, so speed holds a premium a standard token can’t.",
     trip: "By 2028, GPUs close the speed gap and fast tiers sell at little or no premium." }, */
   // INFRA · fabric
   { id: "i-tok", L: "I", name: "Token sellers", short: "Token sellers", s: [3, 3, 2],
     th: { a: "tokens", t: "Rent GPUs to survive. Sell tokens to win.", d: "(−2, −2)", b: "agree" },
-    th2: { a: "factory", t: "A token factory is a country of experts on a meter.", d: "(−2, −2)", b: "build" },
+    th2: { a: "factory", t: "A token factory is a country of experts on a meter.", d: "(0, 0)", b: "build" },
     why: "The spread is in selling what comes out of the data center, not the hours.",
     trip: "By the end of 2027, Nebius earns no more revenue per megawatt than CoreWeave.", moved: "post-Q3" },
   { id: "i-flt", L: "I", name: "Multi-site fleet software & long-haul links", short: "Fleet software", s: [2, 2, 2],
@@ -880,7 +881,7 @@ function paintTemps() {
      <div class="tc-h"><b>${LAYERS[L].name}</b><span>${LAYERS[L].block}</span></div>
      <div class="tc-row"><span class="tc-v" style="background:${c};color:${ink(c)}">${f1(v)}</span><span class="tc-n"><span><b class="l">${nL}</b> long</span><span><b class="s">${nS}</b> short</span></span></div>
      <div class="tc-pips">${pips}</div>
-     <div class="tc-t"><div class="tc-trw"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Average now ${f1(tr[0])}, next ${f1(tr[1])}, later ${f1(tr[2])}"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="#2f4f70" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><polyline points="${tr.map((t, i) => `${x(i)},${y(t).toFixed(1)}`).join(" ")}" fill="none" stroke="#62798d" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="${cx}" x2="${cx}" y1="0" y2="${H}" stroke="#eef4f8" stroke-opacity=".55" vector-effect="non-scaling-stroke"/></svg>${tr.map((t, i) => `<i style="left:${(x(i) / W * 100).toFixed(2)}%;top:${(y(t) / H * 100).toFixed(2)}%;background:${col(t)}"></i>`).join("")}</div><div class="tc-ax"><span>Now</span><span>Next</span><span>Later</span></div></div>
+     <div class="tc-t"><div class="tc-trw"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Average now ${f1(tr[0])}, next ${f1(tr[1])}, later ${f1(tr[2])}"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="#2f4f70" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><polyline points="${tr.map((t, i) => `${x(i)},${y(t).toFixed(1)}`).join(" ")}" fill="none" stroke="#7d94a8" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="${cx}" x2="${cx}" y1="0" y2="${H}" stroke="#eef4f8" stroke-opacity=".55" vector-effect="non-scaling-stroke"/></svg>${tr.map((t, i) => `<i style="left:${(x(i) / W * 100).toFixed(2)}%;top:${(y(t) / H * 100).toFixed(2)}%;background:${col(t)}"></i>`).join("")}</div><div class="tc-ax"><span>Now</span><span>Next</span><span>Later</span></div></div>
     </div>`;
   }).join("");
   $$(".tc-pips button", strip).forEach(b => b.addEventListener("click", () => openSheet(b.dataset.id)));
@@ -974,7 +975,7 @@ async function snapshot() {
   g.fillStyle = hg; g.fillText("to cold.", 52, 258);
   const ranked = SEG.map(s => [s, me(s)]).sort((a, b) => b[1] - a[1]);
   const row = (y, s, v) => { const cc = col(v); g.fillStyle = cc; g.fillRect(56, y - 20, 48, 28); g.fillStyle = ink(cc); g.font = '800 19px "Big Shoulders Display"'; g.textAlign = "center"; g.fillText(fv(v), 80, y); g.textAlign = "left"; g.fillStyle = "#eef4f8"; g.font = '700 22px "Big Shoulders Text"'; g.fillText(s.short, 118, y); };
-  g.fillStyle = "#62798d"; g.font = '800 14px "Big Shoulders Text"'; g.letterSpacing = "2px"; g.fillText("BACKING", 56, 304); g.fillText("STAYING AWAY", 56, 456); g.letterSpacing = "0px";
+  g.fillStyle = "#7d94a8"; g.font = '800 14px "Big Shoulders Text"'; g.letterSpacing = "2px"; g.fillText("BACKING", 56, 304); g.fillText("STAYING AWAY", 56, 456); g.letterSpacing = "0px";
   ranked.slice(0, 3).forEach(([s, v], i) => row(338 + i * 36, s, v)); ranked.slice(-2).reverse().forEach(([s, v], i) => row(490 + i * 36, s, v));
   g.fillStyle = "#9fb3c4"; g.font = '700 18px "Big Shoulders Text"'; g.fillText("andrew-ngai.github.io/map", 56, 596);
   const X0 = 520, Y0 = 70, W = 630, H = 480; g.fillStyle = "#050b15"; g.fillRect(X0 - 14, Y0 - 14, W + 28, H + 28); g.strokeStyle = "#284868"; g.lineWidth = 2; g.strokeRect(X0 - 14, Y0 - 14, W + 28, H + 28);
