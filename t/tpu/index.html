@@ -22,7 +22,9 @@
 <script>
 // Readers go straight to the thesis. Link previewers (LinkedInBot, Slackbot, iMessage, which sends
 // facebookexternalhit, WhatsApp) name themselves in the user agent, and stay to read the card.
-if (!/bot|crawl|spider|preview|facebookexternalhit|embedly|whatsapp|vkshare|google/i.test(navigator.userAgent)) location.replace("/#tpu");
+// "Cubot" is a phone brand, not a bot. The query string (utm tags, ?ref) rides along so the visit keeps its source.
+var ua = navigator.userAgent.replace(/cubot/ig, "");
+if (!/bot|crawl|spider|uripreview|web preview|bingpreview|facebookexternalhit|embedly|whatsapp|vkshare|google-?inspectiontool|googleother/i.test(ua)) location.replace("/" + location.search + "#tpu");
 </script>
 <style>
 :root{color-scheme:dark}

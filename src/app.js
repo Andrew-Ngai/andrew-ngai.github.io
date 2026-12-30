@@ -42,6 +42,7 @@ const SRC = {
   llamaLeak: "https://www.deeplearning.ai/the-batch/how-metas-llama-nlp-model-leaked",
   distill: "https://techcrunch.com/2026/02/23/anthropic-accuses-chinese-ai-labs-of-mining-claude-as-us-debates-ai-chip-exports/",
   distill7: "https://thehackernews.com/2026/09/anthropic-says-seven-china-based-ai.html",
+  exportCtlOn: "https://www.aljazeera.com/economy/2026/6/14/us-orders-anthropic-to-disable-ai-models-for-all-foreign-nationals",
   exportCtl: "https://www.aljazeera.com/economy/2026/7/1/us-lifts-restrictions-on-powerful-ai-models-fable-mythos-anthropic-says",
   cowosOut: "https://www.trendforce.com/news/2026/08/05/news-tsmc-reportedly-expands-outsourcing-of-key-cowos-front-end-step-to-osats-amid-rising-nvidia-asic-demand/",
   tglass: "https://www.tomshardware.com/tech-industry/shortages-of-crucial-chip-packaging-material-threatens-ai-accelerator-supply-chains-nittobos-fukushima-plant-is-tripling-capacity-but-itll-take-years-before-market",
@@ -64,6 +65,7 @@ const SRC = {
   sherwood: "https://sherwood.news/tech/alphabet-amazon-microsoft-meta-plan-more-than-700-billion-on-capex-this-year/",
   wmedia: "https://w.media/ai-infrastructure-demand-pushes-alphabets-2026-capex-guidance-to-us-205-billion/",
   skh: "https://news.skhynix.com/en/q2-2026-business-results/",
+  skh3: "https://news.skhynix.com/en/q3-2026-business-results/",
   skhQ3: "https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil",
   gevQ3: "https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance",
   bloomQ3: "https://bloomenergy.com/news/bloom-energy-reports-record-third-quarter-2026-financial-results-and-raises-full-year-2026-guidance/",
@@ -259,6 +261,9 @@ const SRC = {
   waymo2020: "https://www.bloomberg.com/news/articles/2020-10-08/waymo-one-app-offers-driverless-alternative-to-uber-in-arizona",
   waymo500: "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/",
   waymoQ3: "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+  nvQ3q: "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+  avgoQ4: "https://www.sdxcentral.com/news/broadcom-posts-record-q4-revenue-driven-by-booming-ai-chip-and-software-demand/",
+  waymo2026: "https://waymo.com/blog/2026/12/2026-year-in-review/",
   waymoRA: "https://techcrunch.com/2026/02/22/techcrunch-mobility-waymo-makes-its-defense/",
   lkKip: "https://www.kiplinger.com/investing/tech-stocks/saasmageddon-survivors-top-software-stocks-to-buy",
   lkSaastr: "https://saastr.com/beyond-the-saaspocalypse-the-winners-and-losers-of-2026-so-far",
@@ -338,6 +343,8 @@ const SRC = {
   geEight: "https://www.smithsonianmag.com/smart-news/your-probability-of-dying-doubles-every-eight-years-180948228/",
   geSinclair: "https://eye.hms.harvard.edu/publications/loss-epigenetic-information-cause-mammalian-aging",
   tfFcc: "https://siliconangle.com/2026/11/25/fcc-clears-spacex-to-put-up-to-1-million-starmind-data-centers-in-space/",
+  tfElectrek: "https://electrek.co/2026/12/02/tesla-spacex-terafab-merger-delay-asml-intel/",
+  tfMergeOff: "https://6abc.com/story/spacex-tesla-end-merger-discussions-says-sec-filing/20127810/",
   tfQ3call: "https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Third-Quarter-2026-Webcast-Transcript.pdf",
   tfQ3: "https://www.thestandard.com.hk/finance/article/346049/SpaceX-and-Teslas-Terafab-targets-2028-for-volume-chip-production-Musk-says",
   tfPayback: "https://www.constellationr.com/insights/news/spacexs-q3-musk-says-it-could-rent-out-its-ai-compute-several-times-over",
@@ -379,17 +386,18 @@ const SRC = {
   geLife: "https://www.technologyreview.com/2026/01/27/1131796/",
   geLifeDose: "https://www.axios.com/newsletters/axios-future-of-health-care-828915b0-69c2-11f1-a37d-2b74fcee3304",
   fyCogE: "https://siliconangle.com/?p=846143",
+  fyCog78: "https://valueaddvc.com/pulse/cognition-3b-round-78b-valuation-2026",
   fyCog1b: "https://www.unite.ai/cognition-says-annualized-revenue-run-rate-has-passed-1b/",
   fyFac5: "https://www.thestar.com.my/tech/tech-news/2026/09/16/ai-coding-agent-startup-factory-triples-valuation-to-5-billion-in-latest-funding-round",
   fyFacPr: "https://www.hpcwire.com/aiwire/2026/09/15/factory-raises-200m-at-5b-valuation-to-scale-enterprise-software-platform/",
-  fyF2: "https://factory.ai/news/software-factory",
-  fyCogD: "https://cognition.ai/blog/series-d",
+  fyF2: "https://factory.com/news/software-factory",
+  fyCogD: "https://cognition.com/blog/series-d",
   fySacra: "https://sacra.com/research/cognition",
   fyBurn: "https://cryptobriefing.com/cognition-900m-arr-800m-cash-burn/",
   fyPrice: "https://www.withorb.com/pricing-atlas/factory",
-  fyFpn: "https://factory.ai/news/factory-partner-network",
-  fyMkt: "https://factory.ai/news/claude-marketplace",
-  fyTb1: "https://factory.ai/news/terminal-bench",
+  fyFpn: "https://factory.com/news/factory-partner-network",
+  fyMkt: "https://factory.com/news/claude-marketplace",
+  fyTb1: "https://factory.com/news/terminal-bench",
   fyTb21: "https://snorkel.ai/leaderboard/terminal-bench-2-1/",
   mercorBot: "https://www.mercor.com/robotics/",
   mercorD: "https://ventureburn.com/mercor-raises-750-million-series-d-to-train-ai/",
@@ -527,11 +535,11 @@ const ALL_THESES = [
     takes: [
       ["The math is public. The weights are the secret.", "Each layer of a model takes its input, X, multiplies it by a grid of learned numbers, W, and adds a bias, B:<span class='eq' role='math' aria-label='Output equals W times X plus B'><span class='eq-v'><b>Output</b><small>next word</small></span><span class='eq-s'>=</span><span class='eq-v w'><i>W</i><small>weights</small></span><span class='eq-s'>·</span><span class='eq-v'><i>X</i><small>input</small></span><span class='eq-s'>+</span><span class='eq-v'><i>B</i><small>bias</small></span></span>Chain thousands of these, with a small bend between each so the model can learn curves rather than straight lines, and you have a model. Those multiplications are over 99% of a transformer’s math. The equation is in every textbook. What the money buys is W and B: billions of numbers called weights, nudged over trillions of words until the model gets good at predicting the next token. The biggest training runs cost about 2.4× more each year, on track for about $1 billion per run by 2027. What comes out is one file. A trillion weights at 16 bits each is about 2 TB, small enough for a pocket drive."],
       ["The typing effect is the model working.", "Chatbots stream text because that’s literally how they generate it. The model predicts one token, adds it to everything written so far, and predicts the next one from the whole sequence again. Servers cache the earlier math instead of redoing it, but every word still depends on all the words before it. That loop is all inference is, so whoever holds the weights and enough GPUs holds the capability."],
-      ["The race is already working around the vault.", "Meta’s first LLaMA weights leaked online about a week after release in 2023. In February 2026, Anthropic said DeepSeek, Moonshot and MiniMax used more than 24,000 fake accounts and 16 million exchanges to distill Claude’s skills, and by September it had named seven China-based labs. In June, Washington ordered Anthropic to keep foreign nationals, even its own staff, off its two most powerful models, citing national security, then lifted the order weeks later once Anthropic agreed to security conditions."]
+      ["The race is already working around the vault.", "Meta’s first LLaMA weights leaked online about a week after release in 2023. In February 2026, Anthropic said DeepSeek, Moonshot and MiniMax used more than 24,000 fake accounts and 16 million exchanges to distill Claude’s skills, and by September it had named seven China-based labs. In between, on June 12, 2026, the Commerce Department used an export-control directive to bar all foreign nationals, Anthropic’s own staff included, from Fable 5 and Mythos 5; Anthropic switched both off for everyone until the order was lifted 18 days later, once it agreed to security conditions."]
     ],
     bet: "Frontier weights get treated like fissile material: a national asset with government-grade protection. Expect SL4 and SL5 data centers built with the national security community, confidential computing down to the GPU, insider-risk programs, and anti-distillation detection as a standard product. Back the companies that make weights hard to steal and capabilities hard to copy.",
     wrong: "By 2028, open or distilled models match the frontier within months without any stolen weights, so locking down one file stops mattering.",
-    receipts: [["RAND, Securing AI Model Weights (2024)", SRC.rand], ["Epoch AI on training costs (Cottier et al.)", SRC.epochCost], ["Vaswani et al., Attention Is All You Need (2017)", SRC.attention], ["Ivanov et al., Data Movement Is All You Need (2021): matrix multiplies are over 99% of a transformer layer’s math", SRC.matmul99], ["The Batch on the LLaMA leak (2023)", SRC.llamaLeak], ["TechCrunch on distillation (Feb 2026)", SRC.distill], ["The Hacker News on seven labs (Sept 2026)", SRC.distill7], ["Al Jazeera on the export controls (July 2026)", SRC.exportCtl]],
+    receipts: [["RAND, Securing AI Model Weights (2024)", SRC.rand], ["Epoch AI on training costs (Cottier et al.)", SRC.epochCost], ["Vaswani et al., Attention Is All You Need (2017)", SRC.attention], ["Ivanov et al., Data Movement Is All You Need (2021): matrix multiplies are over 99% of a transformer layer’s math", SRC.matmul99], ["The Batch on the LLaMA leak (2023)", SRC.llamaLeak], ["TechCrunch on distillation (Feb 2026)", SRC.distill], ["The Hacker News on seven labs (Sept 2026)", SRC.distill7], ["Al Jazeera: the US orders Anthropic to disable Fable 5 and Mythos 5 for all foreign nationals (June 13, 2026)", SRC.exportCtlOn], ["Al Jazeera on the export controls (July 2026)", SRC.exportCtl]],
     viz: "weights", echo: { pose: "guard", acc: "guard", name: "Keeper" }
   },
   {
@@ -588,7 +596,7 @@ const ALL_THESES = [
       <p>A fuel cell makes DC in the first place. Bloom Energy builds them, and it already wins on speed.</p>`,
     takes: [
       ["Speed is the product.", "Bloom delivered a working fuel cell system to Oracle in 55 days, more than a month early. A gas turbine ordered today ships around 2032. Oracle has since agreed to buy up to 2.8 GW, and Bloom’s quarterly revenue has topped $1 billion two quarters running: $1.24 billion in Q3 2026, up 138%. Used batteries are racing the turbine too: in Nevada, Redwood Materials built a microgrid of retired EV packs that powers a 2,000-GPU data center for Crusoe, from bare ground to running in under four months. Redwood already holds about 2 gigawatt-hours of them."],
-      ["It scales like compute, not like a power plant.", "Each Energy Server is a 325 kW block about 9 meters long, so capacity grows as racks arrive, and Bloom planned to double production capacity to 2 GW a year by the end of 2026. No combustion, almost no NOx, no water in normal operation. The catch: it runs mostly on natural gas, and efficiency fades from 65% to 53% as the cells age."],
+      ["It scales like compute, not like a power plant.", "Each Energy Server is a 325 kW block about 9 meters long, so capacity grows as racks arrive, and Bloom set out to double production capacity to 2 GW a year by the end of 2026; it now talks about going beyond 5 GW. No combustion, almost no NOx, no water in normal operation. The catch: it runs mostly on natural gas, and efficiency fades from 65% to 53% as the cells age."],
       ["DC is the sleeper.", "A fuel cell can feed DC straight to the row, skipping transformers and switchgear that are themselves backlogged. Bloom says that cuts non-compute capex for a 1 GW site by $3.6 billion, about 27%. That’s the company’s own math, but the direction is right."]
     ],
     bet: "Onsite power stops being a stopgap and becomes how AI campuses are designed: factory-built, modular and DC from the start. Fuel cells are the clearest early winner. Back the DC stack around it: 800 V distribution, solid-state transformers, DC protection, and storage that smooths GPU load swings.",
@@ -634,7 +642,7 @@ const ALL_THESES = [
       ["The market priced old GPUs, and the price went up.", "Silicon Data’s H100 rental index rose from $2.00 an hour in December 2025 to $3.06 on November 10, 2026, up 53%, and SemiAnalysis found some H100 contracts being renewed for four years, through 2028. In late 2025, H100 systems in their third year resold for about 45% of the price of a new one. Burry’s reply is that a chip can rent and still depreciate fast. True, but rent above running cost is what pays the capex back."],
       ["Power is the real clock, and it runs slow.", "Burry’s sharpest point is opportunity cost: a megawatt of old chips could hold ten times the tokens. But Rubin needs liquid-cooled racks that most air-cooled H100 halls can’t take without major upgrades, and in spring 2026, on-demand capacity for every GPU type sold out anyway. So old GPUs keep their power until the building turns over. Electricity for an H100, server and cooling included, runs roughly 15 to 20 cents an hour. The chip rents for about $3."]
     ],
-    bet: "Treat a GPU like an airplane, not a phone. Jets fly flagship routes, then regional ones, then cargo, and lessors price every stage. GPUs are getting the same ladder. The neoclouds built to last sign contracts that pay back the chip before the next generation lands, then run it down the menu: Nebius depreciates over five years and signed Microsoft for five. Back the plumbing of a GPU’s second and third lives: rental and residual-value indexes, compute futures, schedulers that send cheap work to old chips, resale, and lenders who underwrite GPUs on contracted cash instead of book value.",
+    bet: "Treat a GPU like an airplane, not a phone. Jets fly flagship routes, then regional ones, then cargo, and lessors price every stage. GPUs are getting the same ladder. The neoclouds built to last sign contracts that pay back the chip before the next generation lands, then run it down the menu: Nebius depreciates over five years (it stretched that from four in early 2026) and signed Microsoft for five. Back the plumbing of a GPU’s second and third lives: rental and residual-value indexes, compute futures, schedulers that send cheap work to old chips, resale, and lenders who underwrite GPUs on contracted cash instead of book value.",
     wrong: "H100 rental prices fall below $1 an hour by 2028 while the newest chips are still sold out, or neoclouds start selling old GPUs for parts. Then the second life was a shortage, not a market.",
     updates: [{ on: "Nov 10, 2026", tag: "post-Nov index", why: "Silicon Data’s H100 index read $3.06 on November 10, up 53% from $2.00 in December 2025, so the price kept going up. Takes 2 and 3 and the charts now use it.", was: "Originally written with the October reading of $2.82." }],
     receipts: [["StreetInsider on Burry’s $176B estimate (Nov 2025)", SRC.burry], ["Benzinga on Burry’s 1960s comparison (Oct 2026)", SRC.burry60s], ["Dow Jones on GPU useful lives and resale (Dec 2025)", SRC.depDj], ["NVIDIA on Vera Rubin (July 2026)", SRC.rubin], ["TheStreet on Huang and CoreWeave’s A100s (Sept 2026)", SRC.a100Huang], ["Benzinga on A100 values (Sept 2026)", SRC.a100Val], ["Silicon Data H100 index (Nov 2026)", SRC.h100idx], ["Rillor on H100 price history (Nov 2026)", SRC.h100Nov], ["Silicon Data on the H100 spike (Jan 2026)", SRC.h100Spike], ["SemiAnalysis, The Great GPU Shortage (Apr 2026)", SRC.semiShort], ["Nebius H1 2026 results on useful lives (Aug 2026)", SRC.nbDep], ["DCD on Microsoft and Nebius (Sept 2025)", SRC.nbMsft], ["NVIDIA DGX H100 guide (power)", SRC.dgxH100]],
@@ -673,7 +681,7 @@ const ALL_THESES = [
     signal: `<p>In September 2025, Microsoft, which runs the world’s second-largest cloud, agreed to pay Nebius $17.4 billion over five years, up to $19.4 billion, for dedicated GPU capacity at a new data center in Vineland, New Jersey. In March 2026, Meta signed with Nebius for up to $27 billion.</p>
       <p>The hyperscalers aren’t only competing with the neoclouds. They’re buying from them.</p>`,
     takes: [
-      ["A neocloud sells one thing: the GPU-hour.", "It builds or leases data center space and power, fills it with Nvidia GPUs and the networking and software to run them, and rents the result by the hour. Nebius, which grew out of Yandex’s international business in 2024, owns its Finnish site, is building its own campus in Missouri, and leases space elsewhere. Revenue grew 571% to $981 million in Q3 2026, though delays at sites it leases pushed some capacity into 2027."],
+      ["A neocloud sells one thing: the GPU-hour.", "It builds or leases data center space and power, fills it with Nvidia GPUs and the networking and software to run them, and rents the result by the hour. Nebius, which grew out of Yandex’s international business in 2024, owns its Finnish site, is building its own campus in Missouri, and leases space elsewhere. Revenue grew 571% to $981 million in Q3 2026, about a third of it one-time, while delays at sites it leases pushed some capacity into 2027 and capex for the year rose to about $27 billion."],
       ["Cheaper than the big clouds, even in a shortage.", "AWS lists an H100 at about $6.88 an hour on demand. Silicon Data’s index of what neoclouds actually charge read $3.06 on November 10, 2026, still less than half. Nebius runs at the premium end: $2.95 in early May 2026, then $4.50 from October as demand outran supply, still about a third below AWS. A cloud built only for GPUs carries less overhead into the price."],
       ["The hyperscalers are customers, not just rivals.", "Microsoft and Meta account for about $32 billion of Nebius’s $40 billion-plus in contracted revenue, and Microsoft pays whether or not it uses the capacity. Renting lets a hyperscaler add GPUs faster than it can build them. By October 2025, Microsoft had reportedly signed $33 billion of neocloud deals, using that capacity for its own AI teams while selling its own data centers’ capacity to customers."]
     ],
@@ -693,10 +701,10 @@ const ALL_THESES = [
     ref: { label: "Situational Awareness LP, Leopold Aschenbrenner’s fund, as disclosed in its 13F filings (2025–2026)", href: SRC.f13 },
     signal: `<p class="claim">If AI keeps scaling, | someone has to build it. Sometimes the simple thesis | is the best one.</p>
       <p>That’s the trade Aschenbrenner’s fund makes in public. Its disclosed US positions went from $255 million in its first filing to about $20 billion in August 2026, led by memory makers SanDisk and Micron, with builders like Bloom Energy, CoreWeave and IREN across its 2026 filings. By August, its large semiconductor hedges were gone.</p>
-      <p>Then leverage caught up with it. After margin calls in the July 2026 AI sell-off, the fund sold most of its stock portfolio to Citadel on July 30. Its September filing reported $1.6 billion, mostly options.</p>`,
+      <p>Then leverage caught up with it. After margin calls in the July 2026 AI sell-off, the fund sold most of its stock portfolio to Citadel on July 30. Its November filing, for the quarter to September, reported $1.6 billion, mostly options.</p>`,
     takes: [
       ["You don’t have to pick the winning lab.", "Every lab’s scaling plan buys the same four things: chips, memory, data centers and power. Owning the builders is a bet on scaling itself."],
-      ["Bankruptcies don’t break it.", "The 1990s telecom boom put over $500 billion, mostly debt, into fiber and networks. WorldCom and Global Crossing collapsed and bondholders got back about 20 cents on the dollar. The fiber stayed in the ground and carried the internet’s next decade."],
+      ["Bankruptcies don’t break it.", "The 1990s telecom boom put over $500 billion, mostly debt, into fiber and networks. WorldCom and Global Crossing collapsed; WorldCom’s senior bondholders got back about 36 cents on the dollar. The fiber stayed in the ground and carried the internet’s next decade."],
       ["Leverage does.", "A builder can fail and the thesis survive. What doesn’t survive is whoever borrowed against a straight line. In summer 2026 the fund itself showed it: the builders kept posting records while its borrowed book was sold in a single night. The mirror image is shorting businesses AI could eat, like parts of software."]
     ],
     bet: "I’d run the same thesis with less leverage: back builders that still work in a capacity glut, like software and services that get better as compute gets cheaper, and be wary of businesses that only work while GPU prices and cheap debt both hold.",
@@ -733,7 +741,7 @@ const ALL_THESES = [
     h2: "The bottleneck moved | below the GPU.",
     short: "Below the GPU",
     hook: "The GPU is the brand. Memory is the moat.",
-    ref: { k: "Reference design", label: "My own read of 2026 supplier results: SK hynix’s Q3 2026 report and TrendForce’s CoWoS tracking", href: SRC.skh },
+    ref: { k: "Reference design", label: "My own read of 2026 supplier results: SK hynix’s Q3 2026 report and TrendForce’s CoWoS tracking", href: SRC.skh3 },
     signal: `<p>Everyone tracks who makes the best GPU. 2026’s numbers say the choke points sit beside and beneath it: the HBM memory stacked next to the die, and the packaging that joins them.</p>
       <p>The GPU is the brand. Memory is the moat.</p>`,
     takes: [
@@ -744,7 +752,7 @@ const ALL_THESES = [
     bet: "Back bandwidth per watt between memory and compute: the HBM supply chain (hybrid bonding and TSV tools), CXL memory pooling, co-packaged optics, and inference chips that need less HBM per token.",
     wrong: "HBM prices fall sharply in 2027 while AI capex is still rising.",
     updates: [{ on: "Oct 28, 2026", tag: "post-Q3", why: "SK hynix’s Q3 results: an 80% operating margin, and more than half of 2027–28 capacity under long-term agreements. Take 1 and slide 2 now use them.", was: "Originally written with Q2 results: a 76% margin and about ten customers on long-term agreements." }],
-    receipts: [["Korea Times on SK hynix’s Q3 2026 results (Oct 2026)", SRC.skhQ3], ["SK hynix Q2 2026 results", SRC.skh], ["TrendForce on CoWoS (June 2026)", SRC.trend]],
+    receipts: [["Korea Times on SK hynix’s Q3 2026 results (Oct 2026)", SRC.skhQ3], ["SK hynix Q3 2026 results", SRC.skh3], ["SK hynix Q2 2026 results", SRC.skh], ["TrendForce on CoWoS (June 2026)", SRC.trend]],
     viz: "memory", echo: { pose: "stacker", acc: "stacker", name: "HBM Stack" }
   },
   {
@@ -758,7 +766,7 @@ const ALL_THESES = [
     signal: `<p>In 1963, Fairchild opened an assembly plant in Hong Kong. Assembly meant packaging: wiring each chip into its case, mostly by hand, at about a tenth of American wages. Miller marks it as the start of the industry’s move to Asia. Packaging went first because it was the cheapest step.</p>
       <p>Sixty years later, it’s the step AI is waiting on.</p>`,
     takes: [
-      ["The choke point moved downstream.", "Nvidia has reportedly reserved 800,000 to 850,000 wafers of TSMC’s CoWoS packaging for 2026, more than half of it, and demand still runs about 20% ahead of supply, though TrendForce sees the gap narrowing by the end of 2026. TSMC is reportedly outsourcing more of the chip-on-wafer step, where dies are placed on the interposer, to packaging houses such as ASE."],
+      ["The choke point moved downstream.", "Nvidia has reportedly reserved 800,000 to 850,000 wafers of TSMC’s CoWoS packaging for 2026, more than half of it, and demand ran about 20% ahead of supply in mid-2026, and TrendForce saw the gap narrowing to about 10% by year-end. TSMC is reportedly outsourcing more of the chip-on-wafer step, where dies are placed on the interposer, to packaging houses such as ASE."],
       ["Bigger packages, more ways to fail.", "An AI package holds a GPU and its HBM stacks on an interposer, and the GPU silicon alone has roughly doubled, from Hopper’s 814 mm² die to about 1,700 mm² across Blackwell’s two. One bad die scraps the whole package, so testing before assembly decides the yield. Even the substrate’s glass cloth is short: Nittobo makes about 90% of the specialist low-expansion cloth, and new supply lands in mid-2027."],
       ["A US chip isn’t made in the US until it’s packaged.", "The first US-made Blackwell wafer came off TSMC’s Arizona line in October 2025 and still flew to Taiwan for CoWoS. TSMC has started building an Arizona packaging plant for CoWoS before 2029, and Amkor raised its Arizona campus to about $12 billion, alongside a $1.5 billion multiyear Nvidia deal that includes a prepayment."]
     ],
@@ -823,7 +831,7 @@ const ALL_THESES = [
     takes: [
       ["The hardware works, and it’s still tiny.", "In December 2024, Google’s 105-qubit Willow chip showed error correction getting better as it added qubits, the threshold that makes scaling worth it. In October 2025, a 65-qubit run of its “Quantum Echoes” experiment beat the Frontier supercomputer about 13,000× on one physics problem: 2.1 hours versus roughly 3.2 years. Caltech held a record 6,100 atom qubits in September 2025, but hasn’t yet made them work together. Error-corrected “logical” qubits are still counted in dozens: Quantinuum’s Helios ran 48 in November 2025, QuEra 96 in January 2026, and IBM is aiming for 200 by 2029. Breaking a Bitcoin key takes about 1,200."],
       ["AI helps quantum more than quantum helps AI.", "Training a frontier model means pushing trillions of tokens through matrix math, and quantum computers have no known edge at either. They can’t even load that much data. The help runs the other way: error correction needs a classical computer to read the qubits and decide fixes within microseconds, so Nvidia’s NVQLink, launched in October 2025, wires GPUs to quantum processors from 17 builders with a round trip under 4 µs. Quantum’s eventual gift to AI is data: simulations of molecules and materials no GPU can run, for drugs, batteries and chips."],
-      ["The AI race meets the quantum clock at the locks.", "About 6.26 million bitcoin, 31% of supply, sit in addresses whose public keys are already visible, including roughly 1.1 million attributed to Satoshi. Anything encrypted today can be recorded now and read later, which is why Google set itself a 2029 deadline to move to post-quantum cryptography and the NSA wants national security systems there by 2030. The first key-breaking machine would open years of other people’s secrets, including the ones that guard AI labs."]
+      ["The AI race meets the quantum clock at the locks.", "About 6.26 million bitcoin, 31% of supply, sit in addresses whose public keys are already visible, including roughly 1.1 million attributed to Satoshi. Anything encrypted today can be recorded now and read later, which is why Google set itself a 2029 deadline to move to post-quantum cryptography and the NSA wants new national security systems using it by 2030 and all of them by 2035. The first key-breaking machine would open years of other people’s secrets, including the ones that guard AI labs."]
     ],
     bet: `Quantum’s first trillion-dollar consequence is a migration, not a computer. Back the post-quantum switchover: tools that find everywhere a company uses breakable encryption, post-quantum libraries and hardware security modules, wallet and custody upgrades for crypto, and the GPU-side control stack (decoders and low-latency links) that every quantum builder needs, whichever qubit type wins.`,
     wrong: "A quantum computer trains or serves a frontier AI model faster than GPUs before any quantum computer breaks a 256-bit elliptic-curve key.",
@@ -888,11 +896,11 @@ const ALL_THESES = [
     takes: [
       ["The family split in 2022, then came back together.", "Turing (2018) put tensor cores, the matrix-math units AI runs on, into gaming cards and the low-power T4. Ampere (2020) covered everything from the A100 to RTX 30 cards. In 2022 Nvidia split the line: Ada Lovelace for graphics and cheaper inference (RTX 40, L4, L40S) and Hopper for the data center (H100). Blackwell reunited them, from B200 to RTX 50, and Nvidia now ships a new data-center architecture every year."],
       ["The real upgrade is usually memory.", "H200 is the H100’s Hopper chip with 141 GB of memory instead of 80 GB, and 4.8 TB/s instead of 3.35. B200 joins two dies with 192 GB, and B300, Blackwell Ultra, has 288 GB. A Rubin GPU keeps 288 GB but moves to HBM4 at up to 22 TB/s, nearly triple B300’s 8 TB/s, and Nvidia rates it at 50 petaflops of FP4 inference. A model lives in memory, so memory decides how big it can be and bandwidth decides how fast it answers."],
-      ["Google’s TPUs went the other way: one customer, then everyone.", "TPU v1 (2015) only ran models inside Google. v2 (2017) added training and the bfloat16 number format now used across AI. v4 (2021) linked 4,096 chips in a pod. Ironwood, TPU v7, reached general availability in April 2026 with 192 GB per chip and pods of 9,216 chips. Google then split the eighth generation into TPU 8t for training and 8i for inference, and sells to outside labs: Anthropic signed for up to a million TPUs."]
+      ["Google’s TPUs went the other way: one customer, then everyone.", "TPU v1 (2015) only ran models inside Google. v2 (2017) added training and the bfloat16 number format now used across AI. v4 (2021) linked 4,096 chips in a pod. Ironwood, TPU v7, reached general availability in November 2025 with 192 GB per chip and pods of 9,216 chips. Google then split the eighth generation into TPU 8t for training and 8i for inference, and sells to outside labs: Anthropic signed for up to a million TPUs."]
     ],
     bet: "Ignore the name on the box and read three numbers: memory per chip, memory bandwidth, and how many chips act as one machine, 72 in an NVL72 rack or 9,216 in an Ironwood pod. That’s where the generations really differ. Back what wins whichever name is on the box: HBM suppliers, the interconnect that makes thousands of chips act as one, and software that moves models between GPUs and TPUs without a rewrite.",
     wrong: "By 2028, a chip with less memory and a smaller scale-up domain than its rivals wins the frontier on raw compute alone.",
-    receipts: [["Wikipedia, eponyms of Nvidia GPU architectures", SRC.nvNames], ["Baseten, GPU architecture generations", SRC.gpuGens], ["Bizon on GTC 2026 and Vera Rubin specs (Mar 2026)", SRC.gtcBuy], ["Tom’s Hardware, Nvidia’s data-center roadmap", SRC.nvRoad], ["NVIDIA on Vera Rubin (July 2026)", SRC.rubin], ["NVIDIA, T4 specs", SRC.nvT4], ["NVIDIA, A100 specs", SRC.nvA100], ["NVIDIA, L40S specs", SRC.nvL40s], ["Meta on its H100 clusters for Llama 3 (Mar 2024)", SRC.metaH100], ["Tom’s Hardware on B200 vs H100 (Mar 2024)", SRC.b200Toms], ["NVIDIA, GB200 NVL72 specs", SRC.gb200], ["Tom’s Hardware on B300 (Mar 2025)", SRC.b300Toms], ["HotHardware on the Vera Rubin superchip (Oct 2025)", SRC.vrSuper], ["Wikipedia, Tensor Processing Unit", SRC.tpuWiki], ["Google Cloud, TPU7x (Ironwood) docs", SRC.tpu7], ["Google Cloud, TPU v4 docs", SRC.tpuV4], ["Google Cloud, TPU v5p docs", SRC.tpuV5p], ["Google Cloud, TPU v6e (Trillium) docs", SRC.tpuV6e], ["DCD on TPU 8t and 8i (Apr 2026)", SRC.tpu8], ["Tom’s Hardware on Anthropic’s TPUs (Oct 2025)", SRC.anthTpu]],
+    receipts: [["Wikipedia, eponyms of Nvidia GPU architectures", SRC.nvNames], ["Baseten, GPU architecture generations", SRC.gpuGens], ["Bizon on GTC 2026 and Vera Rubin specs (Apr 2026)", SRC.gtcBuy], ["Tom’s Hardware, Nvidia’s data-center roadmap", SRC.nvRoad], ["NVIDIA on Vera Rubin (July 2026)", SRC.rubin], ["NVIDIA, T4 specs", SRC.nvT4], ["NVIDIA, A100 specs", SRC.nvA100], ["NVIDIA, L40S specs", SRC.nvL40s], ["Meta on its H100 clusters for Llama 3 (Mar 2024)", SRC.metaH100], ["Tom’s Hardware on B200 vs H100 (Mar 2024)", SRC.b200Toms], ["NVIDIA, GB200 NVL72 specs", SRC.gb200], ["Tom’s Hardware on B300 (Mar 2025)", SRC.b300Toms], ["HotHardware on the Vera Rubin superchip (Oct 2025)", SRC.vrSuper], ["Wikipedia, Tensor Processing Unit", SRC.tpuWiki], ["Google Cloud, TPU7x (Ironwood) docs", SRC.tpu7], ["Google Cloud, TPU v4 docs", SRC.tpuV4], ["Google Cloud, TPU v5p docs", SRC.tpuV5p], ["Google Cloud, TPU v6e (Trillium) docs", SRC.tpuV6e], ["DCD on TPU 8t and 8i (Apr 2026)", SRC.tpu8], ["Tom’s Hardware on Anthropic’s TPUs (Oct 2025)", SRC.anthTpu]],
     viz: "chipnames", echo: { pose: "conjure", acc: "cubes", name: "Conjurer" }
   },
   {
@@ -927,7 +935,7 @@ const ALL_THESES = [
       <p>Stanford’s 2026 AI Index found the best Chinese model trails the best American one by 2.7% on head-to-head ratings, down from as much as 31.6 points in 2023. But US private AI investment was $285.9 billion in 2025, against China’s reported $12.4 billion, and the US added 78% of the world’s new AI compute in the first half of 2026.</p>
       <p>The models are close. The inputs aren’t.</p>`,
     takes: [
-      ["Commercially, the leader sets the defaults.", "Whoever’s models, chips and clouds the world builds on collects the rent and writes the standards, the way the US did with the internet. The US hosts 5,427 data centers, more than ten times any other country, and about 72% of the world’s AI compute. China leads where AI meets the physical world: it installed 295,000 industrial robots in 2025 to America’s 34,200, and filed 69.7% of AI patents. Once models converge, compute and capital are the moat, and both can be lost."],
+      ["Commercially, the leader sets the defaults.", "Whoever’s models, chips and clouds the world builds on collects the rent and writes the standards, the way the US did with the internet. The US hosts 5,427 data centers, more than ten times any other country, and about 72% of the world’s AI compute. China leads where AI meets the physical world: it installed 295,000 industrial robots in 2024 to America’s 34,200, and filed 69.7% of AI patents. Once models converge, compute and capital are the moat, and both can be lost."],
       ["For security, AI now finds the weapons.", "In October 2026, AI models helped find two flaws that had sat unnoticed for over a decade in PHP, which runs about 70% of websites, and governments took sites offline to patch. In August, the NSA, CISA, FBI, Energy Department and EPA warned that attackers are using AI to write exploits for Siemens controllers in water and energy systems. The side with the better models finds the holes first, in its own systems or someone else’s."],
       ["Racing has a cost, so a lead has to buy something.", "Aschenbrenner’s argument is that a healthy lead buys room to be careful, where a neck-and-neck race invites cutting corners. Sam Altman reportedly told OpenAI staff in October 2026 that he favors an IAEA-style international watchdog, but that OpenAI can’t afford to cede ground while it waits. Others argue the race itself is the danger and only coordination makes it safe. Either way, a lead is only worth having if it’s spent on safety and standards."]
     ],
@@ -1013,7 +1021,7 @@ const ALL_THESES = [
       <p>Inside a rack, GPUs talk over copper. Between racks, the signal turns into light in a transceiver at each end of every fiber. Ethernet transceiver sales doubled in 2024 and rose almost 90% in 2025. LightCounting expected 2026 to slow down; instead, the first nine months pushed its forecast to 120% growth.</p>
       <p>In 2026 the light started moving into the chip package. Nvidia began shipping co-packaged optics switches to select partners, and Broadcom’s 51.2-terabit Bailly switch entered volume manufacturing. Both designs leave one part outside: the laser.</p>`,
     takes: [
-      ["The nerves are outgrowing the brain.", "A bigger cluster means more racks talking to each other, and every link between racks is light. So optics are growing faster than the spending that pays for them: LightCounting expects 120% growth in Ethernet transceiver sales in 2026, while forecasters including Nvidia put cloud capex growth near 70%. Transceivers are the razor blades: one at each end of every fiber, replaced every upgrade cycle."],
+      ["The nerves are outgrowing the brain.", "A bigger cluster means more racks talking to each other, and every link between racks is light. So optics are growing faster than the spending that pays for them: LightCounting expects 120% growth in Ethernet transceiver sales in 2026; for 2027, Nvidia expects cloud capex to grow about 70% and LightCounting assumes 50%. Transceivers are the razor blades: one at each end of every fiber, replaced every upgrade cycle."],
       ["Co-packaging eats the transceiver, not the laser.", "A pluggable transceiver sits on the switch’s front panel, and the signal burns power crossing the board to reach it. Co-packaged optics puts the optical engines right beside the switch chip. Nvidia says its switches use 3.5× less power, and Broadcom’s cut up to 70% and passed validation at Meta. But lasers hate heat and are the part you most want to swap, so both designs move them to the front panel as pluggable laser modules, replaceable while the switch stays sealed. The razor blade shrinks to the laser."],
       ["The laser is the choke point.", "Silicon can guide, split and switch light, but it can’t emit it. Every silicon photonics platform in production, Nvidia’s and Broadcom’s included, still needs a laser made of indium phosphide. Lumentum, which runs five indium phosphide fabs, says it is sold out into early 2029 and can’t meet about 70% of demand for some products in 2027. Nvidia put $2 billion each into Lumentum and Coherent in March 2026 to lock up supply, and Lumentum’s CEO expects the shortage to get worse than memory’s."]
     ],
@@ -1025,7 +1033,7 @@ const ALL_THESES = [
   },
   {
     id: "cuda", die: [2, -9], stance: "push",
-    layer: "C", tldr: ["The CUDA moat is deepest where the money isn’t", "Switching costs are fixed costs. Nvidia’s top three customers are 44% of its sales, and buyers that size already build bridges: Gemini 3 trained on TPUs, Meta rents TPUs, OpenAI is turning on AMD."],
+    layer: "C", tldr: ["The CUDA moat is deepest where the money isn’t", "Switching costs are fixed costs. Nvidia’s top three customers were 44% of its sales in the first half of fiscal 2027 (36% in Q3), and buyers that size already build bridges: Gemini 3 trained on TPUs, Meta rents TPUs, OpenAI is turning on AMD."],
     title: "The CUDA moat is deepest where the money isn’t.",
     h2: "The CUDA moat | is deepest | where the money isn’t.",
     short: "Where the money isn’t",
@@ -1043,7 +1051,7 @@ const ALL_THESES = [
     wrong: "OpenAI’s AMD gigawatt slips, Meta’s TPUs stay a pilot, and the next frontier model trains only on Nvidia because nothing else keeps up. Then the moat held even at the top.",
     updates: [{ on: "Nov 3, 2026", tag: "post-AMD Q3", why: "On its Q3 call AMD said OpenAI and Anthropic were among the first customers to bring its Helios racks online. The signal and take 2 now say the AMD gigawatt has started, not that it’s due.", was: "Originally written when OpenAI’s first AMD gigawatt was still due in the second half of 2026." }],
     note: "Not investment advice. The 44% is The Information’s count from Nvidia’s filings; the switching cost on the slide is illustrative.",
-    receipts: [["Leo Jiang, “Who’s Making Trillions Off the AI Boom?”", SRC.leoVid], ["The Information, via Herald Corp: Nvidia’s top three customers at 44% of sales", SRC.nvTop3], ["SemiAnalysis: TPUv7 and the Anthropic deal", SRC.tpuV7], ["VentureBeat: Gemini 3 and Claude Opus 4.5 trained on TPUs", SRC.vbTpu], ["SiliconANGLE: Meta to rent Google TPUs (Feb 2026)", SRC.metaTpu], ["Reuters, via Free Malaysia Today: Meta’s AMD and Google deals", SRC.metaAmd], ["OpenAI and AMD: 6 gigawatts, the first in 2H 2026", SRC.oaAmd], ["Constellation Research: AMD’s Q3 2026, first Helios racks online (Nov 2026)", SRC.amdQ3], ["AIM: Jensen Huang on TPU growth", SRC.tpuAnt], ["AIM: Anthropic’s TPU and compiler engineers", SRC.tpuEng], ["AMD’s GEAK kernel agents", SRC.geak], ["MaxKernel: agentic kernel generation for TPUs", SRC.maxKernel], ["Wccftech: Claude Code ports a CUDA backend to ROCm", SRC.ccRocm], ["TNW: Nvidia agrees to buy Hugging Face (Sept 2026)", "https://thenextweb.com/news/hugging-face-nvidia-acquisition-thomas-wolf-interview"], ["Dealroom: Hugging Face at about 86× revenue", "https://dealroom.co/companies/hugging-face/"]],
+    receipts: [["Leo Jiang, “Who’s Making Trillions Off the AI Boom?”", SRC.leoVid], ["The Information, via Herald Corp: Nvidia’s top three customers at 44% of sales", SRC.nvTop3], ["Nvidia’s Q3 FY2027 10-Q: three direct customers at 14%, 11% and 11% of the quarter (Dec 2026)", SRC.nvQ3q], ["SemiAnalysis: TPUv7 and the Anthropic deal", SRC.tpuV7], ["VentureBeat: Gemini 3 and Claude Opus 4.5 trained on TPUs", SRC.vbTpu], ["SiliconANGLE: Meta to rent Google TPUs (Feb 2026)", SRC.metaTpu], ["Reuters, via Free Malaysia Today: Meta’s AMD and Google deals", SRC.metaAmd], ["OpenAI and AMD: 6 gigawatts, the first in 2H 2026", SRC.oaAmd], ["Constellation Research: AMD’s Q3 2026, first Helios racks online (Nov 2026)", SRC.amdQ3], ["AIM: Jensen Huang on TPU growth", SRC.tpuAnt], ["AIM: Anthropic’s TPU and compiler engineers", SRC.tpuEng], ["AMD’s GEAK kernel agents", SRC.geak], ["MaxKernel: agentic kernel generation for TPUs", SRC.maxKernel], ["Wccftech: Claude Code ports a CUDA backend to ROCm", SRC.ccRocm], ["TNW: Nvidia agrees to buy Hugging Face (Sept 2026)", "https://thenextweb.com/news/hugging-face-nvidia-acquisition-thomas-wolf-interview"], ["Dealroom: Hugging Face at about 86× revenue", "https://dealroom.co/companies/hugging-face/"]],
     viz: "cuda", echo: { pose: "keynote", acc: "keynote", name: "Keynote Chef" }
   },
   {
@@ -1060,44 +1068,44 @@ const ALL_THESES = [
     takes: [
       ["Not new, and not a trick.", "Early US railroads often paid British iron makers partly in railroad bonds. In 1919, GM set up its own lender, GMAC, so dealers and buyers could finance its cars. A supplier funding its customer is betting the customer’s customers will show up, and it’s often the best-placed lender: it knows the gear and sees demand first."],
       ["Telecom shows how the loop works, and where it breaks.", "An equipment maker lends a carrier the money for its gear, the carrier builds the network, and subscribers’ bills repay the loan. Around 2000, Lucent committed about $8.1 billion this way, roughly a quarter of its revenue. It broke where borrowers had no subscribers yet: Winstar went bankrupt in 2001 after drawing on a $2 billion Lucent credit line. Marc Andreessen calls 2000 a telecom crash, not an internet one: a crash that big needs a credit bubble, and the debt sat with the carriers, whose overbuilt fiber took 15 years to fill and is “all in use today.” The tool never left: Ericsson’s and Nokia’s 5G gear for India’s Jio came with about $3.6 billion of export-agency credit, behind what Sweden’s agency calls the fastest 5G rollout anywhere."],
-      ["This loop has an exit, and it’s tightening in public.", "The end of this loop pays, which is Andreessen’s case for why this isn’t 2000: the spenders are “the bluest chip of companies,” and money spent on running GPUs turns into revenue right away. Anthropic’s revenue grew more than 13-fold in a year, and the oldest chips in the loop rent for more, not less. When a number looked too big, it shrank before anything broke: Nvidia’s $100 billion OpenAI letter of intent became a $30 billion equity check, and its proposed guarantee for OpenAI’s data center project fell from $250 billion to under $120 billion. Then Anthropic’s IPO brought in about $81 billion from public investors who sell it nothing, alongside $26 billion from partners."]
+      ["This loop has an exit, and it’s tightening in public.", "The end of this loop pays, which is Andreessen’s case for why this isn’t 2000: the spenders are “the bluest chip of companies,” and money spent on running GPUs turns into revenue right away. Anthropic’s revenue grew more than 13-fold in a year, and the oldest chips in the loop rent for more, not less. When a number looked too big, it shrank before anything broke: Nvidia’s $100 billion OpenAI letter of intent became a $30 billion equity check, and its proposed guarantee for OpenAI’s data center project fell from $250 billion to under $120 billion. Then Anthropic’s IPO brought in about $93 billion from public investors who sell it nothing, once its underwriters bought their extra shares, alongside $26 billion from partners."]
     ],
     bet: `Separate the loop from the leverage. Back the businesses where outside money enters: products that people and companies pay for out of their own budgets, and suppliers that fund customers out of cash flow. Be wary of the borrowed middle, like a neocloud or project company whose debt only works if one customer’s contract does. It’s the same line as <a href="#builders">Back the builders</a>: busts break leverage, not the network.`,
     wrong: "The exit narrows: Anthropic’s and OpenAI’s revenue goes flat for two quarters while their compute commitments keep climbing, and rents for older chips start to fall. Then the loop has no way out, and it’s Lucent with bigger numbers.",
     note: "Not investment advice. The IMF’s $1.4 trillion is future revenue promised in the deals, not money invested.",
-    updates: [{ on: "Nov 18, 2026", tag: "post-IPO pricing", why: "Anthropic priced its IPO at $83 a share, above its marketed range, so public investors put in about $81 billion, alongside $26 billion from partners. Take 3 now uses it.", was: "Originally said about $68 billion from public investors." }],
+    updates: [{ on: "Nov 18, 2026", tag: "post-IPO pricing", why: "Anthropic priced its IPO at $83 a share, above its marketed range, so public investors put in about $81 billion, alongside $26 billion from partners. Take 3 now uses it.", was: "Originally said about $68 billion from public investors." }, { on: "Dec 30, 2026", tag: "post-IPO close", why: "Anthropic’s IPO closed with its underwriters buying their full extra allotment, so public investors put in about $93 billion, not the $81 billion of pricing day. Take 3 now uses the closing figure.", was: "Said about $81 billion, the pricing-day figure." }],
     receipts: [["Congressional Research Service: The Role of Circular Finance in Funding AI Investment (Nov 2026)", SRC.crsCirc], ["TNW on the IMF’s Global Financial Stability Report (Oct 2026)", SRC.imfCirc], ["Reuters, via The Star: the chip slide and Nvidia’s financing deals", SRC.semisDown], ["SemiAnalysis: H100 one-year rentals up almost 40%", SRC.h100Rent], ["Calcalist: Anthropic’s nine-month revenue", SRC.ant9m], ["Fortune: Anthropic prices its IPO (Nov 18, 2026)", SRC.antIpo], ["Business Standard on the FT: Nvidia’s $30B in place of $100B", SRC.nvOai30], ["TNW on the WSJ: Nvidia halves its OpenAI guarantee", SRC.nvBackstop], ["Onmanorama on Reuters: Colette Kress and the financing deals", SRC.kress], ["American rails: bonds paid for British iron", SRC.rails], ["Ward’s Auto: a century of GM’s car loans", SRC.gmac], ["Tomasz Tunguz: Lucent, Nortel and Cisco’s vendor loans", SRC.lucent], ["eWeek (2001): Vendor financing backfires", SRC.winstar], ["Cheeky Pint: Marc Andreessen on 2000 as a telecom credit bubble (Oct 2025)", SRC.andCheeky], ["Latent Space: Marc Andreessen on the fiber overbuild and today’s spenders (Apr 2026)", SRC.andLatent], ["EKN: the export credit behind Jio’s 5G with Ericsson", SRC.jioEkn], ["Finnvera: $1.5B guarantee for Nokia’s 5G deliveries to Jio", SRC.jioFinn], ["AI Magazine: OpenAI’s paying subscribers", SRC.oaSubs]],
     viz: "circular", echo: { pose: "wheel", acc: "wheel", name: "Loop Runner" }
   },
   {
     id: "robots", die: [8, 3], stance: "original",
     probeHook: "China builds the bodies. Waymo shows the factory was never the hard part.",
-    layer: "M", tldr: ["A humanoid is an EV with legs. Building it is the easy part.", "Same parts list as an electric car, so China ships 97% of humanoids and makes the magnets in every joint. But a factory isn’t a market: Waymo ordered up to 82,000 cars in 2018 and runs about 4,000 today. Optimus has the line. It hasn’t started the curve."],
+    layer: "M", tldr: ["A humanoid is an EV with legs. Building it is the easy part.", "Same parts list as an electric car, so China ships 97% of humanoids and makes the magnets in every joint. But a factory isn’t a market: Waymo ordered up to 82,000 cars in 2018 and runs just over 7,000 today. Optimus has the line. It hasn’t started the curve."],
     title: "A humanoid is an EV with legs. Building it is the easy part.",
     h2: "A humanoid is | an EV with legs. | Building it is | the easy part.",
     short: "An EV with legs",
-    hook: "A humanoid’s parts list reads like an EV’s, so China ships nearly all of them. But Waymo ordered 82,000 cars in 2018 and runs about 4,000.",
+    hook: "A humanoid’s parts list reads like an EV’s, so China ships nearly all of them. But Waymo ordered up to 82,000 cars in 2018 and runs just over 7,000.",
     ref: { k: "Reference design", label: "My own read of 2026 humanoid shipments (Smart Analytics Global), the IEA’s Global EV Outlook and Waymo’s ten-year ramp", href: SRC.sagH1 },
     signal: `<p class="claim">Strip off the skin | and a humanoid | is an EV parts list.</p>
       <p>Chinese makers shipped more than 97% of the world’s humanoid robots in the first half of 2026, by Smart Analytics Global’s count.</p>
-      <p><b>Where Optimus fits.</b> America’s biggest bet is built on a car factory. Tesla turned its Model S and X line at Fremont into an Optimus line, started early production in October 2026, and Musk says 20,000 a week is about a year away. That’s the easy part. The slow part hasn’t started: in January 2026, Musk admitted no Optimus was doing useful work at Tesla, and sales are planned for the end of 2027. Waymo is the curve: it ordered up to 82,000 cars in 2018 and runs about 4,000 today.</p>`,
+      <p><b>Where Optimus fits.</b> America’s biggest bet is built on a car factory. Tesla turned its Model S and X line at Fremont into an Optimus line, started early production in October 2026, and Musk says 20,000 a week is about a year away. That’s the easy part. The slow part hasn’t started: in January 2026, Musk admitted no Optimus was doing useful work at Tesla, and sales are planned for the end of 2027. Waymo is the curve: it ordered up to 82,000 cars in 2018 and runs just over 7,000 today.</p>`,
     takes: [
       ["The parts list is an EV’s.", "A humanoid moves on roughly 30 joint motors, each with a rare-earth magnet, a gearbox and a driver, all fed by a battery pack and power electronics. That’s an electric car’s supply chain, shrunk and multiplied. China made about 16 million of the world’s 22 million electric cars in 2025 and over 80% of the battery cells, per the IEA, and it’s riding the same cost curve with robots: Unitree’s R1 starts at $5,900, under a third of the $20,000-plus expected for Optimus, and Unitree makes money doing it."],
       ["The joint is the choke point.", "Actuators, the motor-and-gear joints, are 40% to 60% of a humanoid’s bill of materials, McKinsey estimates, and China makes over 90% of the rare-earth magnets inside them. When China started licensing magnet exports in 2025, Musk told investors within weeks that Optimus production had been hit. America’s fixes are slow: MP Materials’ second Texas magnet plant isn’t due to start commissioning until 2028. And in July 2026 the FCC barred new foreign-made robots from US authorization, which keeps Chinese robots out but not Chinese parts."],
       ["The factory is the easy part.", "When Waymo opened driverless rides to the public in Phoenix in 2020, it had just over 300 vans, and its CEO said it had taken two years to run three cars driverless at the same time and another year to reach a hundred. It went deep in one city for years, then got fast: 500,000 paid rides a week by spring 2026 and 15 US cities by October. The bottleneck was never the assembly line. It was proving each car safe on each street. Humanoids need their Phoenix too: one kind of building, one job, one paying customer. A home is the hardest city there is."]
     ],
-    bet: `Back the joint, not the humanoid. Every robot, humanoid or not, runs on motors, magnets and gearboxes, and today they come mostly from China. Back actuator makers and magnet supply outside it, and motor designs that need fewer heavy rare earths. Then back robots that pick a Phoenix: a narrow job with a paying customer, where the help each robot needs falls week by week. Be wary of humanoid makers valued on production targets; Figure was valued at $39 billion in 2025, more than four times Unitree’s IPO price. A factory is a line, trust is a curve, and <a href="#physical">There’s no internet for hands</a> is what bends it.`,
+    bet: `Back the joint, not the humanoid. Every robot, humanoid or not, runs on motors, magnets and gearboxes, and today they come mostly from China. Back actuator makers and magnet supply outside it, and motor designs that need fewer heavy rare earths. Then back robots that pick a Phoenix: a narrow job with a paying customer, where the help each robot needs falls week by week. Be wary of humanoid makers valued on production targets; Figure was valued at $39 billion in 2025, more than four times Unitree’s $9 billion IPO valuation, though Unitree, which ships robots at a profit, closed its first day worth about $66 billion. A factory is a line, trust is a curve, and <a href="#physical">There’s no internet for hands</a> is what bends it.`,
     wrong: "Magnet and actuator capacity outside China ramps fast, and general-purpose humanoids work in ordinary homes by 2028 with almost no human help. Then bodies are a commodity, the one-city years get skipped, and whoever builds the most wins.",
     note: "Not investment advice. Shipment shares are Smart Analytics Global’s estimates; the actuator share is McKinsey’s; ride counts are Waymo’s; production targets are Musk’s.",
-    receipts: [["TechRepublic on Smart Analytics Global: Chinese vendors shipped 97% of humanoids (H1 2026)", SRC.sagH1], ["Unitree’s IPO pricing and first-half estimates", SRC.unitreeH1], ["Engadget: Unitree’s R1 for under $6,000, Optimus at $20,000-plus", SRC.unitreeR1], ["Fortune: Unitree’s debut against Figure’s $39 billion", SRC.figure39], ["IEA Global EV Outlook 2026: manufacturing and trade", SRC.ieaEv], ["IEA: China makes over 80% of battery cells", SRC.ieaCells], ["TNW: actuators are 40–60% of a humanoid’s bill of materials", SRC.actBom], ["OilPrice: about 30 motors per robot, and the magnet licenses", SRC.motors30], ["FCC: foreign-made robots added to the Covered List (July 2026)", SRC.fccRobots], ["Zacks: MP Materials’ 10X plant to start commissioning in 2028", SRC.mp10x], ["Drive Tesla Canada: Fremont’s S/X line becomes Optimus’s, with 20,000 a week ‘about a year away’", SRC.teslaLine], ["TechCrunch: Tesla starts Optimus production (Oct 2026)", SRC.teslaQ3], ["CNN via RNZ: Optimus for sale by the end of 2027", SRC.optSale], ["Electrek: Musk says no Optimus does useful work yet (Jan 2026)", SRC.muskUseful], ["The Drive: Waymo orders up to 62,000 minivans, with up to 20,000 Jaguars on option (2018)", SRC.waymoOrder], ["Bloomberg: Waymo opens fully driverless rides in Phoenix (Oct 2020)", SRC.waymo2020], ["TechCrunch: Waymo’s ridership, 50K → 500K a week", SRC.waymo500], ["Alphabet Q3 2026: 300 million autonomous miles, 15 cities", SRC.waymoQ3], ["TechCrunch: Waymo’s fleet of about 3,000 and its remote helpers", SRC.waymoRA], ["TechCrunch: Waymo’s fleet data, about 4,000 robotaxis (Sept 2026)", SRC.waymoFleet]],
-    updates: [{ on: "Sept 24, 2026", tag: "post-fleet count", why: "TechCrunch’s read of Waymo’s fleet data put it at about 4,000 robotaxis, up from the roughly 3,000 Waymo had cited since late 2025. Eight years after its order, that’s still about one car in twenty of the 82,000.", was: "Originally written with “runs about 3,000.”" }],
+    receipts: [["TechRepublic on Smart Analytics Global: Chinese vendors shipped 97% of humanoids (H1 2026)", SRC.sagH1], ["Unitree’s IPO pricing and first-half estimates", SRC.unitreeH1], ["Engadget: Unitree’s R1 for under $6,000, Optimus at $20,000-plus", SRC.unitreeR1], ["Fortune: Unitree’s debut against Figure’s $39 billion", SRC.figure39], ["IEA Global EV Outlook 2026: manufacturing and trade", SRC.ieaEv], ["IEA: China makes over 80% of battery cells", SRC.ieaCells], ["TNW: actuators are 40–60% of a humanoid’s bill of materials", SRC.actBom], ["OilPrice: about 30 motors per robot, and the magnet licenses", SRC.motors30], ["FCC: foreign-made robots added to the Covered List (July 2026)", SRC.fccRobots], ["Zacks: MP Materials’ 10X plant to start commissioning in 2028", SRC.mp10x], ["Drive Tesla Canada: Fremont’s S/X line becomes Optimus’s, with 20,000 a week ‘about a year away’", SRC.teslaLine], ["TechCrunch: Tesla starts Optimus production (Oct 2026)", SRC.teslaQ3], ["CNN via RNZ: Optimus for sale by the end of 2027", SRC.optSale], ["Electrek: Musk says no Optimus does useful work yet (Jan 2026)", SRC.muskUseful], ["The Drive: Waymo orders up to 62,000 minivans, with up to 20,000 Jaguars on option (2018)", SRC.waymoOrder], ["Bloomberg: Waymo opens fully driverless rides in Phoenix (Oct 2020)", SRC.waymo2020], ["TechCrunch: Waymo’s ridership, 50K → 500K a week", SRC.waymo500], ["Alphabet Q3 2026: 300 million autonomous miles, 15 cities", SRC.waymoQ3], ["TechCrunch: Waymo’s fleet of about 3,000 and its remote helpers", SRC.waymoRA], ["Waymo’s 2026 year in review: over 7,000 cars, 15 cities, 925,000+ rides a week (Dec 2026)", SRC.waymo2026], ["TechCrunch: Waymo’s fleet data, about 4,000 robotaxis (Sept 2026)", SRC.waymoFleet]],
+    updates: [{ on: "Sept 24, 2026", tag: "post-fleet count", why: "TechCrunch’s read of Waymo’s fleet data put it at about 4,000 robotaxis, up from the roughly 3,000 Waymo had cited since late 2025. Eight years after its order, that’s still about one car in twenty of the 82,000.", was: "Originally written with “runs about 3,000.”" }, { on: "Dec 30, 2026", tag: "post-Waymo year in review", why: "Waymo’s 2026 year in review (Dec 22) puts its fleet at over 7,000 cars in 15 cities, with more than 925,000 rides in the last week. That’s still under one car in eleven of the 82,000 it ordered.", was: "Last written with about 4,000 robotaxis, from TechCrunch’s September read of Waymo’s fleet data." }],
     viz: "robots", echo: { pose: "assemble", acc: "assemble", name: "Builder" }
   },
   {
     id: "physical", die: [6, 5], stance: "build",
     updates: [{ on: "Nov 10, 2026", tag: "post-Mercor round", why: "Mercor raised $750 million at a $20 billion valuation. Take 2 now names it: it pays experts to show AI models how their jobs are done, and pays businesses for wearable-camera video of their staff at work, which it licenses to AI and robotics companies.", was: "Originally written without Mercor." }],
     probeHook: "Robots have no internet to learn from. The first real business is filming one.",
-    layer: "M", tldr: ["There’s no internet for hands. Physical AI has to film one.", "Robot models scale with physical data, and there’s none to scrape. Generalist: 270K → 500K hours, 64% → 99% success. Figure pays people to film their chores. The scoreboard: Waymo runs about one remote helper per 40 cars; humanoids are still at one per robot."],
+    layer: "M", tldr: ["There’s no internet for hands. Physical AI has to film one.", "Robot models scale with physical data, and there’s none to scrape. Generalist: 270K → 500K hours, 64% → 99% success. Figure pays people to film their chores. The scoreboard: Waymo ran about one remote helper per 40 cars in early 2026; humanoids are still at one per robot."],
     title: "There’s no internet for hands. Physical AI has to film one.",
     h2: "There’s no internet | for hands. | Physical AI has | to film one.",
     short: "No internet for hands",
@@ -1109,7 +1117,7 @@ const ALL_THESES = [
     takes: [
       ["There’s no internet for hands.", "Meta trained Llama 3 on about 15 trillion tokens of text the internet had already written. Nobody ever filmed an internet’s worth of hands folding, wiping and fixing things. Generalist’s half a million hours is far bigger than any public robot dataset, and it’s still only about 57 years of one robot working nonstop. For robots, the scarce input isn’t chips or clever models. It’s recorded touch."],
       ["Every early robot is a data rig with a job.", "In January 2026, Musk admitted no Optimus was doing useful work at Tesla yet; the robots were there to learn. There are three ways to fill the gap. Teleoperation records the exact motions: 1X’s $20,000 NEO ships with an Expert Mode, where an operator in VR takes over chores it doesn’t know. Human video records the variety: Figure taught its robot to get around homes from human video alone, and Index takes in 30 minutes of video every second. Mercor, which pays more than 5 million experts to show AI models how their jobs are done, now films the work too: it pays businesses for wearable-camera video of their staff on shift and licenses the footage to AI and robotics companies. Robot fleets record scale: Generalist was adding 10,000 hours a week. The winners will blend all three."],
-      ["The remote human is the scoreboard.", "Waymo started with a safety driver in every car. In 2026 it keeps about 70 remote assistance agents on duty for a fleet of about 3,000, roughly one helper for every 40 cars, and they advise stuck cars rather than drive them. Humanoids start back at one person per robot. Every hour a helper spends teaching is data, and every hour the robot doesn’t need one is margin. The business works when that ratio falls the way Waymo’s did."]
+      ["The remote human is the scoreboard.", "Waymo started with a safety driver in every car. In February 2026 it kept about 70 remote assistance agents on duty for a fleet of about 3,000, roughly one helper for every 40 cars, and they advise stuck cars rather than drive them. The fleet has since passed 7,000; Waymo hasn’t said how many helpers it runs now. Humanoids start back at one person per robot. Every hour a helper spends teaching is data, and every hour the robot doesn’t need one is margin. The business works when that ratio falls the way Waymo’s did."]
     ],
     bet: `Back the data engine. Tools that capture human hands cheaply, like wearable cameras, gloves and phone apps; teleoperation and remote-assistance platforms that turn every stuck robot into a training example; and robots placed in paid but forgiving jobs, where every working hour is also a data hour. Then watch the number nobody publishes yet: minutes of human help per robot per day. When it falls, the engine is working, and <a href="#robots">A humanoid is an EV with legs</a> is why the bodies will be cheap enough to run this way.`,
     wrong: "World models and simulation get good enough that real robot data stops mattering, or human video alone turns out to be enough. Then recorded robot hours stop being scarce, and the data moat drains.",
@@ -1137,7 +1145,7 @@ const ALL_THESES = [
     bet: `Back the ledger the market hasn’t paid for yet, and the lock it already has. Systems of record that charge agents to read and write, per call or per action rather than per seat, above all in regulated records like health, finance and government. Identity and runtime security for agents, priced by what it protects. And the tools that join the two: permissions, audit trails and the policies that decide what each agent may do. Be wary of seat-priced apps whose product is mostly a screen, and of security still billed per employee. <a href="#saas">AI eats the seat, not the software</a> covers how the ledger gets paid.`,
     wrong: "AI labs become the lock and agents keep their own records. If models that find and fix flaws on their own turn security into a feature, a fear that helped knock CrowdStrike and Okta down about 10% on November 5, and companies let agents rebuild their records in-house, neither half needs a SaaS company.",
     note: "Not investment advice. Stock moves are year to date at the dates shown, from SaaStr and the I/O Fund; ARR figures are CrowdStrike’s; identity counts are from Palo Alto Networks’ survey.",
-    receipts: [["Kiplinger: the roughly $2 trillion SaaSpocalypse", SRC.lkKip], ["SaaStr: the winners and losers of 2026 so far (Sept 2026)", SRC.lkSaastr], ["I/O Fund: Okta +146%, CrowdStrike +120% (Oct 2026)", SRC.lkIo], ["CrowdStrike: record Q2 fiscal 2027 (Aug 2026)", SRC.lkCrwd], ["CrowdStrike Q2 call: identity ARR up 34%", SRC.lkCrwdCall], ["TIKR on Zscaler’s per-user pricing and its May drop", SRC.lkZs], ["Palo Alto Networks: 2026 Identity Security Landscape, 109 to 1", SRC.lkPanwId], ["Help Net Security: machines +77%, people +56% expected", SRC.lkHns], ["VentureBeat: CyberArk’s 2025 count, 82 to 1", SRC.lkVb82], ["Anthropic: Project Glasswing and Mythos Preview", SRC.lkGlass], ["Anthropic: Glasswing’s first update, 10,000+ flaws", SRC.lkGlassUpd], ["SecurityBrief: ServiceNow completes its $7.75 billion Armis deal, after Veza (Apr 2026)", SRC.lkArmis], ["ITPro: Palo Alto closes its $25 billion CyberArk deal", SRC.lkCyberArk], ["SecurityWeek: Google closes its $32 billion Wiz deal", SRC.lkWiz], ["Reuters: Salesforce blocks AI rivals from Slack data (2025)", SRC.lkSlack], ["MarketWatch: cybersecurity’s November 5 rout", SRC.lkNov5], ["Value Add VC: Rippling passes $1B ARR, up 78% (2026)", "https://valueaddvc.com/blog/how-does-rippling-make-money-pepm-pricing-peo-margins-and-the-business-model-breakdown"], ["SaaStr: how Rippling built 25 products on one record", "https://www.saastr.com/the-end-of-point-solutions-how-rippling-built-25-products-in-9-years-by-breaking-every-rule-of-b2b-with-vp-product-anique-drumright"], ["Stock Analysis: Rippling AI Governance", "https://stockanalysis.com/private/rippling/"]],
+    receipts: [["Kiplinger: the roughly $2 trillion SaaSpocalypse", SRC.lkKip], ["SaaStr: the winners and losers of 2026 so far (Sept 2026)", SRC.lkSaastr], ["I/O Fund: Okta +146%, CrowdStrike +120% (Oct 2026)", SRC.lkIo], ["CrowdStrike: record Q2 fiscal 2027 (Aug 2026)", SRC.lkCrwd], ["CrowdStrike Q2 call: identity ARR up 34%", SRC.lkCrwdCall], ["TIKR on Zscaler’s per-user pricing and its May drop", SRC.lkZs], ["Palo Alto Networks: 2026 Identity Security Landscape, 109 to 1", SRC.lkPanwId], ["Help Net Security: machines +77%, people +56% expected", SRC.lkHns], ["VentureBeat: CyberArk’s 2025 count, 82 to 1", SRC.lkVb82], ["Anthropic: Project Glasswing and Mythos Preview", SRC.lkGlass], ["Anthropic: Glasswing’s first update, 10,000+ flaws", SRC.lkGlassUpd], ["SecurityBrief: ServiceNow completes its $7.75 billion Armis deal, after Veza (Apr 2026)", SRC.lkArmis], ["ITPro: Palo Alto closes its $25 billion CyberArk deal", SRC.lkCyberArk], ["SecurityWeek: Google closes its $32 billion Wiz deal", SRC.lkWiz], ["Reuters: Salesforce blocks AI rivals from Slack data (2025)", SRC.lkSlack], ["MarketWatch, via Morningstar: cybersecurity’s November 5 rout", SRC.lkNov5], ["Value Add VC: Rippling passes $1B ARR, up 78% (2026)", "https://valueaddvc.com/blog/how-does-rippling-make-money-pepm-pricing-peo-margins-and-the-business-model-breakdown"], ["SaaStr: how Rippling built 25 products on one record", "https://www.saastr.com/the-end-of-point-solutions-how-rippling-built-25-products-in-9-years-by-breaking-every-rule-of-b2b-with-vp-product-anique-drumright"], ["Stock Analysis: Rippling AI Governance", "https://stockanalysis.com/private/rippling/"]],
     viz: "ledger", echo: { pose: "book", acc: "book", name: "Bookkeeper" }
   },
   {
@@ -1157,10 +1165,10 @@ const ALL_THESES = [
       ["Latency is where the weights live.", "To write each new word, a model rereads its weights. A Rubin GPU pulls them from HBM beside the chip at up to 22 TB/s; Groq’s chips keep them in SRAM on the chip, at about 156 TB/s each. In December 2025, Nvidia paid a reported $20 billion to license Groq’s technology and hire its founder, Jonathan Ross, who helped start Google’s TPU program. In August 2026, the Groq-based LPX ran about four times faster than the next-fastest public endpoint on one model. The GPU leader bought an ASIC to fix its latency."],
       ["The catch was the calendar. AI is shrinking it.", "A big 2-nanometer chip costs about $725 million to design, by IBS’s estimate, and usually two to three years to tape out, while models change far faster. That made ASICs a bet only gigawatt buyers could place: $725 million is under 2% of the $40 billion-plus Nvidia says it sells into each gigawatt. Now the wait is shrinking: OpenAI took Jalapeño from first design to tape-out in nine months, helped by its own models, and Meta is shipping four MTIA generations in two years. Meta also scrapped Olympus, a chip for both jobs: at gigawatt scale, its Yee Jiun Song said, paying 30% more for that flexibility is “completely unacceptable.”"]
     ],
-    bet: `Back the picks and shovels of custom silicon, not the chips. The design partners that turn a buyer’s spec into silicon: Broadcom (about $58 billion of AI revenue in fiscal 2026, from six custom-chip customers), MediaTek, Marvell and Alchip. The AI tools that cut a chip’s design clock from years to months. And the compilers and runtimes that make a new chip useful the day it ships. Be wary of chip startups racing Nvidia on training, or betting one chip on one model shape. <a href="#cuda">The CUDA moat is deepest where the money isn’t</a> is why the buyers who can pay the fee already are.`,
+    bet: `Back the picks and shovels of custom silicon, not the chips. The design partners that turn a buyer’s spec into silicon: Broadcom (which in December raised its fiscal 2027 AI revenue outlook to $125 billion, with four custom chips deployed or on the way at four customers), MediaTek, Marvell and Alchip. The AI tools that cut a chip’s design clock from years to months. And the compilers and runtimes that make a new chip useful the day it ships. Be wary of chip startups racing Nvidia on training, or betting one chip on one model shape. <a href="#cuda">The CUDA moat is deepest where the money isn’t</a> is why the buyers who can pay the fee already are.`,
     wrong: "Models change faster than chips. If the next leap reshapes the work, say a new architecture or reasoning that leans on memory more than math, a chip frozen for last year’s models is stranded and the GPU’s flexibility pays for itself. Or Nvidia keeps absorbing ASIC ideas, as it did with Groq, and sells the speed without the lock-in.",
     note: "Not investment advice. Energy figures are Horowitz’s 45 nm numbers; shipment forecasts are TrendForce’s and Omdia’s; per-chip SRAM bandwidth is worked out from Tom’s Hardware’s rack figures; the design-fee share on the slide is illustrative.",
-    receipts: [["Mark Horowitz, “Computing’s Energy Problem” (ISSCC 2014)", SRC.axHorowitz], ["Jouppi et al., the first TPU’s 65,536-multiplier array (2017)", SRC.axTpu1], ["TrendForce: TPUs nearly 78% of Google’s AI servers in 2026", SRC.axTfGoogle], ["Tom’s Hardware: custom ASICs +44.6% vs GPUs +16.1% (May 2026)", SRC.axToms], ["Omdia: custom AI chips outship GPUs in 2028 (Aug 2026)", SRC.axOmdia], ["Amazon: $225 billion of Trainium commitments (Q1 2026)", SRC.axAmznQ1], ["Amazon: Trainium3’s tokens per megawatt (July 2026)", SRC.axAmznChips], ["Tom’s Hardware: four MTIA chips on a six-month cadence", SRC.axMtiaCadence], ["TechRepublic: Meta cancels Olympus, the 30% premium", SRC.axOlympus], ["Bizon on Vera Rubin specs (Mar 2026)", SRC.gtcBuy], ["Tom’s Hardware: Groq 3 LPX and its first benchmark (Aug 2026)", SRC.axLpx], ["TechCrunch: Nvidia licenses Groq’s tech (Dec 2025)", SRC.axGroq], ["CTV News, via Reuters: Groq’s founder and Google’s TPU", SRC.axGroqRoss], ["CSIS: about $725 million to design a 2 nm chip", SRC.axDesign], ["HotHardware: Jalapeño versus the usual two to three years", SRC.axJalTime], ["OpenAI and Broadcom: Jalapeño in nine months (June 2026)", SRC.axJalapeno], ["Broadcom Q3 FY2026 call: $58 billion AI year, six XPU customers", SRC.axAvgo], ["FourWeekMBA on Jensen Huang: $40 billion-plus per gigawatt", SRC.axNvGw]],
+    receipts: [["Mark Horowitz, “Computing’s Energy Problem” (ISSCC 2014)", SRC.axHorowitz], ["Jouppi et al., the first TPU’s 65,536-multiplier array (2017)", SRC.axTpu1], ["TrendForce: TPUs nearly 78% of Google’s AI servers in 2026", SRC.axTfGoogle], ["Tom’s Hardware: custom ASICs +44.6% vs GPUs +16.1% (May 2026)", SRC.axToms], ["Omdia: custom AI chips outship GPUs in 2028 (Aug 2026)", SRC.axOmdia], ["Amazon: $225 billion of Trainium commitments (Q1 2026)", SRC.axAmznQ1], ["Amazon: Trainium3’s tokens per megawatt (July 2026)", SRC.axAmznChips], ["Tom’s Hardware: four MTIA chips on a six-month cadence", SRC.axMtiaCadence], ["TechRepublic: Meta cancels Olympus, the 30% premium", SRC.axOlympus], ["Bizon on Vera Rubin specs (Apr 2026)", SRC.gtcBuy], ["Tom’s Hardware: Groq 3 LPX and its first benchmark (Aug 2026)", SRC.axLpx], ["TechCrunch: Nvidia licenses Groq’s tech (Dec 2025)", SRC.axGroq], ["CTV News, via Reuters: Groq’s founder and Google’s TPU", SRC.axGroqRoss], ["CSIS: about $725 million to design a 2 nm chip", SRC.axDesign], ["HotHardware: Jalapeño versus the usual two to three years", SRC.axJalTime], ["OpenAI and Broadcom: Jalapeño in nine months (June 2026)", SRC.axJalapeno], ["Broadcom Q3 FY2026 call: $58 billion AI year, six XPU customers", SRC.axAvgo], ["SDxCentral: Broadcom’s Q4 FY2026, a $125B AI outlook for fiscal 2027 and four XPUs at four customers (Dec 2026)", SRC.avgoQ4], ["FourWeekMBA on Jensen Huang: $40 billion-plus per gigawatt", SRC.axNvGw]],
     viz: "asic", echo: { pose: "stamp", acc: "stamp", name: "Stamper" }
   },
   {
@@ -1257,6 +1265,7 @@ const ALL_THESES = [
   },
   {
     id: "terafab", die: [-2, -9], stance: "original",
+    updates: [{ on: "Dec 30, 2026", tag: "merger off", why: "Tesla and SpaceX ended their merger talks on December 7, so the note now records that my merger call was wrong. ASML’s first EUV tool for Terafab slipped from end-2026 into early 2027, and the S-1’s $55 billion first phase now sits beside the $16.8 billion Gibbons Creek figure.", was: "Originally called a Tesla–SpaceX merger close to inevitable by the end of Q1 2027." }],
     probeHook: "SpaceX just won approval for a million AI satellites. The world doesn’t make enough chips to fill them. That’s why it’s building Terafab.",
     layer: "C", tldr: ["SpaceX can launch the compute. Terafab has to make it.", "On the ground AI is short of power, so SpaceX is going to orbit: Starmind, a million FCC-approved satellites on sunlight. In orbit the limit becomes chips: a terawatt a year is ~30× the world’s 2027 output. Terafab, the fab SpaceX is building with Tesla, is the bet on that. Test chip mid-2027, volume aimed at Q3 2028."],
     title: "SpaceX can launch the compute. Terafab has to make it.",
@@ -1265,22 +1274,23 @@ const ALL_THESES = [
     hook: "SpaceX owns every stage, from rockets to its AI lab, except the chip. Terafab, its fab with Tesla, bets that’s where AI’s limit moves next.",
     ref: { label: "SpaceX’s Q3 2026 earnings call: a first Terafab test chip around May or June 2027, and volume production aimed at Q3 2028", href: SRC.tfQ3call },
     signal: `<p class="claim">Rockets it builds. | Chips it buys.</p>
-      <p>On November 25, 2026, the FCC approved Starmind, SpaceX’s plan for up to a million AI satellites, the first license of its kind: one must be working by 2033 and all million by 2040. The first ones, due to start launching in Q3 2027, run on Nvidia chips. Most of the rest are meant to run on D3, a chip of SpaceX’s own from Terafab, the fab it is building with Tesla in Texas. A research fab in Austin is due to make its first test chip around May or June 2027. The main fab, at Gibbons Creek in Grimes County, has a $16.8 billion first phase meant to be built by 2028, and SpaceX is aiming for volume production around Q3 2028.</p>
+      <p>On November 25, 2026, the FCC approved Starmind, SpaceX’s plan for up to a million AI satellites, the first license of its kind: one must be working by 2033 and all million by 2040. The first ones, due to start launching in late 2027, run on Nvidia chips. Most of the rest are meant to run on D3, a chip of SpaceX’s own from Terafab, the fab it is building with Tesla in Texas. A research fab in Austin is due to make its first test chip around May or June 2027. The main fab, at Gibbons Creek in Grimes County, has $16.8 billion of planned investment in its first phase, by the Texas governor’s count, meant to be built by 2028; SpaceX’s S-1 puts Terafab’s first phase at $55 billion and the full build at up to $119 billion. SpaceX is aiming for volume production around Q3 2028.</p>
       <p>The reason is arithmetic. By Musk’s count the world will make about 20 to 25 gigawatts of AI chips in 2026. He wants a terawatt a year, about 30 times the 2027 output, with some 80% of it for orbit. His summary: “We either build the Terafab, or we don’t have the chips.”</p>`,
     takes: [
       ["The thesis: own every stage, from sand to orbit.", "The overarching bet runs in three steps. On the ground, AI is short of power: on SpaceX’s Q3 call Musk said the limit today is “more in power and cooling” than chips. SpaceX’s answer is orbit, where Starmind runs on sunlight and Starship is meant to take launch below $100 a kilogram. But at a terawatt the limit flips back to chips, and the world doesn’t make enough. So SpaceX does what it does with any part it can’t buy fast enough: it makes it. Close that last gap and one company owns the whole loop. Terafab makes the chips, Starship launches them, Starmind runs them, Starlink’s lasers carry the answers down, and xAI sells them."],
       ["The bulls have seven reasons. Most aren’t about space.", "Pay: SpaceX says new compute pays back in under a year, so every gigawatt it can’t bring online is revenue it doesn’t book. Speed: with masks, wafers and packaging under one roof, Musk says a chip cycle that takes a year could take a month. A niche: a chip for orbit has to run hot, to save radiator mass, and no big foundry builds that at volume. Memory: Terafab reportedly told toolmakers it wants 700,000 memory wafers a month from 2032, into a DRAM shortage that could run past 2028. Supply: even with every announced US fab built, Musk puts US capacity at optimistically 10% of Asia’s. Scale: nobody can sell a terawatt. And orbit: below $100 a kilogram, ARK argues, compute in space gets cheaper than on the ground."],
-      ["The skeptics’ math is real too.", "Bernstein says a terawatt of chips a year would take 142 to 358 fabs and about $5 trillion; Morgan Stanley called even one fab a Herculean task. ASML, the only maker of EUV machines, shipped 48 in all of 2025, and demand for them runs ahead of supply through 2028. SpaceX’s S-1 calls Terafab a “general framework”, with no financial terms or binding commitments yet. And the space half is unproven: the GAO says cooling at data-center scale hasn’t been shown in orbit, and Sam Altman calls orbital data centers ridiculous for now."]
+      ["The skeptics’ math is real too.", "Bernstein says a terawatt of chips a year would take 142 to 358 fabs and about $5 trillion; Morgan Stanley called even one fab a Herculean task. ASML, the only maker of EUV machines, shipped 48 in all of 2025, and demand for them runs ahead of supply through 2028; Terafab’s first one, due by the end of 2026, has slipped into early 2027 because the test line isn’t ready. SpaceX’s S-1 calls Terafab a “general framework”, with no financial terms or binding commitments yet. And the space half is unproven: the GAO says cooling at data-center scale hasn’t been shown in orbit, and Sam Altman calls orbital data centers ridiculous for now."]
     ],
     bet: `Power is AI’s limit on the ground, orbit is SpaceX’s way around it, and up there the limit is chips. Terafab doesn’t need a terawatt to pay off. A few hundred thousand wafers a month of its own designs, on its own schedule, would make SpaceX the only AI company that controls its chips, its launches and its power. Watch the proof in order: a working test chip from Austin in mid-2027, EUV tools on the floor at Gibbons Creek, then a funding deal between SpaceX and Tesla. Long before Terafab pays SpaceX, its money flows to whoever equips the fab: toolmakers, cleanroom builders and Texas power.`,
     wrong: "Austin has no working test chip by the end of 2027, or Gibbons Creek misses volume production through 2028, and SpaceX keeps buying all of its AI chips from Nvidia and the big foundries.",
-    note: "My bet: a Tesla–SpaceX merger is close to inevitable by the end of Q1 2027. Both boards formed special committees in October 2026, and Musk says calling a merger certain would be overstating it, but Terafab, a plant both companies need and neither has agreed to fund alone, is the clearest reason to combine them. Not investment advice. Figures are from SpaceX’s S-1 and earnings calls, Musk’s public remarks, the FCC, and the analysts named.",
-    receipts: [["SiliconANGLE: the FCC clears up to 1 million Starmind satellites (Nov 2026)", SRC.tfFcc], ["SpaceX Q3 2026 earnings call transcript", SRC.tfQ3call], ["Reuters, via The Standard: Terafab targets volume production in Q3 2028 (Oct 2026)", SRC.tfQ3], ["Constellation Research: SpaceX’s Q3 and its payback of under a year", SRC.tfPayback], ["Musk and Ron Baron at the Baron Investment Conference (Nov 2026)", SRC.tfBaron], ["TechCrunch: Musk unveils Terafab (Mar 2026)", SRC.tfAnnounce], ["Fortune: “we either build the Terafab” (Mar 2026)", SRC.tfFortune], ["Reuters, via AOL: a space chip that runs hotter (Mar 2026)", SRC.tfD3], ["HotHardware: D3, and 80% of output for orbit (Mar 2026)", SRC.tfSplit], ["MarketWatch: the first Starmind satellites, on Nvidia (Aug 2026)", SRC.tfNvidia], ["Texas governor’s office: SpaceX in Grimes County", SRC.tfGrimes], ["Manufacturing Dive: the $16.8B first phase (Aug 2026)", SRC.tfMfg], ["Wikipedia: Terafab", SRC.tfWiki], ["Nikkei via TrendForce: 1M wafers a month by 2032, ~700K of it memory (Nov 2026)", SRC.tfNikkei], ["PC Gamer: the DRAM shortage could run past 2028", SRC.tfMem], ["Jon Peddie Research on Terafab", SRC.tfPeddie], ["ARK Invest on Starship and orbital compute", SRC.tfArk], ["Forbes: Intel joins Terafab (Apr 2026)", SRC.tfIntel], ["Electrek: what SpaceX’s S-1 says about Terafab (May 2026)", SRC.tfS1], ["Tom’s Hardware on Bernstein’s estimate (Mar 2026)", SRC.tfBernstein], ["Yahoo Finance: Morgan Stanley on a Herculean task", SRC.tfMs], ["Tom’s Hardware: ASML’s roadmap and 2025 EUV shipments", SRC.tfAsml], ["TrendForce: the Q3 2028 target, and EUV supply (Oct 2026)", SRC.tfEuv], ["GAO: orbital data centers (Apr 2026)", SRC.tfGao], ["Tom’s Hardware: Sam Altman on space data centers", SRC.tfAltman], ["TechCrunch: SpaceX and Tesla boards form special committees (Oct 2026)", SRC.tfMerger]],
+    note: "I called a Tesla–SpaceX merger close to inevitable by the end of Q1 2027. On December 7, 2026, both companies told the SEC the talks had ended without agreement on price and other terms, and SpaceX dissolved its special committee. That call was wrong. Terafab, a plant both companies need and neither has agreed to fund alone, now needs a funding deal between two separate companies, which makes that deal the step to watch. Not investment advice. Figures are from SpaceX’s S-1 and earnings calls, Musk’s public remarks, the FCC, and the analysts named.",
+    receipts: [["SiliconANGLE: the FCC clears up to 1 million Starmind satellites (Nov 2026)", SRC.tfFcc], ["ABC News: SpaceX and Tesla end merger talks, per SEC filings (Dec 7, 2026)", SRC.tfMergeOff], ["Electrek: Terafab’s first EUV tool slips to early 2027; the S-1’s $55B first phase (Dec 2026)", SRC.tfElectrek], ["SpaceX Q3 2026 earnings call transcript", SRC.tfQ3call], ["Reuters, via The Standard: Terafab targets volume production in Q3 2028 (Oct 2026)", SRC.tfQ3], ["Constellation Research: SpaceX’s Q3 and its payback of under a year", SRC.tfPayback], ["Musk and Ron Baron at the Baron Investment Conference (Nov 2026)", SRC.tfBaron], ["TechCrunch: Musk unveils Terafab (Mar 2026)", SRC.tfAnnounce], ["Fortune: “we either build the Terafab” (Mar 2026)", SRC.tfFortune], ["Fox Business, via AOL: a space chip that runs hotter (Mar 2026)", SRC.tfD3], ["HotHardware: D3, and 80% of output for orbit (Mar 2026)", SRC.tfSplit], ["MarketWatch, via Morningstar: the first Starmind satellites, on Nvidia (Aug 2026)", SRC.tfNvidia], ["Texas governor’s office: SpaceX in Grimes County", SRC.tfGrimes], ["Manufacturing Dive: the $16.8B first phase (Aug 2026)", SRC.tfMfg], ["Wikipedia: Terafab", SRC.tfWiki], ["Nikkei via TrendForce: 1M wafers a month by 2032, ~700K of it memory (Nov 2026)", SRC.tfNikkei], ["PC Gamer: the DRAM shortage could run past 2028", SRC.tfMem], ["Jon Peddie Research on Terafab", SRC.tfPeddie], ["Crypto Briefing on ARK Invest’s case for Starship and orbital compute", SRC.tfArk], ["Forbes: Intel joins Terafab (Apr 2026)", SRC.tfIntel], ["Electrek: what SpaceX’s S-1 says about Terafab (May 2026)", SRC.tfS1], ["Tom’s Hardware on Bernstein’s estimate (Mar 2026)", SRC.tfBernstein], ["Yahoo Finance: Morgan Stanley on a Herculean task", SRC.tfMs], ["Tom’s Hardware: ASML’s roadmap and 2025 EUV shipments", SRC.tfAsml], ["TrendForce: the Q3 2028 target, and EUV supply (Oct 2026)", SRC.tfEuv], ["GAO: orbital data centers (Apr 2026)", SRC.tfGao], ["Tom’s Hardware: Sam Altman on space data centers", SRC.tfAltman], ["TechCrunch: SpaceX and Tesla boards form special committees (Oct 2026)", SRC.tfMerger]],
     viz: "terafab", echo: { pose: "launch", acc: "launch", name: "Fab Tech" }
   },
   {
     id: "droids", die: [-1, 6], stance: "original",
-    layer: "A", tldr: ["Cognition sells an engineer. Factory sells the factory. Back the factory.", "Same $20 and $200 plans. Cognition: $48B, a $1B run rate, its own models and a reported $800M burn in 2026. Factory: $5B, and a router that sends each task to the cheapest model that can do it."],
+    updates: [{ on: "Dec 30, 2026", tag: "post-Cognition round", why: "On December 3, Cognition raised more than $3 billion at $78 billion, with its run rate past $1.4 billion. The September numbers stay as the story of that week; the TL;DR and the bet now use the new ones.", was: "Originally written at Cognition’s $48 billion September round, with a run rate just past $1 billion." }],
+    layer: "A", tldr: ["Cognition sells an engineer. Factory sells the factory. Back the factory.", "Same $20 and $200 plans. Cognition: $78B, a $1.4B+ run rate, its own models and a reported $800M burn in 2026. Factory: $5B, and a router that sends each task to the cheapest model that can do it."],
     title: "Cognition sells an engineer. Factory sells the factory.",
     h2: "Cognition sells | an engineer. | Factory sells the factory.",
     short: "The factory, not the engineer",
@@ -1290,12 +1300,13 @@ const ALL_THESES = [
       <p>On September 8, 2026, Cognition raised more than $2 billion at a $48 billion valuation, led by Andreessen Horowitz and Accel, with run-rate revenue near $900 million. On September 25 it said it had passed $1 billion. On September 15, Factory raised $200 million at $5 billion, more than triple its April price. Both sell autonomous coding agents to big companies, at almost the same prices. Underneath, they’re building different businesses.</p>`,
     takes: [
       ["Devin is a worker. Factory is a line.", "You hand Devin a ticket and it works alone in its own cloud sandbox: it plans, codes, tests and opens a pull request. Cognition wraps it in Devin Desktop, built on the Windsurf editor it bought in 2025, and runs it partly on its own models. Factory’s Droids work wherever the work already is: the terminal, the IDE, Slack and CI. Factory 2.0 ties them into one governed system that turns requirements and bug reports into shipped code, on whichever models the customer picks, in the cloud, on-premises or fully air-gapped."],
-      ["Cognition pays to be a lab. Factory rents the labs.", "Cognition post-trains its own models on open weights (SWE-1.7, in July 2026, sits on Moonshot’s Kimi) and reportedly planned to burn about $800 million in 2026, mostly leasing Nvidia servers, on enterprise gross margins near 50%. Factory doesn’t ship a model. Its Router sends each task to the cheapest model that can do it, which Factory says cuts token spend by more than 60%. It sells through others, too: integrators like Wipro, and Anthropic’s Claude Marketplace, where enterprises spend Claude budget they’ve already committed. Two coding apps show what that choice is worth. Cursor’s own Composer model made it gross-margin profitable before SpaceX bought it for $60 billion in June; Lovable still rents its models, and its gross margin was 36% in May 2025."],
+      ["Cognition pays to be a lab. Factory rents the labs.", "Cognition post-trains its own models on open weights (SWE-1.7, in July 2026, sits on Moonshot’s Kimi) and reportedly planned to burn about $800 million in 2026, mostly leasing Nvidia servers, on enterprise gross margins near 50%. Factory doesn’t ship a model. Its Router sends each task to the cheapest model that can do it, which Factory says cuts token spend by more than 60%. It sells through others, too: integrators like Wipro, and Anthropic’s Claude Marketplace, where enterprises spend Claude budget they’ve already committed. Two coding apps show what that choice is worth. Cursor’s own Composer model helped make it gross-margin profitable before SpaceX bought it for $60 billion in June; Lovable still rents its models, and its gross margin was 36% in May 2025."],
       ["The labs are coming for the worker.", "Anthropic and OpenAI now ship coding agents of their own, and the top three spots on Terminal-Bench 2.1 belong to Codex CLI and Claude Code. Factory’s Droid was #1 on the first Terminal-Bench in September 2025. That lead is gone, and Factory doesn’t need it. A worker has to beat Claude Code and Codex head-on, every quarter. A factory puts the quarter’s best model to work beside the rest. Big companies won’t want one lab’s agent; they’ll want one place to run all of them."]
     ],
-    bet: `Back the factory, not the engineer. At $48 billion, Cognition has to out-build Anthropic and OpenAI on agents and models, and Cursor on editors, while it burns. At $5 billion, Factory only has to be where a company’s software gets made, whichever model wins the quarter. A new frontier model plugs straight into Factory’s line; for Cognition, it’s one more model its own has to keep up with. It’s the coding version of <a href="#tokens">Sell tokens to win</a>: own the spread between the model and the work, not the model.`,
+    bet: `Back the factory, not the engineer. At $78 billion, Cognition has to out-build Anthropic and OpenAI on agents and models, and Cursor on editors, while it burns. At $5 billion, Factory only has to be where a company’s software gets made, whichever model wins the quarter. A new frontier model plugs straight into Factory’s line; for Cognition, it’s one more model its own has to keep up with. It’s the coding version of <a href="#tokens">Sell tokens to win</a>: own the spread between the model and the work, not the model.`,
     wrong: "By the end of 2027, Factory’s revenue is still under a tenth of Cognition’s, or most big companies have standardized on one lab’s own agent, like Claude Code or Codex, instead of a neutral layer.",
-    receipts: [["SiliconANGLE, Cognition raises $2B at $48B (Sept 2026)", SRC.fyCogE], ["Unite.AI, Cognition passes a $1B run rate (Sept 2026)", SRC.fyCog1b], ["Reuters via The Star, Factory triples its valuation to $5B (Sept 2026)", SRC.fyFac5], ["Factory’s $5B announcement: Router, air-gapped deployments (Sept 2026)", SRC.fyFacPr], ["Factory, From coding agents to software factories", SRC.fyF2], ["Cognition, the agent-lab pitch (May 2026)", SRC.fyCogD], ["Sacra on Cognition: Devin Desktop, SWE models, pricing (2026)", SRC.fySacra], ["Crypto Briefing on Cognition’s run rate and cash burn (2026)", SRC.fyBurn], ["Orb Pricing Atlas, Factory’s plans (Nov 2026)", SRC.fyPrice], ["Factory Partner Network, $100M (Aug 2026)", SRC.fyFpn], ["Factory on Anthropic’s Claude Marketplace (Sept 2026)", SRC.fyMkt], ["Factory, Droid #1 on Terminal-Bench (Sept 2025)", SRC.fyTb1], ["Snorkel, Terminal-Bench 2.1 leaderboard", SRC.fyTb21], ["Sacra on Cursor: acquired by SpaceX; gross-margin profitable on Composer", "https://sacra.com/c/cursor"], ["Sacra on Lovable: 36% gross margin (May 2025)", "https://www.sacra.com/c/lovable"]],
+    note: "Not investment advice. Valuations and run rates are as reported by the companies and the press named in the receipts.",
+    receipts: [["SiliconANGLE, Cognition raises $2B at $48B (Sept 2026)", SRC.fyCogE], ["Value Add VC on TechCrunch’s report: Cognition raises $3B+ at $78B, run rate past $1.4B (Dec 2026)", SRC.fyCog78], ["Unite.AI, Cognition passes a $1B run rate (Sept 2026)", SRC.fyCog1b], ["Reuters via The Star, Factory triples its valuation to $5B (Sept 2026)", SRC.fyFac5], ["Factory’s $5B announcement: Router, air-gapped deployments (Sept 2026)", SRC.fyFacPr], ["Factory, From coding agents to software factories", SRC.fyF2], ["Cognition, the agent-lab pitch (May 2026)", SRC.fyCogD], ["Sacra on Cognition: Devin Desktop, SWE models, pricing (2026)", SRC.fySacra], ["Crypto Briefing on Cognition’s run rate and cash burn (2026)", SRC.fyBurn], ["Orb Pricing Atlas, Factory’s plans (Nov 2026)", SRC.fyPrice], ["Factory Partner Network, $100M (Aug 2026)", SRC.fyFpn], ["Factory on Anthropic’s Claude Marketplace (Sept 2026)", SRC.fyMkt], ["Factory, Droid #1 on Terminal-Bench (Sept 2025)", SRC.fyTb1], ["Snorkel, Terminal-Bench 2.1 leaderboard", SRC.fyTb21], ["Sacra on Cursor: acquired by SpaceX; gross-margin profitable on Composer", "https://sacra.com/c/cursor"], ["Sacra on Lovable: 36% gross margin (May 2025)", "https://www.sacra.com/c/lovable"]],
     viz: "droids", echo: { pose: "slotin", acc: "slotin", name: "Router" }
   },
   {
@@ -1318,7 +1329,7 @@ const ALL_THESES = [
     bet: `Converting searchers into agent users makes Google a top-two model provider by usage and one of the top AI compute providers, the only company positioned to win both races at once. The agent brings volume no lab can buy; that volume pays for the biggest TPU fleet; and the cheapest tokens on that fleet win both Google’s own users and the labs that rent it. Within a year of the agent shipping inside Search, it’s the most-used personal agent in the world and Google’s stickiest product since Gmail. Back what the conversion consumes: TPU serving capacity and the chips and memory behind it (<a href="#tpu">A TPU isn’t a faster GPU</a>), and the merchants, apps and payment rails that give an agent something to do (<a href="#agent">An agent is a brain with a body</a>). Be wary of consumer agents that have to win users from a blank text box, against a free one that’s already signed in.`,
     wrong: "By the end of 2027, Google is still third or lower in model usage behind OpenAI and Anthropic, or its cloud growth comes from reselling Nvidia rather than its own TPUs. Or the agent is inside Search and a rival’s still has more weekly users, most likely Meta’s Muse, riding apps 3.6 billion people use every day. Or the ads don’t follow and Google holds the agent back to protect Search, the cannibalization Ejaaz Ahamadeen flags. Or the compute runs short, and Google is still renting rivals’ GPUs in 2028 and rationing its free agent.",
     note: "Not investment advice. OpenRouter shares are approximate, read from its chart; Ejaaz Ahamadeen’s TPU and Nvidia costs are his estimates; the 2027 roadmap is Business Insider’s reporting. OpenRouter covers one marketplace, not the whole market. The slides’ spill rates, orbits and sand levels are illustrative.",
-    receipts: [["Ejaaz Ahamadeen, In the Loop AI, “I Was Wrong About Google” (Yahoo Finance, Dec 2, 2026)", SRC.gqEp], ["The episode’s transcript (iHeart)", SRC.gqEpT], ["Axios: Hassabis steps aside, Jeff Dean leaves (Aug 2026)", SRC.gqShake], ["OODA Loop: the shake-up cements Sergey Brin’s influence (Aug 2026)", SRC.gqBrin], ["Verdict: Alphabet’s Q3 2026, Search +12%, Cloud +103%", SRC.gqQ3], ["Neoteo: AI Mode’s lower monetization, $51.4B of capex, negative free cash flow (Q3 2026)", SRC.gqFcf], ["Google: Q3 2026 CEO remarks, a billion Gemini app users", SRC.gqQ3ceo], ["PPC Land: 7 billion to nearly 32 billion tokens a minute in a year", SRC.gqTok], ["TechCrunch: Google scales ads in AI Overviews and AI Mode (Oct 2026)", SRC.gqAds], ["Labellerr: the Gemini 4 timeline, Argon to Neon", SRC.gqLineup], ["9to5Google: Gemini 4 Neon (Nov 2026)", SRC.gqNeon], ["Wikipedia: Hydrogen becomes AI Mode’s default (Nov 12, 2026)", SRC.gqAiMode], ["OpenRouter, State of AI 2026: Google 19% → 34% of frontier-lab spend in two weeks", SRC.gqSoai], ["FourWeekMBA: Google Cloud $30.7B, +103%; backlog $561B; TPU ramp in 2027 (Q3 2026)", SRC.gqCloud], ["FourWeekMBA: Google’s TPUs head to Oracle and a $5B Blackstone venture (Oct 2026)", SRC.gqCrux], ["IEEE ComSoc Technology Blog: Morgan Stanley’s $84 billion TPU estimate for 2027 (Sept 2026)", SRC.gqMs], ["TechStartups: Google passes Anthropic in OpenRouter spend (Nov 30, 2026)", SRC.gqOr], ["The New Stack: for just one day", SRC.gqOrDay], ["Benzinga, on Business Insider: Search as a personal agent from 2027 (Dec 2026)", SRC.gqRoadmap], ["The Keyword: why the agent has to know you (Dec 2026)", SRC.gqKnow], ["Google: meet the new Gemini agent (Dec 14, 2026)", SRC.gqAgent], ["9to5Google: no separate sign-in, Google Pay checkout (Dec 2026)", SRC.gqAgent9], ["Google: Personal Intelligence connects Gmail and Photos (Jan 2026)", SRC.gqPi], ["Search Engine Land: more than 5 trillion searches a year (2025)", SRC.gq5t], ["CNBC: $26.3 billion to be the default (2021)", SRC.gqTac], ["TechCrunch: ChatGPT’s billion monthly users (July 2026)", SRC.gqGpt1b], ["TechCrunch: Meta’s Muse passes 10 million users (Oct 2026)", SRC.gqMuse], ["Mobile World Live: Meta’s apps reach 3.64 billion people a day (Q3 2026)", SRC.gqMeta36], ["TechCrunch: Google pays SpaceX $920M a month for compute (June 2026)", SRC.gqSpx], ["Bloomberg Law: $195–205 billion of capex in 2026", SRC.gqCapex], ["The Next Web: capex to rise significantly again in 2027", SRC.gqCapex27], ["The Decoder: TPUs about 44% cheaper to own, per SemiAnalysis", SRC.tpDecoder], ["Anthropic: up to one million TPUs (Oct 2025)", SRC.tpAnth1m], ["SiliconANGLE: Meta to rent Google’s TPUs (Feb 2026)", SRC.tpMeta], ["Tech Insider, on the FT: OpenAI cuts its raise to $20 billion (Oct 2026)", SRC.gqOai], ["MobiHealthNews: Isomorphic Labs raises $5 billion (Nov 2026)", SRC.rxIsoC], ["Google DeepMind: Genie 4 (Oct 2026)", SRC.gqGenie]],
+    receipts: [["Ejaaz Ahamadeen, In the Loop AI, “I Was Wrong About Google” (podcast, Dec 2, 2026)", SRC.gqEp], ["The episode’s transcript (iHeart)", SRC.gqEpT], ["Axios: Hassabis steps aside, Jeff Dean leaves (Aug 2026)", SRC.gqShake], ["OODA Loop: the shake-up cements Sergey Brin’s influence (Aug 2026)", SRC.gqBrin], ["Verdict: Alphabet’s Q3 2026, Search +12%, Cloud +103%", SRC.gqQ3], ["Neoteo: AI Mode’s lower monetization, $51.4B of capex, negative free cash flow (Q3 2026)", SRC.gqFcf], ["Google: Q3 2026 CEO remarks, a billion Gemini app users", SRC.gqQ3ceo], ["PPC Land: 7 billion to nearly 32 billion tokens a minute in a year", SRC.gqTok], ["TechCrunch: Google scales ads in AI Overviews and AI Mode (Oct 2026)", SRC.gqAds], ["Labellerr: the Gemini 4 timeline, Argon to Neon", SRC.gqLineup], ["9to5Google: Gemini 4 Neon (Nov 2026)", SRC.gqNeon], ["Wikipedia: Hydrogen becomes AI Mode’s default (Nov 12, 2026)", SRC.gqAiMode], ["OpenRouter, State of AI 2026: Google 19% → 34% of frontier-lab spend in two weeks", SRC.gqSoai], ["FourWeekMBA: Google Cloud $30.7B, +103%; backlog $561B; TPU ramp in 2027 (Q3 2026)", SRC.gqCloud], ["FourWeekMBA: Google’s TPUs head to Oracle and a $5B Blackstone venture (Oct 2026)", SRC.gqCrux], ["IEEE ComSoc Technology Blog: Morgan Stanley’s $84 billion TPU estimate for 2027 (Sept 2026)", SRC.gqMs], ["TechStartups: Google passes Anthropic in OpenRouter spend (Nov 30, 2026)", SRC.gqOr], ["The New Stack: for just one day", SRC.gqOrDay], ["Benzinga, on Business Insider: Search as a personal agent from 2027 (Dec 2026)", SRC.gqRoadmap], ["The Keyword: why the agent has to know you (Dec 2026)", SRC.gqKnow], ["Google: meet the new Gemini agent (Dec 14, 2026)", SRC.gqAgent], ["9to5Google: no separate sign-in, Google Pay checkout (Dec 2026)", SRC.gqAgent9], ["Google: Personal Intelligence connects Gmail and Photos (Jan 2026)", SRC.gqPi], ["Search Engine Land: more than 5 trillion searches a year (2025)", SRC.gq5t], ["CNBC: $26.3 billion to be the default (2021)", SRC.gqTac], ["TechCrunch: ChatGPT’s billion monthly users (July 2026)", SRC.gqGpt1b], ["TechCrunch: Meta’s Muse passes 10 million users (Oct 2026)", SRC.gqMuse], ["Mobile World Live: Meta’s apps reach 3.6 billion people a day (Q3 2026)", SRC.gqMeta36], ["TechCrunch: Google pays SpaceX $920M a month for compute (June 2026)", SRC.gqSpx], ["Bloomberg Law: $195–205 billion of capex in 2026", SRC.gqCapex], ["The Next Web: capex to rise significantly again in 2027", SRC.gqCapex27], ["The Decoder: TPUs about 44% cheaper to own, per SemiAnalysis", SRC.tpDecoder], ["Anthropic: up to one million TPUs (Oct 2025)", SRC.tpAnth1m], ["SiliconANGLE: Meta to rent Google’s TPUs (Feb 2026)", SRC.tpMeta], ["Tech Insider, on the FT: OpenAI cuts its raise to $20 billion (Oct 2026)", SRC.gqOai], ["MobiHealthNews: Isomorphic Labs raises $5 billion (Nov 2026)", SRC.rxIsoC], ["Google DeepMind: Genie 4 (Oct 2026)", SRC.gqGenie]],
     viz: "searchbox", echo: { pose: "lucky", acc: "lucky", name: "Feeling Lucky" }
   }
 ,
@@ -1382,10 +1393,10 @@ const PROBES = [
 
 // featured theses in the hero: one number each, drawn as chips fresh off the line (h and tight: break the title earlier where the card's mascot needs room)
 const RECEIPTS = [
-  { v: "17–150×", t: "The spread between making a million tokens and selling them. GPU-hours earn 20–30%.", id: "tokens", fresh: 1 },
+  { v: "17–150×", t: "The spread between making a million tokens and selling them. GPU-hours earn 20–30% after depreciation.", id: "tokens", fresh: 1 },
   { v: "22 TB/s", t: "Memory bandwidth per Rubin GPU, nearly 3× B300’s. Read the memory, not the name.", id: "chipnames" },
-  { v: "44%", t: "Of Nvidia’s sales go to its top three customers. Buyers that size already build bridges off CUDA.", id: "cuda", h: "The CUDA moat | is deepest where | the money isn’t.", tight: 1, fresh: 1 },
-  { v: "~30×", t: "A terawatt of compute a year in orbit needs about 30× the chips the world will make in 2027.", id: "terafab" }
+  { v: "44%", t: "Of Nvidia’s first-half sales went to its top three customers. Buyers that size already build bridges off CUDA.", id: "cuda", h: "The CUDA moat | is deepest where | the money isn’t.", tight: 1, fresh: 1 },
+  { v: "~30×", t: "A terawatt of AI chips a year, most of it for orbit, is about 30× what the world will make in 2027.", id: "terafab" }
 ];
 
 // Marker doodles for the TL;DR whiteboard, one per thesis, each drawn in a 120 x 100 box.
@@ -1739,7 +1750,7 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
       `<g class="xbf-zap" stroke="#ff8a9a" stroke-width="1.5" stroke-linecap="round"><path d="M78 101 V95 M84 102 L88 97 M72 102 L68 97 M86 108 H92"/></g>` +
       `<g class="xbf-aid"><g transform="rotate(-24 78.3 108.8)"><rect x="70.3" y="105.6" width="16" height="6.4" rx="3.2" fill="#ffd9b8" stroke="#d9a072" stroke-width=".6"/><rect x="75.6" y="105.6" width="5.4" height="6.4" fill="#f2c096"/></g></g>` +
       `<rect class="xbf-glow" x="73" y="103.5" width="10.6" height="10.6" rx="2" fill="#ff6b80"/>` +
-      `<g class="xbf-ham"><path d="M-13 70 L-5 96" stroke="#9c7440" stroke-width="2.6" stroke-linecap="round"/><g transform="rotate(-20 -5 96)"><rect x="-13" y="92" width="16" height="8" rx="2" fill="#9fb3c4" stroke="#62798d"/><rect x="-6" y="92" width="2.4" height="8" fill="#62798d"/></g></g>` +
+      `<g class="xbf-ham"><path d="M-13 70 L-5 96" stroke="#9c7440" stroke-width="2.6" stroke-linecap="round"/><g transform="rotate(-20 -5 96)"><rect x="-13" y="92" width="16" height="8" rx="2" fill="#9fb3c4" stroke="#7d94a8"/><rect x="-6" y="92" width="2.4" height="8" fill="#7d94a8"/></g></g>` +
       `<g class="xbf-bang" stroke="#d4e3f0" stroke-width="1.3" stroke-linecap="round"><path d="M-12 104 l-3 3 M-2 104 l2 4 M-7 106 v4"/></g>`;
   } else if (acc === "payday") {
     // Payday: crouches, leaps and snatches a paper-plane paycheck out of the air, lands, and shows off the check as coins pop
@@ -1802,7 +1813,7 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
       `<g class="echo-hand-l">${dot(4, 84)}</g><g class="echo-hand-r">${dot(96, 84)}</g>` +
       `<g class="xmo-towel"><rect x="14" y="66" width="72" height="30" rx="2" fill="#e9f0f6" stroke="#9fb3c4" stroke-width=".8"/><path d="M14 72 H86 M14 90 H86" stroke="#6aa8ff" stroke-width="2.6"/><path d="M50 66 V96" stroke="#9fb3c4" stroke-opacity=".5" stroke-dasharray="2 2"/></g>`;
     accExtra = `<g class="xmo-stack"><rect x="98" y="104" width="18" height="5" rx="1.4" fill="#e9f0f6" stroke="#9fb3c4" stroke-width=".7"/><rect x="99" y="99.4" width="17" height="5" rx="1.4" fill="#d4e3f0" stroke="#9fb3c4" stroke-width=".7"/><path d="M99 106.5 H116 M100 101.9 H116" stroke="#6aa8ff" stroke-width="1.2"/></g>` +
-      `<path d="M-14 116 L-6 88 L2 116 M-6 88 V116" stroke="#62798d" stroke-width="1.6" fill="none"/><rect x="-15" y="76" width="18" height="12" rx="2.4" fill="#26303a" stroke="#9fb3c4" stroke-width=".9"/><circle cx="3.6" cy="82" r="4" fill="#0c1a2b" stroke="#6aa8ff" stroke-width="1.4"/><circle class="xmo-rec" cx="-11" cy="79.4" r="1.5" fill="#ff4d4d"/>` +
+      `<path d="M-14 116 L-6 88 L2 116 M-6 88 V116" stroke="#7d94a8" stroke-width="1.6" fill="none"/><rect x="-15" y="76" width="18" height="12" rx="2.4" fill="#26303a" stroke="#9fb3c4" stroke-width=".9"/><circle cx="3.6" cy="82" r="4" fill="#0c1a2b" stroke="#6aa8ff" stroke-width="1.4"/><circle class="xmo-rec" cx="-11" cy="79.4" r="1.5" fill="#ff4d4d"/>` +
       `<path d="M-12 -18 h7 M-12 -18 v7 M112 -18 h-7 M112 -18 v7" stroke="#d4e3f0" stroke-opacity=".6" stroke-width="1.4" fill="none"/>` +
       `<circle class="xmo-rec" cx="-6" cy="-9" r="2" fill="#ff4d4d"/><text x="-2" y="-6.6" font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="6.4" font-weight="900" fill="#ff8a9a">REC</text>` +
       `<text x="111" y="-6.6" text-anchor="end" font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="5" font-weight="800" fill="#9fb3c4">HOURS</text>` +
@@ -1811,10 +1822,10 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
     // Stamper: pulls the lever, the ASIC press slams down, and identical chips march off the belt, one per stroke
     const chip = (x, cls) => `<g class="${cls}"><rect x="${x - 9}" y="91" width="18" height="10" rx="1.4" fill="#1b1530" stroke="#6aa8ff" stroke-width=".9"/><rect x="${x - 4}" y="93.5" width="8" height="5" rx=".8" fill="#3fd6c8" fill-opacity=".85"/>${[-6, -2, 2, 6].map(d => `<rect x="${x + d - .7}" y="101" width="1.4" height="1.6" fill="#9fb3c4"/>`).join("")}</g>`;
     accBack = `<ellipse cx="22" cy="105" rx="28" ry="2.4" fill="#000" opacity=".3"/>`;
-    accExtra = `<rect x="-14" y="103" width="130" height="6" rx="3" fill="#14283f" stroke="#3a5576" stroke-width=".8"/><path class="xst-belt" d="M-12 103.2 H114" stroke="#62798d" stroke-width="1.2" stroke-dasharray="4 4"/>${[-8, 20, 48, 76, 104].map(x => `<circle cx="${x}" cy="106" r="2" fill="#0c1a2b" stroke="#3a5576" stroke-width=".7"/>`).join("")}` +
+    accExtra = `<rect x="-14" y="103" width="130" height="6" rx="3" fill="#14283f" stroke="#3a5576" stroke-width=".8"/><path class="xst-belt" d="M-12 103.2 H114" stroke="#7d94a8" stroke-width="1.2" stroke-dasharray="4 4"/>${[-8, 20, 48, 76, 104].map(x => `<circle cx="${x}" cy="106" r="2" fill="#0c1a2b" stroke="#3a5576" stroke-width=".7"/>`).join("")}` +
       `<g class="xst-row">${chip(91, "xst-new")}${chip(60, "")}${chip(29, "")}${chip(-2, "xst-out")}</g>` +
       `<rect x="72" y="-6" width="5" height="92" rx="1.4" fill="#22384f" stroke="#3a5576"/><rect x="106" y="-6" width="5" height="92" rx="1.4" fill="#22384f" stroke="#3a5576"/><rect x="68" y="-12" width="47" height="9" rx="2" fill="#2d4a68" stroke="#6aa8ff" stroke-width=".9"/>` +
-      `<g class="xst-ram"><rect x="87.5" y="-3" width="8" height="40" fill="#9fb3c4" stroke="#62798d"/><rect x="78" y="37" width="27" height="12" rx="2" fill="#3fd6c8" stroke="#1d8a7c"/><text x="91.5" y="45.6" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="7.4" font-weight="900" fill="#0c1a2b">ASIC</text></g>` +
+      `<g class="xst-ram"><rect x="87.5" y="-3" width="8" height="40" fill="#9fb3c4" stroke="#7d94a8"/><rect x="78" y="37" width="27" height="12" rx="2" fill="#3fd6c8" stroke="#1d8a7c"/><text x="91.5" y="45.6" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="7.4" font-weight="900" fill="#0c1a2b">ASIC</text></g>` +
       `<g class="xst-chunk" stroke="#d4e3f0" stroke-width="1.3" stroke-linecap="round"><path d="M76 86 l-5 -3 M107 86 l5 -3 M75 92 h-6 M108 92 h6"/></g>` +
       `<g class="xst-lever"><path d="M66 102 L60 72" stroke="#9fb3c4" stroke-width="2.6" stroke-linecap="round"/><circle cx="60" cy="71" r="3.6" fill="#f4977a"/></g><circle cx="66" cy="102" r="2.6" fill="#22384f" stroke="#9fb3c4"/>`;
   } else if (acc === "pacer") {
@@ -1824,10 +1835,10 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
     accBack = `<ellipse cx="15" cy="108.5" rx="27" ry="2.4" fill="#000" opacity=".24"/><ellipse cx="89" cy="108.5" rx="24" ry="2.2" fill="#000" opacity=".22"/>`;
     // stethoscope in use: tips in his ears, metal tubes meeting under the visor, tubing out to the chestpiece on the chip
     const ss = `stroke-linecap="round" fill="none"`;
-    accIn = `<path d="M8.4 43 C10 53 30 60 47.6 65.2 M91.6 43 C90 53 70 60 52.4 65.2" stroke="#62798d" stroke-width="2.6" ${ss}/><path d="M8.4 43 C10 53 30 60 47.6 65.2 M91.6 43 C90 53 70 60 52.4 65.2" stroke="#c9d6e2" stroke-width="1.3" ${ss}/>` +
-      `<ellipse cx="7.4" cy="41.6" rx="2.6" ry="3" fill="#2b3b4f"/><ellipse cx="92.6" cy="41.6" rx="2.6" ry="3" fill="#2b3b4f"/><circle cx="50" cy="66" r="2.6" fill="#c9d6e2" stroke="#62798d" stroke-width="1"/>`;
+    accIn = `<path d="M8.4 43 C10 53 30 60 47.6 65.2 M91.6 43 C90 53 70 60 52.4 65.2" stroke="#7d94a8" stroke-width="2.6" ${ss}/><path d="M8.4 43 C10 53 30 60 47.6 65.2 M91.6 43 C90 53 70 60 52.4 65.2" stroke="#c9d6e2" stroke-width="1.3" ${ss}/>` +
+      `<ellipse cx="7.4" cy="41.6" rx="2.6" ry="3" fill="#2b3b4f"/><ellipse cx="92.6" cy="41.6" rx="2.6" ry="3" fill="#2b3b4f"/><circle cx="50" cy="66" r="2.6" fill="#c9d6e2" stroke="#7d94a8" stroke-width="1"/>`;
     accExtra = `<g class="xpc-chip"><rect x="68" y="59" width="42" height="42" rx="4" fill="#0f3a40" stroke="#3fd6c8" stroke-width="1.2"/>${[0, 1, 2, 3].map(i => `<path d="M${74 + i * 9.5} 59 v-4 M${74 + i * 9.5} 101 v4 M68 ${65 + i * 9.5} h-4 M110 ${65 + i * 9.5} h4" stroke="#9fb3c4" stroke-width="1.4"/>`).join("")}${cells.join("")}</g>` +
-      `<path d="M28 82.4 C29 92 48 96 62 91.6 C70 89 75 85.6 78.6 82.6" stroke="#2b3b4f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M77.4 83.4 L80.6 81.2" stroke="#62798d" stroke-width="2.6" stroke-linecap="round"/><circle cx="84" cy="80" r="5.6" fill="#d4e3f0" stroke="#62798d" stroke-width="1.3"/><circle cx="84" cy="80" r="3.2" fill="none" stroke="#9fb3c4" stroke-width=".9"/>` +
+      `<path d="M28 82.4 C29 92 48 96 62 91.6 C70 89 75 85.6 78.6 82.6" stroke="#2b3b4f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M77.4 83.4 L80.6 81.2" stroke="#7d94a8" stroke-width="2.6" stroke-linecap="round"/><circle cx="84" cy="80" r="5.6" fill="#d4e3f0" stroke="#7d94a8" stroke-width="1.3"/><circle cx="84" cy="80" r="3.2" fill="none" stroke="#9fb3c4" stroke-width=".9"/>` +
       `<g><rect x="61" y="-18" width="53" height="31" rx="3" fill="#050b14" stroke="#22405c"/><path d="${ecg}" stroke="#3fd6c8" stroke-opacity=".28" stroke-width="1.4" fill="none"/><path class="xpc-ecg" pathLength="100" d="${ecg}" stroke="#8de8df" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="64" y="-10" font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="6" font-weight="800" fill="#3fd6c8">♥ 16,384</text><path d="M88 13 V20" stroke="#22405c" stroke-width="2"/></g>`;
   } else if (acc === "hurdle") {
     // Hurdler: clears the low Phase I hurdle in stride, then meets Phase II, goes over backward, and sits there seeing stars
@@ -1843,7 +1854,7 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
     const pts = []; for (let X = -22; X <= 198; X += 22) pts.push([X, f(X)]);
     const line = "M" + pts.map(p => p.join(" ")).join(" L");
     accDefs = `<clipPath id="${k}sc"><rect x="-16" y="-22" width="67" height="138"/></clipPath><linearGradient id="${k}sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".3"/><stop offset="1" stop-color="#3fd6c8" stop-opacity="0"/></linearGradient>`;
-    const lab = `font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="6" font-weight="800" fill="#62798d" text-anchor="end"`;
+    const lab = `font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="6" font-weight="800" fill="#7d94a8" text-anchor="end"`;
     accBack = `<path d="M-16 72.7 H116 M-16 81 H116 M-16 89.3 H116" stroke="#22405c" stroke-width=".8" stroke-dasharray="3 3"/><text x="115" y="70.7" ${lab}>80¢</text><text x="115" y="79" ${lab}>70¢</text><text x="115" y="87.3" ${lab}>60¢</text>` +
       `<g clip-path="url(#${k}sc)"><g class="xsf-line"><path d="${line} V118 H-22 Z" fill="url(#${k}sg)"/><path d="${line}" stroke="#3fd6c8" stroke-width="2.2" fill="none" stroke-linejoin="round"/>${pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#8de8df"/>`).join("")}</g></g>`;
     accUnder = `<path d="M-4 112 Q50 103 104 112 Q50 119 -4 112 Z" fill="#6aa8ff" stroke="#2b4fa0" stroke-width="1.4"/><path d="M6 111.4 Q50 106 94 111.4" stroke="#fbfaff" stroke-opacity=".7" stroke-width="2" fill="none"/>`;
@@ -1855,7 +1866,7 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
     const car = cls => `<g class="${cls}"><g class="xrc-x"><g class="xrc-z"><ellipse cx="0" cy="6.6" rx="15" ry="2.3" fill="#000" opacity=".35"/><g class="xrc-dir">` +
       `<path d="M19 -2 h9 M18 2.6 h12" stroke="#d4e3f0" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/>` +
       `<path d="M-15 2.4 Q-15 -3.6 -8.6 -4.6 L-3 -9.4 H5.4 L9.6 -4.6 H13 Q15.6 -4.6 15.6 -.6 V3.4 H-15 Z" fill="#3fd6c8" stroke="#1d8a7c" stroke-width=".9"/><path d="M-1.6 -8.4 H5 L7.8 -4.8 H-5 Z" fill="#0c1a2b"/>` +
-      `<path d="M11 -9 h5.6 v2.2 h-5.6 Z M13 -6.8 v2.2" stroke="#f4977a" stroke-width="1.2" fill="#f4977a"/><circle cx="-8" cy="3.6" r="3.6" fill="#0d141c" stroke="#62798d"/><circle cx="9" cy="3.6" r="3.6" fill="#0d141c" stroke="#62798d"/></g></g></g></g>`;
+      `<path d="M11 -9 h5.6 v2.2 h-5.6 Z M13 -6.8 v2.2" stroke="#f4977a" stroke-width="1.2" fill="#f4977a"/><circle cx="-8" cy="3.6" r="3.6" fill="#0d141c" stroke="#7d94a8"/><circle cx="9" cy="3.6" r="3.6" fill="#0d141c" stroke="#7d94a8"/></g></g></g></g>`;
     accBack = car("xrc-back");
     accIn = `<g class="echo-hand-l">${mitt(8, 86, -10)}</g><g class="echo-hand-r">${mitt(92, 86, 10)}</g>` +
       `<path d="M63 60 L76 41" stroke="#9fb3c4" stroke-width="1.8" stroke-linecap="round"/><circle cx="76" cy="41" r="2.4" fill="#f4977a"/>` +
@@ -1872,24 +1883,24 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
     const slip = cls => `<g class="xbk-slip ${cls}"><path d="M-6 -4 h12 v8 h-12 Z" fill="#fbfaff" stroke="#9fb3c4" stroke-width=".6"/><path d="M-3.6 -1.4 h7.2 M-3.6 1.4 h4.6" stroke="#3fd6c8" stroke-width="1"/></g>`;
     accIn = `<ellipse class="xbk-glow" cx="50" cy="56" rx="40" ry="34" fill="url(#${k}bg)"/>` +
       `<rect x="21" y="45" width="58" height="54" rx="3" fill="#1d1534" stroke="#d4e3f0" stroke-width="1"/><rect x="23.4" y="47.4" width="53.2" height="49.2" fill="#e9f0f6"/><path d="M50 47.4 V96.6" stroke="#9fb3c4" stroke-width=".8"/>` +
-      `<text x="36.6" y="55" text-anchor="middle" font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="4.6" font-weight="900" fill="#62798d" letter-spacing=".4">LEDGER</text>` +
+      `<text x="36.6" y="55" text-anchor="middle" font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="4.6" font-weight="900" fill="#7d94a8" letter-spacing=".4">LEDGER</text>` +
       `<path d="M27 61 H46 M27 67 H44 M27 73 H46 M27 79 H42 M27 85 H45 M27 91 H40" stroke="#9fb3c4" stroke-width="1.1" stroke-linecap="round"/>` +
       [61, 69, 77].map((y, i) => `<g class="xbk-row xbk-row${i}"><circle cx="56" cy="${y}" r="2" fill="#6aa8ff"/><path d="M60 ${y} H72" stroke="#1d8a7c" stroke-width="1.3" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/></g>`).join("") +
       [0, 1, 2, 3].map(i => `<rect class="xbk-fly xbk-fly${i}" x="${30 + i * 12}" y="60" width="3.4" height="2.4" rx=".6" fill="#8de8df"/>`).join("") +
       `<g class="xbk-cover"><g class="xbk-out"><rect x="21" y="45" width="58" height="54" rx="3" fill="#2a1f4a" stroke="#d4e3f0" stroke-width="1"/><rect x="25" y="49" width="50" height="46" rx="2" fill="none" stroke="#c79a5b" stroke-opacity=".6" stroke-width=".8"/>` +
       `<path d="M21 52 L28 45 M79 52 L72 45 M21 92 L28 99 M79 92 L72 99" stroke="#c79a5b" stroke-width="2"/><text x="44" y="64" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="10" font-weight="900" fill="#c79a5b" letter-spacing=".6">LEDGER</text><path d="M32 69 H56" stroke="#c79a5b" stroke-opacity=".6"/></g>` +
       `<g class="xbk-inside"><rect x="21" y="45" width="58" height="54" rx="3" fill="#3a2d63" stroke="#d4e3f0" stroke-width="1"/><rect x="24" y="48" width="52" height="48" rx="2" fill="#2a1f4a"/></g></g>` +
-      `<g class="xbk-strap"><rect x="58" y="66" width="26" height="15" rx="3.4" fill="#62798d" stroke="#22405c"/><g class="xbk-dial"><circle cx="68" cy="73.5" r="6" fill="#c79a5b" stroke="#8a6a3a"/>${[0, 60, 120, 180, 240, 300].map(a => `<path transform="rotate(${a} 68 73.5)" d="M68 68.4 V69.8" stroke="#3a2a10" stroke-width=".9"/>`).join("")}<path d="M68 70 V73.5" stroke="#3a2a10" stroke-width="1.4" stroke-linecap="round"/></g><circle cx="81" cy="73.5" r="1.6" fill="#22405c"/></g>`;
+      `<g class="xbk-strap"><rect x="58" y="66" width="26" height="15" rx="3.4" fill="#7d94a8" stroke="#22405c"/><g class="xbk-dial"><circle cx="68" cy="73.5" r="6" fill="#c79a5b" stroke="#8a6a3a"/>${[0, 60, 120, 180, 240, 300].map(a => `<path transform="rotate(${a} 68 73.5)" d="M68 68.4 V69.8" stroke="#3a2a10" stroke-width=".9"/>`).join("")}<path d="M68 70 V73.5" stroke="#3a2a10" stroke-width="1.4" stroke-linecap="round"/></g><circle cx="81" cy="73.5" r="1.6" fill="#22405c"/></g>`;
     accExtra = slip("xbk-s0") + slip("xbk-s1") + `<g class="xbk-fx">${spark(84, 58, .6, "#8de8df", 0)}${spark(16, 50, .5, "#fff", .3)}</g>`;
   } else if (acc === "assemble") {
     // Builder: wrench in fin, Echo bolts a humanoid together from EV parts: motor legs, a battery torso, arms, a camera head.
     // It snaps together in seconds and boots up... and then just stands there, thinking. Building the body is the easy part.
     accBack = `<ellipse cx="20" cy="110.6" rx="22" ry="2.6" fill="#000" opacity=".3"/><ellipse class="xas-sh" cx="85" cy="111.4" rx="20" ry="2.4" fill="#000" opacity=".3"/>`;
-    accIn = `<g class="echo-hand-r">${mitt(95, 85, 20)}<g transform="translate(94 90) rotate(-30)"><rect x="-1.7" y="0" width="3.4" height="17" rx="1.4" fill="#9fb3c4" stroke="#62798d" stroke-width=".5"/><path d="M-5 17 a5.4 5.4 0 1 0 10 0 l-2.4 0 v3.4 h-5.2 v-3.4 Z" fill="#9fb3c4" stroke="#62798d" stroke-width=".5"/></g></g>`;
-    accExtra = `<g class="xas-p xas-p0"><rect x="72" y="84" width="26" height="6" rx="2" fill="#62798d" stroke="#22405c"/>${[78.5, 91.5].map(x => `<rect x="${x - 3.6}" y="90" width="7.2" height="17" rx="2.6" fill="#9fb3c4" stroke="#22405c"/><circle cx="${x}" cy="98" r="3.2" fill="#3fd6c8" stroke="#14283f"/><rect x="${x - 6.6}" y="106" width="13.2" height="5.4" rx="2.4" fill="#22384f" stroke="#6aa8ff" stroke-width=".7"/>`).join("")}</g>` +
+    accIn = `<g class="echo-hand-r">${mitt(95, 85, 20)}<g transform="translate(94 90) rotate(-30)"><rect x="-1.7" y="0" width="3.4" height="17" rx="1.4" fill="#9fb3c4" stroke="#7d94a8" stroke-width=".5"/><path d="M-5 17 a5.4 5.4 0 1 0 10 0 l-2.4 0 v3.4 h-5.2 v-3.4 Z" fill="#9fb3c4" stroke="#7d94a8" stroke-width=".5"/></g></g>`;
+    accExtra = `<g class="xas-p xas-p0"><rect x="72" y="84" width="26" height="6" rx="2" fill="#7d94a8" stroke="#22405c"/>${[78.5, 91.5].map(x => `<rect x="${x - 3.6}" y="90" width="7.2" height="17" rx="2.6" fill="#9fb3c4" stroke="#22405c"/><circle cx="${x}" cy="98" r="3.2" fill="#3fd6c8" stroke="#14283f"/><rect x="${x - 6.6}" y="106" width="13.2" height="5.4" rx="2.4" fill="#22384f" stroke="#6aa8ff" stroke-width=".7"/>`).join("")}</g>` +
       `<g class="xas-p xas-p2">${[64.5, 105.5].map(x => `<rect x="${x - 3.4}" y="55" width="6.8" height="24" rx="2.8" fill="#9fb3c4" stroke="#22405c"/><path d="M${x - 2.8} 79 l-1.6 4.6 M${x + 2.8} 79 l1.6 4.6" stroke="#d4e3f0" stroke-width="2" stroke-linecap="round"/>`).join("")}</g>` +
       `<g class="xas-p xas-p1"><rect x="69" y="52" width="32" height="33" rx="4" fill="#22384f" stroke="#6aa8ff" stroke-width="1.1"/>${[0, 1, 2, 3].map(i => `<rect x="${73.4 + i * 6.4}" y="63" width="4.6" height="17" rx="1" fill="#3fd6c8" fill-opacity=".85"/>`).join("")}<text x="85" y="60.4" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="6.6" font-weight="900" fill="#8de8df">EV BATTERY</text></g>` +
-      `<g class="xas-p xas-p3"><g class="xas-head"><rect x="81" y="48" width="8" height="5" fill="#62798d"/><rect x="73" y="30" width="24" height="19" rx="6" fill="#9fb3c4" stroke="#62798d"/><rect x="76" y="34.4" width="18" height="10" rx="3" fill="#0c1a2b"/><circle class="xas-eye" cx="85" cy="39.4" r="3"/></g></g>` +
+      `<g class="xas-p xas-p3"><g class="xas-head"><rect x="81" y="48" width="8" height="5" fill="#7d94a8"/><rect x="73" y="30" width="24" height="19" rx="6" fill="#9fb3c4" stroke="#7d94a8"/><rect x="76" y="34.4" width="18" height="10" rx="3" fill="#0c1a2b"/><circle class="xas-eye" cx="85" cy="39.4" r="3"/></g></g>` +
       `<g class="xas-spin"><circle cx="85" cy="18" r="5.4" fill="none" stroke="#3a5576" stroke-width="1.8"/><g class="xas-spinr"><path d="M85 12.6 a5.4 5.4 0 0 1 5.4 5.4" stroke="#8de8df" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></g>` +
       `<text class="xas-q" x="85" y="23" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-size="18" font-weight="900" fill="#d4e3f0">?</text>`;
   } else if (acc === "launch") {
@@ -1904,7 +1915,7 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
       `<g class="xlf-pad">${[0, 1, 2].map(i => `<circle class="xlf-c xlf-c${i}" cx="${86 + i * 8}" cy="103" r="1.6"/>`).join("")}</g>` +
       `<g class="xlf-rocket"><g class="xlf-flame"><path d="M89 96 Q94 116 99 96 Z" fill="#f4977a"/><path d="M91.5 96 Q94 108 96.5 96 Z" fill="#fff"/></g>` +
       `<path d="M94 40 C101 48 103 60 103 72 V94 H85 V72 C85 60 87 48 94 40 Z" fill="#eef4f8" stroke="#9fb3c4" stroke-width=".9"/><path d="M85 82 L79 96 H85 Z M103 82 L109 96 H103 Z" fill="#6aa8ff"/>` +
-      `<rect x="88" y="60" width="12" height="13" rx="1.6" fill="#0c1a2b" stroke="#62798d" stroke-width=".8"/><g class="xlf-in">${chip(94, 66.5, .62)}</g><rect class="xlf-door" x="88" y="60" width="12" height="13" rx="1.6" fill="#cfd6e6" stroke="#9fb3c4" stroke-width=".8"/>` +
+      `<rect x="88" y="60" width="12" height="13" rx="1.6" fill="#0c1a2b" stroke="#7d94a8" stroke-width=".8"/><g class="xlf-in">${chip(94, 66.5, .62)}</g><rect class="xlf-door" x="88" y="60" width="12" height="13" rx="1.6" fill="#cfd6e6" stroke="#9fb3c4" stroke-width=".8"/>` +
       `<circle cx="94" cy="52" r="2.6" fill="#a6e9ff" stroke="#9fb3c4" stroke-width=".7"/><path d="M85 88 H103" stroke="#f4977a" stroke-width="2"/></g>` +
       [0, 1, 2].map(i => `<circle class="xlf-puff xlf-p${i}" cx="${86 + i * 8}" cy="104" r="4.5" fill="#cfd6e6"/>`).join("") +
       `<g class="xlf-fly">${chip(0, 0, .62)}</g>` +
@@ -1917,7 +1928,7 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
       `<path d="M37 -9.5 L33.5 -17.6 M50 -9.5 V-18.4 M63 -9.5 L66.5 -17.6" stroke="#9fb3c4" stroke-width="1.8" stroke-linecap="round"/>` +
       [[33.2, -18.6], [50, -19.4], [66.8, -18.6]].map(([x, y], i) => `<circle class="xnm-tip xnm-t${i}" cx="${x}" cy="${y}" r="2.2"/>`).join("") +
       `<rect x="22" y="55" width="56" height="34" rx="4" fill="#1d2b3f" stroke="#4fd2ff" stroke-opacity=".7"/>` +
-      [0, 1, 2, 3].map(i => { const x = 27 + i * 12.5; return `<rect x="${x}" y="60" width="9.5" height="15" rx="1.4" fill="#0a1626" stroke="#62798d" stroke-width=".7" ${i === 3 ? 'stroke-dasharray="1.6 1.4"' : ""}/>` +
+      [0, 1, 2, 3].map(i => { const x = 27 + i * 12.5; return `<rect x="${x}" y="60" width="9.5" height="15" rx="1.4" fill="#0a1626" stroke="#7d94a8" stroke-width=".7" ${i === 3 ? 'stroke-dasharray="1.6 1.4"' : ""}/>` +
         (i < 3 ? `<rect x="${x + .8}" y="61" width="7.9" height="13" rx="1" fill="#2c3e55"/><rect x="${x + .8}" y="61" width="7.9" height="3.6" rx="1" fill="${TIERC[i]}"/>` : `<g class="xnm-slot"><rect x="${x + .8}" y="61" width="7.9" height="13" rx="1" fill="#2c3e55"/><rect x="${x + .8}" y="61" width="7.9" height="3.6" rx="1" fill="#f4977a"/></g>`) +
         `<circle class="xnm-led xnm-d${i}" cx="${x + 4.75}" cy="82" r="1.9" fill="${i < 3 ? TIERC[i] : "#f4977a"}"/>`; }).join("") +
       `<circle class="xnm-ring" cx="70.5" cy="67.5" r="9" fill="none" stroke="#f4977a" stroke-width="1.4"/>` +
@@ -1930,8 +1941,8 @@ function echo({ pose = "idle", acc = null, label = "", bare = false } = {}) {
     // the bar's magnifier turns into a check and a "done" slip pops up: from finding to doing
     accIn = `<g transform="translate(50 1) rotate(-9)"><path d="M-14.5 0 L-12.5 -12.5 H12.5 L14.5 0 Z" fill="#1b6f68"/><ellipse cy="-12.5" rx="12.5" ry="3.2" fill="#2a9a90"/><rect x="-14.6" y="-4.6" width="29.2" height="3" fill="#ffc566"/><ellipse cy="0" rx="14.5" ry="2.4" fill="#144f4a"/><circle cx="0" cy="-8.4" r="1.6" fill="#ffc566"/></g>` +
       `<rect x="10" y="86" width="86" height="3.4" rx="1.6" fill="#2c3e55"/><rect x="13" y="89.4" width="80" height="19" rx="2" fill="#13263b" stroke="#4fd2ff" stroke-opacity=".45" stroke-width=".8"/>` +
-      `<rect x="20" y="94.2" width="54" height="9" rx="4.5" fill="#0a1626" stroke="#62798d" stroke-width=".8"/>` +
-      `<g class="xcg-find"><circle cx="26" cy="98.4" r="2.3" fill="none" stroke="#6aa8ff" stroke-width="1.2"/><path d="M27.7 100.1 L29.6 102" stroke="#6aa8ff" stroke-width="1.2" stroke-linecap="round"/><path d="M33 98.7 H58" stroke="#62798d" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 2"/></g>` +
+      `<rect x="20" y="94.2" width="54" height="9" rx="4.5" fill="#0a1626" stroke="#7d94a8" stroke-width=".8"/>` +
+      `<g class="xcg-find"><circle cx="26" cy="98.4" r="2.3" fill="none" stroke="#6aa8ff" stroke-width="1.2"/><path d="M27.7 100.1 L29.6 102" stroke="#6aa8ff" stroke-width="1.2" stroke-linecap="round"/><path d="M33 98.7 H58" stroke="#7d94a8" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 2"/></g>` +
       `<g class="xcg-done"><path d="M24 98.6 L26.2 100.8 L30 96.4" stroke="#3fd6c8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="101.2" font-family="Big Shoulders Text, Arial Narrow, sans-serif" font-size="6.6" font-weight="800" fill="#3fd6c8">BOOKED · 7 PM</text></g>` +
       `<ellipse cx="80" cy="86.2" rx="9.5" ry="1.8" fill="#8a6a3c"/><path d="M72 86 Q72 78 80 77.6 Q88 78 88 86 Z" fill="#ffc566" stroke="#d98a12" stroke-width=".8"/><path d="M75 82 Q76.5 79.6 79 79" stroke="#fff" stroke-opacity=".7" stroke-width="1" fill="none" stroke-linecap="round"/>` +
       `<g class="xcg-knob"><rect x="79.1" y="74.6" width="1.8" height="3.4" fill="#d98a12"/><ellipse cx="80" cy="74.4" rx="2.2" ry="1.2" fill="#ffd98a" stroke="#d98a12" stroke-width=".5"/></g>` +
@@ -2724,9 +2735,9 @@ const VIZ = {
         <g class="ep-l l2" data-l="2"><g class="ep-int"><polygon class="ef" points="56.9,146.5 187.4,221.5 187.4,227.5 56.9,152.5"/><polygon class="er" points="277.9,169.5 187.4,221.5 187.4,227.5 277.9,175.5"/><polygon class="et" points="147.4,94.5 277.9,169.5 187.4,221.5 56.9,146.5"/></g></g>
         <g class="ep-l l1" data-l="1"><g class="ep-gpu"><polygon class="ef" points="122.2,82.0 153.5,100.0 153.5,108.0 122.2,90.0"/><polygon class="er" points="193.5,77.0 153.5,100.0 153.5,108.0 193.5,85.0"/><polygon class="et" points="162.2,59.0 193.5,77.0 153.5,100.0 122.2,82.0"/></g><g class="ep-gpu"><polygon class="ef" points="157.0,102.0 188.3,120.0 188.3,128.0 157.0,110.0"/><polygon class="er" points="228.3,97.0 188.3,120.0 188.3,128.0 228.3,105.0"/><polygon class="et" points="197.0,79.0 228.3,97.0 188.3,120.0 157.0,102.0"/></g><g class="ep-hbm"><polygon class="ef" points="129.1,42.0 141.3,49.0 141.3,61.0 129.1,54.0"/><polygon class="er" points="155.2,41.0 141.3,49.0 141.3,61.0 155.2,53.0"/><polygon class="et" points="143.0,34.0 155.2,41.0 141.3,49.0 129.1,42.0"/></g><g class="ep-hbm"><polygon class="ef" points="231.8,101.0 244.0,108.0 244.0,120.0 231.8,113.0"/><polygon class="er" points="257.9,100.0 244.0,108.0 244.0,120.0 257.9,112.0"/><polygon class="et" points="245.7,93.0 257.9,100.0 244.0,108.0 231.8,101.0"/></g><g class="ep-hbm"><polygon class="ef" points="112.6,51.5 124.8,58.5 124.8,70.5 112.6,63.5"/><polygon class="er" points="138.7,50.5 124.8,58.5 124.8,70.5 138.7,62.5"/><polygon class="et" points="126.5,43.5 138.7,50.5 124.8,58.5 112.6,51.5"/></g><g class="ep-hbm"><polygon class="ef" points="215.3,110.5 227.4,117.5 227.4,129.5 215.3,122.5"/><polygon class="er" points="241.3,109.5 227.4,117.5 227.4,129.5 241.3,121.5"/><polygon class="et" points="229.2,102.5 241.3,109.5 227.4,117.5 215.3,110.5"/></g><g class="ep-hbm"><polygon class="ef" points="96.1,61.0 108.2,68.0 108.2,80.0 96.1,73.0"/><polygon class="er" points="122.2,60.0 108.2,68.0 108.2,80.0 122.2,72.0"/><polygon class="et" points="110.0,53.0 122.2,60.0 108.2,68.0 96.1,61.0"/></g><g class="ep-hbm"><polygon class="ef" points="198.7,120.0 210.9,127.0 210.9,139.0 198.7,132.0"/><polygon class="er" points="224.8,119.0 210.9,127.0 210.9,139.0 224.8,131.0"/><polygon class="et" points="212.6,112.0 224.8,119.0 210.9,127.0 198.7,120.0"/></g><g class="ep-hbm"><polygon class="ef" points="79.5,70.5 91.7,77.5 91.7,89.5 79.5,82.5"/><polygon class="er" points="105.6,69.5 91.7,77.5 91.7,89.5 105.6,81.5"/><polygon class="et" points="93.5,62.5 105.6,69.5 91.7,77.5 79.5,70.5"/></g><g class="ep-hbm"><polygon class="ef" points="182.2,129.5 194.4,136.5 194.4,148.5 182.2,141.5"/><polygon class="er" points="208.3,128.5 194.4,136.5 194.4,148.5 208.3,140.5"/><polygon class="et" points="196.1,121.5 208.3,128.5 194.4,136.5 182.2,129.5"/></g></g>
         <g class="ep-tags">
-          <g class="ep-tag" data-l="1"><line x1="300" y1="54" x2="330" y2="54"/><text x="336" y="50" class="t-strong" font-size="13">GPU dies + HBM</text><text x="336" y="66" font-size="11.5">814 → ~1,700 mm² of GPU</text></g>
-          <g class="ep-tag" data-l="2"><line x1="300" y1="140" x2="330" y2="140"/><text x="336" y="136" class="t-strong" font-size="13">Interposer: CoWoS</text><text x="336" y="152" font-size="11.5">Nvidia holds over half</text></g>
-          <g class="ep-tag" data-l="3"><line x1="300" y1="214" x2="330" y2="214"/><text x="336" y="210" class="t-strong" font-size="13">Substrate</text><text x="336" y="226" font-size="11.5">glass cloth: one supplier</text></g>
+          <g class="ep-tag" data-l="1"><line x1="296" y1="54" x2="310" y2="54"/><text x="314" y="50" class="t-strong" font-size="13">GPU dies + HBM</text><text x="314" y="66" font-size="11.5">814 → ~1,700 mm² of GPU</text></g>
+          <g class="ep-tag" data-l="2"><line x1="296" y1="140" x2="310" y2="140"/><text x="314" y="136" class="t-strong" font-size="13">Interposer: CoWoS</text><text x="314" y="152" font-size="11.5">Nvidia holds over half</text></g>
+          <g class="ep-tag" data-l="3"><line x1="296" y1="214" x2="310" y2="214"/><text x="314" y="210" class="t-strong" font-size="13">Substrate</text><text x="314" y="226" font-size="11.5">glass cloth: one supplier</text></g>
         </g>
       </svg>
       <div class="ep-read" id="epRead"></div>
@@ -3851,7 +3862,7 @@ const VIZ_INIT = {
     const rd = $("#epRead", root);
     const T = {
       1: ["GPU dies + HBM", "The GPU silicon roughly doubled, from Hopper’s 814 mm² die to about 1,700 mm² across Blackwell’s two. One bad die scraps the whole package, so testing before assembly decides the yield."],
-      2: ["Silicon interposer: CoWoS", "Nvidia reportedly reserved 800,000–850,000 wafers of TSMC’s 2026 CoWoS, more than half, and demand still runs ~20% ahead. TSMC is handing more chip-on-wafer work to houses like ASE."],
+      2: ["Silicon interposer: CoWoS", "Nvidia reportedly reserved 800,000–850,000 wafers of TSMC’s 2026 CoWoS, more than half, and demand ran ~20% ahead in mid-2026. TSMC is handing more chip-on-wafer work to houses like ASE."],
       3: ["Substrate and its glass cloth", "Nittobo makes about 90% of the specialist low-expansion glass cloth inside the substrate. New supply lands in mid-2027."]
     };
     let layer = 1, held = false;
@@ -4286,6 +4297,8 @@ function buildMap() {
     const delta = tr.top + Math.min(tr.height / 2, 20 * zoom()) - (dr.top + dr.height / 2);
     const stick = parseFloat(getComputedStyle(col).top) || 0, gr = grid.getBoundingClientRect();
     const minY = scrollY + gr.top - stick, maxY = scrollY + gr.bottom - stick - col.offsetHeight;
+    // only once the wafer column is stuck: before that, scrolling would carry the die out from under the pointer
+    if (scrollY < minY - 1 || scrollY > maxY + 1) return;
     glide(Math.max(minY, Math.min(maxY, scrollY + delta)));
   }
 
@@ -4375,7 +4388,7 @@ function buildMap() {
 const memo = $("#memo");
 // the browser tab names the open thesis, so a reader with many tabs can find it again
 const BASE_TITLE = document.title;
-const tabTitle = s => { const d = document.createElement("textarea"); d.innerHTML = plain(s); return `${BASE_TITLE} · ${d.value.trim()}`; };
+const tabTitle = s => { const d = document.createElement("textarea"); d.innerHTML = plain(s); return `${d.value.trim()} · Andrew Ngai`; }; // the thesis first, so a crowded tab bar still shows which one
 let memoId = null, lastFocus = null, memoKeys = null, markMore = () => {}, refitWired = () => {}, refitSlides = () => {}, dropLift = () => {};
 
 // Line-break helpers for slide 1. A title, pull quote or claim breaks between phrases, never inside one.
@@ -4514,6 +4527,7 @@ function memoHTML(t) {
       <button class="btn memo-close" id="memoClose" type="button">Close</button>
       <div class="memo-meta"><span class="m-die">Die ${dieLabel(t.die)}&nbsp;&nbsp;<span class="bin">${b.label}</span>${u ? `<button type="button" class="m-upd" id="memoUpdBtn" aria-expanded="false" aria-controls="memoUpd">Updated ${u.tag}</button>` : ""}</span><span class="m-title" id="memoTitle">${t.title}</span></div>
       <div class="memo-prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <button class="btn memo-motion" type="button" data-motion="icon" aria-pressed="${motionPaused}" aria-label="${motionPaused ? "Play" : "Pause"} motion" title="Pause or play the charts’ motion">${motionPaused ? "▶" : "❚❚"}</button>
       <button class="btn memo-share" id="memoShare" type="button" title="Share this thesis">${SHARE_ICON}<span class="ms-l" aria-live="polite">Share</span></button>
       <div class="memo-src">
         <button class="btn memo-src-btn" id="memoSrcBtn" type="button" aria-expanded="false" aria-controls="memoSrc">Receipts <span class="memo-src-n">${t.receipts.length}</span></button>
@@ -4694,6 +4708,36 @@ function track(name, title, tries = 0) {
 let lastTracked = "";
 const trackOnce = (name, title) => { if (name === lastTracked) return; lastTracked = name; track(name, title); };
 
+// The thesis, board and theater are modal: whichever is on top keeps Tab and screen readers, and everything else goes inert
+function syncInert() {
+  const top = [theater, memo, board].find(el => el && !el.hidden);
+  [...document.body.children].forEach(el => {
+    if (el.tagName === "SCRIPT") return;
+    const off = !!top && el !== top;
+    if (off) el.setAttribute("inert", ""); else el.removeAttribute("inert");
+  });
+}
+
+// Chart parts that answer a click or tap (they show a pointer cursor) also answer the keyboard:
+// each outermost one becomes a focusable button, and Enter or Space plays the same click.
+function keyableViz(root) {
+  const marked = [];
+  $$(".viz svg [class], .viz svg g", root).forEach(el => {
+    if (el.closest("a,button,[tabindex]") || marked.some(m => m.contains(el))) return;
+    if (getComputedStyle(el).cursor !== "pointer") return;
+    marked.push(el);
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    if (!el.getAttribute("aria-label")) { const txt = (el.textContent || "").replace(/\s+/g, " ").trim(); if (txt) el.setAttribute("aria-label", txt.slice(0, 80)); }
+    el.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault(); e.stopPropagation();
+      const o = { bubbles: true, cancelable: true, view: window };
+      el.dispatchEvent(new PointerEvent("pointerdown", o)); el.dispatchEvent(new PointerEvent("pointerup", o)); el.dispatchEvent(new MouseEvent("click", o));
+    });
+  });
+}
+
 function openMemo(id) {
   const t = byId[id];
   if (!t) return;
@@ -4705,7 +4749,11 @@ function openMemo(id) {
   memo.classList.remove("reading");
   memo.innerHTML = memoHTML(t);
   memo.hidden = false;
+  syncInert();
   if (VIZ_INIT[t.viz]) VIZ_INIT[t.viz](memo);
+  keyableViz(memo);
+  // a pause inside the thesis: the footer's Pause motion sits behind it
+  $$("[data-motion]", memo).forEach(b => b.addEventListener("click", () => setMotion(!motionPaused, true)));
   fitViz(memo);
   if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if (!memo.hidden) { fitViz(memo); markMore(); } });
   if (calm || motionPaused) $$("svg", memo).forEach(freezeSvg);
@@ -4855,8 +4903,9 @@ function openMemo(id) {
       const by = { ArrowDown: line, ArrowUp: -line, PageDown: page, " ": e.shiftKey ? -page : page, PageUp: -page, Home: -s.scrollHeight, End: s.scrollHeight }[e.key];
       s.scrollBy({ top: by, behavior: calm ? "auto" : "smooth" });
     }
+    else if (e.altKey || e.metaKey || e.ctrlKey) return;
     else if (e.key === "ArrowRight" && !e.target.matches("input,textarea")) { e.preventDefault(); step < 3 ? go(step + 1) : null; }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); step > 1 && go(step - 1); }
+    else if (e.key === "ArrowLeft" && !e.target.matches("input,textarea")) { e.preventDefault(); step > 1 && go(step - 1); }
   };
   document.addEventListener("keydown", memoKeys);
 
@@ -4875,7 +4924,10 @@ function openMemo(id) {
 
 function closeMemo(updateUrl) {
   if (memo.hidden) return;
+  // a thesis opened from the page (not landed on) closes by going back, so the Back button isn't left a dead press
+  if (updateUrl && history.state && history.state.memoPushed) { history.back(); return; }
   memo.hidden = true;
+  syncInert();
   memo.innerHTML = "";
   memoId = null;
   document.title = BASE_TITLE;
@@ -5006,7 +5058,7 @@ function boardWhite() {
 
 // ---- Eight ways to draw the TL;DR. Each is built from THESES and PROBES, so a new thesis shows up in all of them.
 const WOB = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>`;
-const NEON = { "#26303a": "#eef4f8", "#1d8a5c": "#3fd6c8", "#1f5fbf": "#6aa8ff", "#d23c3c": "#f4977a", "#e8822a": "#ffc566", "#6b4fd8": "#b8a6ff", "#9aa6b2": "#62798d", "#4fb8e8": "#4fd2ff", "#aab4be": "#3a5876", "#f6f8fa": "#14283f" };
+const NEON = { "#26303a": "#eef4f8", "#1d8a5c": "#3fd6c8", "#1f5fbf": "#6aa8ff", "#d23c3c": "#f4977a", "#e8822a": "#ffc566", "#6b4fd8": "#b8a6ff", "#9aa6b2": "#7d94a8", "#4fb8e8": "#4fd2ff", "#aab4be": "#3a5876", "#f6f8fa": "#14283f" };
 const neon = s => s.replace(/#[0-9a-f]{6}/gi, m => NEON[m.toLowerCase()] || m);
 const mono = (s, c) => s.replace(/#[0-9a-f]{6}/gi, c);
 const BINC = { agree: "var(--beat)", build: "var(--amber)", push: "var(--coral)", original: "var(--violet)" };
@@ -5073,14 +5125,15 @@ function boardStack() {
   const W = 300, D = 80, T = 10, GAP = 58;
   const slab = ([k, role], i) => {
     const z = i * GAP, L = all[k], c = LAYC[k], ts = THESES.filter(t => t.layer === k);
-    const die = (x, cls, extra = "") => `<polygon ${cls} points="${iso(x, 20, z)} ${iso(x + 28, 20, z)} ${iso(x + 28, 62, z)} ${iso(x, 62, z)}"${extra}/>`;
+    const pitch = Math.min(36, (W - 24) / slabSlots()), dw = pitch * .78;
+    const die = (x, cls, extra = "") => `<polygon ${cls} points="${iso(x, 20, z)} ${iso(x + dw, 20, z)} ${iso(x + dw, 62, z)} ${iso(x, 62, z)}"${extra}/>`;
     const dies = ts.map((t, j) => { const b = BINS[t.stance] || BINS.original;
-      return `<a href="#${t.id}" class="st-die${t === newest ? " new" : ""}" style="--bin:${b.css}"><title>${tdr(t)[0]}</title>${die(12 + j * 36, "")}</a>`; }).join("");
+      return `<a href="#${t.id}" class="st-die${t === newest ? " new" : ""}" style="--bin:${b.css}"><title>${tdr(t)[0]}</title>${die(12 + j * pitch, "")}</a>`; }).join("");
     return `<g class="st-slab" data-k="${k}" style="--c:${c}" tabindex="0" role="button" aria-label="${L.n}: ${ts.length} theses">
       <polygon class="st-l" points="${iso(0, 0, z)} ${iso(W, 0, z)} ${iso(W, 0, z - T)} ${iso(0, 0, z - T)}"/>
       <polygon class="st-r" points="${iso(W, 0, z)} ${iso(W, D, z)} ${iso(W, D, z - T)} ${iso(W, 0, z - T)}"/>
       <polygon class="st-top" points="${iso(0, 0, z)} ${iso(W, 0, z)} ${iso(W, D, z)} ${iso(0, D, z)}"/>
-      ${dies}${die(12 + ts.length * 36, 'class="st-empty"')}
+      ${dies}${die(12 + ts.length * pitch, 'class="st-empty"')}
       <text x="${(54 + W + D * .55 + 16).toFixed(1)}" y="${(472 - z - D * .36 + 14).toFixed(1)}" class="st-lab"><tspan class="st-lk">${k === "S" || k === "F" ? "" : k + " "}</tspan>${L.n}</text>
       ${role ? `<text x="${(54 + W + D * .55 + 16).toFixed(1)}" y="${(472 - z - D * .36 + 30).toFixed(1)}" class="st-role">${role}</text>` : `<text x="${(54 + W + D * .55 + 16).toFixed(1)}" y="${(472 - z - D * .36 + 30).toFixed(1)}" class="st-role">${L.s}</text>`}
     </g>`;
@@ -5142,11 +5195,13 @@ function initStack(root) {
 const L7 = [["F", "substrate"], ["E", ""], ["C", ""], ["I", ""], ["M", ""], ["A", ""], ["S", "lid"]]; // bottom to top
 const layerOf = k => [...BOARD.stack, ...BOARD.side].find(l => l.k === k);
 const layerTs = k => THESES.filter(t => t.layer === k);
+// sockets per slab: the busiest layer plus its empty socket, never fewer than 8, so a full layer never runs off its slab
+const slabSlots = () => Math.max(8, ...L7.map(([k]) => layerTs(k).length + 1));
 // one slab of the stack, drawn oblique: the dies on top are this layer's theses, plus one empty socket
 function slabSVG(k, { w = 300, d = 80, t = 10 } = {}) {
   const ts = layerTs(k), newest = THESES[THESES.length - 1], oy = 6 + d * .36, W = w + d * .55 + 12, H = oy + t + 6;
   const P = (x, y, z = 0) => `${(6 + x + y * .55).toFixed(1)},${(oy - y * .36 - z).toFixed(1)}`;
-  const step = (w - 24) / 8, sz = step * .78, y0 = d * .22, y1 = d * .8;
+  const step = (w - 24) / slabSlots(), sz = step * .78, y0 = d * .22, y1 = d * .8;
   const die = (j, inner) => `<polygon points="${P(12 + j * step, y0)} ${P(12 + j * step + sz, y0)} ${P(12 + j * step + sz, y1)} ${P(12 + j * step, y1)}"${inner}/>`;
   return `<svg class="slab" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="--c:${LAYC[k]}" aria-hidden="true">
     <polygon class="st-l" points="${P(0, 0)} ${P(w, 0)} ${P(w, 0, -t)} ${P(0, 0, -t)}"/><polygon class="st-r" points="${P(w, 0)} ${P(w, d)} ${P(w, d, -t)} ${P(w, 0, -t)}"/>
@@ -5158,7 +5213,7 @@ function slabSVG(k, { w = 300, d = 80, t = 10 } = {}) {
 function stackSVG() {
   const W = 300, D = 80, T = 10, GAP = 58, top = 6 * GAP;
   const iso = (x, y, z) => `${(54 + x + y * .55).toFixed(1)},${(472 - z - y * .36).toFixed(1)}`;
-  const slab = ([k, role], i) => { const z = i * GAP, L = layerOf(k), ts = layerTs(k), step = 34, die = (j, a) => `<polygon points="${iso(12 + j * step, 20, z)} ${iso(40 + j * step, 20, z)} ${iso(40 + j * step, 62, z)} ${iso(12 + j * step, 62, z)}"${a}/>`;
+  const slab = ([k, role], i) => { const z = i * GAP, L = layerOf(k), ts = layerTs(k), step = Math.min(34, (W - 24) / slabSlots()), sz = step * .82, die = (j, a) => `<polygon points="${iso(12 + j * step, 20, z)} ${iso(12 + j * step + sz, 20, z)} ${iso(12 + j * step + sz, 62, z)} ${iso(12 + j * step, 62, z)}"${a}/>`;
     return `<g class="st-slab" data-k="${k}" style="--c:${LAYC[k]}"><polygon class="st-l" points="${iso(0, 0, z)} ${iso(W, 0, z)} ${iso(W, 0, z - T)} ${iso(0, 0, z - T)}"/><polygon class="st-r" points="${iso(W, 0, z)} ${iso(W, D, z)} ${iso(W, D, z - T)} ${iso(W, 0, z - T)}"/><polygon class="st-top" points="${iso(0, 0, z)} ${iso(W, 0, z)} ${iso(W, D, z)} ${iso(0, D, z)}"/>
       ${ts.map((x, j) => `<g class="sd" data-id="${x.id}" style="--bin:${(BINS[x.stance] || BINS.original).css}">${die(j, "")}</g>`).join("")}${die(ts.length, ' class="st-empty"')}
       <text x="${(54 + W + D * .55 + 16).toFixed(1)}" y="${(472 - z - D * .36 + 14).toFixed(1)}" class="st-lab">${k === "S" || k === "F" ? "" : `<tspan class="st-lk">${k} </tspan>`}${L.n}</text><text x="${(54 + W + D * .55 + 16).toFixed(1)}" y="${(472 - z - D * .36 + 30).toFixed(1)}" class="st-role">${role || L.s}</text></g>`; };
@@ -5443,6 +5498,7 @@ function openBoard() {
   if (board.hidden) boardFocus = document.activeElement;
   board.innerHTML = boardHTML();
   board.hidden = false;
+  syncInert();
   document.documentElement.style.overflow = "hidden";
   if (wafer) wafer.hold(true);
   renderView(boardView);
@@ -5463,7 +5519,9 @@ function openBoard() {
     const to = { ArrowDown: i + 2, ArrowRight: i + 1, ArrowUp: i - 2, ArrowLeft: i - 1, Home: 0, End: n - 1 }[e.key];
     if (to !== undefined) { e.preventDefault(); opts[(to + n) % n].focus(); }
   });
-  board.addEventListener("click", e => { if (!menu.hidden && !e.target.closest(".bd-view")) setMenu(false); });
+  // one handler on the persistent #board (assigning, not adding, so reopening doesn't stack them)
+  board.onclick = e => { if (!menu.hidden && !e.target.closest(".bd-view")) setMenu(false); };
+  menu.addEventListener("focusout", e => { if (!menu.contains(e.relatedTarget) && e.relatedTarget !== vbtn) setMenu(false); });
   $("#boardClose", board).addEventListener("click", () => closeBoard(true));
   if (boardKeys) document.removeEventListener("keydown", boardKeys);
   boardKeys = e => {
@@ -5476,7 +5534,9 @@ function openBoard() {
 
 function closeBoard(updateUrl) {
   if (!board || board.hidden) return;
+  if (updateUrl && history.state && history.state.boardPushed) { history.back(); return; }
   board.hidden = true;
+  syncInert();
   boardObs.forEach(o => o.disconnect()); boardObs = [];
   board.innerHTML = "";
   if (memo.hidden) { document.documentElement.style.overflow = ""; if (wafer) wafer.hold(false); }
@@ -5495,7 +5555,7 @@ const FILMS = [
     id: "field-trip", title: "Echo’s Field Trip", short: "Field Trip", kind: "The feature", len: "4:25",
     src: "media/echo-field-trip.mp4", poster: "media/echo-field-trip.webp", preview: "media/echo-field-trip-preview.mp4",
     tag: "What is one second of AI made of? Echo rides one answer all the way down.",
-    log: "You ask a chatbot something, and a second later there’s an answer. Echo dives into that second and rides it down, floor by floor, from the group chat to the gas well.",
+    log: "You ask a chatbot something, and a second later there’s an answer. Echo dives into that second, drops all the way to the gas well, then climbs back up floor by floor, from power to money.",
     stops: [
       [0, "The question", "Up top"],
       [9.6, "molecules", "Ground floor · power"], [16, "bloom"],
@@ -5584,6 +5644,7 @@ function openTheater(id, at = 0) {
   if (theater.hidden) thFocus = document.activeElement;
   theater.innerHTML = theaterHTML(f);
   theater.hidden = false;
+  syncInert();
   document.documentElement.style.overflow = "hidden";
   if (wafer) wafer.hold(true);
   const v = $("#thVideo", theater), list = $("#thList", theater), rows = $$(".th-row", list);
@@ -5631,6 +5692,7 @@ function closeTheater(updateUrl) {
   if (v) { v.pause(); v.removeAttribute("src"); $$("source", v).forEach(x => x.remove()); v.load(); }
   theater.hidden = true;
   theater.innerHTML = "";
+  syncInert();
   if (thKeys) { document.removeEventListener("keydown", thKeys, true); thKeys = null; }
   if (memo.hidden && (!board || board.hidden)) { document.documentElement.style.overflow = ""; if (wafer) wafer.hold(false); }
   if (updateUrl) { try { history.replaceState(null, "", routeHash || location.pathname + location.search); } catch (e) {} }
@@ -5704,8 +5766,8 @@ if (nav) {
   if (document.fonts) document.fonts.ready.then(navH);
 }
 
-function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
+function route(e) {
+  let h; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = location.hash.slice(1); }
   // #watch/<film>/<seconds> opens the theater on top of whatever is open, and closing it puts that back
   if (h === "watch" || h.startsWith("watch/")) {
     const [, id, at] = h.split("/");
@@ -5714,7 +5776,13 @@ function route() {
   }
   closeTheater(false);
   routeHash = location.hash;
+  // forgive a pasted trailing space, a capital letter or a tracker tacked on after the id
+  if (!byId[h] && h !== "tldr") h = h.trim().toLowerCase().split(/[\/?&\s]/)[0];
+  // mark an entry the reader pushed from the page, so Close can step back to where they were
+  const pushed = e && e.type === "hashchange" && !history.state;
+  const stamp = st => { if (pushed) { try { history.replaceState(st, ""); } catch (x) {} } };
   if (h === "tldr") {
+    if (board && board.hidden) stamp({ boardPushed: 1 });
     boardBack = false;
     closeMemo(false);
     openBoard();
@@ -5722,6 +5790,7 @@ function route() {
   }
   if (byId[h]) {
     // a thesis opened from the whiteboard closes back to the whiteboard
+    if (memo.hidden) stamp({ memoPushed: 1 });
     if (board && !board.hidden) { boardBack = true; closeBoard(false); }
     openMemo(h);
     return;
@@ -5769,7 +5838,9 @@ function onScroll() {
 /* ---------------------------------------------------------------- hero wafer
    WebGL first. If WebGL is blocked, software-only, lost, or too slow (common on managed
    work laptops with graphics acceleration off), it falls back to a Canvas 2D wafer. */
-const LIT = Array.from({ length: 32 }, (_, i) => THESES[i] || null);
+// sized from the data (rounded up to 8) so every published thesis lights, however many there are
+const LIT_N = Math.max(8, Math.ceil(THESES.length / 8) * 8);
+const LIT = Array.from({ length: LIT_N }, (_, i) => THESES[i] || null);
 // Place the wafer in pixels inside the hero's stage (the part above the featured chips), then convert
 // to the shader's units (offset from canvas center and camera distance, both in canvas heights).
 const TABLET_TALL = matchMedia("(min-width: 701px) and (max-width: 1100px) and (orientation: portrait)");
@@ -5849,7 +5920,7 @@ function makeGL(cv, st, force) {
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const fs = `precision highp float;
 uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform float uScroll;uniform float uExpose;uniform vec2 uCenter;uniform float uDist;
-uniform vec2 uDies[32];uniform vec3 uBins[32];
+uniform vec2 uDies[${LIT_N}];uniform vec3 uBins[${LIT_N}];
 mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
 mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
 mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
@@ -5910,7 +5981,7 @@ void main(){
       float exposed=smoothstep(uExpose,uExpose-.06,sx);
       vec3 surf=mix(si,dieCol,full*inDie*exposed);
       surf+=vec3(.35,.95,.88)*exp(-pow((sx-uExpose)*55.,2.))*step(uExpose,1.05)*.9;
-      for(int i=0;i<32;i++){
+      for(int i=0;i<${LIT_N};i++){
         float m=step(abs(id.x-uDies[i].x)+abs(id.y-uDies[i].y),.5)*inDie*full;
         surf=mix(surf,uBins[i]*(.78+.22*sin(uTime*2.2+float(i)*1.7))+E*.12,m*.9*exposed);
       }
@@ -7313,7 +7384,11 @@ function buildDock() {
 function setMotion(paused, save) {
   motionPaused = paused;
   document.documentElement.classList.toggle("paused", paused);
-  $$("[data-motion]").forEach(b => (b.textContent = paused ? "Play motion" : "Pause motion"));
+  $$("[data-motion]").forEach(b => {
+    b.setAttribute("aria-pressed", String(paused));
+    if (b.dataset.motion === "icon") { b.textContent = paused ? "▶" : "❚❚"; b.setAttribute("aria-label", paused ? "Play motion" : "Pause motion"); }
+    else b.textContent = paused ? "Play motion" : "Pause motion";
+  });
   if (save) { try { localStorage.setItem("motion", paused ? "paused" : "on"); } catch (e) {} }
   if (wafer) wafer.sync();
   $$("svg", memo).forEach(s => (paused || calm ? freezeSvg(s) : s.unpauseAnimations && s.unpauseAnimations()));
@@ -7388,7 +7463,8 @@ buildLine();
 mountEchoes();
 wafer = initWafer();
 $$("[data-motion]").forEach(b => b.addEventListener("click", () => setMotion(!motionPaused, true)));
-setMotion(motionPaused, false);
+let motionChoice = null; try { motionChoice = localStorage.getItem("motion"); } catch (e) {}
+setMotion(motionPaused || (calm && motionChoice !== "on"), false);
 let scrollQueued = false;
 addEventListener("scroll", () => { if (scrollQueued) return; scrollQueued = true; requestAnimationFrame(() => { scrollQueued = false; onScroll(); }); }, { passive: true });
 addEventListener("hashchange", route);

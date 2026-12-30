@@ -2214,10 +2214,12 @@ html.paused .tf3-con.run .tf3-rows li,html.paused .tf3-con.run .tf3-s,html.pause
 @keyframes fybg2{0.0000%{opacity:0}68.7375%{opacity:0}68.7500%{opacity:0}69.7500%{opacity:1}73.5000%{opacity:1}79.1250%{opacity:0}100.0000%{opacity:0}}
 .viz[data-step="2"] .f2 .fyb-g2{animation:fybg2 8s linear infinite}
 @keyframes fyboff{0.0000%{opacity:1;transform:translate(0,0) rotate(0deg)}78.7500%{opacity:1;transform:translate(0,0) rotate(0deg)}80.0000%{opacity:0.83;transform:translate(2.33px,0.83px) rotate(2.33deg)}81.2500%{opacity:0.67;transform:translate(4.67px,3.33px) rotate(4.67deg)}82.5000%{opacity:0.5;transform:translate(7px,7.5px) rotate(7deg)}83.7500%{opacity:0.33;transform:translate(9.33px,13.33px) rotate(9.33deg)}85.0000%{opacity:0.17;transform:translate(11.67px,20.83px) rotate(11.67deg)}86.2500%{opacity:0;transform:translate(14px,30px) rotate(14deg)}97.4875%{opacity:1;transform:translate(0,0)}97.5000%{opacity:1;transform:translate(0,0)}100.0000%{opacity:1;transform:translate(0,0)}}
-.viz[data-step="2"] .f2 .fyb-off{animation:fyboff 8s linear infinite}
+@keyframes fyboff1{0.0000%{opacity:1;transform:translate(0,0) rotate(0deg)}91.3043%{opacity:1;transform:translate(0,0) rotate(0deg)}92.7536%{opacity:0.83;transform:translate(2.33px,0.83px) rotate(2.33deg)}94.2029%{opacity:0.67;transform:translate(4.67px,3.33px) rotate(4.67deg)}95.6522%{opacity:0.5;transform:translate(7px,7.5px) rotate(7deg)}97.1014%{opacity:0.33;transform:translate(9.33px,13.33px) rotate(9.33deg)}98.5507%{opacity:0.17;transform:translate(11.67px,20.83px) rotate(11.67deg)}100.0000%{opacity:0;transform:translate(14px,30px) rotate(14deg)}}
+.viz[data-step="2"] .f2 .fyb-off{animation:fyboff1 6.900s linear 1 forwards}
 .fyb-off{transform-box:fill-box;transform-origin:left center}
 @keyframes fybpct{0.0000%{opacity:0}85.6250%{opacity:0}88.1250%{opacity:1}91.8750%{opacity:1}97.5000%{opacity:0}100.0000%{opacity:0}}
-.viz[data-step="2"] .f2 .fyb-pct{animation:fybpct 8s linear infinite}
+@keyframes fybpct1{0.0000%{opacity:0}93.1973%{opacity:0}95.9184%{opacity:1}100.0000%{opacity:1}}
+.viz[data-step="2"] .f2 .fyb-pct{animation:fybpct1 7.350s linear 1 forwards}
 @keyframes fybsc{0.0000%{opacity:0;transform:translate(-10px,-24px) rotate(90deg)}70.6125%{opacity:0;transform:translate(-10px,-24px) rotate(90deg)}70.6250%{opacity:0;transform:translate(-10px,-24px) rotate(90deg)}71.8750%{opacity:0.21;transform:translate(-8.96px,-21.5px) rotate(80.64deg)}73.1250%{opacity:0.7;transform:translate(-6.48px,-15.55px) rotate(58.32deg)}74.3750%{opacity:1;transform:translate(-3.52px,-8.45px) rotate(31.68deg)}75.6250%{opacity:1;transform:translate(-1.04px,-2.5px) rotate(9.36deg)}76.8750%{opacity:1;transform:translate(0px,0px) rotate(0deg)}82.5000%{opacity:1;transform:translate(0px,0px) rotate(0deg)}83.6250%{opacity:0.9;transform:translate(0px,-1.87px) rotate(0deg)}84.7500%{opacity:0.65;transform:translate(0px,-6.34px) rotate(0deg)}85.8750%{opacity:0.35;transform:translate(0px,-11.66px) rotate(0deg)}87.0000%{opacity:0.1;transform:translate(0px,-16.13px) rotate(0deg)}88.1250%{opacity:0;transform:translate(0px,-18px) rotate(0deg)}88.1375%{opacity:0;transform:translate(-10px,-24px) rotate(90deg)}100.0000%{opacity:0;transform:translate(-10px,-24px) rotate(90deg)}}
 .viz[data-step="2"] .f2 .fyb-sc{animation:fybsc 8s linear infinite}
 .fyb-sc{transform-box:view-box;transform-origin:369px 254.5px}
@@ -2749,7 +2751,7 @@ html.paused .he1e-slow,html.paused .he1e-star,html.paused .gl1e-led,html.paused 
 .as1h-cyl{stroke:#2c5d63;stroke-width:.8}
 .as1h-cap{fill:#0c1a2b;stroke:#2c5d63}
 .as1h-pin{fill:#c9fff8}
-.as1h-pin.old{fill:#62798d}
+.as1h-pin.old{fill:#7d94a8}
 .as1h[data-m=change] .as1h-cyl{opacity:.4}
 .as1h-comb{fill:#2c5d63}
 .as1h-tooth{fill:#3a7f80}
