@@ -799,7 +799,7 @@ const ALL_THESES = [
     bet: "The next decade of compute gains will be gated by thermals, not lithography. Back thermal-first infrastructure: in-chip and two-phase liquid cooling, thermal-aware chip design tools, high-conductivity bonding and packaging materials, and retrofits that bring liquid to existing data centers.",
     wrong: "Logic-on-logic 3D chips ship at scale before 2030 using ordinary cold plates alone.",
     trip: { k: "met", why: "Read literally, this was met before I wrote it. AMD’s MI300, shipping since December 2023, stacks its compute chiplets on top of its I/O dies, and it runs at scale on ordinary cold plates and even air. What I meant is narrower: stacks of hot compute layers at a kilowatt and up. I should have said so." },
-    updates: [{ on: "Dec 30, 2026", tag: "kill test met", why: "AMD’s MI300 already stacks logic on logic and ships at scale on ordinary cooling, so the “I’m wrong if” test, read literally, is met. It’s marked under the test on slide 3." }],
+    updates: [{ on: "Dec 30, 2026", tag: "kill test", why: "AMD’s MI300 already stacks logic on logic and ships at scale on ordinary cooling, so the “I’m wrong if” test, read literally, is met. It’s marked under the test on slide 3." }],
     receipts: [["Moore, Electronics (1965)", SRC.moore], ["TechSpot on TSMC N2 (Dec 2025)", SRC.n2], ["TrendForce on TSMC A16 (Apr 2026)", SRC.a16], ["DCD on Nvidia rack density (Mar 2025)", SRC.dcd], ["Microsoft on microfluidics (Sept 2025)", SRC.msft], ["IEEE Spectrum on AMD’s MI300 3D stack (Dec 2023)", SRC.mi300]],
     viz: "heat", echo: { pose: "overheat", acc: "overheat", name: "Thermometer" }
   },
