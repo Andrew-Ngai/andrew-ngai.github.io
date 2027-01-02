@@ -6349,7 +6349,22 @@ function buildLine() {
   const xFor = k => mod(S / 2 - (N - 1 - k) * sp - sp / 2, W);
   // the belt's offset goes on the belt itself: set on the stage, it would make every Echo on the line restyle each frame
   const belt = $(".belt", stage) || stage;
+  // Both sets hold every Echo, and each one is a dozen or so moving parts the browser keeps a layer for. Only the ones
+  // on the stage, and a couple either side, are drawn; the rest keep their place, their links and their beat.
+  const items = $$(".li-item", track);
+  let lo = -1, hi = -1, culling = false;
+  const cull = () => {
+    if (!culling || !real) return;
+    // while the page behind a thesis is held, Echoes can come back but none are put away: one put away in the middle
+    // of a hold would miss the moment it ends and lose its place in the beat
+    const held = !!stage.closest(".mo-hold");
+    const tx = mod(x, W) - W, a = Math.floor(-tx / sp) - 2, b = Math.ceil((S - tx) / sp) + 1;
+    if (a === lo && b === hi) return;
+    items.forEach((el, i) => { const out = i < a || i > b; if (out !== el.classList.contains("far") && !(out && held)) el.classList.toggle("far", out); });
+    lo = held ? -1 : a; hi = b;
+  };
   const apply = () => {
+    cull();
     track.style.transform = `translate3d(${(mod(x, W) - W).toFixed(1)}px,0,0)`;
     belt.style.setProperty("--bx", `${mod(x, 40 * zoom()).toFixed(1)}px`);
   };
@@ -6439,6 +6454,10 @@ function buildLine() {
   $("#lineBack").addEventListener("click", () => { const k = mod(current() - 1, N); say(k, "Selected"); shown = k; goTo(k); });
 
   const layout = () => { const k = current(); measure(); x = xFor(k); apply(); probe(); };
+  // the strips that fade the line's two ends carry the section's background; tell them where on it they sit
+  const sec = stage.closest(".line");
+  const fade = () => { stage.style.setProperty("--ly", `${stage.offsetTop}px`); stage.style.setProperty("--lh", `${sec.clientHeight}px`); };
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fade); ro.observe(sec); ro.observe(readout); } else fade();
   addEventListener("resize", () => { layout(); wake(); });
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
@@ -6447,6 +6466,16 @@ function buildLine() {
   }, { rootMargin: "120px" }).observe(stage);
   measure(); x = xFor(0); apply(); say(0, "Probing"); shown = 0; probe();
   buildLine.wake = wake;
+  // let every loop draw its first frame before any are put away, so the two copies of each Echo stay in step
+  // (the Pause motion button brings them all back for a moment too, so they all stop and start together)
+  let turn = 0;
+  buildLine.together = () => {
+    const mine = ++turn;
+    culling = false; lo = hi = -1;
+    items.forEach(el => el.classList.remove("far"));
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (mine === turn) { culling = true; cull(); } }));
+  };
+  buildLine.together();
 }
 
 /* ---------------------------------------------------------------- the quote scribed on the rim */
@@ -7412,14 +7441,14 @@ function setMotion(paused, save) {
   if (save) { try { localStorage.setItem("motion", paused ? "paused" : "on"); } catch (e) {} }
   if (wafer) wafer.sync();
   $$("svg", memo).forEach(s => (paused || calm ? freezeSvg(s) : s.unpauseAnimations && s.unpauseAnimations()));
-  if (buildLine.wake) buildLine.wake();
+  if (buildLine.together) { buildLine.together(); buildLine.wake(); }
   if (paused) $$(".films .pv").forEach(v => v.pause());
 }
 
 /* ---------------------------------------------------------------- motion out of sight */
 // The home page runs about thirteen hundred looping CSS animations, most of them on the Echos in the test line, and
-// every one costs a style pass on every frame even when it's a screen away or under a thesis. Blocks more than a
-// screen from view hold theirs (so do Echos that have ridden off the side of the line), and so does the whole page
+// every one costs a style pass on every frame even when it's a screen away or under a thesis. Blocks well out
+// of view hold theirs (Echos that have ridden off the side of the line are put away by buildLine), and so does the whole page
 // once a thesis, the board or the film player has covered it. When a block comes back, each loop is put back to
 // where it would have been had it never stopped, so Echos that bob in step with each other still do.
 function holdHiddenMotion() {
@@ -7427,28 +7456,27 @@ function holdHiddenMotion() {
   const started = new WeakMap();
   // Each batch reads every animation once, then writes: reading animations brings styles up to date, so reading
   // after each change would restyle the page once per block.
+  const within = els => new Set(els.flatMap(el => el.getAnimations({ subtree: true })));
   const flip = (els, on) => {
     els = els.filter(el => el.classList.contains("mo-hold") !== on);
     if (!els.length) return;
-    const set = new Set(els);
-    const inSet = a => { for (let n = a.effect && a.effect.target; n; n = n.parentElement) if (set.has(n)) return true; return false; };
     if (on) {
       // a loop that hasn't drawn its first frame yet has no start time; it's about to start now
-      for (const a of document.getAnimations()) if (a.playState === "running" && inSet(a)) started.set(a, a.startTime ?? document.timeline.currentTime);
+      for (const a of within(els)) if (a.playState === "running") started.set(a, a.startTime ?? document.timeline.currentTime);
       els.forEach(el => el.classList.add("mo-hold"));
       return;
     }
     els.forEach(el => el.classList.remove("mo-hold"));
     // still held by an outer block, or by the Pause motion button: leave those be
     const back = [];
-    for (const a of document.getAnimations()) { const t = started.get(a); if (t !== undefined && a.playState === "running" && inSet(a)) back.push([a, t]); }
+    for (const a of within(els)) { const t = started.get(a); if (t !== undefined && a.playState === "running") back.push([a, t]); }
     for (const [a, t] of back) { a.startTime = t; started.delete(a); }
   };
   const io = new IntersectionObserver(es => {
     flip(es.filter(e => e.isIntersecting).map(e => e.target), false);
     flip(es.filter(e => !e.isIntersecting).map(e => e.target), true);
-  }, { rootMargin: "100% 25%" });
-  const SEL = "main > section, #echoes .li-item, #theses .t-item";
+  }, { rootMargin: "40% 10%" });
+  const SEL = "main > section, #receipts .feat, #theses .t-item";
   // start watching once the page's loops have had their first frame, so each one has its start time to go back to
   requestAnimationFrame(() => requestAnimationFrame(() => $$(SEL).forEach(el => io.observe(el))));
   // the thesis list and the line can be rebuilt; watch the new pieces too

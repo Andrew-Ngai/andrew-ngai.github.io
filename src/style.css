@@ -516,14 +516,22 @@ html.paused .die-echo.land{animation:none}
 .line-jog button{background:none;border:1px solid var(--rule);border-radius:3px;padding:6px 12px 7px;font-family:var(--label);font-weight:700;font-size:16px;color:var(--dim);cursor:pointer;transition:border-color .2s,color .2s}
 .line-jog button:hover{border-color:var(--amber);color:var(--amber)}
 
-.line-stage{--sp:176px;--echow:104px;--belt-y:236px;position:relative;height:330px;margin-top:clamp(28px,4vw,48px);overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.line-stage{--sp:176px;--echow:104px;--belt-y:236px;position:relative;height:330px;margin-top:clamp(28px,4vw,48px);overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+/* The line fades out at both ends under two still strips of the section's own background, lined up with it by --lh and
+   --ly from buildLine. A mask on the stage looks the same but makes the browser redo it over every moving Echo each frame. */
+.line-stage::before,.line-stage::after{content:"";position:absolute;top:0;bottom:0;width:7%;z-index:4;pointer-events:none;background:linear-gradient(180deg,var(--ink),#081525 55%,var(--ink)) 0 calc(var(--ly,0px) * -1)/100% var(--lh,100%) no-repeat}
+.line-stage::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.line-stage::after{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
 .line-stage.dragging{cursor:grabbing}
 .line-track{position:absolute;left:0;top:0;bottom:0;display:flex;will-change:transform;z-index:2}
 .li-set{display:flex;list-style:none;margin:0;padding:0}
 .li-item{width:var(--sp);flex:none;position:relative;height:330px}
 .li-hit{position:absolute;inset:0;display:block;text-decoration:none;color:inherit;-webkit-user-drag:none}
 .li-echo{position:absolute;left:50%;bottom:calc(330px - var(--belt-y) + 12px);width:var(--echow);margin-left:calc(var(--echow) / -2);transition:transform .35s var(--ease)}
-.li-echo .echo{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(2,7,15,.55))}
+/* its own layer, so the shadow is the graphics chip's job rather than a repaint of the Echo on every frame (Safari) */
+.li-echo .echo{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(2,7,15,.55));will-change:transform}
+/* Echoes off the stage aren't drawn (see cull in buildLine) */
+.li-item.far .li-echo{content-visibility:hidden}
 .li-echo::after{content:"";position:absolute;left:-14%;right:-14%;top:0;height:3px;border-radius:2px;background:var(--beat);box-shadow:0 0 12px var(--beat),0 0 2px #fff;opacity:0}
 .li-tray{position:absolute;left:50%;top:calc(var(--belt-y) - 14px);width:118px;height:14px;margin-left:-59px;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#1d3a57,#11263c);border:1px solid #2a4d70;box-shadow:inset 0 2px 0 rgba(255,255,255,.08);transition:background .3s,box-shadow .3s,border-color .3s}
 .li-tray::before{content:"";position:absolute;left:10px;right:10px;top:3px;height:4px;border-radius:2px;background:rgba(2,7,15,.5)}
